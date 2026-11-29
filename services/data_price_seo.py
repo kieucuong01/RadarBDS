@@ -328,6 +328,28 @@ def published_price_href(scope_name):
     return next((entry['path'] for entry in sitemap_entries() if entry['path'] == path), None)
 
 
+def listing_price_link(listing):
+    """Use an eligible registered land-sale scope, with an explicit wider label.
+
+    Listing access/redaction remains the detail loader's responsibility. This
+    helper reads only validated aggregate destinations, never listing source text.
+    """
+    if listing.get('property_type') != 'dat_nen' or listing.get('tx_type') != 'ban':
+        return None
+    ward = listing.get('ward')
+    candidates = [(slug, scope) for slug, scope in SCOPES.items() if ward in scope['wards']]
+    if not candidates:
+        return None
+    available = {entry['path'] for entry in sitemap_entries()}
+    candidates.sort(key=lambda item: (item[1]['name'] != ward, item[1]['parent'] is None))
+    for slug, scope in candidates:
+        path = f'/gia-dat/{slug}'
+        if path in available:
+            return dict(href=path, name=scope['name'], scope_role=(
+                'exact' if scope['name'] == ward else 'grouped' if scope['parent'] else 'parent'))
+    return None
+
+
 def load_public_cards(slug):
     from services.market_data import load_signals
     from db.connection import get_conn

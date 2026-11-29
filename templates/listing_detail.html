@@ -833,6 +833,9 @@ body.listing-detail-page {
         <nav class="listing-evidence" aria-labelledby="listing-area-tools-title">
           <h2 id="listing-area-tools-title">Kiểm tra thêm tại {{ l.get('ward') }}</h2>
           <ul>
+            {% if price_context %}
+            <li><a href="{{ price_context.href }}" data-track-cta="listing_price_page">Giá rao đất nền tại {{ price_context.name }}</a>{% if price_context.scope_role == 'parent' %} · Phạm vi vùng cha {{ price_context.name }}, không phải giá riêng của {{ l.get('ward') }}.{% elif price_context.scope_role == 'grouped' %} · Phạm vi nhóm khu {{ price_context.name }}, không phải giá riêng của {{ l.get('ward') }}.{% endif %}</li>
+            {% endif %}
             {% if ward_market_href %}
             <li><a href="{{ ward_market_href }}" data-track-cta="listing_ward_market">So sánh giá rao theo loại tài sản tại {{ l.get('ward') }}</a></li>
             {% endif %}

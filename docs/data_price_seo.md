@@ -19,7 +19,8 @@ ward pages or 12 buyer intents. Each still requires
 >=15 valid monthly samples. The existing
 indexed directory/article owners are unchanged. Parent pages do not count as
 an additional candidate ward. Listing SEO and the closed-month warehouse
-report remain separate unimplemented batches.
+report remain separate batches; listing price backlinks are implemented as
+described below, while listing sitemap enumeration remains pending.
 
 ## Deterministic daily engine
 
@@ -242,3 +243,17 @@ only to the actual feature update date, not every request. The result page is
 private/no-store even for an authenticated visitor and always uses guest data.
 `services/buyer_intent_seo.py` owns this maintained metadata override; the static
 historical `SEO_ARTICLES` object and its statistics are not mutated.
+
+## Listing-to-price links (28 November 2026)
+
+After the existing detail loader has authorized and redacted a listing, land
+sale details offer a crawlable link to an actual eligible `/gia-dat` page.
+`listing_price_link()` reuses the validated, rollover-aware `sitemap_entries()`
+selection. Exact scope is preferred, then the existing Mỹ Phước group, then a
+registered named parent. Group/parent link text names the actual scope and
+explicitly says it is not the listing ward's own price. Unknown geography,
+non-land or unproven sale type, unavailable/corrupt snapshots and insufficient
+parent samples omit the link. No price figure or private source field is copied
+into the link; no request-time warehouse query is added. Existing normalized
+listing metadata, canonical URLs and all access/redaction guards remain intact.
+This does not enumerate listing URLs in sitemap or assert Google indexing.

@@ -5778,6 +5778,8 @@ def api_map_initial_bounds():
     return jsonify(bounds=initial_bounds(cities, wards))
 
 def listing_detail(listing_id):
+    from services.data_price_seo import listing_price_link
+
     db_path = _db_handle()
     tier = current_tier()
     data = load_listing_detail(db_path, listing_id, tier=tier)
@@ -5808,6 +5810,7 @@ def listing_detail(listing_id):
         memo=memo,
         map_location=data.get("map_location"),
         evidence=build_listing_evidence(l, data.get("map_location")),
+        price_context=listing_price_link(l),
         nearby_deals_href=nearby_deals_href,
         ward_market_href=next((f"/binh-duong/phuong-{slug}#gia-rao-theo-loai"
                                for slug, name in TDM_LIVE_WARDS.items() if name == ward), None),
