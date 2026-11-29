@@ -1578,3 +1578,62 @@ def test_offline_an_tay_road_replay_discoveries(listing_id, text, expected):
 ])
 def test_an_tay_replay_context_does_not_promote_nearby_roads_or_units(text):
     assert extract_road_name(text) is None
+
+
+# Two independent source phrases from the completed 20261129 Signal review.
+CODED_ROAD_CASES = [
+    (90329, "Bán Nhà Cấp 4 . Đường NA9 Mỹ Phước 2", "NA9"),
+    (90409, "Bán nhà 1 trệt 1 lầu tại Lô C22, đường D4B, phường Thới Hòa. Kcn mỹ phước 4", "D4B"),
+]
+
+
+@pytest.mark.parametrize("listing_id,text,expected", CODED_ROAD_CASES)
+def test_reviewed_letter_bearing_road_codes(listing_id, text, expected):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("listing_id,text,expected", CODED_ROAD_CASES)
+def test_reviewed_letter_bearing_road_codes_normalize(listing_id, text, expected):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/unit-road-code",
+        "title": text, "description": "",
+    })
+    assert record is not None and record["road_name"] == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Đường na09 Mỹ Phước 2", "NA9"),
+    ("Mặt tiền đường D04B, Thới Hòa", "D4B"),
+    ("Mặt tiền DH3A; gần DT744", "DH3A"),
+    ("Đường NL5, Mỹ Phước 3", "NL5"),
+    ("Mặt tiền NA9; đường QL13 gần đó", "NA9"),
+    ("Gần đường NA9; mặt tiền D4B", "D4B"),
+    ("Gần đường D4B; đường NA9", "NA9"),
+    ("Đường D12", "D12"),
+    ("Đường DX072", "DX72"),
+    ("Đường DB12", "DB12"),
+    ("Mặt tiền ĐT7A", "DT7A"),
+    ("Đường 5C", "5C"),
+    ("Đường D4B", "D4B"),
+    ("Đường NA9", "NA9"),
+])
+def test_letter_bearing_road_code_boundaries_and_precedence(text, expected):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "Gần đường NA9 Mỹ Phước 2",
+    "Cách đường D4B 100m",
+    "Sát NA9",
+    "NA9: 400m",
+    "D4B: 100m",
+    "Đường NA9ABC",
+    "Đường D4BXYZ",
+    "Đường NA9m2",
+    "Đường D4B2",
+    "Lô NA9, diện tích 150m2",
+    "Lô D4B, diện tích 150m2",
+    "DT 150m2",
+])
+def test_letter_bearing_road_codes_reject_nearby_units_and_lot_labels(text):
+    assert extract_road_name(text) is None

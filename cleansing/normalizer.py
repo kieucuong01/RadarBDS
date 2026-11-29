@@ -84,6 +84,17 @@ def extract_road_name(text: str) -> str | None:
             prefix = re.match(r"[a-z]+", code.group(0), re.IGNORECASE).group(0).upper()
             suffix = code.group(2).upper() if code.re is _PROVINCIAL_ROAD_PAT else ""
             return f"{prefix}{int(code.group(1))}{suffix}"
+    # Letter-bearing local codes require a road label, not a lot/block label.
+    for m in re.finditer(
+        r"\b(?:duong|mat\s*tien|mt|nhanh)\s+(?:duong\s+)?"
+        r"((?:na)\s*0*\d{1,4}|(?:dh|d)\s*0*\d{1,4}[a-d])\b",
+        folded,
+    ):
+        if _has_road_proximity_prefix(folded, m.start()):
+            continue
+        code = re.fullmatch(r"([a-z]+)\s*(\d+)([a-d]?)", m.group(1))
+        return f"{code.group(1).upper()}{int(code.group(2))}{code.group(3).upper()}"
+
     # An Tây uses padded local street codes, including bare sale-address copy.
     # Keep the code intact; measurements and nearby access are not street names.
     for m in re.finditer(
