@@ -327,7 +327,7 @@ def _float_or_none(value) -> Optional[float]:
 def _declared_area_from_dimension_suffix(text: str) -> Optional[float]:
     """Read a land total immediately following labeled dimensions.
 
-    Brokers also separate totals with 👉 or a semicolon. Bare ``m`` means
+    Brokers also separate totals with 👉, a slash or a semicolon. Bare ``m`` means
     m² only after the semicolon and at a clause boundary; other separators
     still require square-meter units, preserving linear-measure near misses.
     """
@@ -335,7 +335,7 @@ def _declared_area_from_dimension_suffix(text: str) -> Optional[float]:
     for match in re.finditer(
         r"\b(?:dt|dien\s+tich)\s*[:=\-]?\s*"
         r"(\d+(?:[,.]\d+)?)\s*m?\s*[x×*]\s*"
-        r"(\d+(?:[,.]\d+)?)\s*m?\s*(?P<separator>[,:;\-–—👉])\s*"
+        r"(\d+(?:[,.]\d+)?)\s*m?\s*(?P<separator>[,:;/\-–—👉])\s*"
         r"(?P<area>\d+(?:[,.]\d+)?)\s*"
         r"(?P<unit>m[²2]|mv|met\s+vuong|m(?=\s*(?:[;,.]|$)))\b"
         r"(?!\s*(?:[x×*]\s*\d|tho\b|tc\b|odt\b|san\b|su\s*dung\b|xay\s*dung\b))",

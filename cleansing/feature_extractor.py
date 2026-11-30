@@ -382,7 +382,7 @@ def extract_explicit_land_total(text: str) -> Optional[float]:
     """Read an explicit land total, including titled area and broker separators."""
     folded = _ascii_fold(text)
     for match in re.finditer(
-        r"\b(?<!be )(?<!be-)tong(?:\s+(?:dt|dien\s+tich))?"
+        r"\b(?:(?<!be )(?<!be-)tong(?:\s+(?:dt|dien\s+tich))?|tdt)"
         r"(?:\s+so\s+hong)?\s*[:=\-]?\s*"
         r"(\d+(?:[,.]\d+)?)\s*(?:m[²2]|mv|met\s+vuong)(?![a-z0-9])"
         r"(?!\s*(?:[x×*]\s*\d|tho\s*cu\b|tc\b|san\b|"

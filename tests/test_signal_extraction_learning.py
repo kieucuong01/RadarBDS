@@ -1637,3 +1637,80 @@ def test_letter_bearing_road_code_boundaries_and_precedence(text, expected):
 ])
 def test_letter_bearing_road_codes_reject_nearby_units_and_lot_labels(text):
     assert extract_road_name(text) is None
+
+
+# Independent reviewed total-area dialects, not duplicate/repost evidence:
+# 20261129-150045:90365:area_m2 and 20261130-150045:90598:area_m2.
+@pytest.mark.parametrize("text,expected,frontage,depth", [
+    ("DT: 5mx18.5m / 91m2- thổ cư 70m2", 91.0, 5.0, 18.5),
+    ("Dt: 24 x 39(tdt: 896,4m2) Có 92m2 thổ cư", 896.4, 24.0, 39.0),
+])
+def test_reviewed_declared_area_dialects_outrank_rectangular_product(text, expected, frontage, depth):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/declared-area-dialects",
+        "title": text, "description": "", "price_ty": 2.0,
+        "area_m2": frontage * depth,
+    })
+    assert record is not None
+    assert record["area_m2"] == expected
+    assert record["frontage_m"] == frontage
+    assert record["depth_m"] == depth
+    assert record["measurement_provenance"]["area_m2"] == "declared_text"
+    assert record["price_per_m2"] == pytest.approx(round(2000 / expected, 3))
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Dt: 24 x 39(TDT: 896,4m²)", 896.4),
+    ("Diện tích 5x20, tdt=91mv", 91.0),
+    ("DT:5x20; TDT 91 mét vuông", 91.0),
+    ("DT 5x20 / 91m²", 91.0),
+    ("diện tích: 5m x 20m/91mv", 91.0),
+    ("DT:5*20 / 91 mét vuông", 91.0),
+])
+def test_declared_area_dialect_square_units(text, expected):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/total-area-controls",
+        "title": text, "description": "",
+    })
+    assert record is not None and record["area_m2"] == expected
+
+
+@pytest.mark.parametrize("text", [
+    "DT: 5x20 / 70m2 thổ cư",
+    "DT: 5x20 / 70m2 TC",
+    "DT: 5x20 / 70m2 sàn",
+    "DT: 5x20 / 70m2 sử dụng",
+    "DT: 5x20 / 70m2 xây dựng",
+    "DT: 5x20 / 70m",
+    "DT: 5x20 / 70m2 x 2",
+    "DT: 5x20 / 70m2abc",
+    "DT: 5x20; tdt: 70m2 thổ cư",
+    "DT: 5x20; tdt: 70m2 sàn",
+    "DT: 5x20; tdt: 70m2 sử dụng",
+    "DT: 5x20; tdt: 70m2 xây dựng",
+    "DT: 5x20; tdt: 70m",
+    "DT: 5x20; xtdt: 70m2",
+    "DT: 5x20; tdt: 70m2abc",
+    "DT: 5x20; tdt: 70m2 x 2",
+])
+def test_declared_area_dialects_reject_non_total_near_misses(text):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/non-total-area-controls",
+        "title": text, "description": "", "area_m2": 100.0,
+    })
+    assert record is not None and record["area_m2"] == 100.0
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("DT: 5x20, tổng 91m2", 91.0),
+    ("DT: 5x20; 91m", 91.0),
+    ("DT: 5x20 👉 91m2", 91.0),
+    ("DT: 5x20, 70m2 thổ cư", 100.0),
+    ("DT: 5x20", 100.0),
+])
+def test_declared_area_dialects_preserve_existing_controls(text, expected):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/existing-total-controls",
+        "title": text, "description": "",
+    })
+    assert record is not None and record["area_m2"] == expected
