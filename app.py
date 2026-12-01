@@ -4284,6 +4284,7 @@ User-agent: *
 Allow: /
 
 Sitemap: {_public_url('/sitemap.xml')}
+Sitemap: {_public_url('/sitemap-listings.xml')}
 """
     return Response(body, mimetype="text/plain")
 

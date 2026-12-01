@@ -228,6 +228,34 @@ def sitemap_xml(**kwargs):
     return _impl("sitemap_xml", **kwargs)
 
 
+@bp.route('/sitemap-listings.xml')
+def listing_sitemap_xml():
+    from xml.etree import ElementTree as ET
+    from flask import Response, current_app
+    from app import _public_url
+    from services.listing_sitemap import listing_sitemap_entries
+
+    try:
+        entries = listing_sitemap_entries()
+    except Exception:
+        current_app.logger.warning('Listing sitemap unavailable')
+        response = Response('Listing sitemap temporarily unavailable.', status=503)
+        response.headers['Retry-After'] = '300'
+    else:
+        root = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+        for entry in entries:
+            node = ET.SubElement(root, 'url')
+            ET.SubElement(node, 'loc').text = _public_url(entry['path'])
+            if entry['lastmod']:
+                ET.SubElement(node, 'lastmod').text = entry['lastmod']
+        response = Response(ET.tostring(root, encoding='utf-8', xml_declaration=True),
+                            mimetype='application/xml')
+        response.headers['X-Radar-Listing-Sitemap'] = 'guest-facebook-v1'
+        response.headers['X-Radar-Listing-Sitemap-Count'] = str(len(entries))
+    response.headers['Cache-Control'] = 'private, no-store'
+    return response
+
+
 @bp.route('/listing/<int:listing_id>')
 def listing_detail(**kwargs):
     return _impl("listing_detail", **kwargs)

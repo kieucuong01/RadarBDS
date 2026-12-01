@@ -20,7 +20,7 @@ ward pages or 12 buyer intents. Each still requires
 indexed directory/article owners are unchanged. Parent pages do not count as
 an additional candidate ward. Listing SEO and the closed-month warehouse
 report remain separate batches; listing price backlinks are implemented as
-described below, while listing sitemap enumeration remains pending.
+described below, along with the bounded guest-only listing discovery sitemap.
 
 ## Deterministic daily engine
 
@@ -256,4 +256,24 @@ non-land or unproven sale type, unavailable/corrupt snapshots and insufficient
 parent samples omit the link. No price figure or private source field is copied
 into the link; no request-time warehouse query is added. Existing normalized
 listing metadata, canonical URLs and all access/redaction guards remain intact.
-This does not enumerate listing URLs in sitemap or assert Google indexing.
+Backlinks alone do not assert Google indexing.
+
+## Bounded listing discovery sitemap (1 December 2026)
+
+`/sitemap-listings.xml` is advertised separately in `robots.txt`; the existing
+`/sitemap.xml` and all its owner URLs remain unchanged. It lists at most1000
+newest qualifying listing IDs, not the whole warehouse. It reuses the existing
+guest listing SQL filters with Facebook explicitly selected, then narrows to
+active records without a canonical duplicate parent and with finite positive
+price/area. Guland, legacy sources, hidden/blacklisted/sold/inactive and possible
+duplicates cannot enter. Only generated numeric canonical paths and known dates
+are projected, never seller/title/contact/raw-source fields.
+
+The read-only query has a1500ms local timeout and PK order/LIMIT, with no total
+count or request-time valuation CTE. `lastmod` is the latest valid known creation
+or price-content update date in Vietnam time, not routine last-seen/reprocess
+time; missing/invalid/future dates are omitted. Responses stay private/no-store
+for every tier and ignore caller source/tier/limit parameters. A DB failure
+returns503 with Retry-After, never a false successful empty sitemap. Sitemap
+discovery is not Google index proof; broader inventory/pagination is a separate
+future scope, not silently claimed by this bounded release.
