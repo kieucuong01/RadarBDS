@@ -26,7 +26,7 @@ const L = {DomEvent:{disableClickPropagation(){},disableScrollPropagation(){},st
     }
     return layer;
   }};
-const env={document:doc,AbortController,matchMedia:()=>({matches:false}),setTimeout:(f)=>{env.tick=f;return 1;},clearTimeout(){},
+const env={document:doc,AbortController,matchMedia:()=>({matches:false}),setTimeout:(f)=>{env.tick=f;return 1;},clearTimeout(id){if(id===1)env.tick=()=>{};},
   RadarParcelTools:{directions:()=>'/directions',mount:()=>({show:()=>({center:{lat:11.02,lng:106.65},outline:[{lat:11.02,lng:106.65},{lat:11.02,lng:106.651},{lat:11.021,lng:106.651}]}),clear(){clearedTools++;},dispose(){}})},
   fetch(url,options){return new Promise(resolve=>pending.push({url,options,resolve}));}};
 const flush=()=>new Promise(r=>setImmediate(r));
@@ -46,6 +46,8 @@ const feature={type:'Feature',id:900,geometry:{type:'Polygon',coordinates:[]},
   assert(pending[1].url.includes('viewport.json?bbox='),'All-ward config must load the visible area');
   deliver(1,{type:'FeatureCollection',features:[feature],matched:1});await flush();
   const old=[...layers][0];
+  events.moveend();events.movestart();env.tick();
+  assert.equal(pending.length,2,'A second drag cancels the scheduled parcel viewport read');
   west=106.65;events.moveend();env.tick();
   assert(layers.has(old),'Keep current geometry while the next view loads');
   deliver(2,{type:'FeatureCollection',features:[feature],matched:1});await flush();

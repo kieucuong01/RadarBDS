@@ -435,6 +435,7 @@
     [coordinateProjection,coordinateFirst,coordinateSecond,cornerInput].forEach(function(input){input.addEventListener('change',cancelSearch);input.addEventListener('input',cancelSearch);});
     function moveStart() {
       if (disposed) return;
+      env.clearTimeout(timer);
       if(cellsView)cellsView.pause();
       cancelSearch(); ++navigationSeq; if (navigationRequest) navigationRequest.abort(); busy('parcel-area',false);areaSubmit.disabled = !config;
       if (viewRequest) viewRequest.abort(); ++viewSeq;

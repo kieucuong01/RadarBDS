@@ -1,5 +1,29 @@
 # Maps performance rollout — 2026-11-01
 
+## Pan, parcel drawing and listing visibility — 2026-11-27
+
+Measured in the JavaScript runtime fixtures, with the same viewport and data on both revisions.
+
+| Work per interaction | Before | After |
+| --- | ---: | ---: |
+| Viewport edge reads on a warm pan within one cell containing 500 visible parcels | 2,004 | 8 |
+| Listing tooltip contents constructed when adding 1,000 pins before interaction | 1,000 | 0 |
+| Planning control `aria-pressed` writes on a pan with the selection unchanged | 10 | 0 |
+
+The renderer checks a 6 ms elapsed-time budget after each parcel, with a maximum
+of 75 new polygons per batch. An individual polygon can take longer. Selected
+planning layers are recalculated on configuration changes. A pan checks their
+coverage and keeps overlapping layers and visible same-zoom listing labels.
+Starting a new drag cancels pending listing and parcel viewport timers. While
+listings are hidden, settling the viewport updates the share link without scheduling
+a listing read. Showing listings reads the current viewport.
+
+Regression coverage lives in `tests/planning_overlay_runtime.cjs`,
+`tests/planning_parcels_runtime.cjs`, `tests/js/planning_parcel_cells.test.cjs`
+and `tests/js/map_listing_visibility.test.cjs`. These counts measure browser
+work on fixtures. Tile-server latency and physical-device frame rates require
+separate measurements.
+
 ## Scope and boundaries
 
 Maps has **not** passed a 1,000-concurrent-user public-edge test. The previous

@@ -157,6 +157,14 @@ const flush = () => new Promise(resolve=>setImmediate(resolve));
   assert.equal(part.checked,false);assert.equal(gen.checked,false);
   toggle(part,true);
   assert.equal(h.layers.size,4);
+  const existingLayers=[...h.layers],writes=[];
+  for(const chip of dock.children){
+    const set=chip.setAttribute.bind(chip);
+    chip.setAttribute=(name,value)=>{writes.push(name);set(name,value);};
+  }
+  h.handlers.moveend();
+  assert.deepEqual([...h.layers],existingLayers);
+  assert.deepEqual(writes,[],'Panning keeps existing controls and visible layers');
   assert.ok([...h.layers].every(x=>x.options.opacity===1),'Partition first enable uses 100 percent opacity');
   const quickGen=control('Bật/tắt quy hoạch chung đô thị');
   const quickOpacity=control('Độ hiển thị lớp đang chọn');

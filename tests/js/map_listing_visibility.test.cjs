@@ -9,6 +9,33 @@ function functions(...names){return 'var sharedMapView=()=>null,buildMapShareUrl
  return source.slice(start,source.indexOf('\n  function ',start+1));
 }).join('\n');}
 
+test('listing tooltips are built on demand and use the hovered group',()=>{
+ const contents=[],built=[];
+ const ctx={state:{map:{getZoom:()=>17}},root:{L:{circleMarker:()=>({
+   bindTooltip(content){contents.push(content);},on(){},addTo(){}
+ })}},markerStyle:()=>({}),makeTooltip(group){built.push(group.id);return group.id;}};
+ vm.createContext(ctx);vm.runInContext(functions('addMarker'),ctx);
+ for(let i=0;i<1000;i++)ctx.addMarker({id:i,lat:11,lng:106});
+ assert.deepEqual(built,[]);assert.equal(contents[44](),44);assert.deepEqual(built,[44]);
+});
+
+test('panning reuses visible clickable labels and removes labels leaving the viewport',()=>{
+ let x=10,zoom=17;const removed=[],added=[],selected=[];
+ const group={lat:11,lng:106};
+ const ctx={state:{listingsVisible:true,markerLabelZoom:null,markerLabelsByGroup:new Map(),markerLabelGroups:[group],
+   map:{getZoom:()=>zoom,getSize:()=>({x:100,y:100}),latLngToContainerPoint:()=>({x,y:10})},
+   markerLabelLayer:{clearLayers(){},removeLayer(marker){removed.push(marker);}}},
+   root:{L:{marker:()=>({on(name,fn){this.click=fn;},addTo(){added.push(this);}}),divIcon:x=>x}},
+   cancelMarkerLabelRefresh(){},markerLabelModel:()=>({visible:true,width:10,height:10}),markerLabelRect:p=>({left:p.x,right:p.x,top:p.y,bottom:p.y}),
+   labelRectCollides:()=>false,MARKER_LABEL_COLLISION_GAP:2,markerLabelClassName:()=>'',markerLabelHtml:()=>'',
+   selectGroup:g=>selected.push(g)};
+ vm.createContext(ctx);vm.runInContext(functions('clearMarkerLabels','refreshMarkerLabels'),ctx);
+ ctx.refreshMarkerLabels();x=20;ctx.refreshMarkerLabels();
+ assert.equal(added.length,1);added[0].click();assert.deepEqual(selected,[group]);
+ x=300;ctx.refreshMarkerLabels();assert.deepEqual(removed,[added[0]]);
+ x=10;ctx.refreshMarkerLabels();zoom++;ctx.refreshMarkerLabels();assert.equal(added.length,3);
+});
+
 test('base map selector stays compact on phones and desktop',()=>{
  const calls=[];
  const ctx={state:{mediaQuery:{matches:true},baseLayerControl:{collapse(){calls.push('collapse');},expand(){calls.push('expand');}}}};

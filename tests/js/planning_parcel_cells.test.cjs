@@ -13,7 +13,7 @@ function harness(featureTemplate,liveTemplate){
  const selected=[];
  const controller=api.mount(map,L,env,{featureTemplate,liveTemplate,zoom:16,template:'/api/planning/parcel-cells/version/{x}/{y}.json',enabled:()=>enabled,status:(...args)=>status.push(args),select:f=>selected.push(f)});
  function deliver(i,ids,display=false,needsLive=false){pending[i].resolve({ok:true,json:async()=>({type:'FeatureCollection',needs_live:needsLive,features:ids.map(id=>({type:'Feature',id,display_only:display,properties:{parcel:id},geometry:{type:'Polygon',coordinates:[[[lng(x+.5),lat(y+.5)],[lng(x+.6),lat(y+.6)],[lng(x+.5),lat(y+.5)]]]} }))})});}
- return {renderer,listeners,canvas,domEvents,map,setHit(el){hit=el;},controller,pending,polygons,status,selected,frames,groups,deliver,setX(v){x=v;},disable(){enabled=false;},enable(){enabled=true;},tick(){while(frames.length)frames.shift()();}};
+ return {env,renderer,listeners,canvas,domEvents,map,setHit(el){hit=el;},controller,pending,polygons,status,selected,frames,groups,deliver,setX(v){x=v;},disable(){enabled=false;},enable(){enabled=true;},tick(){while(frames.length)frames.shift()();}};
 }
 test('fixed cells reuse warm data, keep existing geometry and avoid duplicate parcel objects',async()=>{
  const h=harness();h.controller.update();assert.equal(h.pending.length,1);assert.equal(h.pending[0].options.credentials,'omit');h.deliver(0,[1,2]);await flush();
@@ -31,6 +31,18 @@ test('obsolete fetches are cancelled and cannot paint, disabled view clears geom
 test('painting large responses is split into bounded animation frames',async()=>{
  const h=harness();h.controller.update();h.deliver(0,Array.from({length:500},(_,i)=>i));await flush();
  assert.equal(h.polygons.length,75);h.tick();assert.equal(h.polygons.length,500);h.controller.dispose();
+});
+test('dense geometry yields after the frame budget and a warm pan reads constant bounds',async()=>{
+ const h=harness();
+ h.env.performance={now:()=>h.polygons.length}; // Model one millisecond per polygon.
+ h.controller.update();h.deliver(0,Array.from({length:500},(_,i)=>i));await flush();
+ assert.equal(h.polygons.length,6);
+ h.tick();assert.equal(h.polygons.length,500);
+ let reads=0;const bounds=h.map.getBounds;
+ h.map.getBounds=()=>Object.fromEntries(Object.entries(bounds()).map(([key,get])=>[key,()=>{reads++;return get();}]));
+ h.controller.update();
+ assert.equal(reads,8);assert.equal(h.pending.length,1);assert.equal(h.polygons.length,500);
+ h.controller.dispose();
 });
 test('failed cells preserve successful geometry and report incomplete state',async()=>{
  const h=harness();h.controller.update();h.pending[0].resolve({ok:false});await flush();

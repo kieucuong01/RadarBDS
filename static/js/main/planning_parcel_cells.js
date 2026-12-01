@@ -74,8 +74,9 @@
       var sequence=++run;cancel(frame);
       var desired=new Map(),truncated=false;
       var view=map.getBounds();
+      var east=view.getEast(),west=view.getWest(),north=view.getNorth(),south=view.getSouth();
       wanted.forEach(function(key){var entry=cache.get(key);if(!entry)return;truncated=truncated||entry.data.truncated;entry.rows.forEach(function(row){
-        var b=row.bounds;if(b[0]>view.getEast()||b[2]<view.getWest()||b[1]>view.getNorth()||b[3]<view.getSouth())return;
+        var b=row.bounds;if(b[0]>east||b[2]<west||b[1]>north||b[3]<south)return;
         if(desired.size<4000)desired.set(row.feature.id,row.feature);else truncated=true;
       });});
       incomplete=truncated;
@@ -84,8 +85,9 @@
       function chunk(){
         if(disposed||sequence!==run||!active)return;
         var end=Math.min(offset+75,additions.length);
-        for(;offset<end;offset++){
-          var f=additions[offset];
+        var deadline=env.performance ? env.performance.now()+6 : Infinity;
+        while(offset<end){
+          var f=additions[offset++];
           var layer=L.geoJSON(f,{pane:'planningParcels',renderer:renderer,smoothFactor:2,
             style:{color:'#334155',weight:.7,opacity:.28,fillOpacity:0},
             onEachFeature:function(feature,polygon){
@@ -96,6 +98,7 @@
               polygon.on('click',function(event){L.DomEvent.stopPropagation(event);pick(feature);});}});
           if(layer.getLayers){var polygon=layer.getLayers()[0];layer.removeLayer(polygon);layer=polygon;}
           group.addLayer(layer);features.set(f.id,layer);
+          if(env.performance && env.performance.now()>=deadline)break;
         }
         syncInteraction();
         if(offset<additions.length)frame=raf(chunk);
