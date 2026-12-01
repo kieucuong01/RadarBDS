@@ -536,7 +536,7 @@
       });
     }
 
-    function reportCoverage() {
+    function reportCoverage(ready) {
       if (disposed) return;
       zoomHint.hidden=true;
       retryLayers.hidden=true;
@@ -547,16 +547,16 @@
       var entries = Array.from(overlays.values());
       var loading = entries.filter(function (entry) { return !entry.loaded; }).length;
       taskChanged({key:'layers',busy:loading>0,label:'Đang tải lớp bản đồ…'});
-      var errors = wantedItems(true).filter(function (item) {
+      var errors = failedIds.size ? (ready || wantedItems(true)).filter(function (item) {
         return failedIds.has(item.id) && map.getBounds().intersects(item.manifest.bounds);
-      });
+      }) : [];
       if (loading) status.textContent = 'Đang tải ' + loading + ' lớp quy hoạch…';
       else if (entries.length) {
         status.textContent = entries.some(function (entry) { return map.getBounds().intersects(entry.item.manifest.bounds); })
           ? 'Đang hiển thị ' + entries.length + ' lớp quy hoạch trong vùng nhìn.'
           : 'Ngoài vùng có dữ liệu. Chọn “Xem vùng có quy hoạch”.';
       } else status.textContent = 'Vùng nhìn chưa có lớp đang bật. Kéo bản đồ để xem vùng lân cận hoặc chọn “Xem vùng có quy hoạch”.';
-      if (!entries.length && typeof map.getZoom === 'function' && wantedItems(true).some(function(item){
+      if (!entries.length && typeof map.getZoom === 'function' && (ready || wantedItems(true)).some(function(item){
         return nearSource(item) && map.getZoom() < displayMinZoom(item.manifest);
       })) {
         status.textContent = 'Phóng to để xem lớp quy hoạch; nguồn này chưa có ảnh tổng quan ở mức thu nhỏ hiện tại.';
@@ -596,11 +596,13 @@
       env.RadarPlanningArea.focus(map,L,{bounds:scheme?scheme.manifest.focus_bounds:selectedProvince.focus_bounds||selectedProvince.bounds,
         district:'',min_zoom:Math.max(selectedProvince.min_zoom||8,minimum)});
     }
-    function syncOverlays() {
+    var readyLayers = [];
+    function syncOverlays(viewportOnly) {
       if (disposed) return;
       var viewport = map.getBounds();
       var near = typeof viewport.pad === 'function' ? viewport.pad(0.05) : viewport;
-      var desired = wantedItems(true).filter(function (item) {
+      if (!viewportOnly) readyLayers = wantedItems(true);
+      var desired = readyLayers.filter(function (item) {
         return (typeof map.getZoom !== 'function' || map.getZoom() >= displayMinZoom(item.manifest))
           && near.intersects(overlayBounds(item)) && (item.manifest.coverage_windows || [item.manifest.bounds]).some(function (b) { return near.intersects(b); });
       });
@@ -608,13 +610,13 @@
       Array.from(overlays.keys()).forEach(function (id) {
         if (!desiredIds.has(id)) removeOverlay(id);
       });
-      catalog.forEach(function (item, index) {
-        if (!desiredIds.has(item.id) || overlays.has(item.id) || failedIds.has(item.id)) return;
+      desired.forEach(function (item) {
+        if (overlays.has(item.id) || failedIds.has(item.id)) return;
         var data = item.manifest;
         var theme = themes.find(function (entry) { return entry.id === item.theme; });
         var layerOptions = {
           pane: item.theme === 'transport' ? (data.render_mode === 'geojson' ? 'planningTransportRoads' : 'planningTransportMetro') : 'planningPilot', opacity: opacity(theme.slider.value), interactive: false,
-          zIndex: (item.theme === 'transport' ? 400 : item.theme === 'partition' ? 100 : item.theme === 'detailed' ? 250 : item.theme === 'urban_vision_100' ? 350 : item.theme === 'land_use_2030' ? 300 : 200) * 1024 + index,
+          zIndex: (item.theme === 'transport' ? 400 : item.theme === 'partition' ? 100 : item.theme === 'detailed' ? 250 : item.theme === 'urban_vision_100' ? 350 : item.theme === 'land_use_2030' ? 300 : 200) * 1024 + item.catalogIndex,
           // Leaflet deduplicates identical provider credits across selected wards.
           attribution: item.theme==='partition' && item.source==='guland' ? '' : data.source_kind === 'official_gis'
             ? 'Sở Quy hoạch – Kiến trúc TP.HCM · GIS công khai'
@@ -661,7 +663,7 @@
         });
         if (tiled) {
           layer.on('loading', function () { if (!disposed && overlays.get(item.id) === entry) { entry.loaded=false; entry.tileError=false; reportCoverage(); } });
-          layer.on('tileerror', function () { if (!disposed && overlays.get(item.id) === entry) { entry.tileError=true; reportCoverage(); } });
+          layer.on('tileerror', function () { if (!disposed && !entry.tileError && overlays.get(item.id) === entry) { entry.tileError=true; reportCoverage(); } });
         } else {
           layer.on('error', function () {
             if (disposed || overlays.get(item.id) !== entry) return;
@@ -670,11 +672,12 @@
         }
         layer.addTo(map);
       });
-      themes.forEach(function (theme) {
-        theme.slider.disabled = !wantedItems(true).some(function (item) { return item.theme === theme.id; });
-      });
-      syncQuickControls();
-      reportCoverage();
+      if (!viewportOnly) {
+        var readyThemes = new Set(readyLayers.map(function (item) { return item.theme; }));
+        themes.forEach(function (theme) { theme.slider.disabled = !readyThemes.has(theme.id); });
+        syncQuickControls();
+      }
+      reportCoverage(readyLayers);
     }
 
     function updateLayers(provinceChanged) {
@@ -750,7 +753,7 @@
       });
       map.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
     });
-    function viewportChanged() { syncOverlays(); }
+    function viewportChanged() { syncOverlays(true); }
     map.on('moveend', viewportChanged);
 
     function chooseLayer(item) {
@@ -787,10 +790,10 @@
       }).then(function (data) {
         if (disposed) return;
         if (!validCatalog(data,env.RADAR_LANDUSE_SOURCE_RULES,Object.assign({},env.RADAR_PARTITION_SOURCE_RULES,env.RADAR_CONSTRUCTION_SOURCE_RULES,env.RADAR_GENERAL_SOURCE_RULES))) throw new Error('invalid catalog');
-        catalog = data.layers.map(function (item) {
+        catalog = data.layers.map(function (item, index) {
           var city = item.city || 'Bến Cát';
           return Object.assign({}, item, {
-            city: city, theme: item.theme || 'partition', scope: item.scope || 'area',
+            city: city, theme: item.theme || 'partition', scope: item.scope || 'area', catalogIndex: index,
             area_id: item.area_id || city + '|' + item.name,
             source: item.source || (item.manifest && item.manifest.source_kind === 'official_gis' ? 'gis' : 'document')
           });

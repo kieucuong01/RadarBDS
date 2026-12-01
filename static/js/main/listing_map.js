@@ -68,6 +68,8 @@
     disposeMapResize: null,
     markerLabelLayer: null,
     markerLabelGroups: [],
+    markerLabelsByGroup: new Map(),
+    markerLabelZoom: null,
     markerLabelFrameId: null,
     baseLayers: {},
     activeBaseLayer: "street",
@@ -1065,6 +1067,7 @@
       root.clearTimeout(state.viewportTimer);
       state.pendingViewportKey = null; state.loadedViewportKey = null;
       cancelMarkerRender(); clearMarkerLabels();
+      state.markerLabelGroups = [];
       if (state.markerLayer) state.markerLayer.clearLayers();
       closePreview();
       if (state.adminEdit) cancelAdminEdit();
@@ -1755,6 +1758,7 @@
     else state.map.setView([11.02, 106.63], 11);
     if (state.sharedView) state.map.setView(state.sharedView.center,state.sharedView.zoom,{animate:false});
     state.map.on('movestart', function () {
+      root.clearTimeout(state.viewportTimer);
       if (state.summaryController) state.summaryController.abort();
       ++summarySequence; state.pendingViewportKey = null;
     });
@@ -1768,6 +1772,7 @@
     state.map.on('moveend', function () {
       syncMapUrl();
       root.clearTimeout(state.viewportTimer);
+      if (!state.listingsVisible) return;
       state.viewportTimer = root.setTimeout(function () {
         if (!state.open || state.adminEdit) return;
         var view = currentViewSnapshot();
@@ -2558,6 +2563,8 @@
   function clearMarkerLabels() {
     cancelMarkerLabelRefresh();
     if (state.markerLabelLayer) state.markerLabelLayer.clearLayers();
+    state.markerLabelsByGroup.clear();
+    state.markerLabelZoom = null;
   }
 
   function scheduleMarkerBatch(callback) {
@@ -2581,8 +2588,12 @@
 
   function refreshMarkerLabels() {
     if (!state.listingsVisible || !state.map || !state.markerLabelLayer || !root.L) return;
-    state.markerLabelLayer.clearLayers();
     var zoom = state.map.getZoom();
+    if (zoom !== state.markerLabelZoom) {
+      clearMarkerLabels();
+      state.markerLabelZoom = zoom;
+    }
+    var visible = new Set();
 
     var occupied = [];
     var size = typeof state.map.getSize === "function"
@@ -2618,6 +2629,8 @@
         return;
       }
       occupied.push(rect);
+      visible.add(group);
+      if (state.markerLabelsByGroup.has(group)) return;
       var labelMarker = root.L.marker([lat, lng], {
         interactive: true,
         keyboard: false,
@@ -2634,11 +2647,17 @@
         selectGroup(group);
       });
       labelMarker.addTo(state.markerLabelLayer);
+      state.markerLabelsByGroup.set(group, labelMarker);
+    });
+    state.markerLabelsByGroup.forEach(function (marker, group) {
+      if (visible.has(group)) return;
+      state.markerLabelLayer.removeLayer(marker);
+      state.markerLabelsByGroup.delete(group);
     });
   }
 
   function scheduleMarkerLabelRefresh() {
-    if (!state.open || !state.map || !state.markerLabelLayer) return;
+    if (!state.open || !state.listingsVisible || !state.map || !state.markerLabelLayer) return;
     cancelMarkerLabelRefresh();
     var callback = function () {
       state.markerLabelFrameId = null;
@@ -2661,7 +2680,7 @@
       })
     );
     marker._radarPrecision = group.precision;
-    marker.bindTooltip(makeTooltip(group));
+    marker.bindTooltip(function () { return makeTooltip(group); });
     marker.on("click", function () {
       selectGroup(group);
     });
