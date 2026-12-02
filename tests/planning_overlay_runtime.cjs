@@ -247,6 +247,27 @@ const flush = () => new Promise(resolve=>setImmediate(resolve));
   assert.ok(coverage.nodes.some(x=>x.tag==='p'&&x.textContent?.includes('Phân khu · Chưa xác minh tỷ lệ')));
   coverage.dispose();coverage.zoom();
   const prefix='/static/maps/planning/overlays/0123456789abcdef/';
+  const config={catalogUrl:prefix+'catalog.json',assetBase:prefix};
+  function mountEarly(response, url=config.catalogUrl) {
+    const controller=new AbortController();
+    const view=harness(undefined,config,undefined,'partition',{},{
+      RADAR_EARLY_PLANNING_CATALOG:{url,controller,response}
+    });
+    return {view,controller};
+  }
+  const warm=mountEarly(Promise.resolve({ok:true,json:async()=>catalog}));
+  await flush();
+  assert.deepEqual(warm.view.fetches,[]);
+  assert.ok(warm.view.layers.size>0,'Use the early response to display planning layers');
+  warm.view.dispose();assert.equal(warm.controller.signal.aborted,true);
+  const earlyFailure=mountEarly(Promise.resolve(null));await flush();
+  assert.deepEqual(earlyFailure.view.fetches,[config.catalogUrl]);earlyFailure.view.dispose();
+  let finish;
+  const closed=mountEarly(new Promise(resolve=>{finish=resolve;}));
+  closed.view.dispose();finish(null);await flush();
+  assert.deepEqual(closed.view.fetches,[],'Closing Maps cancels the early read without a retry');
+  const mismatched=mountEarly(Promise.resolve(null),'/old/catalog.json');
+  assert.deepEqual(mismatched.view.fetches,[config.catalogUrl]);mismatched.view.dispose();
   const published=harness(undefined,{catalogUrl:prefix+'catalog.json',assetBase:prefix});
   published.deliver({layers:catalog.layers.filter(x=>x.status==='overlay_ready').map(x=>({...x,
     manifest:{...x.manifest,status:'reference_overlay'}}))});await flush();

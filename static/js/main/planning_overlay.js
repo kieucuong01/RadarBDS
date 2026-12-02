@@ -233,7 +233,10 @@
     var doc = env.document;
     var published = env.RADAR_PLANNING_CONFIG;
     var assetBase = published ? published.assetBase : '/local-planning/';
-    var controller = new env.AbortController();
+    var earlyCatalog = env.RADAR_EARLY_PLANNING_CATALOG;
+    if (!published || !earlyCatalog || earlyCatalog.url !== published.catalogUrl) earlyCatalog = null;
+    if (earlyCatalog) delete env.RADAR_EARLY_PLANNING_CATALOG;
+    var controller = earlyCatalog ? earlyCatalog.controller : new env.AbortController();
     var disposed = false;
     var manifest = null;
     var catalog = [], catalogById = new Map();
@@ -783,9 +786,18 @@
     });
 
     taskChanged({key:'catalog',busy:true,label:'Đang tải danh sách lớp bản đồ…'});
-    env.fetch(published ? published.catalogUrl : '/local-planning/catalog.json', { signal: controller.signal, cache: published ? 'default' : 'no-store', credentials: published ? 'omit' : 'same-origin' })
+    function fetchCatalog() {
+      return env.fetch(published ? published.catalogUrl : '/local-planning/catalog.json', {
+        signal: controller.signal, cache: published ? 'default' : 'no-store',
+        credentials: published ? 'omit' : 'same-origin'
+      });
+    }
+    var catalogResponse = earlyCatalog ? earlyCatalog.response.then(function (response) {
+      return response || (disposed ? null : fetchCatalog());
+    }) : fetchCatalog();
+    catalogResponse
       .then(function (response) {
-        if (!response.ok) throw new Error('manifest unavailable');
+        if (!response || !response.ok) throw new Error('manifest unavailable');
         return response.json();
       }).then(function (data) {
         if (disposed) return;
