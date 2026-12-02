@@ -1,5 +1,16 @@
 # Maps performance rollout — 2026-11-01
 
+## Direct Maps entry and the planning catalog — 2026-12-02
+
+On a direct `?map=1` entry into the signals or all-listings tab, the page head
+starts the configured public catalog GET without credentials. The first Maps
+instance adopts its response and abort controller, including when the request
+is still in flight. A failed early request gets one normal fetch while the map
+is open. Closing and reopening Maps follows the usual catalog loading path.
+The ordinary dashboard, saved listings and local pilot keep their existing
+on-demand behavior. The HTML uses the browser URL guard so guest HTML caches
+can safely reuse the same markup across dashboard and Maps entry points.
+
 ## Pan, parcel drawing and listing visibility — 2026-11-27
 
 Measured in the JavaScript runtime fixtures, with the same viewport and data on both revisions.

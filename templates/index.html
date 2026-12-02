@@ -4,6 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  {% if planning_overlay_config and planning_overlay_config.catalogUrl and not saved_page %}
+  <script>
+    (() => {
+      const query = new URLSearchParams(location.search);
+      if (query.get('map') !== '1' || !['signals', 'all'].includes(query.get('tab') || 'signals')) return;
+      const url = {{ planning_overlay_config.catalogUrl | tojson }};
+      const controller = new AbortController();
+      const response = fetch(url, {credentials: 'omit', signal: controller.signal})
+        .then(result => result.ok ? result : null).catch(() => null);
+      window.RADAR_EARLY_PLANNING_CATALOG = {url, controller, response};
+    })();
+  </script>
+  {% endif %}
   <meta name="theme-color" content="#f8fafc">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Radar BDS">
@@ -135,7 +148,7 @@
   <script defer src="{{ url_for('static', filename='js/main/planning_administrative.js') }}?v=parcel-ux-20261031b"></script>
   <script defer src="{{ url_for('static', filename='js/main/planning_reference_branding.js') }}?v=national-branding-20261031"></script>
   <script defer src="{{ url_for('static', filename='js/main/satellite_osm_labels.js') }}?v=public-geometry-20261101"></script>
-  <script defer src="{{ url_for('static', filename='js/main/planning_overlay.js') }}?v=maps-pan-20261127"></script>
+  <script defer src="{{ url_for('static', filename='js/main/planning_overlay.js') }}?v=catalog-start-20261202"></script>
   {% if parcel_pilot_enabled | default(false) %}
   <script>window.RADAR_PARCEL_PILOT = true;</script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/main/planning_parcels.css') }}?v=parcel-label-compact-20261101">
