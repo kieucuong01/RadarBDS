@@ -484,31 +484,38 @@
     zoomHint.addEventListener('click',function(){if(!disposed && selectedProvince)focusProvince();});
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
-    var selectorLabel = node('label', body, 'Hồ sơ / chú giải của lớp');
+    var legend = node('details', body);
+    ui.documentInspector = legend;
+    node('summary', legend, 'Chú giải và hồ sơ gốc');
+    var selectedRecord = null, optionsProvince = null;
+    var selectorLabel = node('label', legend, 'Hồ sơ / chú giải của lớp');
     var selector = node('select', selectorLabel);
     selector.disabled = true;
     selector.setAttribute('aria-label', 'Xem hồ sơ và chú giải quy hoạch');
-    var metadata = node('p', body);
+    var metadata = node('p', legend);
     metadata.className = 'planning-overlay-metadata';
-    var legend = node('details', body);
-    node('summary', legend, 'Chú giải và hồ sơ gốc');
-    var source = node('a', legend, 'Mở bản vẽ gốc · trang 4');
-    source.href = 'https://drive.google.com/file/d/12OJDgFVXtPZkXh2DGk5XzEeRAwbCEbiv/view';
+    var source = node('a', legend);
+    source.hidden = true;
     source.target = '_blank'; source.rel = 'noopener noreferrer';
-    var preview = node('a', body, 'Xem bản vẽ 1/2.000');
+    var preview = node('a', legend, 'Xem bản vẽ 1/2.000');
     preview.hidden = true; preview.target = '_blank'; preview.rel = 'noopener noreferrer';
     var legendImage = node('img', legend);
+    legendImage.className = 'planning-document-legend';
+    legendImage.hidden = true;
     legendImage.alt = 'Chú giải nguyên bản tờ QH01 Thới Hòa';
     legendImage.loading = 'lazy';
     legend.addEventListener('toggle', function () {
-      if (legend.open && typeof env.track === 'function') {
+      if (disposed || !legend.open) return;
+      syncDocumentOptions();
+      if (typeof env.track === 'function') {
         env.track('planning_lookup', {context:{method:'source',outcome:'opened'}});
       }
-      if (legend.open && manifest && manifest.legend_available !== false && !legendImage.getAttribute('src')) {
+      if (manifest && manifest.legend_available !== false && !legendImage.getAttribute('src')) {
+        legendImage.hidden = false;
         legendImage.src = assetBase + manifest.id + '/legend.webp';
       }
     });
-    var notice = node('p', body);
+    var notice = node('p', legend);
     notice.className = 'planning-overlay-notice';
     L.DomEvent.disableClickPropagation(ui.root);
     L.DomEvent.disableScrollPropagation(ui.root);
@@ -520,7 +527,7 @@
     var disposeLegend = env.RadarPlanningLegend ? env.RadarPlanningLegend.mount(map, L, env, ui, actions, function () {
       var documents = catalog.filter(function (item) { return item.source === 'document' && item.manifest && item.manifest.legend_available !== false; });
       return {theme:activeTheme.id, active:activeTheme.toggle.checked, source:activeTheme.source.value, assetBase:assetBase, documents:documents,
-        selectedDocument:documents.some(function (item) { return item.id === selector.value && item.theme === activeTheme.id; }) ? selector.value : null};
+        selectedDocument:selectedRecord && selectedRecord.theme === activeTheme.id && documents.includes(selectedRecord) ? selectedRecord.id : null};
     }) : null;
     function keydown(event) {
       event.stopPropagation();
@@ -725,15 +732,17 @@
         var fallback = themes.find(function(theme){return theme.id==='administrative_legacy'&&!theme.toggle.disabled;});
         if (fallback) {fallback.toggle.checked=true;activeTheme=fallback;}
       }
-      Array.from(selector.children).forEach(function(option){
-        var item=catalogById.get(option.value);
-        option.hidden=option.disabled=!!item&&!inSelectedProvince(item);
-      });
-      var selected=catalogById.get(selector.value);
-      if(selected&&!inSelectedProvince(selected)) {
+      if(catalog.length && (!selectedRecord || !inSelectedProvince(selectedRecord))) {
         var replacement=wantedItems(true)[0]||catalog.find(inSelectedProvince);
         if(replacement)chooseLayer(replacement);
+        else {
+          selectedRecord = manifest = null;
+          source.hidden = preview.hidden = legendImage.hidden = true;
+          legendImage.removeAttribute('src');
+          metadata.textContent = notice.textContent = '';
+        }
       }
+      syncDocumentOptions();
       fit.disabled = !wantedItems(true).length;
       syncOverlays();
     }
@@ -741,6 +750,20 @@
     function inSelectedProvince(item) {
       return !env.RadarPlanningArea || !env.RadarPlanningArea.coversProvince
         || env.RadarPlanningArea.coversProvince(item,selectedProvince);
+    }
+
+    function syncDocumentOptions() {
+      if (!legend.open || !catalog.length || optionsProvince === selectedProvince) return;
+      optionsProvince = selectedProvince;
+      selector.replaceChildren();
+      catalog.filter(inSelectedProvince).forEach(function (item) {
+        var suffix = item.status === 'overlay_ready' ? String(item.manifest.source_kind || '').indexOf('primary_consultant') === 0 ? ' · Nguồn tư vấn' : ' · Lớp phủ'
+          : item.status === 'document_only' ? ' · Bản vẽ' : ' · Chưa có lớp';
+        node('option', selector, item.name + ' · ' + themeLabel(item)
+          + ' · ' + (item.source === 'guland' ? 'Tham khảo' : item.source === 'gis' ? 'GIS' : 'PDF/ảnh') + suffix).value = item.id;
+      });
+      selector.disabled = !selector.children.length;
+      selector.value = selectedRecord ? selectedRecord.id : '';
     }
 
     fit.addEventListener('click', function () {
@@ -760,9 +783,11 @@
     map.on('moveend', viewportChanged);
 
     function chooseLayer(item) {
+      selectedRecord = item;
       manifest = item.status === 'overlay_ready' ? item.manifest : null;
-      selector.value = item.id;
+      if (optionsProvince === selectedProvince) selector.value = item.id;
       legendImage.removeAttribute('src');
+      legendImage.hidden = !legend.open || !manifest || manifest.legend_available === false;
       source.hidden = item.theme==='partition' && item.source==='guland';
       source.href = item.source_url;
       source.textContent = (item.source === 'guland' ? 'Nguồn dữ liệu · ' : manifest && manifest.source_kind === 'official_gis' ? 'Cổng GIS và chú giải · ' : 'Hồ sơ gốc · ') + item.name;
@@ -811,13 +836,6 @@
           });
         });
         catalogById = new Map(catalog.map(function(item){return [item.id,item];}));
-        catalog.forEach(function (item) {
-          var suffix = item.status === 'overlay_ready' ? String(item.manifest.source_kind || '').indexOf('primary_consultant') === 0 ? ' · Nguồn tư vấn' : ' · Lớp phủ'
-            : item.status === 'document_only' ? ' · Bản vẽ' : ' · Chưa có lớp';
-          node('option', selector, item.name + ' · ' + themeLabel(item)
-            + ' · ' + (item.source === 'guland' ? 'Tham khảo' : item.source === 'gis' ? 'GIS' : 'PDF/ảnh') + suffix).value = item.id;
-        });
-        selector.disabled = false;
         themes.forEach(function (theme) { theme.source.disabled = false; });
         var requested = themes.find(function (theme) { return theme.id === options.initialTheme; });
         if (requested) { requested.toggle.checked = true; activeTheme = requested; }

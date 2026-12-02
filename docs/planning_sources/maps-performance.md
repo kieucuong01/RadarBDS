@@ -1,5 +1,15 @@
 # Maps performance rollout — 2026-11-01
 
+## Document options on demand — 2026-12-02
+
+Opening Maps loads its planning catalog and displays the active layer without
+creating document options. In the **Ký hiệu đất** panel, opening **Chú giải và
+hồ sơ gốc** creates options for the current historic province from that same
+catalog. Reopening the inspector in the same province reuses its option nodes.
+A province change updates the open inspector, or defers rebuilding until the
+next opening. The selected layer and legend context are tracked independently
+of the select element.
+
 ## Direct Maps entry and the planning catalog — 2026-12-02
 
 On a direct `?map=1` entry into the signals or all-listings tab, the page head

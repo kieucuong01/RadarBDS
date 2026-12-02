@@ -30,6 +30,7 @@
     panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Bảng ký hiệu các loại đất');
     var header=node('div',panel);header.className='planning-legend-heading';node('h3',header,'Ký hiệu các loại đất');
     var close=node('button',header,'×');close.type='button';close.setAttribute('aria-label','Đóng bảng ký hiệu');
+    if (ui.documentInspector) panel.appendChild(ui.documentInspector);
     var type=node('select',panel);type.setAttribute('aria-label','Lớp bản đồ trong bảng ký hiệu');
     [['land_codes','Mã đất thông dụng · ONT/ODT/CLN'],['partition','Quy hoạch phân khu'],['urban_general','Quy hoạch chung đô thị'],['detailed','Quy hoạch chi tiết'],['all','Tất cả ký hiệu']]
       .forEach(function(option){node('option',type,option[1]).value=option[0];});
@@ -82,7 +83,12 @@
         .catch(function(error){if(error.name!=='AbortError'&&!disposed) data=null;})
         .finally(function(){pending=false;if(!disposed&&!panel.hidden) render();});
     }
-    function hide(focus) {panel.hidden=true;button.setAttribute('aria-expanded','false');if(focus) button.focus({preventScroll:true});}
+    function hide(focus) {
+      panel.hidden=true;
+      if (ui.documentInspector) ui.documentInspector.open=false;
+      button.setAttribute('aria-expanded','false');
+      if(focus) button.focus({preventScroll:true});
+    }
     button.addEventListener('click',function(){
       if(!panel.hidden) {hide(false);return;}
       map.fire('planning:panel-open');
