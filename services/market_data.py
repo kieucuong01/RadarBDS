@@ -2341,6 +2341,35 @@ def load_market_indicators(db_path, sources=None, wards=None, prop_types=None,
         }
     }
 
+def _listing_images(conn, listing_id):
+    return [
+        url for url in (
+            resolve_image_url(r[0], r[1])
+            for r in conn.execute(f"""
+                SELECT local_path, img_url
+                FROM listing_images
+                WHERE listing_id = ?
+                ORDER BY {LEGAL_IMAGE_ORDER_SQL}
+            """, (listing_id,)).fetchall()
+        )
+        if url
+    ]
+
+
+def load_listing_gallery(db_path, listing_id, tier):
+    conn = _open_read_conn(db_path)
+    try:
+        row = conn.execute("""
+            SELECT source FROM listings WHERE id = ?
+              AND COALESCE(is_blacklisted, 0) = 0 AND COALESCE(review_hidden, 0) = 0
+        """, (listing_id,)).fetchone()
+        if not row or (row["source"] == "guland" and tier != "admin"):
+            return None
+        return _listing_images(conn, listing_id)
+    finally:
+        conn.close()
+
+
 def load_listing_detail(db_path, listing_id, tier: str = "guest"):
     conn = _open_read_conn(db_path)
     fresh_flag = "0 AS is_fresh_locked"
@@ -2448,18 +2477,7 @@ def load_listing_detail(db_path, listing_id, tier: str = "guest"):
         conn.close()
         return None
 
-    images = [
-        url for url in (
-            resolve_image_url(r[0], r[1])
-            for r in conn.execute(f"""
-                SELECT local_path, img_url
-                FROM listing_images
-                WHERE listing_id = ?
-                ORDER BY {LEGAL_IMAGE_ORDER_SQL}
-            """, (listing_id,)).fetchall()
-        )
-        if url
-    ]
+    images = _listing_images(conn, listing_id)
     history = [{'date': (r['recorded_at'] or '')[:10], 'price_ty': r['price_ty']} for r in conn.execute("SELECT recorded_at, price_ty FROM price_history WHERE listing_id = ? ORDER BY recorded_at ASC", (listing_id,)).fetchall()]
     conn.close()
 

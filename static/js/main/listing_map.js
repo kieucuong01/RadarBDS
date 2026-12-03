@@ -2953,6 +2953,93 @@
     state.previewFocus = null;
   }
 
+  function previewGallery(item, dismiss) {
+    var media = create("div", "listing-map-preview-media");
+    var photo = create("img", "listing-map-preview-photo");
+    photo.alt = "Ảnh tin rao";
+    photo.decoding = "async";
+    var empty = create("span", "listing-map-preview-empty", "Chưa có ảnh");
+    var actions = create("div", "listing-map-preview-actions");
+    if (root.favoriteButtonHtml) {
+      actions.innerHTML = root.favoriteButtonHtml(item.id);
+      actions.firstElementChild.setAttribute("aria-label", "Yêu thích tin rao");
+    }
+    actions.appendChild(dismiss);
+    var index = 0;
+    var images = item.thumbnail ? [item.thumbnail] : [];
+    var count = create("span", "listing-map-photo-count");
+    count.setAttribute("aria-live", "polite");
+    function step(delta) {
+      if (images.length > 1) {
+        index = (index + delta + images.length) % images.length;
+        draw();
+      }
+    }
+    function arrow(delta, label, symbol) {
+      var btn = create("button", "listing-map-photo-arrow", symbol);
+      btn.type = "button";
+      btn.setAttribute("aria-label", label);
+      btn.addEventListener("click", function () { step(delta); });
+      return btn;
+    }
+    var prev = arrow(-1, "Ảnh trước", "‹");
+    var next = arrow(1, "Ảnh tiếp theo", "›");
+    function draw() {
+      var src = images[index];
+      if (src && photo.getAttribute("src") !== src) photo.src = src;
+      photo.hidden = !src;
+      empty.hidden = !!src;
+      media.classList.toggle("has-photo", !!src);
+      prev.hidden = next.hidden = count.hidden = images.length < 2;
+      count.textContent = (index + 1) + " / " + images.length;
+    }
+    photo.addEventListener("error", function () {
+      images.splice(index, 1);
+      index = Math.max(0, Math.min(index, images.length - 1));
+      draw();
+    });
+    var start;
+    photo.addEventListener("touchstart", function (e) {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }, {passive: true});
+    photo.addEventListener("touchend", function (e) {
+      if (!start) return;
+      var dx = e.changedTouches[0].clientX - start.clientX;
+      var dy = e.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      start = null;
+    }, {passive: true});
+    media.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      e.stopPropagation();
+      step(e.key === "ArrowRight" ? 1 : -1);
+    });
+    media.append(photo, empty, actions, prev, next, count);
+    draw();
+    var controller = new AbortController();
+    return {
+      element: media,
+      close: function () { controller.abort(); },
+      load: function (popup) {
+        fetch("/api/listing/" + item.id + "?fields=images", {signal: controller.signal})
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (state.preview !== popup || !data || !Array.isArray(data.imgs)) return;
+            var album = Array.from(new Set(data.imgs.filter(Boolean)));
+            if (!album.length) return;
+            var first = album[0].split("?")[0].split("/").pop().replace(/\.[^.]+$/, "");
+            if (images.length && item.thumbnail.split("?")[0].endsWith("/thumbs/" + first + ".webp")) {
+              album[0] = item.thumbnail;
+            }
+            images = album;
+            draw();
+            popup.update();
+          }).catch(function () { /* Keep the thumbnail when the album is unavailable. */ });
+      }
+    };
+  }
+
   function openPreview(item, group) {
     if (!validListingId(item) || !state.map) return false;
     closePreview();
@@ -2970,7 +3057,8 @@
     dismiss.type = "button";
     dismiss.setAttribute("aria-label", "Đóng thông tin nhanh");
     dismiss.addEventListener("click", function () { closePreview(true); });
-    header.appendChild(dismiss);
+    var gallery = previewGallery(item, dismiss);
+    preview.appendChild(gallery.element);
     preview.appendChild(header);
     var model = previewModel(item);
     var prices = create("div", "listing-map-preview-prices");
@@ -2998,11 +3086,14 @@
       autoPan: true
     }).setLatLng([Number(group.lat), Number(group.lng)]).setContent(preview);
     popup.on("remove", function () {
+      gallery.close();
       if (state.preview === popup) closePreview(true);
     });
     state.preview = popup;
     state.workspace.classList.add("has-preview");
     popup.openOn(state.map);
+    gallery.load(popup);
+    if (root.RadarFavorites) root.RadarFavorites.load();
     title.focus({ preventScroll: true });
     return true;
   }
@@ -3101,7 +3192,7 @@
       }
       card.appendChild(content);
       card.addEventListener("click", function () {
-        openItem(item);
+        openPreview(item, group);
       });
       cardShell.appendChild(card);
       var itemAction = adminEditActionModel(root && root.USER_TIER, group, item);

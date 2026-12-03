@@ -5830,6 +5830,12 @@ def listing_detail(listing_id):
 
 def api_listing_detail(listing_id):
     db_path = _db_handle()
+    if request.args.get("fields") == "images":
+        from services.market_data import load_listing_gallery
+        images = load_listing_gallery(db_path, listing_id, current_tier())
+        if images is None:
+            return jsonify({"error": "not found"}), 404
+        return jsonify(imgs=images)
     data = load_listing_detail(db_path, listing_id, tier=current_tier())
     if not data:
         return jsonify({"error": "not found"}), 404
