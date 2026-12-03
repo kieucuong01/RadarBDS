@@ -133,6 +133,28 @@ CTR, and impression-weighted position. Dashboard/contact clicks remain
 `unknown` unless a separate compatible analytics export is supplied; GSC
 clicks must not be treated as product conversions.
 
+### Refresh a page with existing search impressions
+
+Use the page-by-page refresh from [SEO Turbo](https://github.com/BoxiBoxi/seo-turbo)
+within Hermes's existing marketing run. Start with a dated GSC Pages export
+and shortlist relevant URLs at average positions 4–20. Inspect the rendered
+page, its recent edits and the action a visitor can take. To attribute a query
+to a URL, filter GSC by that exact page before exporting Queries. The separate
+site-wide Pages and Queries tables cannot establish that relationship.
+
+For the first pass on 2 December 2026, the 21 October–17 November export
+showed 32 impressions, zero clicks and average position 6.59 for
+`/quy-hoach-binh-duong/duong-my-phuoc-tan-van`. Its title and map entry
+had already been revised on 17 November. The December edit answers how to
+check a listing's claimed distance from the road and choose comparable lots
+around Mỹ Phước. Keep the existing URL and the Bến Cát dashboard CTA.
+
+Record the actual release date when the change goes live. After 28 complete
+days, compare the exact URL with the preceding 28 days in GSC (impressions,
+clicks, CTR and position). In analytics, filter by that landing page and
+inspect its map and dashboard CTA clicks. Report counts alongside rates
+for small samples and record missing measurements as unknown.
+
 ## Analytics Questions
 
 Track only what drives decisions:

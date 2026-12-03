@@ -283,8 +283,8 @@ PLANNING_PAGES = {
         "thumbnail_path": "/static/maps/planning/previews/duong-my-phuoc-tan-van.svg",
         "map_label": "Bàu Bàng - Mỹ Phước - Tân Vạn",
         "read_time": "6 phút đọc",
-        "updated_at": "2026-11-17",
-        "updated_label": "17/11/2026",
+        "updated_at": "2026-12-02",
+        "updated_label": "02/12/2026",
         "geojson_path": "/static/maps/planning/duong-my-phuoc-tan-van.geojson",
         "dashboard_href": "/?tab=signals&city=Bến%20Cát",
         "dashboard_label": "Xem deal tại Bến Cát",
@@ -314,10 +314,10 @@ PLANNING_PAGES = {
         "sections": [
             _section(
                 "vai-tro",
-                "Vì sao tuyến này kéo nhiều nhu cầu tìm bản đồ?",
+                "Tin ghi “gần Mỹ Phước - Tân Vạn” thì kiểm tra đoạn nào?",
                 [
-                    "Đây là trục liên kết khu công nghiệp, đô thị và logistics kéo dài từ khu Bàu Bàng - Mỹ Phước về cửa ngõ Tân Vạn.",
-                    "Nhiều tin rao dùng tên Mỹ Phước - Tân Vạn như một tín hiệu vị trí, nên bản đồ giúp kiểm tra lô đất thực sự nằm gần đoạn nào.",
+                    "Hãy xin người đăng ghim vị trí lô đất và cho biết tên đường dẫn ra Mỹ Phước - Tân Vạn. Tìm điểm giao của đường đó với trục chính. Hai thông tin này giúp bạn xác định đoạn cần xem trên sơ đồ từ khu Mỹ Phước về phía Tân Vạn.",
+                    "Nếu tin ghi “cách đường 500 m”, hãy hỏi 500 m được đo theo đường nào. Đường chim bay từ lô đất tới trục chính có thể ngắn hơn quãng đường thực tế từ cổng nhà ra điểm giao.",
                 ],
                 "Mỹ Phước - Tân Vạn",
             ),
@@ -325,8 +325,7 @@ PLANNING_PAGES = {
                 "my-phuoc",
                 "Cụm Mỹ Phước - Bến Cát",
                 [
-                    "Khu Mỹ Phước có nhiều nhu cầu ở thuê, ở thực và đầu tư quanh khu công nghiệp. Tuy nhiên, giá trị từng lô phụ thuộc mạnh vào khoảng cách tới trục, pháp lý và đường nội bộ.",
-                    "Radar BDS ưu tiên liên kết sang các trang Bến Cát, Mỹ Phước để người dùng xem thêm dữ liệu tin rao đã chuẩn hóa.",
+                    "Với một lô ở Mỹ Phước, hãy ghi lại tên đường trước lô, chiều rộng đường và lối ra trục chính. Khi mở danh sách tin Mỹ Phước bên dưới, dùng ba đặc điểm đó để chọn các lô có đường tiếp cận tương tự trước khi so giá rao theo mét vuông.",
                 ],
                 "KCN Mỹ Phước",
             ),

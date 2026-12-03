@@ -42,6 +42,29 @@ Principle: Radar BDS should become the data authority for Bình Dương real-est
 
 ## Topic scoring rule
 
+### Quy trình chọn và viết bài theo cụm
+
+Bộ skill cài riêng cho dự án lấy từ [SEO Turbo, phiên bản ffcb6a8](https://github.com/BoxiBoxi/seo-turbo/tree/ffcb6a8f001339a2b06f2a2492304eac653d59af). Tên gọi trong Codex có tiền tố `seo-turbo-`. Dùng `keywords` và `plan` để lập danh sách, `outline`, `write` và `audit` khi làm từng bài. Với bài đủ dữ liệu theo thời gian, dùng `striking`, `refresh` và `report`. Các skill `setup`, `publish`, `social` và `backlinks` dùng khi có nhiệm vụ tương ứng. Dùng hồ sơ sản phẩm tại `.agents/product-marketing.md` và luồng xuất bản Radar hiện có.
+
+Mỗi tuần chọn một nhóm người đọc và một quyết định họ đang cân nhắc. Dùng hub có sẵn làm điểm bắt đầu. Với đợt thử đầu, chọn người mua đất ở Bến Cát đang so các tin trong khu Mỹ Phước. Bài [so sánh Mỹ Phước 1, 2, 3](/tin-tuc/my-phuoc-1-2-3-khac-nhau-the-nao-khi-xem-gia-dat) đã giải đáp câu hỏi tổng quan. Ba câu hỏi dưới đây là giả thuyết để nghiên cứu, chưa có số liệu lượng tìm kiếm.
+
+| Câu hỏi để khảo sát | Bằng chứng cần có để viết được bài riêng | Bước tiếp theo của người đọc |
+|---|---|---|
+| Cùng tầm 2 tỷ ở Mỹ Phước, diện tích đất nền đang rao chênh nhau thế nào? | Chốt khoảng ngân sách trước khi truy vấn, tách đất nền khỏi nhà xây sẵn, ghi kỳ, số lô và khoảng diện tích từng khu đủ mẫu. Kiểm tra phần ngân sách trong bài so sánh hiện có. | Mở tin cùng khu và ngân sách |
+| Hai tin ở Mỹ Phước cùng ghi 100 m² nhưng diện tích đất ở khác nhau thì so giá thế nào? | Một cặp ví dụ có cả diện tích toàn thửa và phần đất ở được ghi rõ. Nêu thông tin người mua cần đối chiếu trên giấy chứng nhận. | Đọc chi tiết từng tin trước khi so đơn giá |
+| Một lô ở Bến Cát được đăng lại với giá thấp hơn, làm sao biết giá nào đã đổi? | Một lịch sử giá công khai có ngày quan sát, cùng lô và cùng diện tích. Kiểm tra bài hướng dẫn giảm giá hiện có. | Mở lịch sử giá của tin |
+
+**Đề cương thử cho câu hỏi thứ hai, ngày 02/12/2026.** Tra cụm “Mỹ Phước 3 Bến Cát bán đất 100m2 60m2 thổ cư” thấy nhiều trang danh sách tin. Đây là dấu hiệu người tìm có thể muốn xem hàng đang bán. Lượng tìm kiếm cho câu hỏi so sánh vẫn chưa xác định. Góc biên tập để thử là cách đọc hai tin trước khi đi xem đất. [Danh sách tin Mỹ Phước 3](https://batdongsan.com.vn/ban-dat-nen-du-an-khu-do-thi-my-phuoc-3)
+
+- **Tiêu đề dự kiến** — Hai lô đất cùng 100 m² ở Mỹ Phước, so giá thế nào khi phần đất ở khác nhau?
+- **Mở bài** — Đặt giá rao, diện tích toàn thửa và diện tích đất ở của hai tin cạnh nhau. Đơn giá tính trên toàn thửa chỉ cho biết mỗi mét vuông bình quân đang được rao bao nhiêu. Muốn hiểu chênh lệch, còn cần xem phần đất ở, đường vào và vị trí của từng lô.
+- **Thân bài** — Cho xem hai tin Radar đã ẩn thông tin liên hệ cùng ngày quan sát. Lập bảng ba số trên, tính đơn giá toàn thửa và chỉ ra dữ kiện còn thiếu. Nếu người đăng chỉ ghi “có thổ cư”, để trống phần diện tích đất ở. Kết bằng liên kết đến bộ lọc khu vực tương ứng. Trước khi xuất bản cần xác minh hai ví dụ và kiểm tra trùng ý định.
+
+1. **Lập danh sách.** Lấy câu hỏi từ truy vấn GSC, câu hỏi khách hàng đã ghi nhận hoặc kết quả tìm kiếm tiếng Việt. Lưu nguyên câu hỏi và nguồn. Với đề tài chưa có dữ liệu GSC, đọc các kết quả hiện ra và ghi điều bài Radar có thể giải đáp bằng ví dụ địa phương.
+2. **Chọn URL.** Đọc nội dung các bài gần nhất trong registry và trên web, kể cả bài có tiêu đề khác. Ghi URL hiện trả lời câu hỏi, phần còn thiếu và bằng chứng riêng của Radar. Nếu một đoạn hoặc bảng bổ sung đã đủ trả lời, cập nhật URL đó và xét ứng viên khác cho bài mới. Chấm ứng viên theo bảng bên dưới.
+3. **Viết và xuất bản.** Mở bài bằng câu trả lời, sau đó đưa bảng hoặc ví dụ cho phép người đọc tự kiểm tra. Số liệu phải có kỳ, địa bàn, loại tài sản và số mẫu. Dẫn về trang khu vực hoặc bài tổng quan, thêm đường dẫn ngược ở đoạn liên quan, kết bài bằng thao tác phù hợp. Dùng luồng xuất bản và kiểm tra URL hiện hành.
+4. **Quyết định viết tiếp.** Ghi ngày phát hành, URL, câu hỏi và CTA vào nhật ký marketing hiện có. Sau 28 ngày đầy đủ, xem truy vấn và hiển thị theo URL trong GSC, lượt nhấp và thao tác tiếp theo trong analytics. Nếu nhiều trang cùng xuất hiện cho một câu hỏi, kiểm tra lại phần chồng lấn. Nếu chưa có hiển thị, kiểm tra lập chỉ mục trước. Ưu tiên câu hỏi tiếp nối khi đã thấy truy vấn liên quan hoặc câu hỏi thực tế từ người mua.
+
 Daily cron/Codex should score candidate actions before writing.
 
 | Score | Criterion | Notes |
@@ -60,28 +83,16 @@ Action rule:
 | ≥ 75 but duplicate | Pick another topic or refresh elsewhere; refresh-only is not success for the daily publish cron |
 | < 75 | Upgrade the topic with stronger Radar data/funnel/angle or pick another candidate |
 
-## Daily action mix
+## Nhịp chạy của Hermes
 
-### First 60–90 days
+| Khi nào | Hermes thực hiện | Đầu ra để anh kiểm tra |
+|---|---|---|
+| Lần đầu và đầu mỗi tuần | Đọc lịch sử xuất bản. Chọn một cụm, khảo sát truy vấn và các URL có cùng ý định. Chấm các ứng viên theo bảng trên. | Danh sách xếp theo thứ tự viết. Mỗi dòng ghi câu hỏi, nguồn nhu cầu, URL gần nhất, bằng chứng Radar cần lấy và bước tiếp theo cho người đọc. Lưu trong thư mục drafts của marketing để lần chạy sau đọc lại. |
+| Mỗi lượt SEO hằng ngày | Đọc danh sách tuần, kiểm tra bài đã đăng từ lần trước, chọn một ứng viên đủ điều kiện. Lấy ví dụ hoặc số liệu, lập đề cương, viết, rà nguồn rồi chạy publisher theo runbook. | Một URL mới khi đủ điều kiện. Ghi ngày, cụm, câu hỏi, nguồn, SHA và kết quả kiểm tra URL, canonical, sitemap, liên kết và CTA vào lịch sử xuất bản hiện có. Nếu bị chặn, ghi bước lỗi và bằng chứng. |
+| Cuối tuần | Đối chiếu danh sách dự kiến với bài thực sự đã lên web. Kiểm tra liên kết giữa bài mới, bài tổng quan và trang khu vực; chuyển câu hỏi còn thiếu bằng chứng sang tuần sau. | Các URL đã đăng, việc còn thiếu và cụm đề xuất cho tuần tới. |
+| Sau 28 ngày đầy đủ kể từ khi đăng | Dùng GSC xem truy vấn, lượt hiển thị, nhấp, CTR theo URL. Dùng analytics xem lượt mở Maps, tin rao hoặc dashboard. Với bài mới, dùng 28 ngày đầu làm mốc; với bài sửa, đối chiếu hai kỳ. | Ghi quyết định cho từng URL: viết bài tiếp nối, sửa bài hiện tại hoặc chờ thêm dữ liệu. |
 
-Because the site is early-stage and `/tin-tuc` is new, keep momentum high:
-
-```text
-5 days/week: publish new /tin-tuc article
-1 day/week: refresh or internal-link older content
-1 day/week: optional strategy/social-only if production has blocker
-```
-
-### After ~60–90 useful URLs
-
-Switch to compounding quality:
-
-```text
-3 days/week: publish new article
-2 days/week: refresh/update existing winners
-1 day/week: internal-link consolidation
-1 day/week: topic research / social / technical SEO
-```
+Lịch SEO hiện có dành một lượt cho bài mới mỗi ngày theo tiêu chí của publisher. Kế hoạch theo tháng bên dưới là ngân hàng ý tưởng để xét theo bằng chứng và nội dung đã có.
 
 ## 90-day roadmap
 

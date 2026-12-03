@@ -133,7 +133,7 @@ Use `docs/radar_bds_90_day_seo_roadmap.md` as the strategy source of truth. Dail
 Each daily run should do the smallest high-impact action:
 
 1. Check production health and state drift: sitemap, latest articles, repo status.
-2. Run `scripts/radar_daily_seo_context.py` for compact current data.
+2. Run `scripts/radar_daily_seo_context.py` for compact current data. Use the roadmap section “Quy trình chọn và viết bài theo cụm” to shortlist buyer questions for the active cluster, check existing coverage and record the evidence for the selected article.
 3. Score candidate actions with the publish gate from the roadmap and precontext shortlist:
    - 25 long-tail/search intent rõ,
    - 25 Radar proprietary data advantage,
@@ -147,7 +147,7 @@ Each daily run should do the smallest high-impact action:
 8. If explicitly approved, use `scripts/browser_use_page_post.py`; otherwise hand off queue path + draft.
 9. Verify live and commit/push.
 
-Current early-stage default mix: 5 new articles/week, 1 refresh/internal-link day/week, 1 optional strategy/social-only day only if there is a real blocker. After roughly 60–90 useful URLs, shift to 3 new + 2 refresh + 1 internal-link + 1 strategy/social per week.
+Use the roadmap's “Nhịp chạy của Hermes” for weekly research and post-publication reviews alongside the existing daily publishing slot.
 
 If there is a production blocker, fix/report the blocker first. Otherwise default expectation is `acted=1` daily.
 
