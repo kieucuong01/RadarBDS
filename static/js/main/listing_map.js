@@ -2532,6 +2532,7 @@
       "",
       precisionCopy(group.precision).badge + " · "
         + safeCount(group.listing_count) + " tin"
+        + (group.favorite_count ? " · " + group.favorite_count + " tin đã lưu" : "")
     ));
     return wrapper;
   }
@@ -2673,6 +2674,18 @@
   function addMarker(group) {
     var lat = Number(group.lat);
     var lng = Number(group.lng);
+    if (group.favorite_count > 0) {
+      var title = group.label + ' · ' + group.favorite_count + ' tin đã lưu';
+      var heart = root.L.marker([lat, lng], {
+        icon: root.L.divIcon({className:'listing-map-favorite-pin', html:'♥', iconSize:[24,24], iconAnchor:[12,12]}),
+        title: title, alt: title, bubblingMouseEvents: false
+      });
+      heart.on('add', function () { heart.getElement().setAttribute('aria-label', title); });
+      heart.on('click', function () { selectGroup(group); });
+      heart.bindTooltip(function () { return makeTooltip(group); });
+      heart.addTo(state.markerLayer);
+      return;
+    }
     var marker = root.L.circleMarker(
       [lat, lng],
       Object.assign(markerStyle(group.precision, state.map.getZoom()), {
@@ -3888,6 +3901,7 @@
     showLocations: showLocations,
     isOpen: isOpen,
     refresh: refresh,
+    refreshFavorites: requestRecent,
     open: open,
     close: close,
     bind: bind

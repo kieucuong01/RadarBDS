@@ -7,6 +7,11 @@ Baseline là mốc bàn giao, không phải khẳng định VPS sẽ luôn giữ
 
 ## 1. Bắt đầu trong 5 phút
 
+Điểm tin có trái tim khi nhóm vị trí chứa ít nhất một tin đã lưu của tài khoản
+đang xem và tin đó khớp bộ lọc Maps. API bổ sung số tin đã lưu sau khi đọc
+bản tóm tắt dùng chung. Kiểm thử cách ly tài khoản ở
+`tests/test_listing_map_api.py` và luồng lưu/bỏ lưu ở `tests/test_favorite_listings.py`.
+
 1. Đọc `../AGENTS.md`, chạy `git status --short --branch` và `git log -3 --oneline`.
 2. Nếu có `graphify-out/graph.json`, dùng `graphify query`/`path`/`explain`, sau đó
    đối chiếu code. Graph có thể chứa cả file local chưa commit và có thể cũ.

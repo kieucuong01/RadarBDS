@@ -500,6 +500,26 @@ def _primary_image_join(*, use_read_model: bool) -> str:
     """
 
 
+def map_favorite_counts(*, user_id, mode, tier, filters):
+    filters = _normalized_filters(filters, tier)
+    with get_conn() as conn:
+        _, use_read_model = _listing_map_query_context(conn, mode)
+        filtered, params = _filtered_sql(mode, filters, use_read_model=use_read_model)
+        saved = f"""SELECT visible.* FROM ({filtered}) visible
+                    JOIN user_favorite_listings fav ON fav.listing_id = visible.id
+                    WHERE fav.user_id = ?"""
+        spatial, bbox_params = _viewport_sql(filters.bbox, "ml")
+        rows = conn.execute(
+            _base_cte(saved, use_read_model=use_read_model)
+            + " SELECT location_key, COUNT(*) AS n FROM effective_map_locations ml"
+            + " WHERE location_key IS NOT NULL"
+            + (f" AND {spatial}" if spatial else "")
+            + " GROUP BY location_key",
+            [*params, user_id, *bbox_params],
+        ).fetchall()
+    return {row["location_key"]: int(row["n"]) for row in rows}
+
+
 def load_listing_map_summary(
     *,
     mode: str,

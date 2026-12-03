@@ -123,6 +123,7 @@ from services.listing_map import (
     clear_listing_map_cache,
     load_listing_map_items,
     load_listing_map_summary,
+    map_favorite_counts,
 )
 from services.listing_map_overrides import (
     MapLocationOverrideError,
@@ -5728,6 +5729,14 @@ def api_map_listings():
         tier=tier,
         filters=filters,
     )
+    payload = dict(payload)
+    user = current_user()
+    if user and payload.get("locations"):
+        counts = map_favorite_counts(user_id=user["id"], mode=mode, tier=tier, filters=filters)
+        payload["locations"] = [
+            dict(group, favorite_count=counts[group["location_key"]])
+            if group["location_key"] in counts else group for group in payload["locations"]
+        ]
     if filters.bbox is not None and request.args.get('include_recent') == '1':
         payload['recent'] = load_listing_map_items(mode=mode, tier=tier, filters=filters,
                                                   location_key='', page=1, limit=20)
