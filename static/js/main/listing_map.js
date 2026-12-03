@@ -3082,6 +3082,9 @@
     var popup = root.L.popup({
       closeButton: false,
       className: "listing-map-preview-popup",
+      // Leave room for the floating area selector and base-layer control.
+      autoPanPaddingTopLeft: [5, 90],
+      autoPanPaddingBottomRight: [state.map.getSize().x >= 480 ? 116 : 5, 12],
       maxWidth: 340,
       autoPan: true
     }).setLatLng([Number(group.lat), Number(group.lng)]).setContent(preview);
