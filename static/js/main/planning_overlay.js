@@ -306,15 +306,17 @@
         if(sidebar)filterObserver.observe(sidebar,{attributes:true,attributeFilter:['class']});
       }
     }
+    var followAreaDefault = Boolean(options.autoTheme);
     var areaPanel;
     if (selectedArea && env.RadarPlanningArea) areaPanel=env.RadarPlanningArea.mount(env, ui, provinces, selectedArea, function(province, area){
       if (disposed) return;
       if (!selectedProvince || selectedProvince.id !== province.id) {
         Array.from(overlays.values()).forEach(function(entry){if(entry.item.theme === 'land_use_2030')removeOverlay(entry.item.id);});
       }
+      var provinceChanged = !selectedProvince || selectedProvince.id !== province.id;
       selectedProvince = province; selectedArea = area;
       if (options.onAreaChange) options.onAreaChange(area);
-      updateLayers(true);
+      updateLayers(provinceChanged);
       if (activeTheme.id === 'land_use_2030') {
         var item = wantedItems(true).find(function(entry){return entry.theme === 'land_use_2030';});
         if (item) chooseLayer(item);
@@ -366,7 +368,7 @@
     themes.forEach(function (theme) { theme.railOption = node('option', railType, theme.short); theme.railOption.value = theme.id; });
     railType.value = activeTheme.id;
     var increase = node('button', rail, '+'); increase.type = 'button'; increase.setAttribute('aria-label', 'Tăng độ hiển thị 10 phần trăm');
-    var initialOpacity = activeTheme.id === 'land_use_2030' ? '60' : '100';
+    var initialOpacity = '75';
     var railValue = node('output', rail, initialOpacity + '%');
     var railSlider = node('input', rail); railSlider.type = 'range'; railSlider.min = '0'; railSlider.max = '100'; railSlider.value = initialOpacity; railSlider.step = '1';
     railSlider.disabled = increase.disabled = true;
@@ -433,7 +435,7 @@
         theme.source.value = 'gis';
       }
       var opacityLabel = node('label', card, 'Độ hiển thị ');
-      var defaultOpacity = theme.id === 'land_use_2030' ? '60' : '100';
+      var defaultOpacity = '75';
       theme.value = node('output', opacityLabel, defaultOpacity + '%');
       theme.slider = node('input', opacityLabel); theme.slider.type = 'range';
       theme.slider.min = '0'; theme.slider.max = '100'; theme.slider.step = '1'; theme.slider.value = defaultOpacity;
@@ -443,6 +445,7 @@
       theme.status.className = 'planning-overlay-metadata';
       function changeTheme() {
         if (disposed) return;
+        followAreaDefault = false;
         if (!theme.toggle.checked && options.onThemeDisabled) options.onThemeDisabled(theme.id);
         if (theme.toggle.checked) {
           if (isAdministrative(theme.id)) themes.forEach(function(other){if(other!==theme&&isAdministrative(other.id))other.toggle.checked=false;});
@@ -728,6 +731,17 @@
           + (!ready.length
             ? ' ' + ((records[0] && records[0].message) || 'Nguồn này chưa có lớp phủ được xác minh.') : '');
       });
+      if (followAreaDefault && selectedProvince && catalog.length) {
+        var preferred = env.RadarPlanningArea.defaultTheme(selectedProvince.id);
+        var next = themes.find(function(t){return t.id === preferred && !t.toggle.disabled;})
+          || themes.find(function(t){return t.id === 'land_use_2030' && !t.toggle.disabled;});
+        if (next && (next !== activeTheme || !next.toggle.checked)) {
+          activeTheme.toggle.checked = false;
+          activeTheme = next;
+          next.toggle.checked = true;
+          if (options.onThemeEnabled) options.onThemeEnabled(next.id);
+        }
+      }
       if (selectedProvince && (provinceChanged || activeTheme.quick.hidden) && !themes.some(function(theme){return theme.toggle.checked;})) {
         var fallback = themes.find(function(theme){return theme.id==='administrative_legacy'&&!theme.toggle.disabled;});
         if (fallback) {fallback.toggle.checked=true;activeTheme=fallback;}

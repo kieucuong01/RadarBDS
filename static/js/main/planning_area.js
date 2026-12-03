@@ -1,5 +1,8 @@
 (function(root,factory){var api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.RadarPlanningArea=api;})(typeof window!=='undefined'?window:null,function(){
   'use strict';
+  function defaultTheme(province) {
+    return ['binh-duong', 'hcm', 'brvt'].includes(province) ? 'urban_vision_100' : 'land_use_2030';
+  }
   function coversProvince(item,province){
     if(!province)return true;
     if(item.theme==='land_use_2030')return (province.layer_ids||[]).indexOf(item.id)>=0;
@@ -64,5 +67,5 @@
     };
     return panel;
   }
-  return {initial:initial,mount:mount,focus:focus,coversProvince:coversProvince};
+  return {defaultTheme:defaultTheme,initial:initial,mount:mount,focus:focus,coversProvince:coversProvince};
 });

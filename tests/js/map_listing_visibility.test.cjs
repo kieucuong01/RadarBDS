@@ -56,7 +56,7 @@ test('fullscreen filter button opens desktop sidebar and delegates mobile sheet'
  ctx.root.innerWidth=390;ctx.toggleFilters();assert.ok(calls.includes('sheet'));
 });
 
-test('Maps defaults to land use 2030 while explicit planning entries retain their theme',async()=>{
+test('Dong Nai defaults to land use 2030 while explicit planning entries retain their theme',async()=>{
  for(const theme of [null,'partition','urban_general','detailed','land_use_2030','urban_vision_100','transport','administrative','administrative_legacy','invalid']){
   let focus;
   const el={hidden:true,classList:{add(){},toggle(){}},setAttribute(){},focus(){}};
@@ -124,11 +124,11 @@ test('a listing response arriving after hiding cannot restore markers or cards',
  assert.equal(rendered,0);assert.equal(ctx.state.recentPayload,null);
 });
 
-test('all entries default to street',()=>{
+test('all entries default to satellite',()=>{
  const ctx={};ctx.URLSearchParams=URLSearchParams;vm.createContext(ctx);vm.runInContext(functions('defaultBaseLayer'),ctx);
- assert.equal(ctx.defaultBaseLayer('administrative'),'street');
- assert.equal(ctx.defaultBaseLayer('administrative_legacy'),'street');
- for(const theme of [null,'land_use_2030','transport','partition'])assert.equal(ctx.defaultBaseLayer(theme),'street');
+ assert.equal(ctx.defaultBaseLayer('administrative'),'satellite');
+ assert.equal(ctx.defaultBaseLayer('administrative_legacy'),'satellite');
+ for(const theme of [null,'land_use_2030','transport','partition'])assert.equal(ctx.defaultBaseLayer(theme),'satellite');
 });
 test('ordinary Maps opens Thu Dau Mot while retaining the frozen listing filters',async()=>{
  const el={hidden:true,classList:{add(){},toggle(){}},setAttribute(){},focus(){}};
@@ -139,11 +139,13 @@ test('ordinary Maps opens Thu Dau Mot while retaining the frozen listing filters
    RADAR_LANDUSE_AREAS:require('../../config/planning_landuse_areas.json').provinces,RADAR_PLANNING_REGIONS:[],history:{pushState(){}},location:{href:'https://radarbds.vn/'}},
   DIRECTORY_BATCH_SIZE:100,startMapLoad:async()=>{}};
  ctx.URLSearchParams=URLSearchParams;vm.createContext(ctx);vm.runInContext(functions('open'),ctx);await ctx.open(snapshot,{});
+ assert.equal(ctx.state.planningTheme,'urban_vision_100');
  assert.equal(ctx.state.initialPlanningArea.province,'binh-duong');assert.equal(ctx.state.initialPlanningArea.district,'718');
  assert.equal(ctx.state.initialRegion.id,'binh-duong-legacy');assert.equal(ctx.state.snapshot.query,snapshot.query);
  ctx.state.open=false;await ctx.open({...snapshot,query:snapshot.query+'&ward=Tân An'},{});
  assert.equal(ctx.state.initialRegion,null,'A selected ward must not use the default city/province frame');
  ctx.state.open=false;await ctx.open({...snapshot,query:'province=ha-noi&ward_mode=none&price_max=3'},{});
+ assert.equal(ctx.state.planningTheme,'land_use_2030');
  assert.equal(ctx.state.initialPlanningArea.province,'ha-noi');assert.equal(ctx.state.initialRegion.id,'ha-noi-legacy');
  assert.equal(ctx.state.listingsVisible,false);assert.equal(ctx.state.locateOnOpen,false);
 });
@@ -182,4 +184,10 @@ test('planning-only opening zooms closer at the same center while listings retai
  ctx.frameOpeningArea(L);assert.equal(view[0],center);assert.equal(view[1],15);
  ctx.state.listingsVisible=true;ctx.frameOpeningArea(L);assert.equal(view[1],13);
  ctx.state.listingsVisible=false;ctx.state.sharedView={zoom:12};ctx.frameOpeningArea(L);assert.equal(view[1],13,'Shared view must not receive extra opening zoom');
+});
+
+test('approved vision is the default in the three former HCMC provinces',()=>{
+ const area=require('../../static/js/main/planning_area.js');
+ for (const province of ['binh-duong','brvt','hcm']) assert.equal(area.defaultTheme(province),'urban_vision_100');
+ for (const province of ['dong-nai','khanh-hoa','ha-noi']) assert.equal(area.defaultTheme(province),'land_use_2030');
 });

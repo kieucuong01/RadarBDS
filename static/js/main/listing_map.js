@@ -120,8 +120,8 @@
     return VALID_MODES.indexOf(mode) >= 0 ? mode : null;
   }
 
-  function defaultBaseLayer(theme) {
-    return "street";
+  function defaultBaseLayer() {
+    return "satellite";
   }
 
   function sharedMapView(href) {
@@ -131,7 +131,7 @@
     var values = raw.map(Number);
     if (raw.length !== 3 || raw.some(function(v){return !v.trim();}) || !values.every(Number.isFinite)
         || Math.abs(values[0]) > 85 || Math.abs(values[1]) > 180 || values[2] < 0 || values[2] > 23) return null;
-    return {center:values.slice(0,2),zoom:values[2],base:normalizeBaseLayer(params.get('base')),
+    return {center:values.slice(0,2),zoom:values[2],base:normalizeBaseLayer(params.get('base') || defaultBaseLayer()),
       province:params.get('province'),district:params.get('district'),theme:params.get('planning'),
       listings:params.get('listings') !== '0'};
   }
@@ -1783,6 +1783,7 @@
     if ((root.RADAR_PLANNING_PILOT || root.RADAR_PLANNING_CONFIG) && root.RadarPlanningOverlay) {
       state.disposePlanningOverlay = root.RadarPlanningOverlay.mount(state.map, L, root, {
         initialTheme: state.planningTheme,
+        autoTheme: state.autoPlanningTheme,
         initialRegion: state.initialRegion && state.initialRegion.id,
         initialArea: state.initialPlanningArea,
         areaSlot: root.document.getElementById('listingMapAreaHost'),
@@ -3577,7 +3578,7 @@
     if (typeof root.hideSidebarMobile === "function") root.hideSidebarMobile();
     state.open = true;
     state.sharedView = options.initialSharedOpen ? sharedMapView(root.location.href) : null;
-    state.locateOnOpen = options.locateArea === true && !state.sharedView && VALID_PLANNING_THEMES.indexOf(options.planningTheme)>=0;
+    state.locateOnOpen = options.locateArea === true && !state.sharedView && (options.planningTheme === "auto" || VALID_PLANNING_THEMES.indexOf(options.planningTheme)>=0);
     if (state.sharedView && VALID_PLANNING_THEMES.indexOf(state.sharedView.theme)>=0) options.planningTheme=state.sharedView.theme;
     var explicitPlanning = VALID_PLANNING_THEMES.indexOf(options.planningTheme) >= 0;
     state.planningTheme = explicitPlanning ? options.planningTheme : "land_use_2030";
@@ -3595,12 +3596,16 @@
           bounds:district?district.bounds:(province.focus_bounds||province.bounds),max_zoom:13};
       }
     }
+    state.autoPlanningTheme = !explicitPlanning && !(state.sharedView && state.sharedView.theme === 'none');
+    if (state.autoPlanningTheme && state.initialPlanningArea) {
+      state.planningTheme = root.RadarPlanningArea.defaultTheme(state.initialPlanningArea.province);
+    }
     var filteredWards = new URLSearchParams(safe.query).getAll('ward').filter(Boolean);
     if (!options.planningRegion && filteredWards.length) state.initialRegion = null;
     if (state.initialPlanningArea && (!state.initialRegion || state.planningTheme === 'land_use_2030') && !(!options.planningRegion && filteredWards.length)) {
       state.initialRegion = {id:state.initialPlanningArea.region_id, bounds:state.initialPlanningArea.bounds, max_zoom:state.initialPlanningArea.max_zoom};
     }
-    state.listingsVisible = !explicitPlanning;
+    state.listingsVisible = !explicitPlanning && options.planningTheme !== 'auto';
     if (state.sharedView) state.listingsVisible=state.sharedView.listings;
     else if (state.initialPlanningArea && state.initialPlanningArea.province !== 'binh-duong') state.listingsVisible=false;
     state.initialSharedOpen = Boolean(options.initialSharedOpen);
