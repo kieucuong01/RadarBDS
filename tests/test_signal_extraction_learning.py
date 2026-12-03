@@ -1714,3 +1714,89 @@ def test_declared_area_dialects_preserve_existing_controls(text, expected):
         "title": text, "description": "",
     })
     assert record is not None and record["area_m2"] == expected
+
+
+# Independent dimension-label patterns reviewed 20261203-150046:
+# 91113 frontage/depth and 91355 frontage. Older identical repost phrases are
+# regression coverage, not additional independent evidence.
+@pytest.mark.parametrize("text,frontage,depth", [
+    ("DT: ngan 6m x dài 9m có 40mv TC", 6.0, 9.0),
+    ("Tổng DT:560m - thổ cư 200m\nMẶT TIỀN rộng 47,5m - đường bê tông 3m xe tải vô tận nơi.", 47.5, None),
+])
+def test_reviewed_dimension_labels_extract_source_values(text, frontage, depth):
+    assert extract_dimensions(text) == {"frontage_m": frontage, "depth_m": depth}
+
+
+@pytest.mark.parametrize("text,frontage,depth,area", [
+    ("DT: ngan 6m x dài 9m có 40mv TC", 6.0, 9.0, 54.0),
+    ("Tổng DT:560m - thổ cư 200m\nMẶT TIỀN rộng 47,5m - đường bê tông 3m xe tải vô tận nơi.", 47.5, round(560 / 47.5, 1), 560.0),
+])
+def test_reviewed_dimension_labels_full_normalization(text, frontage, depth, area):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/dimension-labels",
+        "title": text, "description": "",
+    })
+    assert record is not None
+    assert record["frontage_m"] == frontage
+    assert record["depth_m"] == depth
+    assert record["area_m2"] == area
+    assert record["measurement_provenance"]["frontage_m"] == "source_text"
+    assert record["measurement_provenance"]["depth_m"] == (
+        "source_text" if frontage == 6.0 else "derived_area_frontage"
+    )
+    if frontage == 47.5:
+        assert record["road_width_m"] == 3.0
+        assert record["measurement_provenance"]["road_width_m"] == "source_text"
+
+
+@pytest.mark.parametrize("text,frontage,depth", [
+    ("DT: ngan 6m x dài 9m", 6.0, 9.0),
+    ("DIỆN TÍCH: ngan 5,5m × sâu 20m", 5.5, 20.0),
+    ("dt ngan 5m x dai 20m", 5.0, 20.0),
+    ("DT: ngang 6m x dài 9m", 6.0, 9.0),
+    ("ngang 6m x dài 9m", 6.0, 9.0),
+    ("DT: 6m x 9m", 6.0, 9.0),
+    ("MẶT TIỀN rộng 47,5m", 47.5, None),
+    ("mat tien rong 6m; duong be tong 3m", 6.0, None),
+    ("Mặt tiền rộng 6m, diện tích 120m2", 6.0, None),
+    ("Mặt tiền 6m", 6.0, None),
+])
+def test_dimension_label_dialects_and_positive_controls(text, frontage, depth):
+    assert extract_dimensions(text) == {"frontage_m": frontage, "depth_m": depth}
+
+
+@pytest.mark.parametrize("text", [
+    "ngan 6m x dài 9m",  # Typo recovery needs a primary dimension label.
+    "DT: ngan hàng 6m x dài 9m",
+    "DT: ngan 6m2 x dài 9m",
+    "DT: ngan 6m x dài 9m2",
+    "DT: ngan 6m x dài 9mabc",
+    "DT: ngan 6m x dài 9",  # Do not expand incomplete typo notation.
+    "DT: ngan 6m; đường dài 9m",
+    "Mặt tiền rộng 47,5m2",
+    "Mặt tiền rộng 47,5m²",
+    "Mặt tiền rộng 47,5mabc",
+    "Mặt tiền rộng 47,5 mét vuông",
+    "Mặt tiền rộng 60m",  # Outside supported lot-frontage bounds.
+    "Mặt tiền rộng 1m",
+    "Đường mặt tiền rộng 6m",
+    "Đường nhựa mặt tiền rộng 6m",
+    "Hẻm mặt tiền rộng 6m",
+    "Đường bê tông rộng 3m",
+    "Nhà mặt tiền, đường rộng 6m",
+    "Mặt tiền đường rộng 6m",
+])
+def test_dimension_label_near_misses_do_not_invent_lot_dimensions(text):
+    assert extract_dimensions(text) == {"frontage_m": None, "depth_m": None}
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Mặt tiền rộng 47,5m - đường bê tông 3m", 3.0),
+    ("Mặt tiền rộng 6m; đường nhựa rộng 4m", 4.0),
+    ("Mặt tiền rộng 6m", None),
+    ("ngang 6m", None),
+    ("Đường bê tông 3m", 3.0),
+])
+def test_dimension_frontage_guard_does_not_hide_a_later_road_width(text, expected):
+    from cleansing.feature_extractor import extract_road_width
+    assert extract_road_width(text) == expected

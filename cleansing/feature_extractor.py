@@ -773,6 +773,15 @@ def extract_dimensions(text: str) -> Dict[str, Optional[float]]:
         r'\1\2.\3',
         t_fold,
     )
+    # Recover "ngan" only inside a complete, unit-bearing primary DT pair.
+    # Unlabeled words, square units and truncated depth tokens stay untouched.
+    t_fold = re.sub(
+        r'(\b(?:dt|dien\s+tich)\s*[:=]?\s*)ngan'
+        r'(?=\s+\d+(?:[,.]\d+)?\s*m\s*[x×]\s*(?:dai|sau)\s*'
+        r'\d+(?:[,.]\d+)?\s*m(?![\w²]))',
+        r'\1ngang',
+        t_fold,
+    )
     result = {'frontage_m': None, 'depth_m': None}
 
     # "ngang 7m x dài 21m" / "ngang 8,53 × dài 22m"
@@ -826,6 +835,17 @@ def extract_dimensions(text: str) -> Dict[str, Optional[float]]:
     # area unit, percentage, road label, or an arbitrary trailing word.
     m = re.search(r'\(\s*ngang\s+(\d+(?:[,.]\d+)?)\s*\)', t_fold)
     if m:
+        width = float(m.group(1).replace(',', '.'))
+        if 2 <= width <= 50:
+            result['frontage_m'] = width
+            return result
+
+    # Explicit lot frontage, not the road's width or an area-unit token.
+    m = re.search(r'\bmat\s+tien\s+rong\s+(\d+(?:[,.]\d+)?)\s*m(?![\w²])', t_fold)
+    if m and not re.search(
+        r'\b(?:duong|hem|lo\s+gioi)\s*(?:nhua|be\s+tong|dat)?\s*$',
+        t_fold[:m.start()],
+    ):
         width = float(m.group(1).replace(',', '.'))
         if 2 <= width <= 50:
             result['frontage_m'] = width
@@ -1033,10 +1053,12 @@ def extract_road_width(text: str) -> Optional[float]:
         if m:
             val = float(m.group(1).replace(',', '.'))
             if 2 <= val <= 60:  # lộ giới hợp lý
-                local = folded[max(0, m.start() - 26):m.end() + 8]
+                # Reject only when this candidate ends the frontage phrase;
+                # an earlier nearby lot width must not hide a later road width.
+                local = folded[max(0, m.start() - 26):m.end()]
                 if re.search(
                     r"\b(?:mat\s*tien|ngang|mat\s+ngang)\s*(?:dat\s*)?(?:rong\s*)?"
-                    r"\d+(?:[,.]\d+)?\s*m\b",
+                    r"\d+(?:[,.]\d+)?\s*m\b$",
                     local,
                 ):
                     continue
