@@ -90,6 +90,7 @@ function setFavoriteListingState(listingId, favorite) {
   else favoriteListingIds.delete(id);
   favoriteListingsLoaded = true;
   refreshFavoriteButtons();
+  window.RadarListingMap?.refreshFavorites?.();
   if (window.RADAR_SAVED_PAGE && !favorite) {
     const savedCard = document.querySelector(`#savedListingsGrid .scard[data-id="${id}"]`);
     if (savedCard) (savedCard.closest('.saved-follow-card') || savedCard).remove();

@@ -112,6 +112,27 @@ class FavoriteListingsTest(unittest.TestCase):
         self.assertEqual(res.status_code, 403)
         self.assertEqual(res.get_json()["error"], "tier_required")
 
+    def test_map_favorite_follows_save_remove_and_filters(self):
+        from db.connection import get_conn
+        from services.listing_map import MapFilters, map_favorite_counts
+
+        self._login_as_free()
+        key = "road:" + self.token
+        with get_conn() as conn:
+            uid = conn.execute("SELECT id FROM users WHERE identifier=?", (self.user_identifier,)).fetchone()["id"]
+            conn.execute("""INSERT INTO listing_map_locations
+                (listing_id, lat, lng, location_precision, location_key, location_label,
+                 source, resolver_version, listing_location_signature)
+                VALUES (?,11,106,'road',?,'Test','OpenStreetMap','test',?)""",
+                         (self.listing_id, key, self.token))
+        def counts(filters):
+            return map_favorite_counts(user_id=uid, mode="all", tier="free", filters=filters)
+        self.client.post(f"/api/favorites/{self.listing_id}")
+        self.assertEqual(counts(MapFilters(date_range="all")).get(key), 1)
+        self.assertNotIn(key, counts(MapFilters(wards=("OtherWard",))))
+        self.client.delete(f"/api/favorites/{self.listing_id}")
+        self.assertNotIn(key, counts(MapFilters(date_range="all")))
+
     def test_logged_in_user_can_add_list_and_remove_favorite(self):
         self._login_as_free()
 

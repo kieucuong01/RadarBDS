@@ -110,14 +110,14 @@
       auth: "{{ url_for('static', filename='js/auth.js') }}?v=account-menu-20261020",
       authCta: "{{ url_for('static', filename='js/main/auth_cta.js') }}?v=radar-ask-launcher-20260805",
       radarAsk: "{{ url_for('static', filename='js/radar_ask.js') }}?v=radar-ask-workspace-v3",
-      listingMap: "{{ url_for('static', filename='js/main/listing_map.js') }}?v=maps-pan-20261127"
+      listingMap: "{{ url_for('static', filename='js/main/listing_map.js') }}?v=fav-map-20261203"
     };
     window.RADAR_STYLES = {
       modal: "{{ css_modal }}",
       market: "{{ css_market }}",
       leads: "{{ css_leads }}",
       auth: "{{ css_auth }}",
-      listingMap: "{{ url_for('static', filename='css/main/listing_map.css') }}?v=maps-pan-20261127"
+      listingMap: "{{ url_for('static', filename='css/main/listing_map.css') }}?v=fav-map-20261203"
     };
     window.RADAR_MAP_VENDOR = {
       leafletScript: {
@@ -1622,7 +1622,7 @@
   {% include "partials/signal_card_script.html" %}
   <script src="{{ url_for('static', filename='js/main/comparable_carousel.js') }}?v=comparison-20261126"></script>
   <script src="{{ url_for('static', filename='js/main/listing_detail_actions.js') }}?v=signal-detail-regression-20260729"></script>
-  <script src="{{ url_for('static', filename='js/main/signals.js') }}?v=signal-history-20261126"></script>
+  <script src="{{ url_for('static', filename='js/main/signals.js') }}?v=fav-map-20261203"></script>
   <script src="{{ url_for('static', filename='js/main/web_vitals.js') }}?v=homepage-perf-20260801"></script>
   <script src="{{ url_for('static', filename='js/main/area_scope.js') }}?v=maps-controls-20261028"></script>
   <script src="{{ url_for('static', filename='js/main/boot.js') }}?v=listing-province-20261104"></script>

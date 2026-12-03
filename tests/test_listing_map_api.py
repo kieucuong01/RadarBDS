@@ -51,6 +51,19 @@ def test_map_summary_requires_known_mode():
         assert client.get("/api/map-listings?mode=all").status_code == 200
 
 
+def test_saved_map_markers_are_personal_even_with_a_shared_summary(monkeypatch):
+    app_module, client = _client()
+    summary = _safe_summary()
+    summary["locations"] = [{"location_key": "road:A", "listing_count": 3}]
+    monkeypatch.setattr(app_module, "load_listing_map_summary", lambda **kw: summary)
+    monkeypatch.setattr(app_module, "map_favorite_counts", lambda user_id, **kw: {"road:A": 2} if user_id == 9 else {})
+    for user, expected in [({"id": 9}, 2), ({"id": 10}, 0), (None, 0)]:
+        monkeypatch.setattr(app_module, "current_user", lambda: user)
+        response = client.get("/api/map-listings?mode=all")
+        assert response.get_json()["locations"][0].get("favorite_count", 0) == expected
+    assert "favorite_count" not in summary["locations"][0]
+
+
 def test_map_endpoint_passes_normalized_filters_and_guest_source_policy():
     app_module, client = _client()
     captured = {}
