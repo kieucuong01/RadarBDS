@@ -57,9 +57,17 @@
     var wardSelect = field('select', areaForm, 'Phường trên bản đồ');
     var areaSubmit = node('button', areaForm, 'Xem khu vực'); areaSubmit.type = 'submit'; areaSubmit.disabled = true;
     var areaStatus = node('p', areaForm, 'Địa bàn theo dữ liệu cũ. Kéo bản đồ để xem thêm vùng bên cạnh.'); areaStatus.setAttribute('role', 'status');
-    var searchMenu = popover(ui.parcelSlot, 'Tờ/thửa', 'planning-parcel-search');
+    var searchMenu = popover(ui.parcelSlot, 'Kiểm tra vị trí', 'planning-parcel-search');
     var searchForm = node('form', searchMenu); searchForm.className = 'planning-map-form'; searchForm.setAttribute('aria-label', 'Tra tờ thửa');
-    node('h3', searchForm, 'Tra thửa đất');
+    node('h3', searchForm, 'Kiểm tra vị trí');
+    var listingContext = node('p', searchForm);
+    listingContext.className = 'planning-parcel-notice';
+    listingContext.hidden = true;
+    var viewportSummary = node('section', searchForm);
+    viewportSummary.className = 'planning-parcel-notice';
+    viewportSummary.hidden = true;
+    var boundaryStatus = node('p', searchForm);
+    boundaryStatus.className = 'planning-parcel-notice';
     var closeSearch=node('button',searchForm,'×');closeSearch.type='button';closeSearch.className='planning-parcel-search-close';
     closeSearch.setAttribute('aria-label','Đóng tra tờ thửa');
     closeSearch.addEventListener('click',function(){searchMenu.open=false;searchMenu.querySelector('summary').focus();});
@@ -107,7 +115,6 @@
         searchSubmit.click();
       }
     });
-    searchMenu.addEventListener('toggle',function(){if(!searchMenu.open&&cornerScan)cornerScan.reset();});
     function coordinateLabels(){
       var vn=coordinateSystem.value==='vn2000';projectionLabel.hidden=!vn;
       coordinateProjection.required=vn&&searchMethod.value!=='sheet';
@@ -143,10 +150,36 @@
     var body = node('div', box); body.className = 'planning-parcel-body';
     var info = node('section', body); info.className = 'planning-parcel-info';
     info.setAttribute('aria-live', 'polite');
+    var parcelViewportSummary = node('section', body);
+    parcelViewportSummary.className = 'planning-parcel-notice';
+    parcelViewportSummary.hidden = true;
     var source = node('a', body, 'Nguồn: Cổng GIS TP.HCM');
     source.href = 'https://gisxaydung.tphcm.gov.vn/tracuuttqh'; source.target = '_blank'; source.rel = 'noopener noreferrer';
     var footer=node('p', body, 'Dữ liệu GIS tham khảo, chưa xác minh hiệu lực hoặc độ chính xác địa chính; không thay thế xác nhận quy hoạch.');footer.className = 'planning-parcel-notice';
     L.DomEvent.disableClickPropagation(ui.root); L.DomEvent.disableScrollPropagation(ui.root);
+    function renderViewportSummary(container) {
+      if (!ui.locationPlanningStatus) return;
+      var summary = ui.locationPlanningStatus();
+      var content = [summary.title, summary.coverage].filter(Boolean).join(' · ');
+      if (container.textContent !== content) container.textContent = content;
+      container.hidden = !content;
+    }
+    function refreshLocationSummary() {
+      if (searchMenu.open) {
+        renderViewportSummary(viewportSummary);
+        var text = status.textContent;
+        if (boundaryStatus.textContent !== text) boundaryStatus.textContent = text;
+      }
+      if (!box.hidden) renderViewportSummary(parcelViewportSummary);
+    }
+    searchMenu.addEventListener('toggle', function () {
+      if (!searchMenu.open) {
+        listingContext.hidden = true;
+        if (cornerScan) cornerScan.reset();
+      }
+      refreshLocationSummary();
+    });
+    ui.refreshLocationSummary = refreshLocationSummary;
     function remove(which) { if (which) map.removeLayer(which); }
     function clearInfo() { info.replaceChildren(); }
     function showParcel(feature) {
@@ -195,9 +228,11 @@
       highlight=feature.display_only?null:L.geoJSON(feature,{pane:'planningParcelSelected',interactive:false,
         style:{color:'#0f766e',weight:2.5,fillColor:'#14b8a6',fillOpacity:.1}}).addTo(map);
       if(map.fire)map.fire('planning:selection-change',{selected:!!highlight});
-      box.hidden=false;source.hidden=footer.hidden=true;
+      box.hidden=false;source.hidden=footer.hidden=false;
       if(box.classList)box.classList.remove('is-expanded');
       showParcel(feature);
+      renderViewportSummary(parcelViewportSummary);
+      node('p', info, 'Đã chọn ranh GIS. Tra quy hoạch của thửa để xem dữ liệu đối chiếu từ nguồn.').className = 'planning-parcel-notice';
       if(parcelTools&&feature.display_only)parcelTools.clear();
       var metrics=parcelTools&&!feature.display_only?parcelTools.show(feature):null;
       var actions=node('div',info);actions.className='planning-parcel-quick-actions';
@@ -206,14 +241,14 @@
         var draw=node('button',actions,'✎ Đo vẽ');draw.type='button';
         draw.addEventListener('click',function(){if(map.fire)map.fire('planning:draw-request');});
       }
-      var detailsButton=node('button',info,'Xem đầy đủ thông tin quy hoạch chi tiết');detailsButton.type='button';detailsButton.className='planning-parcel-expand';
+      var detailsButton=node('button',info,'Tra quy hoạch của thửa');detailsButton.type='button';detailsButton.className='planning-parcel-expand';
       var detailBody=node('div',info);detailBody.className='planning-parcel-detail';detailBody.hidden=true;
       var requestState={loaded:false,pending:false};
       detailsButton.addEventListener('click',function(){
         if(cellsView)cellsView.cancelSelection();
         if(disposed||sequence!==selectionSeq||requestState.pending)return;
-        if(requestState.loaded){detailBody.hidden=!detailBody.hidden;source.hidden=footer.hidden=detailBody.hidden;
-          detailsButton.textContent=detailBody.hidden?'Xem đầy đủ thông tin quy hoạch chi tiết':'Ẩn thông tin quy hoạch chi tiết';
+        if(requestState.loaded){detailBody.hidden=!detailBody.hidden;
+          detailsButton.textContent=detailBody.hidden?'Tra quy hoạch của thửa':'Ẩn thông tin quy hoạch chi tiết';
           if(box.classList)box.classList.toggle('is-expanded',!detailBody.hidden);placeCard();return;}
         loadPlanning(feature,sequence,detailBody,detailsButton,requestState);
       });
@@ -242,6 +277,7 @@
             var section = node('section', detailBody); section.className = 'parcel-planning-plan';
             node('h4', section, plan.type || 'Đồ án quy hoạch');
             node('p', section, plan.name || 'Chưa có tên đồ án').className = 'parcel-plan-name';
+            if (plan.decision) node('p', section, 'Quyết định theo GIS: ' + plan.decision + (plan.date ? ' · ' + plan.date : ''));
             (plan.zones || []).forEach(function (zone) {
               var card = node('details', section); card.className = 'parcel-planning-zone';
               var summary = node('summary', card);
@@ -257,8 +293,7 @@
             var metadata = node('details', section); metadata.className = 'parcel-plan-metadata';
             node('summary', metadata, 'Hồ sơ GIS' + (plan.scale ? ' · ' + plan.scale : ''));
             var fields = node('dl', metadata);
-            row(fields, 'Quyết định theo GIS', plan.decision);
-            row(fields, 'Ngày ký theo GIS', plan.date); row(fields, 'Tỷ lệ theo GIS', plan.scale);
+            if (!plan.decision) row(fields, 'Ngày ký theo GIS', plan.date); row(fields, 'Tỷ lệ theo GIS', plan.scale);
             if (plan.amendment) row(fields, 'Điều chỉnh theo GIS', plan.amendment + ' · ' + (plan.amendment_date || ''));
             row(fields, 'Diện tích giao GIS', area(plan.intersection_area));
           });
@@ -276,34 +311,45 @@
             retry.addEventListener('click', function () { loadPlanning(feature,sequence,detailBody,button,requestState); });
           }
         }).finally(function(){
-          if(!disposed&&sequence===selectionSeq){requestState.pending=false;button.disabled=false;button.setAttribute('aria-busy','false');busy('parcel-detail',false);if(!requestState.loaded)button.textContent='Xem đầy đủ thông tin quy hoạch chi tiết';}
+          if(!disposed&&sequence===selectionSeq){requestState.pending=false;button.disabled=false;button.setAttribute('aria-busy','false');busy('parcel-detail',false);if(!requestState.loaded)button.textContent='Tra quy hoạch của thửa';}
         });
+    }
+    function setBoundaryStatus(message) {
+      status.textContent = message;
+      refreshLocationSummary();
+    }
+    function setInactiveBoundaryStatus(visible) {
+      setBoundaryStatus(!toggle.checked ? 'Ranh thửa đang tắt.' : !visible
+        ? 'Chưa có dữ liệu ranh thửa cho vùng đang xem.' : 'Phóng to để xem ranh thửa.');
     }
     var cellsView;
     function loadViewport(retryAttempt) {
-      if(config&&config.parcel_cells&&env.RadarParcelCells){
+      if (disposed || !config) return;
+      var visible = config.coverage_bounds ? map.getBounds().intersects(config.coverage_bounds)
+        : config.areas.some(function(a){return map.getBounds().intersects(a.bounds);});
+      if(config.parcel_cells&&env.RadarParcelCells){
         if(!cellsView)cellsView=env.RadarParcelCells.mount(map,L,env,{
           template:config.parcel_cells.template,featureTemplate:config.parcel_cells.feature_template,liveTemplate:config.parcel_cells.live_template,zoom:config.parcel_cells.zoom,select:select,
           enabled:function(){return toggle.checked&&map.getZoom()>=config.min_zoom&&(config.coverage_bounds?map.getBounds().intersects(config.coverage_bounds):config.areas.some(function(a){return map.getBounds().intersects(a.bounds);}));},
-          status:function(message,loading){status.textContent=message;busy('parcel-view',loading,message);}
+          status:function(message,loading){setBoundaryStatus(message);busy('parcel-view',loading,message);}
         });
-        cellsView.update();return;
+        cellsView.update();
+        if (!toggle.checked || !visible || map.getZoom() < config.min_zoom) {
+          setInactiveBoundaryStatus(visible);
+        }
+        return;
       }
-      if (disposed || !config) return;
       var attempt = Number.isInteger(retryAttempt) ? retryAttempt : 0;
       if (viewRequest) viewRequest.abort();
       busy('parcel-view',false);
       var sequence = ++viewSeq;
-      var visible = config.coverage_bounds ? map.getBounds().intersects(config.coverage_bounds)
-        : config.areas.some(function (a) { return map.getBounds().intersects(a.bounds); });
       if (!toggle.checked || map.getZoom() < config.min_zoom || !visible) {
         remove(layer); layer = null;
-        status.textContent = !toggle.checked ? 'Đang tắt ranh thửa đất.' : !visible
-          ? 'Chưa có ranh thửa cho khu vực này.' : 'Phóng to để xem ranh thửa; hoặc chọn “Xem thửa mẫu”.';
+        setInactiveBoundaryStatus(visible);
         return;
       }
       var b = map.getBounds(), bbox = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].join(',');
-      viewRequest = new env.AbortController(); status.textContent = 'Đang tải ranh trong vùng xem…';busy('parcel-view',true,status.textContent);
+      viewRequest = new env.AbortController(); setBoundaryStatus('Đang tải ranh trong vùng xem…');busy('parcel-view',true,status.textContent);
       env.fetch(apiBase + '/viewport.json?bbox=' + encodeURIComponent(bbox), {signal: viewRequest.signal, cache: 'no-store'})
         .then(function (response) {
           if (!response.ok) { var error = new Error('Parcel data unavailable'); error.status = response.status; throw error; }
@@ -330,7 +376,7 @@
             env.clearTimeout(timer);
             timer = env.setTimeout(function () { loadViewport(attempt+1); }, (attempt+1)*1000);
           } else status.textContent = 'Chưa tải được ranh. Thử phóng to hoặc di chuyển bản đồ.';
-        }).finally(function(){if(sequence===viewSeq)busy('parcel-view',false);});
+        }).finally(function(){if(!disposed && sequence===viewSeq){busy('parcel-view',false);refreshLocationSummary();}});
     }
     function move() {
       if (viewRequest) viewRequest.abort();
@@ -430,6 +476,17 @@
       searchSubmit.disabled=!config;searchStatus.textContent=corners?'Dán các góc theo thứ tự quanh ranh. Ranh tự nhập dùng để đối chiếu lớp bản đồ.':coordinates?'Chọn hệ tọa độ và nhập đủ hai giá trị.':'Nhập đúng số tờ, số thửa và phường theo dữ liệu GIS.';
     }
     searchMethod.addEventListener('change',changeSearchMethod);
+    function checkListingLocation(event) {
+      if (disposed || !event.precision) return;
+      listingContext.textContent = event.precision.badge + '. ' + event.precision.detail
+        + (event.exact ? '' : ' Nhập tọa độ hoặc tờ/thửa trên hồ sơ để kiểm tra đúng lô.');
+      listingContext.hidden = false;
+      cancelSearch();
+      searchMenu.open = true;
+      refreshLocationSummary();
+      searchMethod.focus({preventScroll:true});
+    }
+    map.on('planning:check-location', checkListingLocation);
     coordinateSystem.addEventListener('change',function(){cancelSearch();if(cornerScan)cornerScan.reset();coordinateLabels();});
     coordinateProjection.addEventListener('change',function(){cancelSearch();if(cornerScan)cornerScan.reset();});
     [coordinateProjection,coordinateFirst,coordinateSecond,cornerInput].forEach(function(input){input.addEventListener('change',cancelSearch);input.addEventListener('input',cancelSearch);});
@@ -516,7 +573,7 @@
             return;
           }
           if (data.matched === 1 && data.features.length === 1) {
-            searchStatus.textContent = 'Đã tìm thấy thửa. Bấm xem đầy đủ nếu cần tra cứu quy hoạch.';
+            searchStatus.textContent = 'Đã tìm thấy thửa. Chọn Tra quy hoạch của thửa để kiểm tra tiếp.';
             focusFeature(data.features[0]); trackLookup('matched'); return;
           }
           searchStatus.textContent = 'Nguồn có ' + (data.truncated ? 'ít nhất ' : '') + data.matched + ' bản ghi trùng tờ/thửa. Chọn để kiểm tra vị trí.'
@@ -568,7 +625,6 @@
       .then(function (response) { if (!response.ok) throw new Error('Parcel config missing'); return response.json(); })
       .then(function (data) {
         if (disposed) return;
-        searchMenu.hidden = !Array.isArray(data.areas);
         if (!data.areas && data.ward && data.bounds) data.areas = [{area_id:'25765',ward:data.ward,city:data.city,bounds:data.bounds}];
         if (!Array.isArray(data.areas) || !data.areas.length || data.min_zoom !== 17
             || data.areas.some(function (a) { return !Array.isArray(a.bounds) || a.bounds.length !== 2; })) throw new Error('Invalid parcel config');
@@ -593,7 +649,12 @@
           : data.areas.length + ' phường · ' + format(data.count) + ' ranh thửa GIS. Phóng to để bấm chọn.';
         if (data.excluded_count) node('p', settings, format(data.excluded_count) + ' ranh lỗi nguồn đã được tạm loại.').className = 'planning-parcel-notice';
         loadViewport();
-      }).catch(function (error) { if (!disposed && error.name !== 'AbortError') status.textContent = 'Chưa có dữ liệu ranh thửa cho bản thử.'; });
+      }).catch(function (error) {
+        if (disposed || error.name === 'AbortError') return;
+        status.textContent = 'Nguồn tra cứu ranh thửa tạm thời không tải được.';
+        searchStatus.textContent = 'Chưa mở được tra cứu. Hãy đóng và mở lại Maps để thử lại.';
+        refreshLocationSummary();
+      });
     map.on('moveend', move); map.on('movestart', moveStart); map.on('planning:drawing-start', closeInfo); map.on('planning:listing-selected',closeInfo); map.on('planning:area-change', closeInfo);
     map.on('planning:clear-boundaries',clearSelection);
     function dispose() {
@@ -606,6 +667,8 @@
       env.clearTimeout(timer); map.off('moveend', move); map.off('movestart', moveStart); map.off('unload', dispose);
       map.off('planning:area-change', closeInfo);
       map.off('planning:clear-boundaries',clearSelection);
+      map.off('planning:check-location', checkListingLocation);
+      delete ui.refreshLocationSummary;
       map.off('planning:drawing-start', closeInfo);map.off('planning:listing-selected',closeInfo);
       if(cardObserver)cardObserver.disconnect();if(parcelTools)parcelTools.dispose();
       ['parcel-view','parcel-detail','parcel-search','parcel-area','parcel-sample'].forEach(function(key){busy(key,false);});
