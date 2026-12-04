@@ -523,6 +523,17 @@
     L.DomEvent.disableClickPropagation(ui.root);
     L.DomEvent.disableScrollPropagation(ui.root);
     ui.layerBody = body;
+    ui.locationPlanningStatus = function () {
+      var entries = Array.from(overlays.values()).filter(function (entry) {
+        return entry.item.theme === activeTheme.id && nearSource(entry.item);
+      });
+      var decisions = Array.from(new Set(entries.map(function(entry){return entry.item.decision;}).filter(Boolean)));
+      var name = activeTheme.toggle.checked ? activeTheme.title : '';
+      return {
+        title: name ? [name].concat(decisions).join(' · ') : '',
+        coverage: status.textContent
+      };
+    };
     var disposeParcels = env.RADAR_PARCEL_PILOT && env.RadarPlanningParcels
       ? env.RadarPlanningParcels.mount(map, L, env, ui) : null;
     var actions = node('div', rail); actions.className = 'planning-drawing-actions';
@@ -555,7 +566,9 @@
       retryLayers.hidden=true;
       if (!themes.some(function (theme) { return theme.toggle.checked; })) {
         taskChanged({key:'layers',busy:false});
-        status.textContent = 'Đang tắt các lớp quy hoạch.'; return;
+        status.textContent = 'Các lớp quy hoạch đang tắt.';
+        if (ui.refreshLocationSummary) ui.refreshLocationSummary();
+        return;
       }
       var entries = Array.from(overlays.values());
       var loading = entries.filter(function (entry) { return !entry.loaded; }).length;
@@ -582,6 +595,7 @@
       if (typeof map.getZoom === 'function' && entries.some(function(entry){
         return Number.isInteger(entry.item.manifest.max_native_zoom) && map.getZoom()>entry.item.manifest.max_native_zoom;
       })) status.textContent += ' Một số lớp đang phóng lớn từ ảnh gốc; phóng gần hơn không tăng độ chi tiết.';
+      if (ui.refreshLocationSummary) ui.refreshLocationSummary();
     }
 
     function removeOverlay(id) {
@@ -863,7 +877,8 @@
         chooseLayer(initial); updateLayers();
       }).catch(function (error) {
         if (!disposed && error.name !== 'AbortError') {
-          status.textContent = 'Chưa tải được dữ liệu quy hoạch. Đóng và mở lại Maps để thử.';
+          status.textContent = 'Nguồn lớp quy hoạch tạm thời không tải được. Đóng và mở lại Maps để thử.';
+          if (ui.refreshLocationSummary) ui.refreshLocationSummary();
         }
       }).finally(function(){taskChanged({key:'catalog',busy:false});});
 

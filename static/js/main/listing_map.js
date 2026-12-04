@@ -251,7 +251,7 @@
     var copies = {
       exact: {
         badge: "Vị trí chính xác",
-        detail: "Tọa độ được cung cấp trực tiếp từ tin rao."
+        detail: "Có tọa độ cụ thể. Hãy đối chiếu với hồ sơ thửa đất."
       },
       road: {
         badge: "Theo tên đường",
@@ -3080,6 +3080,20 @@
       chips.appendChild(create("span", "listing-map-preview-chip listing-map-preview-chip-" + chip.kind, chip.text));
     });
     preview.appendChild(chips);
+    var precision = precisionCopy(group.precision);
+    var location = create("div", "listing-map-preview-location");
+    location.appendChild(create("strong", "", precision.badge));
+    location.appendChild(create("p", "", precision.detail));
+    if (root.RADAR_PARCEL_PILOT && root.RadarPlanningParcels && state.disposePlanningOverlay) {
+      var check = create("button", "listing-map-check-location", "Kiểm tra vị trí");
+      check.type = "button";
+      check.addEventListener("click", function () {
+        closePreview();
+        state.map.fire("planning:check-location", { precision: precision, exact: group.precision === "exact" });
+      });
+      location.appendChild(check);
+    }
+    preview.appendChild(location);
     var popup = root.L.popup({
       closeButton: false,
       className: "listing-map-preview-popup",

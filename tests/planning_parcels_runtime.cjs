@@ -5,7 +5,7 @@ const parcelEvents=[];let clearedTools=0;
 const doc = {querySelector:()=>null, createElement(tag) {
   const el = {tag,style:{},attributes:{},children:[],events:{},textContent:'',
     appendChild(child){this.children.push(child);return child;},
-    replaceChildren(){this.children=[];},remove(){},
+    replaceChildren(){this.children=[];},remove(){},focus(){this.focused=true;},
     setAttribute(k,v){this.attributes[k]=v;},addEventListener(k,fn){this.events[k]=fn;}};
   nodes.push(el);return el;
 }};
@@ -39,6 +39,9 @@ const feature={type:'Feature',id:900,geometry:{type:'Polygon',coordinates:[]},
     {area_id:'25765',ward:'Tân An',city:'Thủ Dầu Một',bounds:[[11.02,106.61],[11.03,106.62]],sample_id:33013},
     {area_id:'25813',ward:'Mỹ Phước',city:'Bến Cát',bounds:[[11.02,106.65],[11.03,106.66]],sample_id:900}]});
   await flush();
+  map.fire('planning:check-location', {precision:{badge:'Theo tên đường',detail:'Điểm đại diện.'},exact:false});
+  assert(nodes.some(n=>n.textContent.includes('Nhập tọa độ hoặc tờ/thửa trên hồ sơ')));
+  assert(nodes.find(n=>n.attributes['aria-label']==='Tra cứu theo').focused);
   const initialToggle=nodes.find(n=>n.attributes['aria-label']==='Bật ranh thửa đất');
   assert.equal(initialToggle.checked,true,'Parcel boundaries start enabled');
   assert.equal(pending.length,2,'At parcel zoom the visible bounds load immediately');
@@ -56,7 +59,9 @@ const feature={type:'Feature',id:900,geometry:{type:'Polygon',coordinates:[]},
   nodes.filter(n=>n.className==='planning-parcel-expand').at(-1).events.click();
   assert(pending[3].url.includes('/900/planning.json?area=25813'));
   assert(nodes.some(n=>n.textContent==='Mỹ Phước · Bến Cát (đơn vị cũ)'));
-  deliver(3,{parcel:feature.properties,plans:[],queried_at:'2026-10-27'});await flush();
+  deliver(3,{parcel:feature.properties,plans:[{name:'Đồ án thử',decision:'123/QĐ-UBND',date:'2026-10-01'}],queried_at:'2026-10-27'});await flush();
+  assert(nodes.some(n=>n.textContent.includes('Quyết định theo GIS: 123/QĐ-UBND')));
+  assert(nodes.some(n=>n.textContent==='Nguồn: Cổng GIS TP.HCM' && !n.hidden));
   const expanded=nodes.filter(n=>n.className==='planning-parcel-expand').at(-1);
   assert.equal(expanded.disabled,false);expanded.events.click();expanded.events.click();
   assert.equal(pending.length,4,'Reopening cached details must not repeat the GIS request');
