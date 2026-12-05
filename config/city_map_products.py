@@ -9,6 +9,10 @@ from urllib.parse import quote
 from config.planning_pages import planning_demo_href
 
 
+LOCATION_CHECK_CITY_ZOOM = {"di-an": 14, "thuan-an": 14, "ben-cat": 13}
+LOCATION_CHECK_PAGE_PATHS = tuple(f"/ban-do-{slug}" for slug in LOCATION_CHECK_CITY_ZOOM)
+
+
 def _unit(name: str, unit_type: str = "Phường cũ", **extra) -> dict:
     return {"name": name, "unit_type": unit_type, **extra}
 
@@ -214,6 +218,10 @@ def _page(
         ),
         "dashboard_signal_href": dashboard_href,
         "planning_href": f"/?tab=all&map=1&planning=land_use_2030&city={quote(city_name.upper())}",
+        "location_check_href": (
+            planning_demo_href(city_name.upper(), "urban_vision_100", zoom=LOCATION_CHECK_CITY_ZOOM[city_slug])
+            if city_slug in LOCATION_CHECK_CITY_ZOOM else ""
+        ),
         "planning_selection_href": (
             planning_demo_href(city_name.upper()) if city_name in ("Thủ Dầu Một", "Bến Cát") else ""
         ),

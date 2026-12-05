@@ -399,6 +399,16 @@ class AdminGrowthTest(unittest.TestCase):
             funnel = summarize_planning_funnel(conn, start, end)
             assert (funnel["entered"], funnel["clicked"], funnel["ready"], funnel["searched"]) == (1, 1, 1, 1)
             assert (funnel["result"], funnel["empty"]) == (0, 1)
+            assert funnel["area_clicked"] == 0
+            for offset, (page, step) in enumerate((
+                ("/ban-do-di-an", "planning_entry"), ("/ban-do-di-an", "map_click"),
+                ("/", "map_ready"), ("/", "lookup_start"), ("/", "lookup_result"),
+            )):
+                sample(f"2020-01-01T18:10:0{offset}", "c", step, path=page, session="c" * 32)
+            sample("2020-01-01T18:11:00", "d", "planning_entry", path="/ban-do-ben-cat", session="d" * 32)
+            area_funnel = summarize_planning_funnel(conn, start, end)
+            assert (area_funnel["area_entered"], area_funnel["area_clicked"],
+                    area_funnel["area_ready"], area_funnel["area_searched"], area_funnel["area_result"]) == (2, 1, 1, 1, 1)
             for step in ("ward_start", "ward_result", "ward_result", "ward_listings_click"):
                 sample("2020-01-01T19:00:00", "w", step, path="/ban-do-thu-dau-mot")
             sample("2020-01-01T19:00:01", "v", "ward_start", path="/ban-do-thu-dau-mot", session="b" * 32)

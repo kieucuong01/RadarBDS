@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+from html import unescape
 import json
 import re
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -262,3 +264,19 @@ def test_directory_search_hidden_state_cannot_be_overridden_by_card_layout():
         hidden_rule.group(1),
         re.I,
     )
+
+
+@pytest.mark.parametrize(("slug", "district"), [("di-an", "724"), ("thuan-an", "725"), ("ben-cat", "721")])
+def test_location_check_links_open_the_approved_layer_in_the_correct_district(slug, district):
+    import app as radar_app
+
+    html = radar_app.app.test_client().get(f"/ban-do-{slug}").get_data(as_text=True)
+    ctas = re.findall(r'<a [^>]*href="([^"]+)"[^>]*>Kiểm tra vị trí trên bản đồ</a>', html)
+    assert len(ctas) == 2 and ctas[0] == ctas[1]
+    link = urlsplit(unescape(ctas[0]))
+    query, view = parse_qs(link.query), parse_qs(link.fragment)
+    assert link.path == "/" and query["map"] == ["1"]
+    assert query["planning"] == view["planning"] == ["urban_vision_100"]
+    assert view["district"] == [district]
+    assert view["province"] == ["binh-duong"]
+    assert view["listings"] == ["0"] and view["base"] == ["satellite"]

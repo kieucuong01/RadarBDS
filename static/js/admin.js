@@ -2851,6 +2851,8 @@ function renderTraffic(traffic = {}) {
     ['Lượt xem đo được', growthFmt(views), delta],
     ['Phiên bắt đầu', sessions ? growthFmt(sessions) : '—', sessions ? 'Trong kỳ đang xem' : 'Chưa ghi nhận phiên bắt đầu'],
     ['Tra quy hoạch có kết quả', funnel.searched ? trafficRatio(funnel.result, funnel.searched) : '—', 'Trên các phiên đã gửi tra cứu trong phễu'],
+    ['Tra cứu từ trang địa bàn', growthFmt(funnel.area_searched || 0) + ' / ' + growthFmt(funnel.area_clicked || 0),
+      'Phiên gửi tra cứu / bấm Maps từ Dĩ An, Thuận An, Bến Cát'],
     ['Tra phường Thủ Dầu Một', trafficRatio(ward.result || 0, ward.started), ward.started
       ? 'Phiên hiện kết quả / phiên tìm hoặc chọn phường' : 'Chưa có phiên tra phường trong kỳ'],
     ['Bấm từ phường đã chọn', growthFmt(ward.planning || 0) + ' / ' + growthFmt(ward.listings || 0),
