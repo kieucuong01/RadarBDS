@@ -6521,233 +6521,236 @@ SEO_ARTICLES = {
             }
         ]
     },
-    'nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon': {'variant': 'knowledge',
-     'path': '/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon',
-     'title': 'Nhà đất Thủ Dầu Một dưới 3 tỷ: phường nào còn nhiều lựa chọn? | Radar BDS',
-     'description': 'So dữ liệu Facebook 14 ngày: Hiệp An, Tân An, Phú Tân, Định Hòa còn nhiều tin '
-                    'dưới 3 tỷ; cần tách đất nền và nhà đất trước khi so giá.',
-     'keywords': 'nhà đất thủ dầu một dưới 3 tỷ: phường nào còn nhiều lựa chọn?, Radar BDS, nhà đất '
-                 'Bình Dương, giá đất Thủ Dầu Một',
-     'breadcrumb_label': 'Nhà đất Thủ Dầu Một dưới 3 tỷ: phường nào còn nhiều lựa chọn?',
-     'hero_badge': 'Tin tức BĐS Bình Dương',
-     'scope_label': 'Thủ Dầu Một · dữ liệu 14 ngày',
-     'primary_cta': 'Mở dashboard lọc tin',
-     'primary_href': '/?tab=signals&price_max=3&utm_source=seo&utm_medium=article&utm_campaign=under3_tdm',
-     'secondary_cta': 'Xem hub Bình Dương',
-     'secondary_href': '/binh-duong',
-     'map_label': 'Tin tức / Thủ Dầu Một',
-     'final_cta': {'title': 'Mở Radar để lọc tin đáng kiểm tra',
-                   'body': 'Chọn phường, tách đất nền và nhà đất, rồi xem từng tin trước khi liên hệ.',
-                   'button': 'Mở dashboard',
-                   'button_href': '/?tab=signals&price_max=3&utm_source=seo&utm_medium=article&utm_campaign=under3_tdm'},
-     'breadcrumbs': [{'name': 'Trang chủ', 'href': '/', 'url': 'https://radarbds.vn/'},
-                     {'name': 'Tin tức', 'href': '/tin-tuc', 'url': 'https://radarbds.vn/tin-tuc'},
-                     {'name': 'Nhà đất Thủ Dầu Một dưới 3 tỷ: phường nào còn nhiều lựa chọn?',
-                      'href': '/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon',
-                      'url': 'https://radarbds.vn/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon'}],
-     'hero_title': 'Nhà đất Thủ Dầu Một dưới 3 tỷ: phường nào còn nhiều lựa chọn?',
-     'hero_text': 'Nếu ngân sách dưới 3 tỷ, dữ liệu 14 ngày cho thấy Hiệp An, Tân An, Phú Tân và Định '
-                  'Hòa là các phường còn nhiều tin để lọc trước. Tuy vậy, đất nền và nhà đất phải đọc '
-                  'riêng vì giá/m² và tổng giá rất khác nhau.',
-     'hero_checks': ['Hiệp An có 197 tin dưới 3 tỷ trong 14 ngày',
-                     'Tân An có 139 tin dưới 3 tỷ',
-                     'Giá trong bài là giá rao, không phải giá giao dịch',
-                     'Luôn kiểm tra pháp lý, quy hoạch và thực địa trước khi đặt cọc'],
-     'hero_metric': {'label': 'Tin dưới 3 tỷ nhiều nhất',
-                     'value': '197',
-                     'delta': 'Hiệp An',
-                     'note': 'Facebook public listings Radar BDS đang theo dõi trong 14 ngày gần nhất, '
-                             'cập nhật 27/07/2026'},
-     'property_card': {'status': 'Ngân sách dưới 3 tỷ',
-                       'title': 'Hiệp An đang nhiều lựa chọn nhất',
-                       'price': '197 tin dưới 3 tỷ · 15,7 tr/m² đất nền',
-                       'metric_a': 'Nhóm nên mở trước',
-                       'metric_a_value': 'Hiệp An',
-                       'metric_b': 'Nguồn dữ liệu',
-                       'metric_b_value': 'Facebook 14 ngày'},
-     'local_links_title': 'Đọc tiếp theo phường và cách lọc ngân sách',
-     'local_links': [{'label': 'Trang Hiệp An',
-                      'href': '/binh-duong/phuong-hiep-an',
-                      'description': 'Xem dữ liệu và tin đang theo dõi tại Hiệp An.'},
-                     {'label': 'Trang Tân An',
-                      'href': '/binh-duong/phuong-tan-an',
-                      'description': 'Xem dữ liệu và tin đang theo dõi tại Tân An.'},
-                     {'label': 'Trang Tương Bình Hiệp',
-                      'href': '/binh-duong/phuong-tuong-binh-hiep',
-                      'description': 'Xem dữ liệu và tin đang theo dõi tại Tương Bình Hiệp.'},
-                     {'label': 'Phường nào Thủ Dầu Một giá đất còn dễ mua?',
-                      'href': '/tin-tuc/phuong-nao-thu-dau-mot-gia-dat-con-de-mua',
-                      'description': 'Bài tổng quan so 13 phường theo dữ liệu 14 ngày.'}],
-     'faq': [{'q': 'Dưới 3 tỷ ở Thủ Dầu Một nên xem phường nào trước?',
-              'a': 'Theo dữ liệu Facebook 14 ngày, nên mở Hiệp An, Tân An, Phú Tân và Định Hòa trước '
-                   'vì đây là các phường còn nhiều tin dưới 3 tỷ. Đây là giá rao, không phải giá '
-                   'chốt.'},
-             {'q': 'Có nên so đất nền và nhà đất chung một bảng không?',
-              'a': 'Không nên. Đất nền là giá đất trống, còn nhà đất đã gồm công trình, tuổi nhà, diện '
-                   'tích sử dụng và hẻm/đường. Hãy lọc riêng từng loại hình.'},
-             {'q': 'Tin dưới 3 tỷ có phải là rẻ không?',
-              'a': 'Không chắc. Tổng giá thấp có thể do diện tích nhỏ, hẻm sâu, pháp lý chưa rõ hoặc '
-                   'vị trí kém hơn. Radar chỉ giúp lọc ban đầu.'}],
-     'article': {'published_at': '2026-07-27',
-                 'modified_at': '2026-07-27',
-                 'intro': ['Nhà đất Thủ Dầu Một dưới 3 tỷ vẫn còn lựa chọn, nhưng không trải đều giữa '
-                           'các phường. Trong dữ liệu Facebook 14 ngày, Hiệp An có 197 tin dưới 3 tỷ, '
-                           'Tân An 139 tin, Phú Tân 97 tin và Định Hòa 90 tin.',
-                           'Nguồn: Facebook public listings Radar BDS đang theo dõi trong 14 ngày gần '
-                           'nhất, cập nhật 27/07/2026. Các mức giá là giá rao để tham khảo và lọc ban '
-                           'đầu, không phải giá giao dịch hoặc khuyến nghị mua.'],
-                 'summary_cards': [{'label': 'Tin dưới 3 tỷ nhiều nhất',
-                                    'value': '197',
-                                    'note': 'Hiệp An'},
-                                   {'label': 'Tân An dưới 3 tỷ',
-                                    'value': '139',
-                                    'note': 'Nhiều tin giá tổng thấp'},
-                                   {'label': 'Phú Tân dấu hiệu',
-                                    'value': '95',
-                                    'note': 'Tin đáng kiểm tra cao nhất'},
-                                   {'label': 'Nguồn dữ liệu',
-                                    'value': '14 ngày',
-                                    'note': 'Facebook listings Radar đang theo dõi'}],
-                 'data_tables': [{'eyebrow': 'Dữ liệu Radar BDS · Facebook · 14 ngày',
-                                  'title': 'Phường nào có nhiều tin dưới 3 tỷ?',
-                                  'note': 'Đếm theo giá rao tổng, đã tách thêm đất nền và nhà đất để '
-                                          'tránh so sai.',
-                                  'columns': [{'key': 'ward', 'label': 'Phường'},
-                                              {'key': 'under3', 'label': 'Tin ≤3 tỷ'},
-                                              {'key': 'dat_nen', 'label': 'Đất nền ≤3 tỷ'},
-                                              {'key': 'nha_dat', 'label': 'Nhà đất ≤3 tỷ'},
-                                              {'key': 'dn_m2', 'label': 'Đất nền trung vị'},
-                                              {'key': 'nd_m2', 'label': 'Nhà đất trung vị'}],
-                                  'rows': [{'ward': 'Hiệp An',
-                                            'under3': '197',
-                                            'dat_nen': '89',
-                                            'nha_dat': '108',
-                                            'dn_m2': '15,7 tr/m²',
-                                            'nd_m2': '27,5 tr/m²'},
-                                           {'ward': 'Tân An',
-                                            'under3': '139',
-                                            'dat_nen': '82',
-                                            'nha_dat': '57',
-                                            'dn_m2': '19,3 tr/m²',
-                                            'nd_m2': '19,8 tr/m²'},
-                                           {'ward': 'Tương Bình Hiệp',
-                                            'under3': '107',
-                                            'dat_nen': '35',
-                                            'nha_dat': '72',
-                                            'dn_m2': '20,6 tr/m²',
-                                            'nd_m2': '23,2 tr/m²'},
-                                           {'ward': 'Phú Tân',
-                                            'under3': '97',
-                                            'dat_nen': '82',
-                                            'nha_dat': '13',
-                                            'dn_m2': '22,8 tr/m²',
-                                            'nd_m2': '35,0 tr/m²'},
-                                           {'ward': 'Định Hòa',
-                                            'under3': '90',
-                                            'dat_nen': '60',
-                                            'nha_dat': '29',
-                                            'dn_m2': '18,8 tr/m²',
-                                            'nd_m2': '22,0 tr/m²'},
-                                           {'ward': 'Phú Mỹ',
-                                            'under3': '71',
-                                            'dat_nen': '43',
-                                            'nha_dat': '21',
-                                            'dn_m2': '21,5 tr/m²',
-                                            'nd_m2': '40,0 tr/m²'},
-                                           {'ward': 'Chánh Mỹ',
-                                            'under3': '69',
-                                            'dat_nen': '50',
-                                            'nha_dat': '18',
-                                            'dn_m2': '22,3 tr/m²',
-                                            'nd_m2': '24,0 tr/m²'},
-                                           {'ward': 'Phú Lợi',
-                                            'under3': '61',
-                                            'dat_nen': '44',
-                                            'nha_dat': '17',
-                                            'dn_m2': '25,5 tr/m²',
-                                            'nd_m2': '37,6 tr/m²'}]}],
-                 'charts': [{'eyebrow': 'So nhanh',
-                             'title': 'Top phường theo số tin dưới 3 tỷ',
-                             'note': 'Độ dài thanh theo số tin giá rao ≤3 tỷ trong 14 ngày.',
-                             'alt': 'Biểu đồ số tin dưới 3 tỷ theo phường',
-                             'rows': [{'label': 'Hiệp An',
-                                       'value_label': '197',
-                                       'width': 100,
-                                       'color': '#2563eb'},
-                                      {'label': 'Tân An',
-                                       'value_label': '139',
-                                       'width': 71,
-                                       'color': '#2563eb'},
-                                      {'label': 'Tương Bình Hiệp',
-                                       'value_label': '107',
-                                       'width': 54,
-                                       'color': '#2563eb'},
-                                      {'label': 'Phú Tân',
-                                       'value_label': '97',
-                                       'width': 49,
-                                       'color': '#2563eb'},
-                                      {'label': 'Định Hòa',
-                                       'value_label': '90',
-                                       'width': 46,
-                                       'color': '#2563eb'},
-                                      {'label': 'Phú Mỹ',
-                                       'value_label': '71',
-                                       'width': 36,
-                                       'color': '#2563eb'}]}],
-                 'sections': [{'id': 'nen-mo-phuong-nao',
-                               'heading': 'Nên mở phường nào trước nếu ngân sách dưới 3 tỷ?',
-                               'paragraphs': ['Nhóm đáng mở trước là các phường có nhiều tin dưới 3 tỷ '
-                                              'và có đủ mẫu để so giá. Hiệp An nổi bật vì số tin dưới '
-                                              '3 tỷ cao, Tân An có giá rao trung vị thấp, còn Phú Tân '
-                                              'nhiều tín hiệu đáng kiểm tra.',
-                                              'Nếu bạn muốn giảm thời gian lọc, hãy bắt đầu từ 3–4 '
-                                              'phường có nhiều lựa chọn, sau đó mới mở rộng sang khu '
-                                              'đắt hơn hoặc ít mẫu hơn.'],
-                               'bullets': ['Hiệp An: 197 tin dưới 3 tỷ',
-                                           'Tân An: 139 tin dưới 3 tỷ',
-                                           'Phú Tân: 97 tin dưới 3 tỷ',
-                                           'Định Hòa: 90 tin dưới 3 tỷ']},
-                              {'id': 'tach-loai-hinh',
-                               'heading': 'Vì sao phải tách đất nền và nhà đất?',
-                               'paragraphs': ['Cùng một mức dưới 3 tỷ, đất nền và nhà đất không cùng '
-                                              'bản chất. Đất nền thường so bằng giá/m² và diện tích '
-                                              'đất, còn nhà đất phải xem thêm tuổi nhà, diện tích sử '
-                                              'dụng, hẻm, kết cấu và chi phí sửa chữa.',
-                                              'Một căn nhà dưới 3 tỷ có thể nhìn hấp dẫn hơn lô đất '
-                                              'cùng giá, nhưng nếu hẻm nhỏ, nhà xuống cấp hoặc diện '
-                                              'tích đất ít thì giá/m² không còn nói hết rủi ro.'],
-                               'bullets': ['Đất nền: ưu tiên diện tích, pháp lý, đường và quy hoạch',
-                                           'Nhà đất: kiểm thêm tuổi nhà, kết cấu và chi phí sửa',
-                                           'Không gộp giá/m² của hai loại hình vào một kết luận']},
-                              {'id': 'cach-loc-tren-radar',
-                               'heading': 'Cách lọc nhanh trên Radar BDS',
-                               'paragraphs': ['Trên dashboard, đặt giá tối đa 3 tỷ, chọn từng phường, '
-                                              'sau đó tách đất nền và nhà đất. Những tin thấp hơn giá '
-                                              'trung vị cùng loại hình nên được mở ra đọc kỹ mô tả, '
-                                              'ảnh, vị trí và lịch sử giảm giá.',
-                                              'Bước cuối vẫn là xác minh thực địa và pháp lý. Radar '
-                                              'giúp bạn rút ngắn danh sách, không thay quyết định '
-                                              'mua.'],
-                               'bullets': ['Lọc giá tối đa 3 tỷ',
-                                           'Chọn từng phường thay vì toàn thành phố',
-                                           'Tách đất nền và nhà đất',
-                                           'Ưu tiên tin có mô tả rõ và giá/m² hợp lý']},
-                              {'id': 'canh-bao',
-                               'heading': 'Rủi ro thường gặp với tin tổng giá thấp',
-                               'paragraphs': ['Tổng giá thấp không đồng nghĩa rẻ. Tin có thể rẻ vì '
-                                              'diện tích nhỏ, hẻm sâu, thổ cư ít, vướng quy hoạch hoặc '
-                                              'thông tin mô tả chưa đủ.',
-                                              'Nếu tin thấp hơn mặt bằng cùng loại hình, hãy hỏi giấy '
-                                              'tờ, diện tích công nhận, đường trước đất, hình ảnh thực '
-                                              'tế và lý do bán trước khi đi xem.'],
-                               'bullets': ['Không đặt cọc chỉ vì tổng giá vừa túi tiền',
-                                           'Không so nhà cũ với đất nền như nhau',
-                                           'Luôn kiểm tra sổ, quy hoạch và hiện trạng']}],
-                 'checklist': ['Đã lọc giá tối đa 3 tỷ.',
-                               'Đã chọn phường cụ thể trước khi xem tin.',
-                               'Đã tách đất nền và nhà đất.',
-                               'Đã so với giá trung vị cùng loại hình.',
-                               'Đã chuẩn bị câu hỏi về pháp lý, quy hoạch và hẻm/đường.']}},
+    'nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon': {
+        "variant": "knowledge",
+        "path": "/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon",
+        "title": "Nhà đất Thủ Dầu Một dưới 3 tỷ: lọc tin và đọc giá đúng | Radar BDS",
+        "description": "Cách lọc tin rao Thủ Dầu Một theo ngân sách đến 3 tỷ, tách đất nền với nhà đất và đọc giá/m². Không dùng bảng tháng 7 để xếp hạng nguồn tin hiện tại.",
+        "keywords": "nhà đất Thủ Dầu Một dưới 3 tỷ, đất Thủ Dầu Một 3 tỷ, lọc tin rao theo ngân sách, cách đọc giá m2",
+        "breadcrumb_label": "Nhà đất Thủ Dầu Một dưới 3 tỷ",
+        "hero_badge": "Hướng dẫn người mua · Thủ Dầu Một",
+        "scope_label": "Ngân sách đến 3 tỷ · Không phải thống kê nguồn cung",
+        "primary_cta": "Đọc 6 bước so giá/m²",
+        "primary_href": "/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong",
+        "secondary_cta": "Xem các bước lọc tin",
+        "secondary_href": "#cach-loc-tren-radar",
+        "map_label": "Lọc đúng trước khi so giá",
+        "final_cta": {
+            "title": "Kiểm tra cách tính giá/m² trước khi so sánh",
+            "body": "Đọc cùng một loại hình và cùng mẫu số diện tích. Tổng giá vừa ngân sách chưa đủ để kết luận một tin rao là rẻ.",
+            "button": "Đọc hướng dẫn so giá/m²",
+            "button_href": "/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong"
+        },
+        "breadcrumbs": [
+            {
+                "name": "Trang chủ",
+                "href": "/",
+                "url": "https://radarbds.vn/"
+            },
+            {
+                "name": "Tin tức",
+                "href": "/tin-tuc",
+                "url": "https://radarbds.vn/tin-tuc"
+            },
+            {
+                "name": "Nhà đất Thủ Dầu Một dưới 3 tỷ",
+                "href": "/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon",
+                "url": "https://radarbds.vn/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon"
+            }
+        ],
+        "hero_title": "Nhà đất Thủ Dầu Một dưới 3 tỷ: lọc tin và đọc giá đúng",
+        "hero_text": "Bắt đầu từ khu vực, loại hình và giới hạn tổng giá. Chưa có thống kê mới trong bài để xếp hạng phường; các bước dưới đây giúp bạn đọc tin rao mà không nhầm ngân sách với giá thị trường.",
+        "hero_checks": [
+            "Chọn đúng khu vực Thủ Dầu Một trên giao diện",
+            "Lọc riêng đất nền và nhà đất",
+            "Giá tối đa 3 tỷ bao gồm mức 3 tỷ",
+            "Không dùng số tin Săn Deal làm tổng nguồn cung"
+        ],
+        "hero_metric": {
+            "label": "Giới hạn bộ lọc minh họa",
+            "value": "3 tỷ",
+            "delta": "Không phải giá thị trường",
+            "note": "Hướng dẫn giao diện kiểm tra ngày 05/12/2026; không công bố số mẫu hoặc giá trung vị mới."
+        },
+        "property_card": {
+            "status": "Ba tiêu chí lọc tin",
+            "title": "Khu vực · Loại hình · Tổng giá",
+            "price": "Đến 3 tỷ là giới hạn tìm kiếm, không phải kết luận rẻ",
+            "metric_a": "Khu vực",
+            "metric_a_value": "Thủ Dầu Một",
+            "metric_b": "Loại hình",
+            "metric_b_value": "Lọc riêng từng loại"
+        },
+        "local_links_title": "Đọc tiếp theo việc cần làm",
+        "local_links": [
+            {
+                "label": "Cách đọc giá/m² đất nền",
+                "href": "/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong",
+                "description": "Kiểm tra tổng giá, diện tích và nhóm so sánh trước khi gọi hỏi tin."
+            },
+            {
+                "label": "Báo cáo theo kỳ công bố",
+                "href": "/bao-cao",
+                "description": "Đọc phạm vi, ngày dữ liệu và số mẫu; không thay số toàn khu vực cho nhóm ngân sách đến 3 tỷ."
+            },
+            {
+                "label": "Thư viện hướng dẫn Radar BDS",
+                "href": "/tin-tuc",
+                "description": "Tìm bài theo nhu cầu và kiểm tra ngày, nguồn của từng bài trước khi sử dụng."
+            }
+        ],
+        "faq": [
+            {
+                "q": "Dưới 3 tỷ ở Thủ Dầu Một nên xem phường nào trước?",
+                "a": "Bài này chưa có bảng dữ liệu mới riêng cho nhóm ngân sách đến 3 tỷ để xếp hạng phường. Không dùng bảng ngày 27/07/2026 làm kết luận hiện tại. Hãy chọn khu vực phù hợp nhu cầu, lọc riêng loại hình và kiểm tra từng tin cùng điều kiện."
+            },
+            {
+                "q": "Giá tối đa 3 tỷ có đúng là dưới 3 tỷ không?",
+                "a": "Không hoàn toàn. Bộ lọc giá tối đa 3 tỷ bao gồm mức 3 tỷ. Nếu cần chặt dưới 3 tỷ, hãy nhập giới hạn nhỏ hơn 3 và kiểm tra lại tổng giá của từng tin."
+            },
+            {
+                "q": "Số tin Săn Deal có phải toàn bộ nhà đất dưới 3 tỷ không?",
+                "a": "Không. Săn Deal là tập tín hiệu có điều kiện riêng, không phải toàn bộ tin rao. Số hiển thị còn phụ thuộc khu vực, loại hình và thời gian; không dùng số đó để xếp hạng nguồn cung hoặc suy ra giá thị trường."
+            },
+            {
+                "q": "Có nên so đất nền và nhà đất chung một bảng không?",
+                "a": "Không nên gộp để kết luận về giá. Tin nhà đất có thêm công trình và thông tin sử dụng; hãy lọc riêng từng loại hình, kiểm tra tổng giá và dùng cùng cách tính diện tích khi so sánh."
+            }
+        ],
+        "article": {
+            "published_at": "2026-07-27",
+            "modified_at": "2026-12-05",
+            "intro": [
+                "Với ngân sách đến 3 tỷ tại Thủ Dầu Một, hãy lọc đúng khu vực, tách đất nền với nhà đất, rồi so tổng giá và diện tích cùng loại. Bài này hướng dẫn cách đọc tin rao; chưa có thống kê mới để kết luận phường nào nhiều lựa chọn nhất.",
+                "Cập nhật nội dung ngày 05/12/2026: đã gỡ bảng và biểu đồ ngày 27/07/2026 để tránh hiểu số cũ là nguồn tin hiện tại. Đây là hướng dẫn sử dụng bộ lọc và đọc giá rao, không phải bảng giá thị trường, khuyến nghị mua hoặc kết quả giao dịch."
+            ],
+            "summary_cards": [
+                {
+                    "label": "Khu vực cần kiểm tra",
+                    "value": "Thủ Dầu Một",
+                    "note": "Tên khu vực theo giao diện Radar BDS"
+                },
+                {
+                    "label": "Giới hạn tìm kiếm",
+                    "value": "Đến 3 tỷ",
+                    "note": "Bao gồm tin có tổng giá đúng 3 tỷ"
+                },
+                {
+                    "label": "Cách so sánh",
+                    "value": "Tách loại hình",
+                    "note": "Không gộp đất nền với nhà đất để kết luận giá"
+                }
+            ],
+            "data_tables": [
+                {
+                    "eyebrow": "Hướng dẫn giao diện · Kiểm tra 05/12/2026",
+                    "title": "Đặt bộ lọc trước khi đọc danh sách",
+                    "note": "Bảng này mô tả thao tác, không phải thống kê số tin, giá trung vị hoặc lượng giao dịch.",
+                    "columns": [
+                        {
+                            "key": "field",
+                            "label": "Tiêu chí"
+                        },
+                        {
+                            "key": "value",
+                            "label": "Cách đặt"
+                        },
+                        {
+                            "key": "check",
+                            "label": "Cần kiểm tra"
+                        }
+                    ],
+                    "rows": [
+                        {
+                            "field": "Khu vực",
+                            "value": "Thủ Dầu Một",
+                            "check": "Kiểm tra tên khu vực đang xem; không để nhầm toàn Bình Dương."
+                        },
+                        {
+                            "field": "Loại hình",
+                            "value": "Đất hoặc Nhà đất, từng lượt riêng",
+                            "check": "Nhãn Đất trên giao diện là lựa chọn đất nền; không đánh dấu tất cả rồi so chung."
+                        },
+                        {
+                            "field": "Giá tối đa",
+                            "value": "3 tỷ",
+                            "check": "Bộ lọc bao gồm mức 3 tỷ. Muốn chặt dưới 3 tỷ phải đặt giới hạn nhỏ hơn."
+                        },
+                        {
+                            "field": "Thời gian",
+                            "value": "Giữ cùng khoảng thời gian khi so",
+                            "check": "Đổi thời gian có thể đổi danh sách; không so hai số đếm khác bộ lọc."
+                        }
+                    ]
+                }
+            ],
+            "charts": [],
+            "sections": [
+                {
+                    "id": "nen-mo-phuong-nao",
+                    "heading": "Chưa đủ dữ liệu mới để xếp hạng phường theo ngân sách",
+                    "paragraphs": [
+                        "Bảng số tin dưới 3 tỷ trước đây thuộc dữ liệu công bố ngày 27/07/2026. Bài này không có bảng dữ liệu mới riêng cho nhóm ngân sách này, nên không tiếp tục gọi Hiệp An, Tân An hay phường nào là nơi nhiều lựa chọn nhất ở thời điểm hiện tại.",
+                        "Bạn có thể chọn khu vực phù hợp nhu cầu đi lại và sử dụng, rồi kiểm tra từng tin cùng loại hình, cùng giới hạn giá. Một số ít tin nhìn thấy trên giao diện không đủ để suy ra phường nào rẻ hơn hay có nguồn cung lớn hơn."
+                    ],
+                    "bullets": [
+                        "Không lấy số toàn Thủ Dầu Một thay cho số thuộc nhóm đến 3 tỷ.",
+                        "Không lấy thống kê tháng 7 làm giá hoặc lượng tin hiện nay.",
+                        "Không gọi chưa có số liệu là không có tin rao."
+                    ]
+                },
+                {
+                    "id": "tach-loai-hinh",
+                    "heading": "Tách đất nền với nhà đất trước khi so giá",
+                    "paragraphs": [
+                        "Cùng giới hạn tổng giá nhưng hai nhóm tin không mô tả cùng một tài sản. Tin đất nền tập trung vào thửa đất; tin nhà đất có thêm công trình và thông tin sử dụng. Lọc một loại hình mỗi lượt giúp tránh gộp hai nhóm vào cùng một kết luận.",
+                        "Khi đọc giá/m², đối chiếu tổng giá với diện tích dùng trong phép tính. Không tự đổi từ tổng diện tích sang diện tích thổ cư rồi đem so với đơn giá tính theo toàn thửa của tin khác. Nếu mô tả không rõ mẫu số, hãy giữ tin đó ở nhóm cần hỏi lại, không điền số đoán."
+                    ],
+                    "bullets": [
+                        "Đọc lại loại hình trong mô tả, không chỉ nhìn nhãn trên thẻ tin.",
+                        "Ghi rõ đang so tổng giá hay đơn giá trên m².",
+                        "Không coi một đơn giá thấp là bằng chứng tài sản rẻ."
+                    ]
+                },
+                {
+                    "id": "cach-loc-tren-radar",
+                    "heading": "Cách lọc tin đến 3 tỷ trên Radar BDS",
+                    "paragraphs": [
+                        "Trên giao diện, kiểm tra khu vực đang xem là Thủ Dầu Một. Chọn nhãn Đất hoặc Nhà đất cho từng lượt riêng, nhập giá tối đa 3 tỷ và kiểm tra lại các lựa chọn đang áp dụng. Giới hạn này bao gồm mức 3 tỷ, không phải điều kiện chặt nhỏ hơn 3 tỷ.",
+                        "Tab Săn Deal là tập tín hiệu có điều kiện riêng, không phải toàn bộ tin rao. Không lấy số ở tab này làm số nhà đất đến 3 tỷ của một phường, hoặc dùng để suy ra nguồn cung và mức giá thị trường.",
+                        "Mở từng tin để đối chiếu loại hình, tổng giá, diện tích và thông tin mô tả. Nếu nhãn hoặc số trên thẻ không khớp nội dung, đừng đưa tin đó vào nhóm so sánh. Khi thiếu dữ liệu phù hợp, giữ kết luận ở mức chưa đủ thông tin thay vì suy ra thị trường không có lựa chọn."
+                    ],
+                    "bullets": [
+                        "Kiểm tra khu vực đang xem trước khi đọc kết quả.",
+                        "Giữ nguyên khoảng thời gian khi đối chiếu hai lượt lọc.",
+                        "Lọc riêng từng loại hình và đọc lại tổng giá từng tin.",
+                        "Đọc hướng dẫn giá/m² trước khi lập nhóm so sánh."
+                    ]
+                },
+                {
+                    "id": "canh-bao",
+                    "heading": "Tổng giá vừa ngân sách chưa đủ để quyết định",
+                    "paragraphs": [
+                        "Giá rao không phải giá giao dịch. Tổng giá thấp có thể đi cùng diện tích nhỏ hoặc thông tin chưa đầy đủ; một tin có nhãn tín hiệu cũng không thay thế việc kiểm tra tài sản.",
+                        "Trước khi trao đổi thêm, ghi lại những thông tin còn thiếu về diện tích, vị trí, đường tiếp cận và hiện trạng. Nội dung do bên đăng tin mô tả là thông tin cần xác minh, không phải kết quả Radar đã kiểm tra thực địa hay xác nhận pháp lý."
+                    ],
+                    "bullets": [
+                        "Không coi số tin rao là lượng giao dịch hoặc thanh khoản.",
+                        "Không lấy thông tin thiếu làm dữ kiện đã xác nhận.",
+                        "Đọc nguồn, kỳ dữ liệu và số mẫu khi tham khảo báo cáo khác."
+                    ]
+                }
+            ],
+            "checklist": [
+                "Đã chọn đúng khu vực Thủ Dầu Một.",
+                "Đã phân biệt dưới 3 tỷ với đến 3 tỷ.",
+                "Đã tách đất nền với nhà đất.",
+                "Đã kiểm tra tổng giá, diện tích và mẫu số tính giá/m².",
+                "Không dùng số tin Săn Deal làm tổng nguồn cung.",
+                "Đã ghi riêng thông tin còn thiếu, chưa xác minh."
+            ]
+        }
+    },
     'dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao': {'variant': 'knowledge',
      'path': '/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao',
      'title': 'Đất nền Thủ Dầu Một dưới 20 triệu/m² còn ở phường nào? | Radar BDS',
