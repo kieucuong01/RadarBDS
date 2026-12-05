@@ -392,6 +392,60 @@ def extract_explicit_land_total(text: str) -> Optional[float]:
         area = parse_area_number(match.group(1))
         if area is not None and 5 < area < 100000:
             return area
+
+    # A generated/truncated title can repeat the description's prefix. Count
+    # that text once, without merging genuinely separate inline area offers.
+    for boundary in re.finditer(r'\n', folded):
+        prefix = folded[:boundary.start()].strip()
+        remainder = folded[boundary.end():].strip()
+        if prefix and remainder.startswith(prefix):
+            folded = remainder
+            break
+    folded = _normalize_compact_dimension_text(folded)
+    dimensions = [
+        match for match in _DIM_PAIR_RE.finditer(folded)
+        if _area_from_dimension_pair(match) is not None
+    ]
+    # Bare square-meter values are declared land totals only alongside one
+    # unambiguous lot dimension pair. Other paths keep their existing policy.
+    if len(dimensions) != 1 or is_multi_lot_listing(folded):
+        return None
+    # Do not replace an existing labeled/suffix measurement (including the
+    # broker's single-m spelling) with an unrelated square-meter mention.
+    if re.search(
+        r'(?:\b(?:dt|dien\s*tich)(?:\s+dat)?\s*[:;=\-]?\s*|=\s*)'
+        r'\d+(?:[,.]\d+)?\s*m(?:2|v|et\s+vuong)?\b(?!\s*[x×*])',
+        folded,
+    ):
+        return None
+    candidates = []
+    for match in re.finditer(
+        r'(?<![\w.,/])(\d+(?:[,.]\d+)?)\s*'
+        r'(?:m[²2]|mv|met\s+vuong)(?![a-z0-9])', folded,
+    ):
+        prefix = folded[max(0, match.start() - 42):match.start()]
+        suffix = folded[match.end():]
+        dimension = dimensions[0]
+        distance = max(dimension.start() - match.end(), match.start() - dimension.end(), 0)
+        if (
+            distance > 48
+            or _is_non_land_area_context(folded, match.start(), match.end())
+            or re.search(r'(?<![a-z])(?:tho\s*cu?|tc|odt)\s*[:=]?\s*$', prefix)
+            or re.search(
+                r'(?:[a-z]\s*[:=]|\b(?:hon|tren|khoang|gan|vao|ban\s*kinh?))\s*$',
+                prefix,
+            )
+            or re.match(
+                r'\s*(?:tho\s*cu?|tc|odt)\b(?!\s*[:=]?\s*\d)', suffix,
+            )
+            or re.match(r'\s*(?:xay\s*dung\b|[x×*]\s*\d)', suffix)
+        ):
+            continue
+        area = parse_area_number(match.group(1))
+        if area is not None and 5 < area < 100000:
+            candidates.append(area)
+    if len(candidates) == 1:
+        return candidates[0]
     return None
 
 

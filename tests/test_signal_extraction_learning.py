@@ -1800,3 +1800,157 @@ def test_dimension_label_near_misses_do_not_invent_lot_dimensions(text):
 def test_dimension_frontage_guard_does_not_hide_a_later_road_width(text, expected):
     from cleansing.feature_extractor import extract_road_width
     assert extract_road_width(text) == expected
+
+
+# Three independent reviewed area patterns (03/12 and 04/12), PII-free.
+UNLABELED_TOTAL_CASES = [
+    (90885, "Phú An, Bến Cát gần ngã tư Phú Thứ 634 m2 giá 1ty800\nDT: 16x38m, ctc", 608.0, 634.0),
+    (90902, "An Điền đường nhựa thông gần vòng xoay An Điền, 10x110m, 1.107 m2 có 100 m2 thổ cư giá chỉ 3ty3.", 1100.0, 1107.0),
+    (91334, "Đất Phú Thọ dt 5.5x32 177m² Tc 80m² Đường ô tô tránh nhau — nhánh Lê Hồng Phong", 176.0, 177.0),
+]
+
+
+@pytest.mark.parametrize("listing_id,text,cached_area,total", UNLABELED_TOTAL_CASES)
+def test_reviewed_unlabeled_square_total_extractor(listing_id, text, cached_area, total):
+    from cleansing.feature_extractor import extract_explicit_land_total, extract_area
+    assert extract_explicit_land_total(text) == total
+    assert extract_area(text) == total
+    assert parse_facebook_post(text)["area_m2"] == total
+
+
+@pytest.mark.parametrize("listing_id,text,cached_area,total", UNLABELED_TOTAL_CASES)
+@pytest.mark.parametrize("use_cached_area", [False, True])
+def test_reviewed_unlabeled_square_total_normalization(listing_id, text, cached_area, total, use_cached_area):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/unlabeled-square-total",
+        "title": text, "description": "", "price_ty": 2.0,
+        "area_m2": cached_area if use_cached_area else None,
+    })
+    assert record is not None
+    assert record["area_m2"] == total
+    assert record["measurement_provenance"]["area_m2"] == "declared_text"
+    assert record["price_per_m2"] == pytest.approx(round(record["price_ty"] * 1000 / total, 3))
+
+
+@pytest.mark.parametrize("text,total", [
+    ("Bán đất 5x20 101m2", 101.0),
+    ("Đất 101m², DT 5x20", 101.0),
+    ("DT: 5x20; 101 mét vuông, TC 60m2", 101.0),
+    ("DT 5x20 101mv có 60m2 thổ cư", 101.0),
+    ("Đất 5x20 101,5m2 thổ cư 60m2", 101.5),
+    ("Đất 10x110 1.107m2 có 100m2 TC", 1107.0),
+    ("Đất 5x20 101m2, thổ cư 60m2", 101.0),
+    ("Đất 5x20 thổ cư 60m2, 101m2", 101.0),
+    ("Đất 5x20 101m2; diện tích sàn 200m2", 101.0),
+    ("Đất 5x20 101m2; giá 20 triệu/m2", 101.0),
+])
+def test_unlabeled_square_total_positive_controls(text, total):
+    from cleansing.feature_extractor import extract_explicit_land_total
+    assert extract_explicit_land_total(text) == total
+
+
+@pytest.mark.parametrize("text", [
+    "DT:5x20, thổ cư 70m2",
+    "DT:5x20, TC 70m2",
+    "DT:5x20, 70m2 thổ cư",
+    "DT:5x20, 70m2 TC",
+    "DT:5x20, 70m2 ODT",
+    "DT:5x20, diện tích sàn 200m2",
+    "DT:5x20, 200m2 sàn",
+    "DT:5x20, xây dựng 70m2",
+    "DT:5x20, 70m2 xây dựng",
+    "DT:5x20, sử dụng 200m2",
+    "DT:5x20, 200m2 sử dụng",
+    "DT:5x20, DTSĐ 200m2",
+    "DT:5x20, giá 20 triệu/m2",
+    "DT:5x20, 101m2 x 2",
+    "DT:5x20, 101m2abc",
+    "DT:5x20, 101m",
+    "DT:5x20, 101m2 hoặc 102m2",
+    "DT:5x20, 101m2 và 101m2",
+    "2 lô đất 5x20 101m2 và 5x22 111m2",
+    "101m2 không có kích thước",
+    "Đất ngang 5m, đường 20m, 101m2",
+    "DT:5m2 x 20m, thổ cư 70m2",
+])
+def test_unlabeled_square_total_rejects_non_total_and_ambiguous_candidates(text):
+    from cleansing.feature_extractor import extract_explicit_land_total
+    assert extract_explicit_land_total(text) is None
+
+
+@pytest.mark.parametrize("text,total", [
+    ("DT: 5x20, tổng 99m2, 101m2", 99.0),
+    ("DT đất 99m2; 5x20 101m2", 99.0),
+    ("Đất 99m2, kích thước 5x20 101m2", 99.0),
+    ("DT:5x20, 70m2 thổ cư", 100.0),
+    ("DT:5x20, 200m2 sàn", 100.0),
+    ("DT:5x20", 100.0),
+])
+def test_unlabeled_square_total_preserves_explicit_and_dimension_controls(text, total):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/unlabeled-total-controls",
+        "title": text, "description": "",
+    })
+    assert record is not None and record["area_m2"] == total
+
+
+@pytest.mark.parametrize("listing_id,text,cached_area,total", UNLABELED_TOTAL_CASES)
+def test_unlabeled_total_truncated_title_is_not_a_second_offer(listing_id, text, cached_area, total):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/repeated-title",
+        "title": text[:45], "description": text, "area_m2": cached_area,
+    })
+    assert record is not None and record["area_m2"] == total
+    assert record["measurement_provenance"]["area_m2"] == "declared_text"
+
+
+def test_unlabeled_total_identical_title_and_description_are_one_offer():
+    text = "Đất 5x20 101m2, thổ cư 60m2"
+    record = normalize_record({"source": "facebook", "url": "https://example.invalid/identical-title", "title": text, "description": text})
+    assert record is not None and record["area_m2"] == 101.0
+
+
+@pytest.mark.parametrize("text", [
+    "DT: 5x46m, 100m2 thổ c",
+    "DT: 5x20; xtdt: 70m2",
+    "Diện tích 17.29x39 nở hậu 19.97 __thổ cư 160m2",
+    "Đất 4.1x10 bán kính 500m2 đầy đủ tiện ích",
+    "Đất 4.7x15 gần đại học, vào 200m2",
+    "Đất 15x70 diện tích hơn 1000m2",
+    "Đất 15x70 diện tích khoảng 1000m2",
+    "Bán nhà 146m2; DT 5.5x27=146,6m (thổ cư 60m2)",
+    "Diện tích 41m (4.1x10); bán kín 500m2",
+    "Diện tích 70,5m (4.7x15); gần trường vào 200m2",
+])
+def test_unlabeled_total_excludes_differential_non_land_candidates(text):
+    from cleansing.feature_extractor import extract_explicit_land_total
+    assert extract_explicit_land_total(text) is None
+
+
+@pytest.mark.parametrize("text,total", [
+    ("Diện tích 41m (4.1x10); bán kín 500m2", 41.0),
+    ("Diện tích 70,5m (4.7x15); gần trường vào 200m2", 70.5),
+    ("Bán nhà 146m2; DT 5.5x27=146,6m (thổ cư 60m2)", 146.0),
+])
+def test_unlabeled_total_preserves_existing_declared_measurements(text, total):
+    record = normalize_record({"source": "facebook", "url": "https://example.invalid/declared-controls", "title": text})
+    assert record is not None and record["area_m2"] == total
+
+
+@pytest.mark.parametrize("listing_id,text,total,frontage,depth", [
+    (83745, "6x24m – 144m² | Thổ cư 80m²", 144.0, 6.0, 24.0),
+    (85504, "5×33m | 165m² – Thổ cư 80m²", 165.0, 5.0, 33.0),
+    (85785, "120m² (4x30m)", 120.0, 4.0, 30.0),
+    (87956, "Bán nhà cấp 4 mới 150m2\nDiện tích 5x30 Sổ Hồng", 150.0, 5.0, 30.0),
+    (89805, "diện tích 5 x 30 150 m², thổ cư 100% đường nhựa 8 m", 150.0, 5.0, 30.0),
+    (89878, "6m x 42m, 253m2 có sẵn 72m2 thổ cư", 253.0, 6.0, 42.0),
+])
+def test_unlabeled_total_differential_cohort_source_and_provenance(listing_id, text, total, frontage, depth):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/differential-controls",
+        "title": text, "area_m2": frontage * depth, "price_ty": 2.0,
+    })
+    assert record is not None and record["area_m2"] == total
+    assert record["frontage_m"] == frontage and record["depth_m"] == depth
+    assert record["measurement_provenance"]["area_m2"] == "declared_text"
+    assert record["price_per_m2"] == pytest.approx(round(2000 / total, 3))
