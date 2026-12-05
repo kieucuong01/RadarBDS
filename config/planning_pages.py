@@ -8,14 +8,16 @@ boundary or legal planning extracts.
 from urllib.parse import urlencode
 
 
-def planning_demo_href(city, layer="land_use_2030"):
+def planning_demo_href(city, layer="land_use_2030", *, zoom=16):
     center, district = {
         "THỦ DẦU MỘT": ("10.9797,106.6534", "718"),
         "BẾN CÁT": ("11.1466,106.5951", "721"),
+        "DĨ AN": ("10.91429,106.78703", "724"),
+        "THUẬN AN": ("10.93179,106.68787", "725"),
     }[city]
     query = urlencode({"tab": "all", "map": "1", "planning": layer, "city": city})
     return (
-        f"/?{query}#map={center},16&base=satellite&province=binh-duong"
+        f"/?{query}#map={center},{zoom}&base=satellite&province=binh-duong"
         f"&district={district}&planning={layer}&listings=0"
     )
 

@@ -2,6 +2,8 @@
 import re
 from datetime import datetime, timedelta
 
+from config.city_map_products import LOCATION_CHECK_PAGE_PATHS
+
 
 _PUBLIC_PATH = re.compile(
     r"/(?:|listing/[1-9][0-9]{0,11}|"
@@ -123,8 +125,10 @@ def summarize_planning_funnel(conn, start, end):
            ), journeys AS (
                SELECT MAX(at) AS last_seen,
                       STRING_AGG(CASE sample->>'step'
-                          WHEN 'planning_entry' THEN CASE WHEN at < ?::timestamp THEN 'E' END
-                          WHEN 'map_click' THEN 'C' WHEN 'map_ready' THEN 'M' WHEN 'map_error' THEN 'F'
+                          WHEN 'planning_entry' THEN CASE WHEN at < ?::timestamp THEN
+                              CASE WHEN sample->>'path' = ANY(?::text[]) THEN 'e' ELSE 'E' END END
+                          WHEN 'map_click' THEN CASE WHEN sample->>'path' = ANY(?::text[]) THEN 'c' ELSE 'C' END
+                          WHEN 'map_ready' THEN 'M' WHEN 'map_error' THEN 'F'
                           WHEN 'lookup_start' THEN 'S' WHEN 'lookup_result' THEN 'R'
                           WHEN 'lookup_empty' THEN 'N' WHEN 'lookup_error' THEN 'X'
                       END, '' ORDER BY at, id) AS steps
@@ -132,16 +136,22 @@ def summarize_planning_funnel(conn, start, end):
                WHERE at >= ?::timestamp AND sample->>'session' IS NOT NULL
                GROUP BY sample->>'session'
            )
-           SELECT COUNT(*) FILTER (WHERE steps LIKE '%E%') AS entered,
-                  COUNT(*) FILTER (WHERE steps ~ 'E.*C') AS clicked,
-                  COUNT(*) FILTER (WHERE steps ~ 'E.*C.*M') AS ready,
-                  COUNT(*) FILTER (WHERE steps ~ 'E.*C.*F') AS map_error,
-                  COUNT(*) FILTER (WHERE steps ~ 'E.*C.*M.*S') AS searched,
-                  COUNT(*) FILTER (WHERE steps ~ 'E.*C.*M.*S.*R') AS result,
-                  COUNT(*) FILTER (WHERE steps ~ 'E.*C.*M.*S.*N') AS empty,
-                  COUNT(*) FILTER (WHERE steps ~ 'E.*C.*M.*S.*X') AS lookup_error
+           SELECT COUNT(*) FILTER (WHERE steps ~ '[Ee]') AS entered,
+                  COUNT(*) FILTER (WHERE steps ~ '[Ee].*[Cc]') AS clicked,
+                  COUNT(*) FILTER (WHERE steps ~ '[Ee].*[Cc].*M') AS ready,
+                  COUNT(*) FILTER (WHERE steps ~ '[Ee].*[Cc].*F') AS map_error,
+                  COUNT(*) FILTER (WHERE steps ~ '[Ee].*[Cc].*M.*S') AS searched,
+                  COUNT(*) FILTER (WHERE steps ~ '[Ee].*[Cc].*M.*S.*R') AS result,
+                  COUNT(*) FILTER (WHERE steps ~ '[Ee].*[Cc].*M.*S.*N') AS empty,
+                  COUNT(*) FILTER (WHERE steps ~ '[Ee].*[Cc].*M.*S.*X') AS lookup_error,
+                  COUNT(*) FILTER (WHERE steps ~ 'e') AS area_entered,
+                  COUNT(*) FILTER (WHERE steps ~ 'e.*c') AS area_clicked,
+                  COUNT(*) FILTER (WHERE steps ~ 'e.*c.*M') AS area_ready,
+                  COUNT(*) FILTER (WHERE steps ~ 'e.*c.*M.*S') AS area_searched,
+                  COUNT(*) FILTER (WHERE steps ~ 'e.*c.*M.*S.*R') AS area_result
            FROM journeys WHERE last_seen < (CURRENT_TIMESTAMP AT TIME ZONE 'UTC') - interval '30 minutes'""",
-        (start[:10], (datetime.fromisoformat(end) + timedelta(days=1)).date().isoformat() + "Z", end, start),
+        (start[:10], (datetime.fromisoformat(end) + timedelta(days=1)).date().isoformat() + "Z",
+         end, list(LOCATION_CHECK_PAGE_PATHS), list(LOCATION_CHECK_PAGE_PATHS), start),
     ).fetchone()
     return dict(row)
 
