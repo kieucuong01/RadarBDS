@@ -58,3 +58,27 @@ def test_budget_owner_renders_new_guidance_and_matching_faq_schema():
     for item in SEO_ARTICLES[SLUG]["faq"]:
         assert item["q"] in html
         assert item["a"] in html
+
+
+def test_budget_owner_lead_capture_uses_geographic_scope():
+    assert SEO_ARTICLES[SLUG]["scope_label"] == "Thủ Dầu Một"
+
+
+def test_budget_owner_rendered_next_step_matches_the_educational_destination():
+    import re
+    from html import unescape
+
+    with radar_app.app.test_request_context(PATH):
+        html = radar_app.seo_article_page(SLUG)
+    final = re.search(
+        r'<section\b[^>]*class=["\'][^"\']*\bseo-final-cta\b[^"\']*["\'][^>]*>(.*?)</section>',
+        html,
+        re.S,
+    ).group(1)
+    def text(value):
+        return unescape(re.sub(r"<[^>]+>", " ", value)).strip()
+    heading = re.search(r"<h2\b[^>]*>(.*?)</h2>", final, re.S).group(1)
+    assert text(heading) == SEO_ARTICLES[SLUG]["primary_cta"]
+    assert "Xem tin thực tế" not in text(final)
+    assert SEO_ARTICLES[SLUG].get("next_step_text") in text(final)
+    assert re.search(r'<a\b[^>]*href=["\']([^"\']+)', final).group(1) == GUIDE
