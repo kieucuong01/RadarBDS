@@ -213,6 +213,9 @@
         <div class="planning-source-strip bd-map-map-note">
           <strong>Lưu ý.</strong>
           <span>{{ page.derived_note }}</span>
+          {% if page.location_check_href and page.planning_selection_href %}
+          <a href="{{ page.planning_selection_href }}" data-track-cta="{{ page.tracking_prefix }}_planning_map">Xem QH sử dụng đất 2030</a>
+          {% endif %}
         </div>
       </div>
       {% if page.city_slug == "ben-cat" %}
