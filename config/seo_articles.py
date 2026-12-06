@@ -6752,223 +6752,164 @@ SEO_ARTICLES = {
             ]
         }
     },
-    'dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao': {'variant': 'knowledge',
-     'path': '/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao',
-     'title': 'Đất nền Thủ Dầu Một dưới 20 triệu/m² còn ở phường nào? | Radar BDS',
-     'description': 'Dữ liệu 14 ngày cho thấy Hiệp An, Định Hòa và Tân An là nhóm đất nền có giá rao '
-                    'trung vị dưới 20 triệu/m² tại Thủ Dầu Một.',
-     'keywords': 'đất nền thủ dầu một dưới 20 triệu/m² còn ở phường nào?, Radar BDS, nhà đất Bình '
-                 'Dương, giá đất Thủ Dầu Một',
-     'breadcrumb_label': 'Đất nền Thủ Dầu Một dưới 20 triệu/m² còn ở phường nào?',
-     'hero_badge': 'Tin tức BĐS Bình Dương',
-     'scope_label': 'Thủ Dầu Một · dữ liệu 14 ngày',
-     'primary_cta': 'Mở dashboard lọc tin',
-     'primary_href': '/?tab=signals&prop_type=dat_nen&utm_source=seo&utm_medium=article&utm_campaign=land_under20',
-     'secondary_cta': 'Xem hub Bình Dương',
-     'secondary_href': '/binh-duong',
-     'map_label': 'Tin tức / Thủ Dầu Một',
-     'final_cta': {'title': 'Mở Radar để lọc tin đáng kiểm tra',
-                   'body': 'Chọn phường, tách đất nền và nhà đất, rồi xem từng tin trước khi liên hệ.',
-                   'button': 'Mở dashboard',
-                   'button_href': '/?tab=signals&prop_type=dat_nen&utm_source=seo&utm_medium=article&utm_campaign=land_under20'},
-     'breadcrumbs': [{'name': 'Trang chủ', 'href': '/', 'url': 'https://radarbds.vn/'},
-                     {'name': 'Tin tức', 'href': '/tin-tuc', 'url': 'https://radarbds.vn/tin-tuc'},
-                     {'name': 'Đất nền Thủ Dầu Một dưới 20 triệu/m² còn ở phường nào?',
-                      'href': '/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao',
-                      'url': 'https://radarbds.vn/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao'}],
-     'hero_title': 'Đất nền Thủ Dầu Một dưới 20 triệu/m² còn ở phường nào?',
-     'hero_text': 'Nếu chỉ nhìn giá rao trung vị đất nền, nhóm dưới 20 triệu/m² hiện tập trung ở Hiệp '
-                  'An, Định Hòa và Tân An. Tương Bình Hiệp và Phú Mỹ nằm gần ngưỡng, nên vẫn đáng so '
-                  'thêm nếu ngân sách linh hoạt.',
-     'hero_checks': ['Hiệp An: 15,7 tr/m² đất nền',
-                     'Định Hòa: 18,8 tr/m² đất nền',
-                     'Tân An: 19,3 tr/m² đất nền',
-                     'Tất cả là giá rao trung vị, không phải giá chốt'],
-     'hero_metric': {'label': 'Đất nền thấp nhất trong mẫu',
-                     'value': '15,7 tr/m²',
-                     'delta': 'Hiệp An',
-                     'note': 'Facebook public listings Radar BDS đang theo dõi trong 14 ngày gần nhất, '
-                             'cập nhật 27/07/2026'},
-     'property_card': {'status': 'Đất nền · dưới 20 tr/m²',
-                       'title': 'Hiệp An là mốc thấp nhất',
-                       'price': '15,7 tr/m² · 94 tin có giá/m²',
-                       'metric_a': 'Nhóm dưới 20',
-                       'metric_a_value': '3 phường',
-                       'metric_b': 'Cửa sổ dữ liệu',
-                       'metric_b_value': '14 ngày'},
-     'local_links_title': 'Đọc tiếp về nhóm đất nền dễ so giá',
-     'local_links': [{'label': 'Trang Hiệp An',
-                      'href': '/binh-duong/phuong-hiep-an',
-                      'description': 'Xem dữ liệu đất nền và nhà đất tại Hiệp An.'},
-                     {'label': 'Trang Định Hòa',
-                      'href': '/binh-duong/phuong-dinh-hoa',
-                      'description': 'Xem dữ liệu đất nền và nhà đất tại Định Hòa.'},
-                     {'label': 'Trang Tân An',
-                      'href': '/binh-duong/phuong-tan-an',
-                      'description': 'Xem dữ liệu đất nền và nhà đất tại Tân An.'},
-                     {'label': 'Cách đọc giá/m² đất nền Bình Dương',
-                      'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
-                      'description': 'Hướng dẫn tránh so sai khi dùng giá/m².'}],
-     'faq': [{'q': 'Đất nền Thủ Dầu Một dưới 20 triệu/m² còn ở đâu?',
-              'a': 'Theo dữ liệu Facebook 14 ngày, Hiệp An, Định Hòa và Tân An là ba phường có giá rao '
-                   'trung vị đất nền dưới 20 triệu/m².'},
-             {'q': 'Giá dưới 20 triệu/m² có chắc là rẻ không?',
-              'a': 'Không chắc. Cần kiểm tra diện tích, vị trí, đường, pháp lý, quy hoạch và thổ cư. '
-                   'Giá rao thấp có thể đi kèm điều kiện bất lợi.'},
-             {'q': 'Có nên dùng một giá/m² cho toàn Thủ Dầu Một?',
-              'a': 'Không nên. Mỗi phường có vị trí, nguồn cung và loại hình khác nhau. Nên so theo '
-                   'phường và chỉ so đất nền với đất nền.'}],
-     'article': {'published_at': '2026-07-27',
-                 'modified_at': '2026-07-27',
-                 'intro': ['Đất nền Thủ Dầu Một dưới 20 triệu/m² vẫn còn trong dữ liệu rao, nhưng '
-                           'không trải đều. Trong 14 ngày gần nhất, Hiệp An có giá rao trung vị 15,7 '
-                           'tr/m², Định Hòa 18,8 tr/m², Tân An 19,3 tr/m² cho nhóm đất nền.',
-                           'Nguồn: Facebook public listings Radar BDS đang theo dõi trong 14 ngày gần '
-                           'nhất, cập nhật 27/07/2026. Bài chỉ dùng dữ liệu Facebook và chỉ so đất nền '
-                           'với đất nền; đây là giá rao tham khảo, không phải giá giao dịch.'],
-                 'summary_cards': [{'label': 'Hiệp An đất nền',
-                                    'value': '15,7 tr/m²',
-                                    'note': '94 tin có giá/m²'},
-                                   {'label': 'Định Hòa đất nền',
-                                    'value': '18,8 tr/m²',
-                                    'note': '96 tin có giá/m²'},
-                                   {'label': 'Tân An đất nền',
-                                    'value': '19,3 tr/m²',
-                                    'note': '80 tin có giá/m²'},
-                                   {'label': 'Phường cận ngưỡng',
-                                    'value': 'Tương Bình Hiệp',
-                                    'note': '20,6 tr/m²'}],
-                 'data_tables': [{'eyebrow': 'Dữ liệu Radar BDS · đất nền · 14 ngày',
-                                  'title': 'Giá rao trung vị đất nền theo phường',
-                                  'note': 'Sắp xếp từ thấp lên cao theo giá/m² trung vị của đất nền có '
-                                          'giá hợp lệ.',
-                                  'columns': [{'key': 'ward', 'label': 'Phường'},
-                                              {'key': 'priced', 'label': 'Tin đất nền có giá/m²'},
-                                              {'key': 'median', 'label': 'Giá trung vị/m²'},
-                                              {'key': 'median_total', 'label': 'Tổng giá trung vị'},
-                                              {'key': 'under3', 'label': 'Tin đất nền ≤3 tỷ'}],
-                                  'rows': [{'ward': 'Hiệp An',
-                                            'priced': '94',
-                                            'median': '15,7 tr/m²',
-                                            'median_total': '1,90 tỷ',
-                                            'under3': '89'},
-                                           {'ward': 'Định Hòa',
-                                            'priced': '96',
-                                            'median': '18,8 tr/m²',
-                                            'median_total': '2,22 tỷ',
-                                            'under3': '60'},
-                                           {'ward': 'Tân An',
-                                            'priced': '80',
-                                            'median': '19,3 tr/m²',
-                                            'median_total': '1,75 tỷ',
-                                            'under3': '82'},
-                                           {'ward': 'Tương Bình Hiệp',
-                                            'priced': '34',
-                                            'median': '20,6 tr/m²',
-                                            'median_total': '1,90 tỷ',
-                                            'under3': '35'},
-                                           {'ward': 'Chánh Nghĩa',
-                                            'priced': '21',
-                                            'median': '21,2 tr/m²',
-                                            'median_total': '2,20 tỷ',
-                                            'under3': '23'},
-                                           {'ward': 'Phú Mỹ',
-                                            'priced': '77',
-                                            'median': '21,5 tr/m²',
-                                            'median_total': '2,90 tỷ',
-                                            'under3': '43'},
-                                           {'ward': 'Chánh Mỹ',
-                                            'priced': '50',
-                                            'median': '22,3 tr/m²',
-                                            'median_total': '2,00 tỷ',
-                                            'under3': '50'},
-                                           {'ward': 'Phú Tân',
-                                            'priced': '119',
-                                            'median': '22,8 tr/m²',
-                                            'median_total': '2,70 tỷ',
-                                            'under3': '82'}]}],
-                 'charts': [{'eyebrow': 'So nhanh',
-                             'title': 'Đất nền giá rao trung vị thấp nhất',
-                             'note': 'Thanh càng ngắn nghĩa là giá/m² trung vị càng thấp.',
-                             'alt': 'Biểu đồ giá đất nền trung vị theo phường',
-                             'rows': [{'label': 'Hiệp An',
-                                       'value_label': '15,7 tr/m²',
-                                       'width': 69,
-                                       'color': '#10b981'},
-                                      {'label': 'Định Hòa',
-                                       'value_label': '18,8 tr/m²',
-                                       'width': 82,
-                                       'color': '#10b981'},
-                                      {'label': 'Tân An',
-                                       'value_label': '19,3 tr/m²',
-                                       'width': 84,
-                                       'color': '#10b981'},
-                                      {'label': 'Tương Bình Hiệp',
-                                       'value_label': '20,6 tr/m²',
-                                       'width': 90,
-                                       'color': '#10b981'},
-                                      {'label': 'Chánh Nghĩa',
-                                       'value_label': '21,2 tr/m²',
-                                       'width': 93,
-                                       'color': '#10b981'},
-                                      {'label': 'Phú Mỹ',
-                                       'value_label': '21,5 tr/m²',
-                                       'width': 94,
-                                       'color': '#10b981'}]}],
-                 'sections': [{'id': 'nhom-duoi-20',
-                               'heading': 'Nhóm dưới 20 triệu/m²: Hiệp An, Định Hòa, Tân An',
-                               'paragraphs': ['Ba phường này có giá rao trung vị đất nền dưới 20 '
-                                              'triệu/m² trong mẫu 14 ngày. Đây là nhóm nên mở trước '
-                                              'nếu mục tiêu là tìm đất nền có giá/m² dễ tiếp cận hơn '
-                                              'trong Thủ Dầu Một.',
-                                              'Tuy vậy, giá/m² thấp cần đi cùng kiểm tra vị trí và '
-                                              'pháp lý. Một lô ở hẻm nhỏ hoặc pháp lý chưa rõ không '
-                                              'thể so ngang với lô mặt đường, sổ đẹp.'],
-                               'bullets': ['Hiệp An: 15,7 tr/m²',
-                                           'Định Hòa: 18,8 tr/m²',
-                                           'Tân An: 19,3 tr/m²']},
-                              {'id': 'nhom-can-nguong',
-                               'heading': 'Nhóm cận ngưỡng vẫn đáng xem nếu ngân sách linh hoạt',
-                               'paragraphs': ['Tương Bình Hiệp và Phú Mỹ nằm gần ngưỡng 20 triệu/m². '
-                                              'Nếu bạn không tìm được lô phù hợp ở nhóm dưới 20, hai '
-                                              'phường này có thể dùng làm nhóm mở rộng.',
-                                              'Khi mở rộng, hãy giữ cùng tiêu chí: đất nền với đất '
-                                              'nền, tổng giá phù hợp ngân sách, đường/hẻm và diện tích '
-                                              'đủ dùng.'],
-                               'bullets': ['Tương Bình Hiệp: 20,6 tr/m²',
-                                           'Phú Mỹ: 21,5 tr/m²',
-                                           'Không mở rộng sang nhà đất nếu mục tiêu ban đầu là đất '
-                                           'nền']},
-                              {'id': 'dung-gia-m2',
-                               'heading': 'Cách dùng giá/m² mà không bị lệch',
-                               'paragraphs': ['Giá/m² giúp so nhanh nhưng không đủ để quyết định. Một '
-                                              'lô diện tích lớn, thổ cư ít hoặc vị trí xa tiện ích có '
-                                              'thể có giá/m² thấp hơn nhưng tổng vốn và rủi ro lại cao '
-                                              'hơn.',
-                                              'Cách đọc đúng là dùng giá trung vị làm mốc tham khảo, '
-                                              'sau đó kiểm tra từng tin cụ thể: diện tích, ngang dài, '
-                                              'đường, sổ, quy hoạch và giá thương lượng.'],
-                               'bullets': ['So đất nền với đất nền',
-                                           'Nhìn cả tổng giá và giá/m²',
-                                           'Kiểm tra diện tích công nhận trên sổ',
-                                           'Không lấy một tin cực thấp làm mặt bằng chung']},
-                              {'id': 'cach-loc',
-                               'heading': 'Cách lọc trên Radar BDS',
-                               'paragraphs': ['Trên Radar, chọn tab tín hiệu, chọn loại hình đất nền '
-                                              'rồi lọc từng phường. Nếu thấy tin thấp hơn mặt bằng, '
-                                              'hãy lưu lại để hỏi thêm thông tin trước khi đi xem.',
-                                              'Bạn nên so ít nhất 3 phường cùng nhóm ngân sách để '
-                                              'tránh bị neo vào một tin rao quá tốt nhưng thiếu dữ '
-                                              'liệu.'],
-                               'bullets': ['Lọc loại hình đất nền',
-                                           'Mở Hiệp An, Định Hòa, Tân An trước',
-                                           'So thêm Tương Bình Hiệp và Phú Mỹ nếu cần',
-                                           'Ghi chú các tin cần kiểm tra pháp lý']}],
-                 'checklist': ['Đã chọn đúng loại hình đất nền.',
-                               'Đã so theo phường, không so toàn thành phố.',
-                               'Đã nhìn tổng giá trung vị, không chỉ giá/m².',
-                               'Đã kiểm tra đường, sổ, quy hoạch và thổ cư.',
-                               'Đã hiểu đây là giá rao, không phải giá chốt.']}},
+    'dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao': {
+        "variant": "knowledge",
+        "path": "/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao",
+        "title": "Đất Thủ Dầu Một dưới 20 triệu/m²: tính tổng tiền | Radar BDS",
+        "description": "Đất nền Thủ Dầu Một dưới 20 triệu/m² chưa chắc vừa ngân sách. Xem ví dụ tính tổng giá, phân biệt diện tích toàn thửa với đất ở và giới hạn dữ liệu cũ.",
+        "keywords": "đất nền Thủ Dầu Một dưới 20 triệu/m², tổng giá đất nền, ngân sách mua đất Thủ Dầu Một, giá m2 đất",
+        "breadcrumb_label": "Đất nền Thủ Dầu Một dưới 20 triệu/m²",
+        "hero_badge": "Hướng dẫn đọc giá rao",
+        "scope_label": "Thủ Dầu Một",
+        "hero_title": "Đất nền Thủ Dầu Một dưới 20 triệu/m²: tính tổng tiền trước",
+        "hero_text": "Một đơn giá thấp chưa trả lời được bạn có đủ tiền mua cả lô hay không. Nhân với đúng diện tích trước, rồi kiểm tra điều kiện tài sản; bài không xếp hạng phường bằng số liệu tháng 7.",
+        "hero_checks": [
+            "Đơn giá nhân diện tích mới ra tổng giá",
+            "Không đổi mẫu số giữa toàn thửa và đất ở",
+            "Tách đất nền khỏi nhà đất có công trình",
+            "Ví dụ giả định, không phải tin đang bán"
+        ],
+        "primary_cta": "Đọc cách lọc tin theo ngân sách đến 3 tỷ",
+        "primary_href": "/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon",
+        "secondary_cta": "Xem ví dụ tính tổng tiền",
+        "secondary_href": "#vi-du-tong-gia",
+        "next_step_text": "Đọc hướng dẫn chọn khu vực, tách loại hình và đặt giới hạn tổng giá. Liên kết không mở danh sách tin dưới 20 triệu/m².",
+        "map_label": "Tin tức / Thủ Dầu Một",
+        "final_cta": {
+            "title": "Đối chiếu đơn giá với ngân sách cả lô",
+            "body": "Đọc hướng dẫn lọc tin Thủ Dầu Một theo tổng giá; không coi giới hạn ngân sách là bằng chứng giá rẻ.",
+            "button": "Đọc cách lọc tin theo ngân sách đến 3 tỷ",
+            "button_href": "/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon"
+        },
+        "breadcrumbs": [
+            {"name": "Trang chủ", "href": "/", "url": "https://radarbds.vn/"},
+            {"name": "Tin tức", "href": "/tin-tuc", "url": "https://radarbds.vn/tin-tuc"},
+            {"name": "Đất nền Thủ Dầu Một dưới 20 triệu/m²", "href": "/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao", "url": "https://radarbds.vn/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao"}
+        ],
+        "hero_metric": {
+            "label": "Ngưỡng đơn giá cần đọc đúng",
+            "value": "20 triệu/m²",
+            "delta": "Không phải tổng ngân sách",
+            "note": "Ngưỡng của câu hỏi, không phải giá thị trường đã xác minh. Nội dung sửa ngày 06/12/2026."
+        },
+        "property_card": {
+            "status": "Hướng dẫn tính, không phải báo giá",
+            "title": "Đơn giá × diện tích = tổng giá",
+            "price": "Đọc đơn vị trước khi so hai tin",
+            "metric_a": "Tài sản", "metric_a_value": "Đất nền",
+            "metric_b": "Ví dụ", "metric_b_value": "Giả định"
+        },
+        "local_links_title": "Đọc tiếp theo câu hỏi của bạn",
+        "local_links": [
+            {"label": "Thủ Dầu Một: lọc tin theo ngân sách đến 3 tỷ", "href": "/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon", "description": "Chọn tổng giá và loại hình, không xếp hạng phường bằng dữ liệu cũ."},
+            {"label": "Cách đọc giá/m² đất nền", "href": "/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong", "description": "Kiểm tra những điều kiện phải giữ giống nhau khi so hai tin."},
+            {"label": "Báo cáo theo kỳ công bố", "href": "/bao-cao", "description": "Đọc đúng kỳ, phạm vi và số mẫu; số liệu toàn khu vực không thay cho nhóm dưới 20 triệu/m²."}
+        ],
+        "faq": [
+            {"q": "Đất nền Thủ Dầu Một dưới 20 triệu/m² hiện còn ở phường nào?", "a": "Bài chưa có dữ liệu mới đã đối soát riêng cho nhóm này để xác nhận phường nào còn tin phù hợp. Không dùng bảng ngày 27/07/2026 làm kết luận hiện tại. Chưa có dữ liệu không có nghĩa là không còn tin rao."},
+            {"q": "Đơn giá dưới 20 triệu/m² có bảo đảm tổng giá dưới 3 tỷ không?", "a": "Không. Trong ví dụ giả định, 200 m² nhân 18 triệu đồng/m² bằng 3,6 tỷ đồng, dù đơn giá vẫn dưới 20 triệu/m². Phải kiểm tra cả tổng giá và diện tích; ví dụ không phải tin đang bán."},
+            {"q": "Có lấy diện tích đất ở thay cho diện tích toàn thửa khi tính giá/m² không?", "a": "Không tự thay. Tổng giá chia diện tích toàn thửa và tổng giá chia diện tích đất ở là hai phép chia khác mẫu số. Nếu tin không nói rõ, hỏi lại và ghi thiếu thông tin; không dùng kết quả này để so với đơn giá toàn thửa của tin khác."},
+            {"q": "Giá rao trung vị của một phường dưới 20 triệu/m² có nghĩa mọi lô đều dưới ngưỡng không?", "a": "Không. Giá trung vị mô tả phần giữa của mẫu, không phải mức giá áp dụng cho mọi tin. Muốn biết một lô có dưới ngưỡng hay vừa ngân sách, phải đọc tổng giá, diện tích và điều kiện riêng của lô đó."}
+        ],
+        "article": {
+            "published_at": "2026-07-27",
+            "modified_at": "2026-12-06",
+            "illustration": {
+                "src": "/static/images/seo/tdm-unit-price-budget-20261206.webp",
+                "alt": "Ví dụ giả định: cùng 18 triệu đồng/m², lô 100 m² có tổng giá 1,8 tỷ và lô 200 m² có tổng giá 3,6 tỷ",
+                "caption": "Sơ đồ tính do Radar BDS biên soạn ngày 06/12/2026. Số giả định để kiểm phép tính, không phải tin rao, giá thị trường hay ảnh hiện trường.",
+                "width": 1200, "height": 630
+            },
+            "intro": [
+                "Đất nền Thủ Dầu Một dưới 20 triệu/m² chưa chắc vừa ngân sách: phải nhân đơn giá với đúng diện tích rồi kiểm tra tổng tiền. Bài chưa có dữ liệu mới để xác nhận phường nào còn tin dưới ngưỡng; các ví dụ dưới đây chỉ minh họa phép tính.",
+                "Biên tập ngày 06/12/2026: đã gỡ bảng, biểu đồ và thứ tự phường từ bản ngày 27/07/2026. Không dùng các số cũ để mô tả nguồn tin hiện nay. Phần thay thế là hướng dẫn đọc đơn giá và tổng giá, không phải bảng giá cập nhật hay khuyến nghị mua."
+            ],
+            "summary_cards": [
+                {"label": "Ngưỡng đang xét", "value": "Dưới 20 triệu/m²", "note": "Một điều kiện đơn giá, không bảo đảm vừa tổng ngân sách"},
+                {"label": "Cần tính tiếp", "value": "Tổng giá cả lô", "note": "Dùng cùng diện tích với mẫu số của đơn giá"},
+                {"label": "Dữ liệu địa bàn", "value": "Chưa xác nhận mới", "note": "Không kết luận phường nào đang còn nhiều tin dưới ngưỡng"}
+            ],
+            "data_tables": [{
+                "eyebrow": "Ví dụ tính toán · không phải thống kê thị trường",
+                "title": "Cùng đơn giá thấp, tổng tiền vẫn có thể gấp đôi",
+                "note": "Ba tình huống giả định do Radar BDS biên soạn, không phải tin rao. Đơn giá tính trên diện tích toàn thửa; tổng giá chưa bao gồm khoản chi khác. Số trong bảng chỉ dùng để kiểm phép nhân.",
+                "columns": [
+                    {"key": "case", "label": "Ví dụ giả định"},
+                    {"key": "unit_million", "label": "Đơn giá (triệu đồng/m²)"},
+                    {"key": "area_m2", "label": "Diện tích toàn thửa (m²)"},
+                    {"key": "total_billion", "label": "Tổng giá (tỷ đồng)"},
+                    {"key": "reading", "label": "Điều cần nhận ra"}
+                ],
+                "rows": [
+                    {"case": "Lô minh họa A", "unit_million": "18", "area_m2": "100", "total_billion": "1,8", "reading": "Đơn giá dưới 20; tổng giá dưới 3 tỷ."},
+                    {"case": "Lô minh họa B", "unit_million": "18", "area_m2": "200", "total_billion": "3,6", "reading": "Vẫn dưới 20 triệu/m², nhưng vượt 3 tỷ."},
+                    {"case": "Lô minh họa C", "unit_million": "25", "area_m2": "80", "total_billion": "2", "reading": "Đơn giá trên 20 nhưng tổng giá thấp hơn lô B."}
+                ]
+            }],
+            "charts": [],
+            "sections": [
+                {
+                    "id": "nhom-duoi-20",
+                    "heading": "Chưa đủ dữ liệu mới để chọn phường theo ngưỡng 20 triệu/m²",
+                    "paragraphs": [
+                        "Không thể dùng bảng ngày 27/07/2026 để trả lời hiện nay phường nào còn nhiều đất nền dưới 20 triệu/m². Bản sửa này không bổ sung thống kê địa bàn mới, không xếp Hiệp An, Định Hòa hay Tân An vào thứ tự nên xem trước.",
+                        "Cũng không nên lấy giá rao trung vị của một phường rồi hiểu thành mọi lô ở đó đều có giá dưới ngưỡng. Một thống kê của cả mẫu và điều kiện lọc từng tin trả lời hai câu hỏi khác nhau. Muốn kết luận còn tin phù hợp, cần tin hiện hành cùng loại hình, đúng khu vực, có tổng giá và diện tích rõ."
+                    ]
+                },
+                {
+                    "id": "vi-du-tong-gia",
+                    "heading": "Tính tổng giá trước khi quyết định đơn giá có vừa túi tiền",
+                    "paragraphs": [
+                        "Nếu đơn giá tính trên diện tích toàn thửa, lấy đơn giá nhân diện tích toàn thửa để đối chiếu tổng giá. Dùng đơn vị triệu đồng/m² và m² thì kết quả là triệu đồng; chia tiếp cho 1.000 để đổi sang tỷ đồng.",
+                        "Trong bảng giả định, lô A và B cùng 18 triệu đồng/m². Diện tích tăng từ 100 lên 200 m² nên tổng giá tăng từ 1,8 lên 3,6 tỷ đồng. Với giới hạn mua đến 3 tỷ, lô B vượt giới hạn dù vẫn dưới 20 triệu/m². Lô C có đơn giá cao hơn nhưng tổng giá 2 tỷ, thấp hơn tổng giá lô B; điều này không chứng minh C là tài sản tốt hơn.",
+                        "Ngân sách cả giao dịch còn có thể gồm những khoản ngoài giá rao. Hãy tách khoản tiền mua đất khỏi các khoản cần hỏi và dự trù riêng; bài không đưa mức thuế, phí hay điều kiện vay. Không lấy phép tính minh họa làm báo giá thực tế ở Thủ Dầu Một."
+                    ],
+                    "bullets": [
+                        "Công thức: triệu đồng/m² × m² = triệu đồng.",
+                        "Kiểm lại tổng giá bằng số bên đăng xác nhận, không chỉ một nhãn giá/m².",
+                        "Tin thiếu tổng giá hoặc diện tích: ghi chưa đủ thông tin, không điền số đoán."
+                    ]
+                },
+                {
+                    "id": "dung-gia-m2",
+                    "heading": "Giữ nguyên mẫu số: toàn thửa khác diện tích đất ở",
+                    "paragraphs": [
+                        "Diện tích toàn thửa và diện tích đất ở không phải hai tên gọi thay thế cho nhau. Nếu một tin có cả hai số, ghi riêng từng số và hỏi đơn giá đang dùng diện tích nào. Tổng giá chia cho toàn thửa không thể đem so ngang với tổng giá chia riêng phần đất ở.",
+                        "Dòng mô tả có thổ cư mà không nêu diện tích chưa đủ để bạn tự điền diện tích đất ở. Thông tin người đăng là lời mô tả cần đối chiếu, không phải kết quả Radar xác minh giấy tờ. Chưa rõ mẫu số thì chưa kết luận hai tin chênh đơn giá vì vị trí hay vì điều kiện đất."
+                    ]
+                },
+                {
+                    "id": "nhom-so-sanh",
+                    "heading": "Chỉ so đơn giá sau khi tách đúng nhóm đất nền",
+                    "paragraphs": [
+                        "Tách đất nền khỏi nhà đất có công trình trước khi so. Với hai tin đất nền, tiếp tục kiểm tra vị trí cụ thể, diện tích, thông tin đường vào và phần đất ở. Cùng tên phường chưa chứng minh hai lô có điều kiện tương đương.",
+                        "Đường nhựa, đang làm đường nhựa và bề rộng đường tính cả vỉa hè mô tả những điều khác nhau. Ghi đúng lời bên đăng và câu hỏi còn thiếu, thay vì gom tất cả vào một nhóm đường giống nhau. Không suy hiện trạng từ một nhãn ngắn trên thẻ tin."
+                    ],
+                    "bullets": [
+                        "Đơn giá thấp là lý do kiểm tra, không phải kết luận tài sản rẻ.",
+                        "Giá rao không phải giá giao dịch; số tin không đo thanh khoản.",
+                        "Nếu thiếu nhóm so sánh phù hợp, giữ kết luận ở mức chưa đủ dữ liệu."
+                    ]
+                },
+                {
+                    "id": "buoc-tiep-theo",
+                    "heading": "Ghi lại tổng giá, diện tích và câu hỏi còn thiếu",
+                    "paragraphs": [
+                        "Trước khi hỏi sâu về một tin, ghi tổng giá rao, diện tích toàn thửa, diện tích đất ở nếu được nêu và ngày bạn đọc. Tự chia lại tổng giá cho diện tích để kiểm tra đơn giá. Nếu kết quả khác thông tin hiển thị, hỏi lại trước khi đưa tin vào bảng so sánh.",
+                        "Bạn có thể đọc tiếp hướng dẫn ngân sách đến 3 tỷ ở liên kết cuối bài để phân biệt giới hạn tổng giá và loại hình. Đây là bước đọc hướng dẫn, không phải nút mở danh sách đất dưới 20 triệu/m² đã được xác nhận. Bài không dùng số tin Săn Deal làm tổng nguồn cung."
+                    ]
+                }
+            ],
+            "checklist": [
+                "Đã ghi rõ đơn giá, diện tích và tổng giá cả lô.",
+                "Đã dùng cùng mẫu số, không thay diện tích toàn thửa bằng diện tích đất ở.",
+                "Đã tách đất nền khỏi nhà đất có công trình.",
+                "Đã ghi riêng lời người đăng và thông tin chưa xác minh.",
+                "Không dùng số tháng 7 như giá hoặc nguồn tin hiện tại.",
+                "Không coi bảng giả định là tin đang bán hoặc bằng chứng thị trường."
+            ]
+        }
+    },
     'tin-re-bat-thuong-binh-duong-can-kiem-tra-gi': {'variant': 'knowledge',
      'path': '/tin-tuc/tin-re-bat-thuong-binh-duong-can-kiem-tra-gi',
      'title': 'Tin rẻ bất thường ở Bình Dương: 5 điểm cần kiểm tra trước khi gọi môi giới | Radar BDS',
