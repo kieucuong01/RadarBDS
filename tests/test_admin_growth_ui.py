@@ -239,7 +239,9 @@ def test_facebook_crawl_admin_is_task_first_and_loads_focused_module():
     assert "<details" in template
     assert "Tác vụ nâng cao" in template
     assert "js/admin/facebook-crawl.js" in template
-    assert "?v=admin-facebook-crawl-brokers-v4-history-samples" in template
+    assert "?v=admin-facebook-crawl-ops-monitor" in template
+    assert 'id="crawlOverviewCoverage"' in template
+    assert 'id="crawlOverviewPublication"' in template
     assert re.search(r"css/admin\.css'\) }}\?v=admin-v\d+-[a-z0-9-]+", template)
     assert "RadarFacebookCrawlAdmin" in script
     assert "RadarFacebookCrawlAdmin?.canLeave()" in script
