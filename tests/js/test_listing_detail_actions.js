@@ -20,6 +20,19 @@ for (const invalid of [0, -1, 1.2, '1.2', 'abc', null, undefined]) {
   assert.equal(api.canonicalListingUrl('https://radarbds.vn', invalid), null);
 }
 assert.equal(api.canonicalListingUrl('javascript:alert(1)', 42), null);
+
+const history = [{ date: '2026-11-05', price_ty: 4.99, _is_latest: true }];
+const historyRows = api.historyRowsWithRelatedAds(history, [
+  { id: 87546, date: '2026-11-05', price_ty: 4.3 },
+  { id: 87547, date: '2026-11-05', price_ty: 4.99 },
+  { id: 'javascript:alert(1)', date: '2026-11-05', price_ty: 4.99 },
+  { id: 87548, date: '2026-11-01', price_ty: 5.1 },
+]);
+assert.deepEqual(historyRows.map(row => row.related_ad_id), [87548, 87546, 87547, undefined]);
+assert.equal(historyRows[1]._change_pct, undefined);
+assert.equal(historyRows[3]._is_latest, true);
+assert.equal(history.length, 1);
+
 assert.equal(api.resolveListingId('42', '99', '100'), 42);
 assert.equal(api.resolveListingId('', '99', '100'), 99);
 assert.equal(api.resolveListingId('', '', '100'), 100);

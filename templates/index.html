@@ -104,7 +104,7 @@
     window.RADAR_SAVED_PAGE = {{ saved_page | default(false) | tojson }};
     window.INITIAL_WARDS_BY_CITY = {{ wards_by_city | tojson }};
     window.RADAR_ASSETS = {
-      modal: "{{ url_for('static', filename='js/main/modal.js') }}?v=guland-price-references",
+      modal: "{{ url_for('static', filename='js/main/modal.js') }}?v=history-related-rows",
       market: "{{ url_for('static', filename='js/main/market.js') }}?v=market-analysis-date-default-20261021a",
       listings: "{{ url_for('static', filename='js/main/listings.js') }}?v=listings-perf-20261021",
       auth: "{{ url_for('static', filename='js/auth.js') }}?v=account-menu-20261020",
@@ -1338,7 +1338,7 @@
       <div style="height: 350px;">
         <canvas id="historyChartCanvas"></canvas>
       </div>
-      <div id="history-guland-price-references" class="sm-price-history" hidden></div>
+      <div id="history-modal-rows" class="sm-price-history"></div>
     </div>
   </div>
 
@@ -1622,7 +1622,7 @@
   <script src="{{ url_for('static', filename='js/main/detail_location_map.js') }}?v=signal-detail-regression-20260729"></script>
   {% include "partials/signal_card_script.html" %}
   <script src="{{ url_for('static', filename='js/main/comparable_carousel.js') }}?v=comparison-20261126"></script>
-  <script src="{{ url_for('static', filename='js/main/listing_detail_actions.js') }}?v=guland-lot-group"></script>
+  <script src="{{ url_for('static', filename='js/main/listing_detail_actions.js') }}?v=history-related-rows"></script>
   <script src="{{ url_for('static', filename='js/main/signals.js') }}?v=fav-map-20261203"></script>
   <script src="{{ url_for('static', filename='js/main/web_vitals.js') }}?v=homepage-perf-20260801"></script>
   <script src="{{ url_for('static', filename='js/main/area_scope.js') }}?v=maps-controls-20261028"></script>

@@ -1182,17 +1182,21 @@ function renderSignalHistoryRows(timeline, opts = {}) {
   const rows = [...timeline].reverse().map((h, index) => {
     const hidden = index >= visibleLimit;
     const change = Number(h._change_pct);
-    const changeHtml = Number.isFinite(change)
+    const changeHtml = h.related_ad_id
+      ? '<span class="ph-change is-flat">Giá rao</span>'
+      : Number.isFinite(change)
       ? `<span class="ph-change ${change < 0 ? 'is-down' : (change > 0 ? 'is-up' : 'is-flat')}">${change === 0 ? 'Không đổi' : `${change > 0 ? '+' : ''}${change.toFixed(1)}%`}</span>`
       : '<span class="ph-change is-flat">Mốc đầu</span>';
-    const originLink = isAdmin && h.url
+    const originLink = h.related_ad_id
+      ? `<a class="ph-lot-link" href="/listing/${h.related_ad_id}">Tin #${h.related_ad_id}</a>`
+      : isAdmin && h.url
       ? `<a class="ph-lot-link" href="${escHtml(h.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Tin gốc</a>`
       : '';
     return `<div class="ph-row ph-price-row ${h._is_latest ? 'is-latest' : ''} ${hidden ? 'is-history-extra' : ''}"${hidden ? ' hidden' : ''}>
       <span class="ph-dot" aria-hidden="true"></span>
       <div class="ph-main">
         <span class="ph-date">${escHtml(_historyShortDate(h.date))}</span>
-        <span class="ph-sub">${h._is_latest ? 'Mốc ghi nhận gần nhất' : 'Mốc lịch sử'}</span>
+        <span class="ph-sub">${h.related_ad_id ? 'Tin cùng lô' : (h._is_latest ? 'Mốc ghi nhận gần nhất' : 'Mốc lịch sử')}</span>
       </div>
       <span class="ph-price">${escHtml(_historyPriceLabel(h.price_ty))}</span>
       ${changeHtml}
@@ -1270,19 +1274,16 @@ async function loadSignalHistory(listingId, currentPrice, area, ward, currentMet
 
     const isAdmin = window.USER_TIER === 'admin';
     const decoratedTimeline = _decorateSignalHistoryTimeline(timeline);
+    const displayRows = window.RadarListingDetailActions?.historyRowsWithRelatedAds(decoratedTimeline, data.related_guland_prices) || decoratedTimeline;
 
     if (historyEl) {
       historyEl.innerHTML = `
         <div class="sm-section-label sm-history-label">Lịch sử giá lô này</div>
         ${_historySummaryHtml(decoratedTimeline, currentPrice)}
         <div class="sm-history-timeline">
-          ${renderSignalHistoryRows(decoratedTimeline, { isAdmin })}
+          ${renderSignalHistoryRows(displayRows, { isAdmin })}
         </div>
-        <div data-guland-price-references hidden></div>
       `;
-      window.RadarListingDetailActions?.renderGulandPriceReferences?.(
-        historyEl.querySelector('[data-guland-price-references]'), data.related_guland_prices,
-      );
     }
 
     smHistoryChartTimeline = decoratedTimeline;
@@ -1356,17 +1357,23 @@ async function loadSignalHistory(listingId, currentPrice, area, ward, currentMet
 
 async function openHistory(id, title) {
   const modal = document.getElementById('historyModal');
-  const gulandPrices = document.getElementById('history-guland-price-references');
+  const historyRows = document.getElementById('history-modal-rows');
   modal.dataset.listingId = String(id);
-  window.RadarListingDetailActions?.renderGulandPriceReferences?.(gulandPrices, []);
+  historyRows.replaceChildren();
   document.getElementById('historyTitle').innerText = `Lịch sử giá: ${title}`;
   modal.style.display = 'flex';
 
   try {
     const res = await fetch(`/api/history/${id}`);
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
     const data = await res.json();
     if (modal.dataset.listingId !== String(id)) return;
-    window.RadarListingDetailActions?.renderGulandPriceReferences?.(gulandPrices, data.related_guland_prices);
+    const snapshots = Array.isArray(data) ? data : (data.history || []);
+    if (data.related_guland_prices?.length) {
+      const timeline = _decorateSignalHistoryTimeline(snapshots);
+      const rows = window.RadarListingDetailActions?.historyRowsWithRelatedAds(timeline, data.related_guland_prices) || timeline;
+      historyRows.innerHTML = renderSignalHistoryRows(rows, { isAdmin: window.USER_TIER === 'admin' });
+    }
 
     if (historyChartInstance) historyChartInstance.destroy();
 
@@ -1376,10 +1383,10 @@ async function openHistory(id, title) {
     historyChartInstance = new Chart(ctx, {
       type: 'line',
       data: {
-        labels: (data.history || data).map(d => d.date),
+        labels: snapshots.map(d => d.date),
         datasets: [{
           label: 'Giá (tỷ)',
-          data: (data.history || data).map(d => d.price_ty),
+          data: snapshots.map(d => d.price_ty),
           borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)',
           borderWidth: 3, tension: 0.1, fill: true, stepped: true,
           pointRadius: 6, pointHoverRadius: 8,

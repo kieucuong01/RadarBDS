@@ -37,35 +37,16 @@
     }
   }
 
-  function renderGulandPriceReferences(target, records) {
-    if (!target) return;
-    target.replaceChildren();
-    target.hidden = true;
-    const doc = target.ownerDocument;
-    const formatter = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 });
+  function historyRowsWithRelatedAds(timeline, records) {
+    const related = [];
     for (const record of Array.isArray(records) ? records : []) {
       const id = positiveInteger(record?.id);
       const price = Number(record?.price_ty);
       if (!id || !Number.isFinite(price) || price <= 0) continue;
-      const date = String(record.date || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      const row = doc.createElement('div');
-      row.className = 'ph-row';
-      const link = doc.createElement('a');
-      link.className = 'ph-date';
-      link.href = `/listing/${id}`;
-      link.textContent = date ? `${date[3]}/${date[2]}/${date[1]} · Tin #${id}` : `Tin #${id}`;
-      const amount = doc.createElement('span');
-      amount.className = 'ph-price';
-      amount.textContent = `${formatter.format(price)} tỷ`;
-      row.append(link, amount);
-      target.append(row);
+      related.push({ date: String(record.date || ''), price_ty: price, related_ad_id: id });
     }
-    if (!target.childElementCount) return;
-    const heading = doc.createElement('div');
-    heading.className = 'sm-section-label sm-history-label';
-    heading.textContent = 'Các tin Guland cùng lô';
-    target.prepend(heading);
-    target.hidden = false;
+    if (!related.length) return timeline;
+    return [...related, ...timeline].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
   }
 
   function facebookShareUrl(canonicalUrl) {
@@ -415,7 +396,7 @@
     REPORT_REASONS,
     resolveListingId,
     canonicalListingUrl,
-    renderGulandPriceReferences,
+    historyRowsWithRelatedAds,
     facebookShareUrl,
     normalizeReportPayload,
     submitReport,

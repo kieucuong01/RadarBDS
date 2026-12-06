@@ -933,7 +933,6 @@ body.listing-detail-page {
           <div id="detail-history-rows" class="sm-price-history">
             <div class="sm-empty-state">Đang tải lịch sử...</div>
           </div>
-          <div id="detail-guland-price-references" class="sm-price-history" hidden></div>
         </section>
 
         <div class="sm-action-bar">
@@ -1027,7 +1026,7 @@ body.listing-detail-page {
 <script src="{{ url_for('static', filename='js/main/detail_location_map.js') }}?v=signal-detail-regression-20260729"></script>
 {% include "partials/signal_card_script.html" %}
 <script src="{{ url_for('static', filename='js/main/comparable_carousel.js') }}?v=comparison-20261126"></script>
-<script src="{{ url_for('static', filename='js/main/listing_detail_actions.js') }}?v=guland-lot-group"></script>
+<script src="{{ url_for('static', filename='js/main/listing_detail_actions.js') }}?v=history-related-rows"></script>
 <script>
 const listingImages = {{ imgs|tojson }};
 const listingMapLocation = {{ map_location|tojson }};
@@ -1572,11 +1571,15 @@ function renderHistoryRows(rows) {
   const visibleLimit = 8;
   const html = rows.slice().reverse().map((row, index) => {
     const change = Number(row._change_pct);
-    const changeHtml = Number.isFinite(change)
+    const changeHtml = row.related_ad_id
+      ? '<span class="ph-change is-flat">Giá rao</span>'
+      : Number.isFinite(change)
       ? `<span class="ph-change ${change < 0 ? 'is-down' : (change > 0 ? 'is-up' : 'is-flat')}">${Math.abs(change) < 0.05 ? 'Không đổi' : `${change > 0 ? '+' : ''}${change.toFixed(1)}%`}</span>`
       : '<span class="ph-change is-flat">Mốc đầu</span>';
     const hidden = index >= visibleLimit;
-    const originLink = {{ 'true' if USER_TIER == 'admin' else 'false' }} && row.url
+    const originLink = row.related_ad_id
+      ? `<a class="ph-lot-link" href="/listing/${row.related_ad_id}">Tin #${row.related_ad_id}</a>`
+      : {{ 'true' if USER_TIER == 'admin' else 'false' }} && row.url
       ? `<a class="ph-lot-link" href="${escHtml(row.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Tin gốc</a>`
       : '';
     return `
@@ -1584,7 +1587,7 @@ function renderHistoryRows(rows) {
       <span class="ph-dot" aria-hidden="true"></span>
       <div class="ph-main">
         <span class="ph-date">${escHtml(shortDate(row.date))}</span>
-        <span class="ph-sub">${row._is_latest ? 'Giá mới nhất' : 'Mốc lịch sử'}</span>
+        <span class="ph-sub">${row.related_ad_id ? 'Tin cùng lô' : (row._is_latest ? 'Giá mới nhất' : 'Mốc lịch sử')}</span>
       </div>
       <span class="ph-price">${priceLabel(row.price_ty)}</span>
       ${changeHtml}
@@ -1712,20 +1715,14 @@ async function renderHistoryAndComps() {
     const res = await fetch(`/api/history/{{ l['id'] }}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
     const data = await res.json();
-    window.RadarListingDetailActions?.renderGulandPriceReferences?.(
-      document.getElementById('detail-guland-price-references'), data.related_guland_prices,
-    );
     renderComps(Array.isArray(data.comps) ? data.comps : [], data.comparison_summary);
     const rows = decorateHistoryTimeline(combinedHistory(data));
-    if (!rows.length) {
-      target.innerHTML = '<div class="sm-empty-state">Chưa có lịch sử giá cho lô này.</div>';
-      renderHistoryStats([]);
-      await renderHistoryChart([]);
-    } else {
-      renderHistoryStats(rows);
-      await renderHistoryChart(rows);
-      target.innerHTML = `<div class="sm-history-timeline">${renderHistoryRows(rows)}</div>`;
-    }
+    const displayRows = window.RadarListingDetailActions?.historyRowsWithRelatedAds(rows, data.related_guland_prices) || rows;
+    target.innerHTML = displayRows.length
+      ? `<div class="sm-history-timeline">${renderHistoryRows(displayRows)}</div>`
+      : '<div class="sm-empty-state">Chưa có lịch sử giá cho lô này.</div>';
+    renderHistoryStats(rows);
+    await renderHistoryChart(rows);
   } catch (err) {
     const rows = decorateHistoryTimeline(combinedHistory(null));
     if (!rows.length) {
