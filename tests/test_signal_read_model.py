@@ -622,7 +622,7 @@ def test_full_reprocess_publishes_after_dedup_and_market(monkeypatch):
     monkeypatch.setattr(
         dedup,
         "flag_duplicates_in_db",
-        lambda _conn: events.append("dedup")
+        lambda _conn, **kwargs: events.append("dedup")
         or {"dup_groups": 0, "flagged": 0, "unique_lots": 1},
     )
 

@@ -1,12 +1,18 @@
 """Detect reposts of the same property and reliable repost price drops."""
 
+import hashlib
+import json
 import logging
 import re
+import sys
 import unicodedata
+from collections import defaultdict
 from datetime import datetime
 from difflib import SequenceMatcher
 from functools import lru_cache
 from itertools import combinations
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Any, Iterable, Optional, Sequence
 
 from cleansing.extraction_integrity import declared_total_area, parse_area_number
@@ -1022,7 +1028,150 @@ def _reconcile_price_first_from_history(conn: Any) -> None:
     """)
 
 
-def flag_duplicates_in_db(conn: Any) -> dict:
+def _write_duplicate_targets(conn: Any, targets: dict[int, int]) -> None:
+    conn.execute(
+        """
+        WITH desired AS (
+            SELECT l.id, t.target_id
+            FROM listings l
+            LEFT JOIN unnest(?::bigint[], ?::bigint[]) AS t(listing_id, target_id)
+              ON t.listing_id = l.id
+        )
+        UPDATE listings l
+        SET possibly_duplicate = CASE WHEN d.target_id IS NULL THEN 0 ELSE 1 END,
+            duplicate_of_id = d.target_id
+        FROM desired d
+        WHERE l.id = d.id
+          AND (l.possibly_duplicate, l.duplicate_of_id) IS DISTINCT FROM
+              (CASE WHEN d.target_id IS NULL THEN 0 ELSE 1 END, d.target_id)
+        """,
+        (list(targets), list(targets.values())),
+    )
+
+
+@lru_cache(maxsize=1)
+def _match_cache_version() -> str:
+    source = Path(__file__)
+    return hashlib.sha256(
+        source.read_bytes() + source.with_name("extraction_integrity.py").read_bytes() + sys.version.encode()
+    ).hexdigest()
+
+
+def _read_match_cache(path: Path) -> tuple[dict, list]:
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if payload["version"] == _match_cache_version():
+            signatures, matches = payload["signatures"], payload["matches"]
+            if isinstance(signatures, dict) and isinstance(matches, list) and all(
+                isinstance(edge, list) and len(edge) == 2 and all(type(value) is int for value in edge)
+                for edge in matches
+            ):
+                return signatures, matches
+    except FileNotFoundError:
+        pass
+    except (OSError, ValueError, TypeError, KeyError):
+        logger.warning("Ignoring unreadable dedup match cache")
+    return {}, []
+
+
+def _write_match_cache(path: Path, signatures: dict, matches: list) -> None:
+    temporary = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as output:
+            temporary = Path(output.name)
+            json.dump(
+                {"version": _match_cache_version(), "signatures": signatures, "matches": matches},
+                output,
+                separators=(",", ":"),
+            )
+        temporary.replace(path)
+    except OSError:
+        logger.warning("Could not save dedup match cache; a later run can rebuild it")
+    finally:
+        if temporary is not None:
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                logger.warning("Could not remove temporary dedup match cache")
+
+
+def _duplicate_components(listings: list[dict], cache_path: Path | None) -> list[list[int]]:
+    """Reuse pair decisions for unchanged rows, then rebuild connected groups."""
+    parent = list(range(len(listings)))
+
+    def find(index):
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    def union(left, right):
+        left, right = find(left), find(right)
+        if left != right:
+            parent[left] = right
+
+    changed = set(range(len(listings)))
+    signatures = {}
+    matches = []
+    if cache_path is not None:
+        old_signatures, old_matches = _read_match_cache(cache_path)
+        indices_by_id = {}
+        timestamp_ranks = defaultdict(int)
+        for index, listing in enumerate(listings):
+            listing_id = listing["id"]
+            indices_by_id[listing_id] = index
+            timestamp = listing.get("crawled_at")
+            # The similarity ratio can depend on pair order for equal crawl timestamps.
+            rank = timestamp_ranks[timestamp]
+            timestamp_ranks[timestamp] += 1
+            encoded = json.dumps((rank, listing), ensure_ascii=False, default=str, separators=(",", ":"))
+            signature = hashlib.blake2b(encoded.encode("utf-8"), digest_size=20).hexdigest()
+            signatures[str(listing_id)] = signature
+            if old_signatures.get(str(listing_id)) == signature:
+                changed.discard(index)
+
+        for left_id, right_id in old_matches:
+            left, right = indices_by_id.get(left_id), indices_by_id.get(right_id)
+            if left is not None and right is not None and left not in changed and right not in changed:
+                union(left, right)
+                matches.append((left_id, right_id))
+
+    if changed:
+        keys_by_row = [_candidate_keys(listing) for listing in listings]
+        affected_keys = set()
+        for index in changed:
+            affected_keys.update(keys_by_row[index])
+        buckets = defaultdict(list)
+        for index, keys in enumerate(keys_by_row):
+            for key in keys & affected_keys:
+                buckets[key].append(index)
+
+        for index in sorted(changed):
+            neighbors = set()
+            for key in keys_by_row[index]:
+                neighbors.update(buckets[key])
+            for neighbor in sorted(neighbors):
+                if neighbor == index or (neighbor < index and neighbor in changed):
+                    continue
+                left, right = sorted((index, neighbor))
+                if _is_duplicate(listings[left], listings[right]):
+                    union(left, right)
+                    if cache_path is not None:
+                        matches.append((listings[left]["id"], listings[right]["id"]))
+
+    if cache_path is not None:
+        if changed or len(signatures) != len(old_signatures):
+            _write_match_cache(cache_path, signatures, matches)
+        logger.info("Dedup candidates: %s/%s rows rechecked", len(changed), len(listings))
+
+    groups = defaultdict(list)
+    for index in range(len(listings)):
+        groups[find(index)].append(index)
+    return [group for group in groups.values() if len(group) >= 2]
+
+
+def flag_duplicates_in_db(conn: Any, *, match_cache: Path | None = None) -> dict:
     """Flag duplicate reposts and reliable repost price drops."""
     existing_cols = {
         r["column_name"]
@@ -1041,28 +1190,6 @@ def flag_duplicates_in_db(conn: Any) -> dict:
 
     conn.execute("""
         UPDATE listings
-        SET price_dropped = CASE
-                WHEN price_first_ty IS NOT NULL
-                 AND price_ty IS NOT NULL
-                 AND price_ty < price_first_ty * 0.99
-                 AND price_ty >= price_first_ty * 0.60
-                THEN 1 ELSE 0 END,
-            price_drop_pct = CASE
-                WHEN price_first_ty IS NOT NULL
-                 AND price_ty IS NOT NULL
-                 AND price_ty < price_first_ty * 0.99
-                 AND price_ty >= price_first_ty * 0.60
-                THEN ROUND(((price_first_ty - price_ty) / price_first_ty * 100)::numeric, 2)
-                ELSE NULL END,
-            suspicious_bait = CASE
-                WHEN price_first_ty IS NOT NULL
-                 AND price_ty IS NOT NULL
-                 AND price_ty < price_first_ty * 0.60
-                THEN 1 ELSE 0 END
-        WHERE probably_sold = 0
-    """)
-    conn.execute("""
-        UPDATE listings
         SET price_dropped = 0,
             price_drop_pct = NULL,
             price_first_ty = price_ty,
@@ -1070,7 +1197,6 @@ def flag_duplicates_in_db(conn: Any) -> dict:
         WHERE duplicate_of_id IS NOT NULL
           AND (price_dropped = 1 OR suspicious_bait = 1)
     """)
-    conn.execute("UPDATE listings SET possibly_duplicate=0, duplicate_of_id=NULL")
 
     try:
         has_road_name = bool(conn.execute(
@@ -1098,51 +1224,13 @@ def flag_duplicates_in_db(conn: Any) -> dict:
 
     listings = [dict(r) for r in rows]
     n = len(listings)
-    parent = list(range(n))
-
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    def union(a, b):
-        pa, pb = find(a), find(b)
-        if pa != pb:
-            parent[pa] = pb
-
-    from collections import defaultdict
-
-    buckets = defaultdict(list)
-    for i, listing in enumerate(listings):
-        for key in _candidate_keys(listing):
-            buckets[key].append(i)
-
-    seen_pairs = set()
-    for indices in buckets.values():
-        if len(indices) < 2:
-            continue
-        for idx_i in range(len(indices)):
-            for idx_j in range(idx_i + 1, len(indices)):
-                i, j = indices[idx_i], indices[idx_j]
-                pair = (i, j) if i < j else (j, i)
-                if pair in seen_pairs:
-                    continue
-                seen_pairs.add(pair)
-                if _is_duplicate(listings[i], listings[j]):
-                    union(i, j)
-
-    groups: dict[int, list[int]] = {}
-    for i in range(n):
-        groups.setdefault(find(i), []).append(i)
-
-    dup_groups = {k: v for k, v in groups.items() if len(v) >= 2}
-    flagged = 0
+    dup_groups = _duplicate_components(listings, match_cache)
+    targets: dict[int, int] = {}
     price_drops_detected = 0
     inherited_fields = 0
     final_dup_groups = 0
 
-    for group_indices in dup_groups.values():
+    for group_indices in dup_groups:
         for compatible_indices in _split_canonical_compatible_groups(group_indices, listings):
             canonical_idx = max(compatible_indices, key=lambda i: _listing_date_key(listings[i]))
             canonical = listings[canonical_idx]
@@ -1187,13 +1275,7 @@ def flag_duplicates_in_db(conn: Any) -> dict:
                 if idx == canonical_idx:
                     continue
 
-                dup = listings[idx]
-                dup_id = dup["id"]
-                conn.execute(
-                    "UPDATE listings SET possibly_duplicate=1, duplicate_of_id=? WHERE id=?",
-                    (canonical_id, dup_id),
-                )
-                flagged += 1
+                targets[listings[idx]["id"]] = canonical_id
 
             # Check price drop: compare oldest vs canonical (newest)
             if _is_suspicious_bait(oldest, canonical) and _has_reliable_lot_signature(oldest, canonical):
@@ -1225,7 +1307,9 @@ def flag_duplicates_in_db(conn: Any) -> dict:
                     f"{oldest_price}->{canonical_price}ty (-{drop_pct}%)"
                 )
 
+    _write_duplicate_targets(conn, targets)
     _apply_dedup_overrides(conn)
+    flagged = len(targets)
 
     stats = {
         "total": n,

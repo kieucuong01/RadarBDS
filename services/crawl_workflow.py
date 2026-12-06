@@ -40,6 +40,13 @@ def load_workflow_status(source):
         return None
 
 
+def daily_dedup_match_cache():
+    state = _active.get()
+    if state and state["source"] in {"facebook", "guland"}:
+        return STATUS_DIR / "crawl-dedup-matches.json"
+    return None
+
+
 def workflow_publication(state):
     state = state or {}
     if state.get("publication"):
