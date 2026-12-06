@@ -35,7 +35,7 @@ from cleansing.feature_extractor import (
 from db.analytics import save_valuation_result
 from db.connection import advisory_lock, get_conn
 from services.public_data_publish import publish_public_data
-from services.crawl_workflow import timed_stage, mark_partial, record_publication
+from services.crawl_workflow import daily_dedup_match_cache, timed_stage, mark_partial, record_publication
 from db.crawl_runs import finish_crawl_run, start_crawl_run
 from db.guland_publishers import (
     recompute_publisher,
@@ -836,7 +836,8 @@ def _run_full_reprocess(source: str = None, since: str = None, full: bool = Fals
 
     # Cross-source dedup must settle before valuation training reads listings.
     with timed_stage("dedup"), get_conn() as conn:
-        dedup_stats = flag_duplicates_in_db(conn)
+        match_cache = None if full else daily_dedup_match_cache()
+        dedup_stats = flag_duplicates_in_db(conn, match_cache=match_cache)
 
     # Logic giá trị: lifecycle feedback — listing biến mất nhanh = deal khớp
     with timed_stage("lifecycle"), get_conn() as conn:

@@ -116,7 +116,7 @@ def test_public_publication_failure_cannot_finish_workflow_successfully(monkeypa
     monkeypatch.setattr(reprocess, "get_conn", mock.MagicMock())
     monkeypatch.setattr(reprocess, "reprocess_listings", lambda **kw: {"processed_ids": [17]})
     monkeypatch.setattr(reprocess, "populate_content_hashes", lambda c: 0)
-    monkeypatch.setattr(dedup, "flag_duplicates_in_db", lambda c: {})
+    monkeypatch.setattr(dedup, "flag_duplicates_in_db", lambda c, **kwargs: {})
     monkeypatch.setattr(lifecycle, "backfill_first_seen", lambda c: None)
     monkeypatch.setattr(lifecycle, "sweep_delisted", lambda c: [])
     for name in ("compute_weekly_trend", "compute_monthly_trend", "compute_daily_trend", "detect_price_drops"):

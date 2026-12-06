@@ -1110,6 +1110,13 @@ Admin crawl health should surface the latest timer/service failure and point to 
   or the raw backup filesystem has less than 3 GiB free. The admin Facebook
   overview reads the same checks. Run `python -m services.crawl_ops_monitor --dry-run`
   from the checkout with the service environment to inspect the report.
+- Daily Facebook and Guland reprocess share `logs/crawl-dedup-matches.json`.
+  The file stores listing IDs, hashes of matching inputs and previously matched
+  pairs. Changed or missing rows invalidate their earlier matches. Each run
+  rebuilds the groups and reapplies the current manual overrides. The log
+  entry `Dedup candidates: changed/total rows rechecked` records the work done.
+  A cold start, unreadable cache or change to the dedup code triggers a full
+  comparison. A full reprocess also performs a fresh comparison.
 
 ## Local Production Sync
 
