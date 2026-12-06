@@ -40,6 +40,31 @@ def load_workflow_status(source):
         return None
 
 
+def workflow_publication(state):
+    state = state or {}
+    if state.get("publication"):
+        return state["publication"]
+    # Existing successful runs can predate the explicit publication checkpoint.
+    if state.get("status") == "done" and state.get("finished_at") and any(
+        timing.get("stage") == "public_publish" for timing in state.get("timings", ())
+    ):
+        return {"status": "published", "checked_at": state["finished_at"]}
+    return None
+
+
+def record_publication(status):
+    """Record committed publication or a source check with no changes."""
+    state = _active.get()
+    if state is None:
+        return
+    if status == "no_changes" and (state["status"] != "running" or state["publication_pending"]):
+        return
+    state["publication_pending"] = status == "pending"
+    if status != "pending":
+        state["publication"] = {"status": status, "checked_at": _now()}
+    _save(state)
+
+
 def _archive(state, event):
     with (STATUS_DIR / "crawl-workflow-history.jsonl").open("a", encoding="utf-8") as output:
         output.write(json.dumps({**state, "event": event}, ensure_ascii=False) + "\n")
@@ -91,6 +116,8 @@ def crawl_workflow(source):
     state = {"source": source, "pid": os.getpid(), "invocation_id": os.getenv("INVOCATION_ID"), "started_at": _now(),
              "finished_at": None, "status": "running", "stage": "startup",
              "timings": [], "warnings": []}
+    state["publication"] = workflow_publication(previous)
+    state["publication_pending"] = bool(previous and previous.get("publication_pending"))
     _save(state)
     token = _active.set(state)
     old_handler = signal.getsignal(signal.SIGTERM)
@@ -129,7 +156,9 @@ def record_service_result(source, result):
     state = load_workflow_status(source) or {"source": source, "stage": "service"}
     invocation = os.getenv("INVOCATION_ID")
     if invocation and state.get("invocation_id") != invocation:
-        state = {"source": source, "stage": "service", "invocation_id": invocation}
+        state = {"source": source, "stage": "service", "invocation_id": invocation,
+                 "publication": workflow_publication(state),
+                 "publication_pending": state.get("publication_pending", False)}
     if result == "exit-code" and os.getenv("EXIT_STATUS") == "2" and state.get("status") == "partial":
         state["service_result"] = result
         _save(state)

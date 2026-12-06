@@ -1,0 +1,13 @@
+[Unit]
+Description=Check Radar BDS crawl coverage, publication and disk space
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=radar
+Group=radar
+WorkingDirectory=/opt/radar-bds/current
+EnvironmentFile=/etc/radar-bds/radar.env
+ExecStart=/opt/radar-bds/.venv/bin/python -X utf8 -m services.crawl_ops_monitor
+TimeoutStartSec=90s

@@ -35,7 +35,7 @@ from cleansing.feature_extractor import (
 from db.analytics import save_valuation_result
 from db.connection import advisory_lock, get_conn
 from services.public_data_publish import publish_public_data
-from services.crawl_workflow import timed_stage, mark_partial
+from services.crawl_workflow import timed_stage, mark_partial, record_publication
 from db.crawl_runs import finish_crawl_run, start_crawl_run
 from db.guland_publishers import (
     recompute_publisher,
@@ -872,6 +872,8 @@ def _run_full_reprocess(source: str = None, since: str = None, full: bool = Fals
         )
     if public_read_model_stats.get("status") == "error":
         raise RuntimeError("Public read-model publication failed; previous public snapshot retained")
+    if public_read_model_stats.get("status") == "ok":
+        record_publication("published")
     if any(part.get("status") in {"error", "partial"}
            for part in public_read_model_stats.get("cache", {}).values()):
         mark_partial("Public data committed; cache mirror/prewarm incomplete")

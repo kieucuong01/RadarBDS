@@ -91,6 +91,9 @@
       ? source.latest_job
       : null;
     const apify = source.apify && typeof source.apify === 'object' ? source.apify : {};
+    const monitoring = source.monitoring || {};
+    const coverage = monitoring.coverage;
+    const publication = monitoring.publication || {};
     const enabled = overviewCount(apify.enabled_tokens);
     const total = overviewCount(apify.total_tokens);
     const fullJobLabel = latestJob
@@ -110,6 +113,17 @@
       lastFacebookRun: lastRun
         ? overviewText(lastRun.finished_at || lastRun.status, 'Đã có lần chạy Facebook')
         : 'Chưa có dữ liệu lần chạy Facebook',
+      coverage: coverage
+        ? `${overviewCount(coverage.completed)}/${overviewCount(coverage.due)} hồ sơ đã crawl`
+        : 'Chưa có số liệu độ phủ',
+      publication: Object.keys(publication).length
+        ? [['facebook', 'Facebook'], ['guland', 'Guland']].map(([key, name]) => {
+          const check = publication[key];
+          if (!check || check.stale) return `${name} · Chưa xác nhận`;
+          const label = check.status === 'no_changes' ? 'Không có tin mới' : 'Đã phát hành';
+          return `${name} · ${label} (${formatBrokerDate(check.checked_at)})`;
+        }).join(' / ')
+        : 'Chưa có số liệu phát hành',
       latestJob: {
         status: latestJobStatus,
         statusLabel: latestJob && latestJob.stage === 'done_partial'
@@ -570,6 +584,8 @@
       text(byId('crawlOverviewHealthSummary'), model.healthSummary);
       text(byId('crawlOverviewNextRun'), model.nextRun);
       text(byId('crawlOverviewLastRun'), model.lastFacebookRun);
+      text(byId('crawlOverviewCoverage'), model.coverage);
+      text(byId('crawlOverviewPublication'), model.publication);
 
       text(byId('crawlOverviewApifyValue'), model.apify.ratioLabel);
       text(
