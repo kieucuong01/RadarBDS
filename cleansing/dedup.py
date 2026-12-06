@@ -1196,6 +1196,7 @@ def flag_duplicates_in_db(conn: Any, *, match_cache: Path | None = None) -> dict
             suspicious_bait = 0
         WHERE duplicate_of_id IS NOT NULL
           AND (price_dropped = 1 OR suspicious_bait = 1)
+          AND source <> 'guland'
     """)
 
     try:
@@ -1307,8 +1308,30 @@ def flag_duplicates_in_db(conn: Any, *, match_cache: Path | None = None) -> dict
                     f"{oldest_price}->{canonical_price}ty (-{drop_pct}%)"
                 )
 
+    from services.guland_lot_prices import build_guland_duplicate_targets
+
+    previous_guland_groups = {
+        row["id"]: row["duplicate_of_id"]
+        for row in conn.execute("""
+            SELECT child.id, child.duplicate_of_id FROM listings child
+            JOIN listings parent ON parent.id=child.duplicate_of_id
+            WHERE child.source='guland' AND parent.source='guland'
+              AND child.source_id IS DISTINCT FROM parent.source_id
+        """).fetchall()
+    }
+    guland_targets = build_guland_duplicate_targets(
+        conn, excluded_ids=set(targets) | set(targets.values()),
+    )
+    targets.update(guland_targets)
     _write_duplicate_targets(conn, targets)
     _apply_dedup_overrides(conn)
+    guland_changed_ids = set()
+    for row in conn.execute("""
+        SELECT id, duplicate_of_id FROM listings WHERE id=ANY(?)
+    """, (list(previous_guland_groups.keys() | guland_targets.keys()),)).fetchall():
+        old_parent = previous_guland_groups.get(row["id"])
+        if old_parent != row["duplicate_of_id"]:
+            guland_changed_ids.update((row["id"], old_parent, row["duplicate_of_id"]))
     flagged = len(targets)
 
     stats = {
@@ -1318,6 +1341,7 @@ def flag_duplicates_in_db(conn: Any, *, match_cache: Path | None = None) -> dict
         "unique_lots": n - flagged,
         "price_drops": price_drops_detected,
         "inherited_fields": inherited_fields,
+        "guland_changed_ids": sorted(guland_changed_ids - {None}),
     }
     logger.info(
         f"Dedup: {n} listings -> {len(dup_groups)} groups -> "

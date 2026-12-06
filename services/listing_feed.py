@@ -25,6 +25,7 @@ from services.market_data import (
     listing_card_activity,
     listing_date_range_filter,
     redact_for_tier,
+    repost_drop_identity_sql,
     signal_badge_metadata,
 )
 from services.signal_quality import LATEST_VALUATION_CTE, actionable_signal_sql
@@ -98,7 +99,8 @@ def build_listing_read_model_filters(
     if not allow_high_activity:
         clauses.append("rm.publisher_visible_public")
     clauses.append(
-        "rm.price_dropped" if only_drops else "NOT rm.possibly_duplicate"
+        "rm.price_dropped AND (rm.source <> 'guland' OR NOT rm.possibly_duplicate)"
+        if only_drops else "NOT rm.possibly_duplicate"
     )
 
     for column, values in (
@@ -586,6 +588,7 @@ def _load_listing_feed_legacy(
                 JOIN listings parent
                   ON parent.id=drop_child.duplicate_of_id
                 WHERE drop_child.duplicate_of_id IN ({markers})
+                  AND {repost_drop_identity_sql('drop_child', 'parent')}
                   AND COALESCE(drop_child.probably_sold,0)=0
                   AND COALESCE(drop_child.is_blacklisted,0)=0
                   AND COALESCE(drop_child.review_hidden,0)=0

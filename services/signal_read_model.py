@@ -443,7 +443,10 @@ def _read_model_filters(
         "COALESCE(rm.mos_pct, 0) >= ?",
     ]
     params: list = [bool(allow_high_activity), bool(allow_high_activity), float(mos_min or 0)]
-    clauses.append("rm.price_dropped" if only_drops else "NOT rm.possibly_duplicate")
+    clauses.append(
+        "rm.price_dropped AND (rm.source <> 'guland' OR NOT rm.possibly_duplicate)"
+        if only_drops else "NOT rm.possibly_duplicate"
+    )
 
     for column, values in (
         ("ward", wards),

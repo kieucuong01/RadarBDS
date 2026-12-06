@@ -6013,12 +6013,13 @@ def get_price_history(listing_id):
     tier = current_tier()
     with db_mod.get_conn() as conn:
         source_row = conn.execute(
-            "SELECT source FROM listings WHERE id = ?",
+            "SELECT source, source_id FROM listings WHERE id = ?",
             (listing_id,),
         ).fetchone()
         if source_row and source_row["source"] == "guland" and tier != "admin":
             return jsonify({"error": "not found"}), 404
         cluster_ids = _listing_cluster_ids(conn, listing_id)
+        is_guland = bool(source_row and source_row["source"] == "guland")
         placeholders = ",".join("?" for _ in cluster_ids)
         rows = conn.execute(f"""
             WITH ranked_snapshots AS (
@@ -6053,6 +6054,7 @@ def get_price_history(listing_id):
                   AND ph.price_ty IS NOT NULL
                   AND ph.price_ty > 0
                   AND (? OR COALESCE(l.source, '') <> 'guland')
+                  AND (NOT ? OR l.id=? OR (l.source='guland' AND NULLIF(l.source_id, '')=?))
                   AND COALESCE(l.extraction_quality_flags, '') NOT ILIKE '%ambiguous_price_text%'
                   AND COALESCE(l.extraction_quality_flags, '') NOT ILIKE '%multi_lot_listing%'
                   AND COALESCE(latest_valuation.source_quality_flags, '') NOT ILIKE '%multi_lot_listing%'
@@ -6062,14 +6064,15 @@ def get_price_history(listing_id):
             FROM ranked_snapshots
             WHERE same_day_rank = 1
             ORDER BY history_date ASC, recorded_at ASC, id ASC
-        """, [*list(cluster_ids), tier == "admin"]).fetchall()
+        """, [*cluster_ids, tier == "admin", is_guland, listing_id,
+              source_row["source_id"] if is_guland else None]).fetchall()
         history = []
         last_price = None
         related = {}
         if tier == "admin" and source_row and source_row["source"] == "guland":
             from services.guland_lot_prices import load_related_guland_prices
 
-            related["related_guland_prices"] = load_related_guland_prices(conn, listing_id)
+            related["related_guland_prices"] = load_related_guland_prices(conn, listing_id, cluster_ids)
         has_last = False
         for r in rows:
             price_ty = r["price_ty"]
@@ -6147,6 +6150,10 @@ def _get_lot_history(conn, listing_id, tier: str = "guest"):
         candidate = dict(r)
         source = (r["source"] or "").lower()
         if source == "guland" and tier != "admin":
+            continue
+        if anchor["source"] == "guland" and r["id"] != listing_id and not (
+            source == "guland" and anchor["source_id"] and anchor["source_id"] == r["source_id"]
+        ):
             continue
         is_anchor = r["id"] == listing_id or r["id"] == canonical_id
         is_price_drop = bool(r["price_dropped"])

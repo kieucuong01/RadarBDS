@@ -50,13 +50,21 @@ _READ_CONNECTION_FACTORY = ContextVar(
     default=None,
 )
 
-RELATED_PRICE_DROP_CTE = """
+def repost_drop_identity_sql(child: str, parent: str) -> str:
+    return f"""(
+        ({child}.source <> 'guland' AND {parent}.source <> 'guland')
+        OR ({child}.source = {parent}.source AND NULLIF({child}.source_id, '') = {parent}.source_id)
+    )"""
+
+
+RELATED_PRICE_DROP_CTE = f"""
 related_price_drops AS MATERIALIZED (
     SELECT drop_child.duplicate_of_id AS listing_id,
            MAX(drop_child.price_ty) AS first_price
     FROM listings drop_child
     JOIN listings drop_parent ON drop_parent.id = drop_child.duplicate_of_id
     WHERE drop_child.duplicate_of_id IS NOT NULL
+      AND {repost_drop_identity_sql('drop_child', 'drop_parent')}
       AND (drop_child.probably_sold=0 OR drop_child.probably_sold IS NULL)
       AND (drop_child.is_blacklisted=0 OR drop_child.is_blacklisted IS NULL)
       AND (drop_child.review_hidden=0 OR drop_child.review_hidden IS NULL)
@@ -498,6 +506,7 @@ def group_price_drop_filter_sql(prefix=""):
             FROM listings drop_child
             JOIN listings drop_parent ON drop_parent.id = drop_child.duplicate_of_id
             WHERE drop_child.duplicate_of_id IS NOT NULL
+              AND {repost_drop_identity_sql('drop_child', 'drop_parent')}
               AND COALESCE(drop_child.probably_sold,0)=0
               AND COALESCE(drop_child.is_blacklisted,0)=0
               AND COALESCE(drop_child.review_hidden,0)=0
@@ -610,6 +619,7 @@ def build_listing_filters(
         )
     if only_drops:
         where_parts.append(group_price_drop_filter_sql(prefix))
+        where_parts.append(f"({col('source')} <> 'guland' OR {col('possibly_duplicate')} = 0)")
     else:
         where_parts.append(f"{col('possibly_duplicate')} = 0")
     params = []
@@ -1730,6 +1740,7 @@ def load_trend_data(db_path, sources=None, wards=None, prop_types=None, only_dro
     ]
     if only_drops:
         where_parts.append(group_price_drop_filter_sql())
+        where_parts.append("(source <> 'guland' OR possibly_duplicate = 0)")
     else:
         where_parts.append("possibly_duplicate = 0")
     params = []

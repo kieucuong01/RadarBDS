@@ -1,17 +1,17 @@
-"""Read-only asking-price references for Guland ads that may share a lot."""
+"""Guland lot groups and asking prices from their individual ads."""
 
-from itertools import combinations
+from collections import defaultdict
 from math import isfinite
 
-from cleansing.dedup import _close_dimension, _lot_attribute_conflict, _near, _tho_cu_m2
+from cleansing.dedup import _close_dimension, _listing_date_key, _lot_attribute_conflict, _near, _tho_cu_m2
+from db.guland_publishers import publisher_visibility_sql
 from db.listings import canonical_image_asset_key
 
 
 _LISTING_FIELDS = """
     l.id, l.title, l.description, l.ward, l.property_type, l.tx_type,
     l.source_id, l.road_name, l.area_m2, l.frontage_m, l.depth_m, l.tho_cu_m2,
-    l.price_ty, p.lat, p.lng,
-    COALESCE(l.price_updated_at::text, NULLIF(l.first_seen_at, ''), l.crawled_at) AS observed_at
+    l.price_ty, l.posted_at, l.crawled_at, p.lat, p.lng
 """
 _SOURCE_PIN = """
     LEFT JOIN listing_map_locations p ON p.listing_id=l.id
@@ -68,66 +68,102 @@ def _same_partial_residential_area(first, second):
     )
 
 
-def load_related_guland_prices(conn, listing_id: int) -> list[dict]:
-    """Return possible repost prices for this history panel only."""
-    anchor = conn.execute(f"""
-        SELECT {_LISTING_FIELDS}
-        FROM listings l {_SOURCE_PIN}
-        WHERE l.id=? AND {_ELIGIBLE}
-    """, (listing_id,)).fetchone()
-    if not anchor:
-        return []
-    anchor = dict(anchor)
-    area = float(anchor["area_m2"])
-    if not isfinite(area):
-        return []
-    anchor_keys = _photo_keys(
-        r["img_url"] for r in conn.execute("""
-            SELECT img_url FROM listing_images WHERE listing_id=?
-              AND COALESCE(img_type, '') <> 'so_hong'
-            ORDER BY img_order, id LIMIT 18
-        """, (listing_id,)).fetchall()
-    )
-    anchor_pin = _pin(anchor)
-    if anchor_pin is None and len(anchor_keys) < 2:
-        return []
-
+def build_guland_duplicate_targets(conn, *, excluded_ids=()) -> dict[int, int]:
+    """Require direct matching evidence between every pair in a group."""
     rows = conn.execute(f"""
-        SELECT {_LISTING_FIELDS}, photos.urls AS matching_images
+        SELECT {_LISTING_FIELDS}, photos.urls
         FROM listings l {_SOURCE_PIN}
         LEFT JOIN LATERAL (
-            SELECT array_agg(DISTINCT split_part(split_part(trim(i.img_url), '?', 1), '#', 1)) AS urls
-            FROM listing_images i
-            WHERE i.listing_id=l.id AND COALESCE(i.img_type, '') <> 'so_hong'
-              AND lower(split_part(split_part(trim(i.img_url), '?', 1), '#', 1))=ANY(?)
+            SELECT array_agg(img_url) AS urls FROM (
+                SELECT img_url FROM listing_images i WHERE i.listing_id=l.id
+                  AND COALESCE(i.img_type, '') <> 'so_hong'
+                ORDER BY img_order, id LIMIT 18
+            ) gallery
         ) photos ON TRUE
-        WHERE {_ELIGIBLE} AND l.id<>? AND l.source_id<>?
-          AND l.ward=? AND l.property_type=? AND l.tx_type IS NOT DISTINCT FROM ?
-          AND l.area_m2 BETWEEN ? AND ? AND l.price_ty>0
-          AND ((p.lat=? AND p.lng=?) OR cardinality(photos.urls)>=2)
-        ORDER BY observed_at DESC NULLS LAST, l.id DESC
-        LIMIT 41
-    """, (
-        [key.lower() for key in anchor_keys], listing_id, anchor["source_id"],
-        anchor["ward"], anchor["property_type"], anchor["tx_type"], area * 0.99, area / 0.99,
-        anchor["lat"], anchor["lng"],
-    )).fetchall()
-    if len(rows) > 40:
-        return []
+        WHERE {_ELIGIBLE} AND l.price_ty>0 AND l.probably_sold=0
+          AND COALESCE(l.source_status, 'unknown') <> 'inactive'
+          AND {publisher_visibility_sql('l')}
+        ORDER BY l.area_m2, l.id
+    """).fetchall()
+    reviewed = conn.execute("""
+        SELECT listing_id, target_listing_id FROM dedup_overrides WHERE active=1
+    """).fetchall()
+    excluded = set(excluded_ids)
+    for row in reviewed:
+        excluded.update((row["listing_id"], row["target_listing_id"]))
 
-    matches = []
+    listings = {}
+    photo_keys = {}
+    pins = defaultdict(list)
+    photos = defaultdict(list)
+    matches = defaultdict(set)
     for row in map(dict, rows):
-        if _conflicts(anchor, row) or not isfinite(row["price_ty"]):
+        if not isfinite(row["area_m2"]) or not isfinite(row["price_ty"]):
             continue
-        same_photos = len(anchor_keys & _photo_keys(row["matching_images"] or ())) >= 2
-        same_point = anchor_pin is not None and anchor_pin == _pin(row)
-        if same_photos or (
-            same_point and (_same_shape(anchor, row) or _same_partial_residential_area(anchor, row))
-        ):
-            matches.append(row)
-    if any(_conflicts(first, second) for first, second in combinations(matches, 2)):
-        return []
+        listing_id = row["id"]
+        listings[listing_id] = row
+        segment = (row["ward"], row["property_type"], row["tx_type"])
+        if pin := _pin(row):
+            pins[segment, pin].append(listing_id)
+        keys = _photo_keys(row["urls"] or ())
+        if len(keys) >= 2:
+            for key in keys:
+                photos[segment, key].append(listing_id)
+            photo_keys[listing_id] = {(segment, key) for key in keys}
+
+    checked = set()
+    for bucket in (*pins.values(), *(ids for ids in photos.values() if 2 <= len(ids) <= 40)):
+        for index, first_id in enumerate(bucket):
+            first = listings[first_id]
+            for next_index in range(index + 1, len(bucket)):
+                second_id = bucket[next_index]
+                second = listings[second_id]
+                if first["area_m2"] < second["area_m2"] * 0.99:
+                    break
+                pair = (first_id, second_id)
+                if pair in checked or first["source_id"] == second["source_id"]:
+                    continue
+                checked.add(pair)
+                same_point = _pin(first) is not None and _pin(first) == _pin(second)
+                shared = photo_keys.get(first_id, set()) & photo_keys.get(second_id, set())
+                same_gallery = sum(len(photos[key]) <= 40 for key in shared) >= 2
+                if (same_gallery or (same_point and (
+                    _same_shape(first, second) or _same_partial_residential_area(first, second)
+                ))) and not _conflicts(first, second):
+                    matches[first_id].add(second_id)
+                    matches[second_id].add(first_id)
+
+    targets = {}
+    seen = set()
+    for listing_id in matches:
+        if listing_id in seen:
+            continue
+        group = {listing_id}
+        pending = [listing_id]
+        while pending:
+            for neighbor in matches[pending.pop()] - group:
+                group.add(neighbor)
+                pending.append(neighbor)
+        seen.update(group)
+        if not group.isdisjoint(excluded) or any(len(matches[i]) != len(group) - 1 for i in group):
+            continue
+        parent = max(group, key=lambda i: (_listing_date_key(listings[i]), i))
+        targets.update((i, parent) for i in group if i != parent)
+    return targets
+
+
+def load_related_guland_prices(conn, listing_id: int, cluster_ids: set[int]) -> list[dict]:
+    """Return persisted same-lot members with a separate asking price per ad."""
+    rows = conn.execute("""
+        SELECT sibling.id, sibling.price_ty,
+               COALESCE(NULLIF(sibling.posted_at, ''), sibling.crawled_at) AS ad_date
+        FROM listings sibling JOIN listings anchor ON anchor.id=?
+        WHERE sibling.id=ANY(?) AND sibling.id<>anchor.id
+          AND sibling.source='guland' AND anchor.source='guland'
+          AND sibling.source_id IS DISTINCT FROM anchor.source_id
+        ORDER BY ad_date DESC NULLS LAST, sibling.id DESC
+    """, (listing_id, list(cluster_ids))).fetchall()
     return [
-        {"id": row["id"], "date": str(row["observed_at"] or "")[:10], "price_ty": row["price_ty"]}
-        for row in matches[:6]
+        {"id": row["id"], "date": (row["ad_date"] or "")[:10], "price_ty": row["price_ty"]}
+        for row in rows
     ]

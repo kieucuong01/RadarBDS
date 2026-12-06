@@ -217,6 +217,8 @@ class LotHistoryApiTest(unittest.TestCase):
     def test_guland_related_prices_are_admin_only_and_separate_from_price_history(self):
         from unittest.mock import patch
         from db.connection import get_conn
+        from services.guland_lot_prices import build_guland_duplicate_targets
+        from services.market_data import group_price_drop_filter_sql
 
         with get_conn() as conn:
             def add(name, **changes):
@@ -279,6 +281,24 @@ class LotHistoryApiTest(unittest.TestCase):
             conn.execute("UPDATE listings SET tho_cu_m2=114 WHERE id IN (?, ?)", (full_anchor, full_candidate))
             conn.execute("UPDATE listings SET extraction_quality_flags='ambiguous_price_text' WHERE id=?", (bad_price,))
             conn.execute("UPDATE listings SET review_hidden=1 WHERE id=?", (left_hidden,))
+            review_parent = add("review-parent", area_m2=220, price_ty=2.6)
+            review_child = add("review-child", area_m2=220, price_ty=3.1)
+            conn.execute("UPDATE listings SET possibly_duplicate=1, duplicate_of_id=? WHERE id=?",
+                         (review_parent, review_child))
+            conn.execute("""
+                INSERT INTO price_history (listing_id, price_ty, price_per_m2, recorded_at)
+                VALUES (?, 3.1, 14.09, '2026-04-01T10:00:00+07:00')
+            """, (review_child,))
+            self.assertFalse(conn.execute(f"""
+                SELECT {group_price_drop_filter_sql('l.')} AS dropped FROM listings l WHERE l.id=?
+            """, (review_parent,)).fetchone()["dropped"])
+            automatic_parent = add("automatic-parent", area_m2=128)
+            automatic_child = add("automatic-child", area_m2=128)
+            for row in (automatic_parent, automatic_child):
+                pin(row)
+            targets = build_guland_duplicate_targets(conn, excluded_ids={anchor, same_post})
+            self.assertEqual(targets.get(automatic_parent), automatic_child)
+            self.assertTrue({ambiguous, left, right, full_anchor, full_candidate}.isdisjoint(targets))
             conn.execute("""
                 INSERT INTO price_history (listing_id, price_ty, price_per_m2, recorded_at)
                 VALUES (?, 3.1, 30.39, '2026-04-01T10:00:00+07:00')
@@ -290,11 +310,16 @@ class LotHistoryApiTest(unittest.TestCase):
             facebook_body = self.client.get(f"/api/history/{facebook}").get_json()
             ambiguous_body = self.client.get(f"/api/history/{ambiguous}").get_json()
             full_residential_body = self.client.get(f"/api/history/{full_anchor}").get_json()
+            reviewed = self.client.get(f"/api/history/{review_parent}").get_json()
+            reviewed_child = self.client.get(f"/api/history/{review_child}").get_json()
 
         related = body["related_guland_prices"]
-        self.assertEqual({row["id"] for row in related}, {point_match, residential_match, photo_match})
-        self.assertTrue(all(set(row) == {"id", "date", "price_ty"} for row in related))
-        self.assertEqual({row["price_ty"] for row in related}, {2.6, 2.8})
+        self.assertEqual(related, [])
+        self.assertEqual([row["id"] for row in reviewed["related_guland_prices"]], [review_child])
+        self.assertEqual([row["id"] for row in reviewed_child["related_guland_prices"]], [review_parent])
+        self.assertEqual(reviewed["related_guland_prices"][0]["price_ty"], 3.1)
+        self.assertEqual(reviewed["history"], [])
+        self.assertEqual([row["id"] for row in reviewed["lot_history"]], [review_parent])
         self.assertEqual([row["price_ty"] for row in body["history"]], [3.1])
         self.assertEqual([row["id"] for row in body["lot_history"]], [anchor])
         self.assertNotIn("related_guland_prices", facebook_body)

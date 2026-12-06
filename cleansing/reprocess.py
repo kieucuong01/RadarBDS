@@ -867,6 +867,7 @@ def _run_full_reprocess(source: str = None, since: str = None, full: bool = Fals
         public_read_model_stats = publish_public_data(
             listing_ids=None if full else tuple(dict.fromkeys([
                 *processed_ids, *listing_stats.get("publisher_changed_ids", []),
+                *dedup_stats.get("guland_changed_ids", []),
             ])),
             market_changed=True,
             strict=False,

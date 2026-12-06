@@ -63,7 +63,7 @@
     if (!target.childElementCount) return;
     const heading = doc.createElement('div');
     heading.className = 'sm-section-label sm-history-label';
-    heading.textContent = 'Giá rao từ tin Guland có dấu hiệu cùng lô';
+    heading.textContent = 'Các tin Guland cùng lô';
     target.prepend(heading);
     target.hidden = false;
   }
