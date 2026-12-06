@@ -214,6 +214,99 @@ class LotHistoryApiTest(unittest.TestCase):
             [row["id"] for row in admin_response.get_json()["lot_history"]],
         )
 
+    def test_guland_related_prices_are_admin_only_and_separate_from_price_history(self):
+        from unittest.mock import patch
+        from db.connection import get_conn
+
+        with get_conn() as conn:
+            def add(name, **changes):
+                return self._insert_listing(conn, **{
+                    "source": "guland", "source_id": f"{name}-{self.token}",
+                    "url": f"{self.url_prefix}/{name}",
+                    "area_m2": 102.0, "frontage_m": 5.1, "depth_m": 20.0,
+                    "price_ty": 2.6, **changes,
+                })
+
+            def pin(listing_id, *, source="guland", precision="exact", latitude=11.1):
+                conn.execute("""
+                    INSERT INTO listing_map_locations (
+                        listing_id, lat, lng, location_precision, location_key,
+                        location_label, source, resolver_version, listing_location_signature
+                    ) VALUES (?, ?, 106.6, ?, ?, 'test', ?, 'test', 'test')
+                """, (listing_id, latitude, precision, str(listing_id), source))
+
+            def photos(listing_id, names):
+                for name in names:
+                    conn.execute("""
+                        INSERT INTO listing_images (listing_id, img_url)
+                        VALUES (?, ?)
+                    """, (listing_id, f"{self.url_prefix}/photos/{name}"))
+
+            anchor = add("anchor", price_ty=2.9)
+            point_match = add("point-match")
+            residential_match = add("residential-match", frontage_m=None, depth_m=None)
+            photo_match = add("photo-match", price_ty=2.8)
+            map_approximation = add("approximate")
+            non_guland_pin = add("non-guland-pin")
+            reused_pin = add("reused-pin", frontage_m=7.0, depth_m=14.5)
+            one_photo = add("one-photo")
+            different_pin = add("different-pin")
+            bad_price = add("bad-price")
+            left_hidden = add("hidden")
+            facebook = add("facebook", source="facebook")
+            same_post = add("same-post", source_id=f"anchor-{self.token}")
+            for row in (anchor, point_match, reused_pin, bad_price, left_hidden, facebook, same_post):
+                pin(row)
+            pin(residential_match)
+            conn.execute("UPDATE listings SET tho_cu_m2=40 WHERE id IN (?, ?)", (anchor, residential_match))
+            pin(different_pin, latitude=11.2)
+            pin(map_approximation, precision="road")
+            pin(non_guland_pin, source="OpenStreetMap")
+            for row in (anchor, photo_match, different_pin):
+                photos(row, [f"front.jpg?sig={row}", "garden.jpg"])
+            photos(one_photo, ["front.jpg?sig=first", "front.jpg?sig=second"])
+            ambiguous = add("ambiguous", area_m2=112.0)
+            left = add("ambiguous-left", area_m2=112.0)
+            right = add("ambiguous-right", area_m2=112.0)
+            pin(left)
+            pin(right, latitude=11.2)
+            for row in (ambiguous, left, right):
+                photos(row, ["shared-front.jpg", "shared-garden.jpg"])
+            full_anchor = add("full-residential", area_m2=114.0, frontage_m=None, depth_m=None)
+            full_candidate = add("same-full-residential", area_m2=114.0, frontage_m=None, depth_m=None)
+            pin(full_anchor)
+            pin(full_candidate)
+            conn.execute("UPDATE listings SET tho_cu_m2=114 WHERE id IN (?, ?)", (full_anchor, full_candidate))
+            conn.execute("UPDATE listings SET extraction_quality_flags='ambiguous_price_text' WHERE id=?", (bad_price,))
+            conn.execute("UPDATE listings SET review_hidden=1 WHERE id=?", (left_hidden,))
+            conn.execute("""
+                INSERT INTO price_history (listing_id, price_ty, price_per_m2, recorded_at)
+                VALUES (?, 3.1, 30.39, '2026-04-01T10:00:00+07:00')
+            """, (anchor,))
+
+        self.assertEqual(self.client.get(f"/api/history/{anchor}").status_code, 404)
+        with patch("app.current_tier", return_value="admin"):
+            body = self.client.get(f"/api/history/{anchor}").get_json()
+            facebook_body = self.client.get(f"/api/history/{facebook}").get_json()
+            ambiguous_body = self.client.get(f"/api/history/{ambiguous}").get_json()
+            full_residential_body = self.client.get(f"/api/history/{full_anchor}").get_json()
+
+        related = body["related_guland_prices"]
+        self.assertEqual({row["id"] for row in related}, {point_match, residential_match, photo_match})
+        self.assertTrue(all(set(row) == {"id", "date", "price_ty"} for row in related))
+        self.assertEqual({row["price_ty"] for row in related}, {2.6, 2.8})
+        self.assertEqual([row["price_ty"] for row in body["history"]], [3.1])
+        self.assertEqual([row["id"] for row in body["lot_history"]], [anchor])
+        self.assertNotIn("related_guland_prices", facebook_body)
+        self.assertEqual(ambiguous_body["related_guland_prices"], [])
+        self.assertEqual(full_residential_body["related_guland_prices"], [])
+        with get_conn() as conn:
+            states = conn.execute("""
+                SELECT duplicate_of_id, possibly_duplicate, price_dropped
+                FROM listings WHERE id IN (?, ?, ?)
+            """, (anchor, point_match, photo_match)).fetchall()
+            self.assertTrue(all(tuple(row) == (None, 0, 0) for row in states))
+
     def test_price_history_uses_post_date_for_merged_duplicate_snapshot(self):
         from db.connection import get_conn
 

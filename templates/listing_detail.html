@@ -933,6 +933,7 @@ body.listing-detail-page {
           <div id="detail-history-rows" class="sm-price-history">
             <div class="sm-empty-state">Đang tải lịch sử...</div>
           </div>
+          <div id="detail-guland-price-references" class="sm-price-history" hidden></div>
         </section>
 
         <div class="sm-action-bar">
@@ -1026,7 +1027,7 @@ body.listing-detail-page {
 <script src="{{ url_for('static', filename='js/main/detail_location_map.js') }}?v=signal-detail-regression-20260729"></script>
 {% include "partials/signal_card_script.html" %}
 <script src="{{ url_for('static', filename='js/main/comparable_carousel.js') }}?v=comparison-20261126"></script>
-<script src="{{ url_for('static', filename='js/main/listing_detail_actions.js') }}?v=signal-detail-regression-20260729"></script>
+<script src="{{ url_for('static', filename='js/main/listing_detail_actions.js') }}?v=guland-price-references"></script>
 <script>
 const listingImages = {{ imgs|tojson }};
 const listingMapLocation = {{ map_location|tojson }};
@@ -1711,6 +1712,9 @@ async function renderHistoryAndComps() {
     const res = await fetch(`/api/history/{{ l['id'] }}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
     const data = await res.json();
+    window.RadarListingDetailActions?.renderGulandPriceReferences?.(
+      document.getElementById('detail-guland-price-references'), data.related_guland_prices,
+    );
     renderComps(Array.isArray(data.comps) ? data.comps : [], data.comparison_summary);
     const rows = decorateHistoryTimeline(combinedHistory(data));
     if (!rows.length) {

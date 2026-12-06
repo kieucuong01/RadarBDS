@@ -34,7 +34,8 @@ Use this when a task touches user-facing deal quality, dedup/history, valuation,
 - Same URL/source_id is the same listing; track price changes with `price_history`.
 - Facebook repost matching is allowed only with strict guards for property type, thổ cư, ward/location, area, dimensions, and phone.
 - Facebook same-price reposts may support same-lot history if the lot signature is reliable.
-- Guland and legacy BatDongSan use source-id identity only. Do not use cross-URL same-lot heuristics for them.
+- Guland and legacy BatDongSan use source-id identity for dedup and confirmed price history.
+- Admin Guland price history can show separate asking-price references for other Guland ads in the same ward, property type, transaction type and near-identical area when they share two gallery images, or the exact source pin plus compatible dimensions or matching partial residential area. Conflicting evidence across matches suppresses the suggestions for that listing. These references stay out of the confirmed timeline, chart, price-drop signals and listing visibility.
 - `price_dropped=1` means a reliable drop. Suspicious drops over 40% should be treated as `suspicious_bait`, not a normal price-drop signal.
 - When auditing lot-history regressions, verify both pair-level conflicts and group-level spread. A clean local audit should reach `pair_issue_counts={}` and `group_spread_flags=0`.
 - Data Quality duplicate review should show only ambiguous pairs. High-confidence Facebook pairs with matching ward, property type, area, and dimensions are auto-accepted by the pipeline and should not burden human review.

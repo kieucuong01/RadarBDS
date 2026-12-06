@@ -6065,6 +6065,11 @@ def get_price_history(listing_id):
         """, [*list(cluster_ids), tier == "admin"]).fetchall()
         history = []
         last_price = None
+        related = {}
+        if tier == "admin" and source_row and source_row["source"] == "guland":
+            from services.guland_lot_prices import load_related_guland_prices
+
+            related["related_guland_prices"] = load_related_guland_prices(conn, listing_id)
         has_last = False
         for r in rows:
             price_ty = r["price_ty"]
@@ -6087,7 +6092,7 @@ def get_price_history(listing_id):
         # History is open for all tiers (decision 2026-05-15) — price/lot
         # timelines are not commission-sensitive, and they're a key conversion
         # driver. SĐT/URL commission protection is handled elsewhere.
-        return jsonify({'history': history, 'lot_history': lot_history, **comparison, 'tier': tier})
+        return jsonify({'history': history, 'lot_history': lot_history, **comparison, **related, 'tier': tier})
 
 
 def _get_lot_history(conn, listing_id, tier: str = "guest"):

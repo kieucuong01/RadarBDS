@@ -1278,7 +1278,11 @@ async function loadSignalHistory(listingId, currentPrice, area, ward, currentMet
         <div class="sm-history-timeline">
           ${renderSignalHistoryRows(decoratedTimeline, { isAdmin })}
         </div>
+        <div data-guland-price-references hidden></div>
       `;
+      window.RadarListingDetailActions?.renderGulandPriceReferences?.(
+        historyEl.querySelector('[data-guland-price-references]'), data.related_guland_prices,
+      );
     }
 
     smHistoryChartTimeline = decoratedTimeline;
@@ -1351,16 +1355,23 @@ async function loadSignalHistory(listingId, currentPrice, area, ward, currentMet
 
 
 async function openHistory(id, title) {
+  const modal = document.getElementById('historyModal');
+  const gulandPrices = document.getElementById('history-guland-price-references');
+  modal.dataset.listingId = String(id);
+  window.RadarListingDetailActions?.renderGulandPriceReferences?.(gulandPrices, []);
   document.getElementById('historyTitle').innerText = `Lịch sử giá: ${title}`;
-  document.getElementById('historyModal').style.display = 'flex';
+  modal.style.display = 'flex';
 
   try {
     const res = await fetch(`/api/history/${id}`);
     const data = await res.json();
+    if (modal.dataset.listingId !== String(id)) return;
+    window.RadarListingDetailActions?.renderGulandPriceReferences?.(gulandPrices, data.related_guland_prices);
 
     if (historyChartInstance) historyChartInstance.destroy();
 
     await ensureChartJs();
+    if (modal.dataset.listingId !== String(id)) return;
     const ctx = document.getElementById('historyChartCanvas').getContext('2d');
     historyChartInstance = new Chart(ctx, {
       type: 'line',
