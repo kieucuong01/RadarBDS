@@ -972,7 +972,7 @@ def extract_tho_cu(text: str, total_area: Optional[float] = None) -> Dict[str, O
 
     full_patterns = [
         # Source-backed broker spelling of "full thổ cư"; require the whole phrase.
-        r'(?<![a-z0-9])phun\s+tho\s*cu\b',
+        r'(?<![a-z0-9])(?:phun|fun)\s+tho\s*cu\b',
         rf'(?:full\s*{label}|{label}\s*(?:full|fun))',
         rf'100(?:[,.]0+)?\s*%\s*{label}',
         rf'{label}(?:\s|[.:：\-]){{0,8}}100(?:[,.]0+)?\s*%',
@@ -1043,10 +1043,14 @@ def extract_tho_cu(text: str, total_area: Optional[float] = None) -> Dict[str, O
         val = _value(m.group(1))
         before = folded[max(0, m.start() - 4):m.start()]
         after = folded[m.end():m.end() + 24]
-        has_value_after_label = bool(re.match(
-            r'\s*(?:[.:：,\-]|\s)*(?:san|moi\s+lo|tung\s+lo)?\s*\d',
+        following_value = re.match(
+            rf'\s*(?:[.:：,\-]|\s)*(?:san|moi\s+lo|tung\s+lo)?\s*{num}',
             after,
-        ))
+        )
+        # A following room/front count (e.g. "2 mặt tiền") is not a
+        # competing residential area; apply the same valid-value range.
+        following_area = _value(following_value.group(1)) if following_value else None
+        has_value_after_label = following_area is not None and 5 <= following_area <= 10000
         if re.search(r'[x×\*]\s*$', before):
             continue
         if has_value_after_label:

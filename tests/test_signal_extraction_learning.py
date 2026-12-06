@@ -1954,3 +1954,52 @@ def test_unlabeled_total_differential_cohort_source_and_provenance(listing_id, t
     assert record["frontage_m"] == frontage and record["depth_m"] == depth
     assert record["measurement_provenance"]["area_m2"] == "declared_text"
     assert record["price_per_m2"] == pytest.approx(round(2000 / total, 3))
+
+
+# Completed REVIEWED handoffs 05/06 December 2026, contact-redacted fragments.
+# 91680/91704 share a spelling pattern; not two independent root causes.
+@pytest.mark.parametrize("listing_id,text,total,residential", [
+    (91680, "Nhà cấp bốn mới hiện đại tại KCN mỹ phước 4 thới hòa; Diện tích 5*30 fun thổ cư đường nhựa", 150.0, 150.0),
+    (91704, "Bán nhà 1 trệt 1 lầu tại Lô C22, đường D4B, phường Thới Hòa. Kcn mỹ phước 4; Diện tích 5*30 fun thổ cư giá chỉ 2 tỷ 4 x.", 150.0, 150.0),
+    (91819, "An Điền, Bến Cát đất đẹp gần KCN phù hợp xây trọ. DT: 6x146m, 866 m2 có 100 m2 thổ cư, 2 mặt tiền đường.", 866.0, 100.0),
+])
+def test_residential_dec06_reviewed_normalization(listing_id, text, total, residential):
+    record = normalize_record({"source": "facebook", "url": "https://example.invalid/residential-controls", "title": text})
+    assert record is not None
+    assert record["area_m2"] == total
+    assert record["tho_cu_m2"] == residential
+    assert record["tho_cu_ratio"] == round(residential / total, 3)
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("150m2 fun thổ cư đường nhựa", 150.0),
+    ("150m2 FUN THỔ CƯ", 150.0),
+    ("150m2 không fun thổ cư", None),
+    ("150m2 chưa fun thổ cư", None),
+    ("150m2 ko fun thổ cư", None),
+    ("150m2 xfun thổ cư đường nhựa", None),
+    ("150m2 funhouse thổ cư đường nhựa", None),
+    ("150m2 fun nội thất thổ cư đường nhựa", None),
+    ("150m2 fun thổ cưới", None),
+    ("150m2 full thổ cư", 150.0),
+    ("150m2 thổ cư fun", 150.0),
+    ("150m2 phun thổ cư", 150.0),
+])
+def test_residential_dec06_fun_phrase_controls(text, expected):
+    from cleansing.feature_extractor import extract_tho_cu
+    assert extract_tho_cu(text, 150.0)["tho_cu_m2"] == expected
+
+
+@pytest.mark.parametrize("text,total,expected", [
+    ("866m2 có 100m2 thổ cư, 2 mặt tiền đường", 866.0, 100.0),
+    ("866m2 có 100m2 thổ cư, 3 mặt thoáng", 866.0, 100.0),
+    ("866m2 có 100m2 thổ cư, 2 phòng ngủ", 866.0, 100.0),
+    ("866m2 có 100m2 thổ cư, 2 mặt ti", 866.0, 100.0),
+    ("125m2 thổ cư 60m2", 125.0, 60.0),
+    ("125m2 thổ cư 60", 125.0, 60.0),
+    ("866m2 có 100m2 thổ cư", 866.0, 100.0),
+    ("866m2 chưa 100m2 thổ cư, 2 mặt tiền", 866.0, None),
+])
+def test_residential_dec06_suffix_count_controls(text, total, expected):
+    from cleansing.feature_extractor import extract_tho_cu
+    assert extract_tho_cu(text, total)["tho_cu_m2"] == expected
