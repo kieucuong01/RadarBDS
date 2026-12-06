@@ -6,7 +6,10 @@ import unicodedata
 from datetime import datetime
 from difflib import SequenceMatcher
 from functools import lru_cache
+from itertools import combinations
 from typing import Any, Iterable, Optional, Sequence
+
+from cleansing.extraction_integrity import declared_total_area, parse_area_number
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +28,7 @@ _NUMBERED_ROAD_PAT = re.compile(
     r"\b(?:duong|mat\s*tien|mt|goc|hem|duong\s+so)\s*0*(\d{1,4}\s*[a-d]?)(?=$|[^\w]|_)",
     re.IGNORECASE,
 )
+_ROAD_MEASUREMENT_TAIL = re.compile(r"(?:[.,]\d|\s*(?:m(?:[²2v]|et)?|mat\s+tien)\b)")
 _STANDALONE_NUMBERED_ROAD_PAT = re.compile(
     r"\b(\d{2,4}\s*[a-d])(?=$|[^\w]|_)",
     re.IGNORECASE,
@@ -45,6 +49,9 @@ _NAMED_LOCATION_PAT = re.compile(
     r"\b(?:le\s+chi\s+dan|nguyen\s+thai\s+binh|phan\s+dang\s+luu|"
     r"huynh\s+thi\s+hieu|ben\s+the|so\s+ga|cho\s+nho|cho\s+phu\s+my)\b",
     re.IGNORECASE,
+)
+_APPROXIMATE_AREA_PAT = re.compile(
+    r"\b(?:gan|khoang|tam)\s+([\d.,]+)\s*(?:m[²2]|mv|met vuong)\b",
 )
 
 
@@ -116,6 +123,8 @@ def _road_tokens(text: Optional[str]) -> frozenset[str]:
     for m in re.finditer(r"\bquoc\s*lo\s*0*(\d{1,4})\b", text, re.IGNORECASE):
         tokens.add(f"ql{int(m.group(1))}")
     for m in _NUMBERED_ROAD_PAT.finditer(text):
+        if _ROAD_MEASUREMENT_TAIL.match(text, m.end()):
+            continue
         token = _normalize_road_token(m.group(1))
         if token:
             tokens.add(token)
@@ -159,6 +168,12 @@ def _block_tokens(text: Optional[str]) -> frozenset[str]:
     return frozenset(tokens)
 
 
+def _block_token_conflict(text1: str, text2: str) -> bool:
+    blocks1 = _block_tokens(text1)
+    blocks2 = _block_tokens(text2)
+    return bool(blocks1 and blocks2 and not blocks1 & blocks2)
+
+
 @lru_cache(maxsize=8192)
 def _location_words(text: Optional[str]) -> frozenset[str]:
     if not text:
@@ -175,9 +190,10 @@ def _named_location_tokens(text: Optional[str]) -> frozenset[str]:
     return frozenset(re.sub(r"\s+", " ", m.group(0).lower()) for m in _NAMED_LOCATION_PAT.finditer(text))
 
 
-def _house_text_signal(listing: dict) -> bool:
-    text = _ascii_fold(_combined_text(listing))
-    return bool(re.search(
+@lru_cache(maxsize=8192)
+def _property_text_signals(text: str) -> tuple[bool, bool]:
+    text = _ascii_fold(text)
+    house = bool(re.search(
         r"(^|\n)\s*[^\w\s]*\s*nha\b|"
         r"\bnha\s*(?:tret|lau|cap|moi)\b|"
         r"\btret\s*lau\b|\bgac\s*lung\b|"
@@ -187,21 +203,18 @@ def _house_text_signal(listing: dict) -> bool:
         text,
         re.IGNORECASE,
     ))
-
-
-def _land_only_text_signal(listing: dict) -> bool:
-    text = _ascii_fold(_combined_text(listing))
-    return bool(re.search(
+    land = bool(re.search(
         r"\blo\s+dat\b|\bdat\s+(?:tan|phu|hiep|dinh|chanh|tdm|thu)\b|"
         r"\bdat\s+(?:sach|trong|nen|tho\s*cu)\b|\bxem\s+dat\b",
         text,
         re.IGNORECASE,
     ))
+    return house, land
 
 
 def _property_text_conflict(l1: dict, l2: dict) -> bool:
-    h1, h2 = _house_text_signal(l1), _house_text_signal(l2)
-    d1, d2 = _land_only_text_signal(l1), _land_only_text_signal(l2)
+    h1, d1 = _property_text_signals(_combined_text(l1))
+    h2, d2 = _property_text_signals(_combined_text(l2))
     return bool((h1 and d2 and not h2) or (h2 and d1 and not h1))
 
 
@@ -296,7 +309,7 @@ def _lot_attribute_conflict(l1: dict, l2: dict) -> bool:
 
     text1 = _combined_text(l1)
     text2 = _combined_text(l2)
-    if _road_token_conflict(text1, text2):
+    if _road_token_conflict(text1, text2) or _block_token_conflict(text1, text2):
         return True
 
     roads1 = _road_tokens(text1)
@@ -431,6 +444,35 @@ def _location_signal(l1: dict, l2: dict) -> bool:
     )
 
 
+def _same_price_house_with_rounded_area(l1: dict, l2: dict) -> bool:
+    """Match a rounded area only when the two ads independently identify the location."""
+    if l1.get("property_type") != "nha_dat" or not _near(l1.get("price_ty"), l2.get("price_ty"), 0.0):
+        return False
+
+    area1 = _numeric(l1.get("area_m2"))
+    area2 = _numeric(l2.get("area_m2"))
+    if area1 is None or area2 is None or area1 == area2:
+        return False
+    exact_area, rounded_area = sorted((area1, area2))
+    if rounded_area < 500 or rounded_area % 50 or not _near(exact_area, rounded_area, 0.05):
+        return False
+    if not _same_phone(l1, l2) or not _same_tho_cu(l1, l2):
+        return False
+
+    text1, text2 = _combined_text(l1), _combined_text(l2)
+    if not _road_tokens(text1) & _road_tokens(text2):
+        return False
+    if not _named_location_tokens(text1) & _named_location_tokens(text2):
+        return False
+    exact_text, rounded_text = (text1, text2) if area1 < area2 else (text2, text1)
+    if declared_total_area(exact_text) != exact_area or declared_total_area(rounded_text) is not None:
+        return False
+    return any(
+        parse_area_number(match.group(1)) == rounded_area
+        for match in _APPROXIMATE_AREA_PAT.finditer(_ascii_fold(rounded_text))
+    )
+
+
 def _has_reliable_lot_signature(l1: dict, l2: dict, *, allow_facebook_same_price: bool = False) -> bool:
     """Strong evidence that reposts are the same lot, not just the same broker template."""
     if _same_source_id(l1, l2):
@@ -449,6 +491,9 @@ def _has_reliable_lot_signature(l1: dict, l2: dict, *, allow_facebook_same_price
         return False
 
     if _strong_numeric_lot_signature(l1, l2):
+        return True
+
+    if allow_facebook_same_price and _same_price_house_with_rounded_area(l1, l2):
         return True
 
     area_match = _near(l1.get("area_m2"), l2.get("area_m2"), 0.01)
@@ -564,9 +609,6 @@ def _strong_numeric_lot_signature(l1: dict, l2: dict) -> bool:
     text2 = _combined_text(l2)
     blocks1 = _block_tokens(text1)
     blocks2 = _block_tokens(text2)
-    if blocks1 and blocks2 and not blocks1.intersection(blocks2):
-        return False
-
     a1 = _numeric(l1.get("area_m2"))
     a2 = _numeric(l2.get("area_m2"))
     area_match = bool(a1 is not None and a2 is not None and abs(a1 - a2) / max(a1, a2) <= 0.02)
@@ -742,22 +784,73 @@ def _listing_date_key(row: dict) -> str:
     return row.get("posted_at") or row.get("crawled_at") or ""
 
 
+def _ambiguous_group_members(indices: Iterable[int], listings: Sequence[dict]) -> set[int]:
+    """Find Facebook listings that directly match two incompatible listings."""
+    members = [idx for idx in indices if (listings[idx].get("source") or "").lower() == "facebook"]
+    if len(members) < 3:
+        return set()
+
+    conflicts: dict[int, set[int]] = {}
+    for left, right in combinations(members, 2):
+        first, second = listings[left], listings[right]
+        if _same_source_id(first, second):
+            continue
+        first_type = first.get("property_type")
+        second_type = second.get("property_type")
+        if (
+            (first_type and second_type and first_type != second_type)
+            or not _same_ward(first, second)
+            or _property_text_conflict(first, second)
+            or _lot_attribute_conflict(first, second)
+        ):
+            conflicts.setdefault(left, set()).add(right)
+            conflicts.setdefault(right, set()).add(left)
+
+    ambiguous = set()
+    for idx in members:
+        compatible = set()
+        blocked = conflicts.get(idx, set())
+        for neighbor, incompatible in conflicts.items():
+            if neighbor == idx or neighbor in blocked:
+                continue
+            if not _canonical_compatible_duplicate(listings[neighbor], listings[idx]):
+                continue
+            if incompatible & compatible:
+                ambiguous.add(idx)
+                break
+            compatible.add(neighbor)
+    return ambiguous
+
+
 def _split_canonical_compatible_groups(
     group_indices: Iterable[int],
     listings: Sequence[dict],
+    *,
+    preferred_canonical: int | None = None,
+    ambiguous: set[int] | None = None,
 ) -> list[list[int]]:
-    """Split a transitive DSU component into canonical-compatible repost groups."""
+    """Split a repost group before any listing can hide conflicting alternatives."""
     remaining = set(group_indices)
+    if ambiguous is None:
+        ambiguous = _ambiguous_group_members(remaining, listings)
     compatible_groups: list[list[int]] = []
     while remaining:
-        canonical_idx = max(remaining, key=lambda i: _listing_date_key(listings[i]))
+        canonical_idx = (
+            preferred_canonical
+            if preferred_canonical in remaining
+            else max(remaining, key=lambda i: _listing_date_key(listings[i]))
+        )
         canonical = listings[canonical_idx]
         compatible_indices = [canonical_idx]
 
         for idx in sorted(remaining):
             if idx == canonical_idx:
                 continue
-            if _canonical_compatible_duplicate(listings[idx], canonical):
+            if idx in ambiguous or canonical_idx in ambiguous:
+                compatible = _same_source_id(listings[idx], canonical)
+            else:
+                compatible = _canonical_compatible_duplicate(listings[idx], canonical)
+            if compatible:
                 compatible_indices.append(idx)
 
         for idx in compatible_indices:
@@ -784,6 +877,18 @@ def _reconciled_duplicate_targets(rows: Sequence[dict]) -> dict[int, int]:
         if len(canonical_indices) == 1
         else max(range(len(rows)), key=lambda i: _listing_date_key(rows[i]))
     )
+    indices = range(len(rows))
+    ambiguous = _ambiguous_group_members(indices, rows)
+    if ambiguous:
+        groups = _split_canonical_compatible_groups(
+            indices, rows, preferred_canonical=canonical_idx, ambiguous=ambiguous,
+        )
+        return {
+            int(rows[idx]["id"]): int(rows[group[0]]["id"])
+            for group in groups
+            for idx in group[1:]
+        }
+
     canonical = rows[canonical_idx]
     canonical_id = int(canonical["id"])
     location_groups: dict[tuple[tuple[str, ...], tuple[str, ...]], list[int]] = {}

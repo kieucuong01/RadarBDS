@@ -81,11 +81,93 @@ def _normalize_fb(text, source_id="test", posted_at="2026-05-08"):
     return normalize_record(raw)
 
 
+def test_facebook_same_price_house_repost_with_rounded_area_and_matching_location():
+    approximate = _listing(
+        source="facebook", source_id="first", posted_at="2026-09-11",
+        property_type="nha_dat", area_m2=1000.0, price_ty=5.0,
+        tho_cu_m2=100.0, contact_phone="0912345678",
+        description="Gần 1000mv có 100m TC ngay ngã 3 Sở Gà. Nhánh ĐX117, nhà 3 gian xưa.",
+    )
+    exact = _listing(
+        source="facebook", source_id="second", posted_at="2026-11-07",
+        property_type="nha_dat", area_m2=955.0, price_ty=5.0,
+        tho_cu_m2=100.0, contact_phone="0912345678",
+        description="Nhà 3 gian xưa. DT: 955mv Tc 100mv. Gần ngã 3 Sở Gà, ĐX117 vào.",
+    )
+
+    assert _candidate_keys(approximate) & _candidate_keys(exact)
+    assert _is_duplicate(approximate, exact)
+    assert _is_duplicate(exact, approximate)
+    history_pair = [{**row, "tho_cu_m2": None} for row in (approximate, exact)]
+    assert _has_reliable_lot_signature(*history_pair, allow_facebook_same_price=True)
+    assert not _is_reliable_price_drop(approximate, exact)
+
+    unsafe_exact_rows = (
+        {"description": exact["description"].replace("ĐX117", "ĐX118")},
+        {"description": exact["description"].replace("ĐX117", "")},
+        {"description": exact["description"].replace("Sở Gà", "Bến Thế")},
+        {"description": exact["description"].replace("DT: 955mv", "Gần 955mv")},
+        {"contact_phone": "0987654321"},
+        {"tho_cu_m2": 110.0},
+        {"ward": "Tân Hiệp"},
+        {"property_type": "dat_nen"},
+        {"source": "guland"},
+        {"area_m2": 949.0, "description": exact["description"].replace("955", "949")},
+        {"price_ty": 4.99},
+    )
+    for overrides in unsafe_exact_rows:
+        assert not _is_duplicate(approximate, {**exact, **overrides}), overrides
+
+    for description in (
+        approximate["description"].replace("Gần 1000mv", "DT: 1000mv"),
+        approximate["description"].replace("Gần 1000mv", "Gần 1000m đường nhựa"),
+        approximate["description"].replace("Gần 1000mv", "Gần 900mv"),
+    ):
+        assert not _is_duplicate({**approximate, "description": description}, exact)
+
+
 def test_road_tokens_detect_real_vietnamese_duong_prefix():
     assert "d104" in _road_tokens("Đường 104 TĐC Phú Chánh D")
     assert "d104" in _road_tokens("Đường 104_ TĐC Phú Chánh D")
     assert "d9" in _road_tokens("Đường D9 khu TĐC Phú Mỹ")
     assert "db7b" in _road_tokens("Đường DB7B, KP Phú Tân 1")
+
+
+def test_road_dimensions_and_frontage_counts_do_not_become_road_codes():
+    assert _road_tokens("Hẻm 385, đường 4 mét, góc 2 mặt tiền") == {"d385"}
+    assert _road_tokens("Đường 4,5 m, hẻm 5.5m, mặt tiền 10 m²") == set()
+    assert _road_tokens("Đường 4, khu TĐC, hẻm 385") == {"d4", "d385"}
+
+    first = _listing(
+        source="facebook", source_id="dx130", posted_at="2026-11-01",
+        area_m2=150.0, frontage_m=5.0, depth_m=30.0, price_ty=1.8,
+        description="Cần bán đất ĐX130, đường 4 mét. DT 5x30 m, đất trống.",
+    )
+    second = {
+        **first, "source_id": "dx133", "posted_at": "2026-11-03",
+        "description": "Cần bán đất ĐX133, đường 4 mét. DT 5x30 m, đất trống.",
+    }
+    assert not _is_duplicate(first, second)
+
+
+def test_facebook_similar_posts_for_different_lot_codes_are_not_duplicates():
+    first = _listing(
+        source="facebook", source_id="lot-l45", ward="Mỹ Phước 3",
+        posted_at="2026-05-01", area_m2=150.0, frontage_m=5.0,
+        depth_m=30.0, tho_cu_m2=150.0, price_ty=1.8,
+        contact_phone="0912345678",
+        description="Chủ cần tiền bán nhanh 5m L45 DL15, không hố cột. DT 5x30, thổ cư 150m.",
+    )
+    second = {
+        **first, "source_id": "lot-l58", "posted_at": "2026-05-03",
+        "description": first["description"].replace("L45", "L58"),
+    }
+    assert _candidate_keys(first) & _candidate_keys(second)
+    assert not _is_duplicate(first, second)
+    assert not _has_reliable_lot_signature(first, second, allow_facebook_same_price=True)
+    assert not _is_reliable_price_drop(first, {**second, "price_ty": 1.7})
+    assert _is_duplicate(first, {**second, "source_id": first["source_id"]})
+    assert _is_duplicate(first, {**second, "description": first["description"].replace("L45", "L 045")})
 
 
 def test_facebook_same_dimensions_conflicting_vietnamese_roads_not_duplicate():
@@ -753,7 +835,94 @@ def test_split_canonical_groups_separates_transitive_road_conflict_bridge():
     groups = dedup_module._split_canonical_compatible_groups(range(len(listings)), listings)
     grouped_ids = [sorted(listings[idx]["id"] for idx in group) for group in groups]
 
-    assert grouped_ids == [[3, 4], [1, 2]]
+    assert grouped_ids == [[1, 2]]
+
+    listings[2]["posted_at"] = "2026-01-02"
+    groups = dedup_module._split_canonical_compatible_groups(range(len(listings)), listings)
+    assert [sorted(listings[idx]["id"] for idx in group) for group in groups] == [[1, 2]]
+
+
+def test_group_check_keeps_explicit_lot_reposts_separate_from_ambiguous_parent():
+    parent = _listing(
+        id=50, source="facebook", source_id="fb-unlabelled",
+        posted_at="2026-08-10", ward="Mỹ Phước 3", area_m2=150.0,
+        frontage_m=5.0, depth_m=30.0, tho_cu_m2=150.0,
+        price_ty=2.1, contact_phone="0912345678",
+        description="Bán đất DL15 Mỹ Phước 3, thổ cư 150m, DT 5x30.",
+    )
+    same_post = {
+        **parent, "id": 51, "posted_at": "2026-08-09", "duplicate_of_id": 50,
+    }
+    first = {
+        **parent, "id": 52, "source_id": "fb-l45-old", "posted_at": "2026-08-01",
+        "description": "Bán lô L45 đường DL15, DT 5x30, thổ cư 150m.",
+        "duplicate_of_id": 50,
+    }
+    first_repost = {
+        **first, "id": 53, "source_id": "fb-l45-new", "posted_at": "2026-08-03",
+        "price_ty": 2.0,
+    }
+    second = {
+        **first, "id": 54, "source_id": "fb-l58-old", "posted_at": "2026-08-04",
+        "description": first["description"].replace("L45", "L58"),
+    }
+    second_repost = {
+        **second, "id": 55, "source_id": "fb-l58-new", "posted_at": "2026-08-05",
+        "price_ty": 2.0,
+    }
+    rows = [first, second, parent, second_repost, same_post, first_repost]
+    assert _is_duplicate(parent, first)
+    assert _is_duplicate(parent, second)
+
+    groups = dedup_module._split_canonical_compatible_groups(range(len(rows)), rows)
+    assert {frozenset(rows[idx]["id"] for idx in group) for group in groups} == {
+        frozenset((50, 51)), frozenset((52, 53)), frozenset((54, 55)),
+    }
+    assert _reconciled_duplicate_targets(rows) == {51: 50, 52: 53, 54: 55}
+
+
+def test_group_check_preserves_reposts_when_missing_lot_details_are_unambiguous():
+    canonical = _listing(
+        id=60, source="facebook", source_id="fb-unlabelled",
+        posted_at="2026-08-10", ward="Mỹ Phước 3", area_m2=150.0,
+        frontage_m=5.0, depth_m=30.0, tho_cu_m2=150.0, price_ty=2.0,
+        contact_phone="0912345678", description="Bán đất DL15, DT 5x30, thổ cư 150m.",
+    )
+    labelled = {
+        **canonical, "id": 61, "source_id": "fb-l45", "posted_at": "2026-08-01",
+        "description": "Bán lô L45 đường DL15, DT 5x30, thổ cư 150m.",
+        "price_ty": 2.1, "duplicate_of_id": 60,
+    }
+    older = {
+        **labelled, "id": 62, "source_id": "fb-l45-older", "posted_at": "2026-07-31",
+    }
+    rows = [canonical, labelled, older]
+    assert dedup_module._split_canonical_compatible_groups(range(len(rows)), rows) == [[0, 1, 2]]
+    assert _reconciled_duplicate_targets(rows) == {61: 60, 62: 60}
+
+
+def test_group_check_blocks_area_spread_hidden_by_a_middle_area():
+    middle = _listing(
+        id=70, source="facebook", source_id="fb-area-156", posted_at="2026-08-10",
+        area_m2=156.0, frontage_m=5.0, depth_m=30.0, price_ty=2.0,
+        description="Bán đất đường ĐX84, ngang 5m dài 30m, tổng 156 m².",
+    )
+    smaller = {
+        **middle, "id": 71, "source_id": "fb-area-140", "posted_at": "2026-08-05",
+        "area_m2": 140.0, "description": middle["description"].replace("156", "140"),
+        "duplicate_of_id": 70,
+    }
+    larger = {
+        **middle, "id": 72, "source_id": "fb-area-175", "posted_at": "2026-08-01",
+        "area_m2": 175.0, "description": middle["description"].replace("156", "175"),
+        "duplicate_of_id": 70,
+    }
+    rows = [middle, smaller, larger]
+    assert _is_duplicate(middle, smaller)
+    assert _is_duplicate(middle, larger)
+    assert not _is_duplicate(smaller, larger)
+    assert dedup_module._split_canonical_compatible_groups(range(len(rows)), rows) == []
+    assert _reconciled_duplicate_targets(rows) == {}
 
 
 LONG_DESC = (
