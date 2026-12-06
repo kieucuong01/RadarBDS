@@ -701,7 +701,8 @@ def facebook_crawl_overview(
         token for token in tokens
         if token.get("active", token.get("enabled", True))
     ]
-    problems = []
+    monitoring = ops.get("monitoring") or {}
+    problems = list(monitoring.get("problems") or [])
     for source, workflow in (ops.get("workflows") or {}).items():
         if workflow and workflow.get("status") in {"error", "partial"}:
             problems.append({
@@ -735,6 +736,7 @@ def facebook_crawl_overview(
             last_run if last_run and last_run.get("source") == "facebook" else None
         ),
         "workflows": ops.get("workflows") or {},
+        "monitoring": monitoring,
         "latest_job": recent_jobs[0] if recent_jobs else None,
         "active_job": active_job,
         "apify": {

@@ -12,7 +12,7 @@ from db.connection import AdvisoryLockBusy, advisory_lock, get_conn
 from db.moderation import normalize_phone
 from db.raw_listings import insert_raw_result, update_raw_listing_payload
 from db.schema import init_schema
-from services.crawl_workflow import crawl_workflow, timed_stage, mark_partial
+from services.crawl_workflow import crawl_workflow, timed_stage, mark_partial, record_publication
 
 def _get_crawlers(source_filter=None):
     from crawler.guland_pw import GulandCrawler
@@ -468,7 +468,6 @@ def _push_vip_notifications(no_alert: bool, crawl_start_ts: str) -> None:
 
 def _cmd_crawl_daily_facebook_first(args, crawlers, headless: bool, crawl_start_ts: str):
     no_alert = getattr(args, "no_alert", False)
-    total_new = 0
     crawler_exceptions: list[tuple[str, str]] = []
     _ = (crawlers, headless)
 
@@ -479,19 +478,21 @@ def _cmd_crawl_daily_facebook_first(args, crawlers, headless: bool, crawl_start_
         raise RuntimeError("Facebook crawl did not start; check profiles and token configuration")
     if fb_stats.get("crawl_partial"):
         mark_partial("Facebook crawl incomplete; see per-profile crawl progress")
+    total_new = fb_stats["inserted"] + fb_stats.get("refreshed_images", 0)
+    if total_new:
+        record_publication("pending")
+    elif fb_stats["fetched"] or fb_stats.get("scheduled_skipped"):
+        record_publication("no_changes")
     if not fb_stats.get("scheduled_skipped"):
         _maybe_send_ops_alert(crawl_start_ts, crawler_exceptions)
-    if fb_stats:
-        _print_facebook_import_stats(fb_stats)
-        fb_new = fb_stats["inserted"] + fb_stats.get("refreshed_images", 0)
-        total_new += fb_new
-        if fb_new > 0 and _postprocess_crawl_batch(
-            args,
-            fb_new,
-            source_filter="facebook",
-            image_limit=500,
-        ):
-            _push_vip_notifications(no_alert, crawl_start_ts)
+    _print_facebook_import_stats(fb_stats)
+    if total_new > 0 and _postprocess_crawl_batch(
+        args,
+        total_new,
+        source_filter="facebook",
+        image_limit=500,
+    ):
+        _push_vip_notifications(no_alert, crawl_start_ts)
 
     if total_new == 0:
         print("\nKhong co tin moi. Kiem tra backlog anh can tai...")
@@ -546,6 +547,11 @@ def _cmd_crawl(args, mode: str = "full"):
                 ]
                 targeted_raw_ids.extend(changed_raw_ids)
                 total_new += len(changed_raw_ids)
+                if source_filter == "guland":
+                    if changed_raw_ids:
+                        record_publication("pending")
+                    elif stats.get("fetched"):
+                        record_publication("no_changes")
             else:
                 total_new += stats.get("new", 0)
             print(f"[{crawler.SOURCE_NAME}] new={stats['new']} skip={stats['skipped']} err={stats['errors']}")

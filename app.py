@@ -626,11 +626,15 @@ def _active_radar_lock_blockers() -> list[dict]:
 
 
 def _crawl_ops_summary() -> dict:
-    return admin_quality.crawl_ops_summary(
+    from services.crawl_ops_monitor import check_crawl_health
+
+    summary = admin_quality.crawl_ops_summary(
         conn_factory=get_conn,
         schedule_status_fn=_daily_crawl_schedule_status,
         active_lock_blockers_fn=_active_radar_lock_blockers,
     )
+    summary["monitoring"] = check_crawl_health(summary["workflows"])
+    return summary
 
 
 def _apify_tokens_public() -> list[dict]:

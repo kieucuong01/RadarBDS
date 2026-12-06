@@ -440,6 +440,14 @@
                   <dt>Facebook gần nhất</dt>
                   <dd id="crawlOverviewLastRun">Đang tải</dd>
                 </div>
+                <div>
+                  <dt>Hồ sơ đến hạn hôm nay</dt>
+                  <dd id="crawlOverviewCoverage">Đang tải</dd>
+                </div>
+                <div>
+                  <dt>Kiểm tra phát hành</dt>
+                  <dd id="crawlOverviewPublication">Đang tải</dd>
+                </div>
               </dl>
               <div class="crawl-command-actions">
                 <button class="primary-btn" id="crawlOverviewRunBtn" type="button">Chạy tác vụ</button>
@@ -1179,7 +1187,7 @@
     <div id="trnGalleryCounter" class="trn-g-counter"></div>
   </div>
 
-  <script src="{{ url_for('static', filename='js/admin/facebook-crawl.js') }}?v=admin-facebook-crawl-brokers-v4-history-samples"></script>
+  <script src="{{ url_for('static', filename='js/admin/facebook-crawl.js') }}?v=admin-facebook-crawl-ops-monitor"></script>
   <script src="{{ url_for('static', filename='js/admin.js') }}?v=admin-v60-area-map-entry"></script>
   {% endif %}
 </body>

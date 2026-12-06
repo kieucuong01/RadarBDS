@@ -1090,7 +1090,7 @@ Admin crawl health should surface the latest timer/service failure and point to 
 - Daily image downloads are capped at 500 candidates and a 180-second budget.
   The current transfer finishes before the next budget check; cleanup is timed
   separately. Remaining candidates stay in the DB without being marked missing.
-- Install the hourly image backlog timer and `ExecStopPost` hooks as root:
+- Install the crawl monitor, hourly image backlog timer, and `ExecStopPost` hooks as root:
 
   ```bash
   sudo bash /opt/radar-bds/current/scripts/install_crawl_workflow.sh
@@ -1101,8 +1101,15 @@ Admin crawl health should surface the latest timer/service failure and point to 
   up to 500 candidates with a 600-second budget. Python handles SIGTERM; the
   systemd hook additionally records timeout/OOM/SIGKILL. Without the root install,
   the next run detects an unfinished previous status, but no immediate SIGKILL
-  alert is guaranteed. Roll back by disabling the image timer and removing only
+  alert is guaranteed. Roll back by disabling the image and monitor timers and removing only
   the two `workflow.conf` service drop-ins, then `systemctl daemon-reload`.
+- The independent crawl monitor runs at 13:00 Vietnam time, after the installed
+  production Facebook (11:00) and Guland (12:00) schedules. It sends one OPS
+  summary if profiles are past their expected crawl day, a source has no
+  committed publication or successful no-change check for the expected day,
+  or the raw backup filesystem has less than 3 GiB free. The admin Facebook
+  overview reads the same checks. Run `python -m services.crawl_ops_monitor --dry-run`
+  from the checkout with the service environment to inspect the report.
 
 ## Local Production Sync
 

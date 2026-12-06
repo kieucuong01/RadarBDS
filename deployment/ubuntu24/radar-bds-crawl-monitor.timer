@@ -1,0 +1,9 @@
+[Unit]
+Description=Check Radar BDS daily crawl after the Facebook and Guland deadlines
+
+[Timer]
+OnCalendar=*-*-* 13:00:00 Asia/Ho_Chi_Minh
+Persistent=true
+
+[Install]
+WantedBy=timers.target

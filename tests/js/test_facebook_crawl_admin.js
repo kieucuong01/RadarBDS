@@ -276,6 +276,20 @@ const malformedOverview = api.buildOverviewViewModel({
   apify: {enabled_tokens: 'bad', total_tokens: -4},
   problems: 'not-an-array',
 });
+const monitoredOverview = api.buildOverviewViewModel({
+  monitoring: {
+    coverage: {completed: 34, due: 35, overdue: 1},
+    publication: {
+      facebook: {stale: true},
+      guland: {stale: false, status: 'no_changes', checked_at: '2026-12-06T05:03:00Z'},
+    },
+  },
+  problems: [{code: 'crawl_coverage', label: 'Facebook còn 1 hồ sơ quá lịch.'}],
+});
+assert.equal(monitoredOverview.coverage, '34/35 hồ sơ đã crawl');
+assert.match(monitoredOverview.publication, /Facebook · Chưa xác nhận/);
+assert.match(monitoredOverview.publication, /Guland · Không có tin mới.*12:03/);
+assert.equal(monitoredOverview.health, 'warning');
 assert.equal(malformedOverview.latestJob.status, 'unexpected');
 assert.equal(malformedOverview.latestJob.statusLabel, 'Chưa rõ');
 assert.equal(malformedOverview.apify.enabled, 0);
