@@ -62,3 +62,5 @@
 .planning-corner-scan .planning-corner-review-confirm{display:flex;align-items:center;gap:8px;font-weight:500}
 .planning-corner-review-confirm input{width:20px;min-height:20px;flex-shrink:0;accent-color:#11755b}
 .planning-map-ui:has(.planning-map-popover[open]) .planning-measure-result{display:none}
+
+.planning-parcel-source-status{position:absolute;left:12px;bottom:calc(90px + env(safe-area-inset-bottom,0px));max-width:min(360px,calc(100% - 24px));margin:0;padding:6px 9px;border:1px solid #cfded4;border-radius:8px;background:#fffffff0;color:#435d4f;font-size:11px;line-height:1.45;box-shadow:0 2px 8px #163a2c20;pointer-events:none}

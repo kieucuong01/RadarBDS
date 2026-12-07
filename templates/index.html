@@ -151,12 +151,12 @@
   <script defer src="{{ url_for('static', filename='js/main/planning_overlay.js') }}?v=map-location-check-v1"></script>
   {% if parcel_pilot_enabled | default(false) %}
   <script>window.RADAR_PARCEL_PILOT = true;</script>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main/planning_parcels.css') }}?v=parcel-label-compact-20261101">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main/planning_parcels.css') }}?v=parcel-recovery-20261207">
   <script defer src="{{ url_for('static', filename='js/main/planning_parcel_tools.js') }}?v=parcel-label-collision-20261101"></script>
   <script defer src="{{ url_for('static', filename='js/main/planning_corner_scan.js') }}?v=corner-scan-20261101"></script>
   <script defer src="{{ url_for('static', filename='js/main/planning_corner_saved.js') }}?v=corner-saved-20261103"></script>
-  <script defer src="{{ url_for('static', filename='js/main/planning_parcel_cells.js') }}?v=maps-pan-20261127"></script>
-  <script defer src="{{ url_for('static', filename='js/main/planning_parcels.js') }}?v=map-location-check-v1"></script>
+  <script defer src="{{ url_for('static', filename='js/main/planning_parcel_cells.js') }}?v=parcel-recovery-20261207"></script>
+  <script defer src="{{ url_for('static', filename='js/main/planning_parcels.js') }}?v=parcel-recovery-20261207"></script>
   {% endif %}
   {% endif %}
 </head>
