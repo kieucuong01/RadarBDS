@@ -68,6 +68,14 @@ def _same_partial_residential_area(first, second):
     )
 
 
+def guland_representative_key(row):
+    listing_date = _listing_date_key(row)
+    has_post_date = bool(row["posted_at"])
+    # A fetch date is not evidence that two ads were posted on the same day.
+    price_priority = -row["price_ty"] if has_post_date else 0
+    return listing_date[:10], has_post_date, price_priority, listing_date, row["id"]
+
+
 def build_guland_duplicate_targets(conn, *, excluded_ids=()) -> dict[int, int]:
     """Require direct matching evidence between every pair in a group."""
     rows = conn.execute(f"""
@@ -147,7 +155,7 @@ def build_guland_duplicate_targets(conn, *, excluded_ids=()) -> dict[int, int]:
         seen.update(group)
         if not group.isdisjoint(excluded) or any(len(matches[i]) != len(group) - 1 for i in group):
             continue
-        parent = max(group, key=lambda i: (_listing_date_key(listings[i]), i))
+        parent = max(group, key=lambda i: guland_representative_key(listings[i]))
         targets.update((i, parent) for i in group if i != parent)
     return targets
 

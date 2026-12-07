@@ -292,12 +292,17 @@ class LotHistoryApiTest(unittest.TestCase):
             self.assertFalse(conn.execute(f"""
                 SELECT {group_price_drop_filter_sql('l.')} AS dropped FROM listings l WHERE l.id=?
             """, (review_parent,)).fetchone()["dropped"])
-            automatic_parent = add("automatic-parent", area_m2=128)
-            automatic_child = add("automatic-child", area_m2=128)
-            for row in (automatic_parent, automatic_child):
+            automatic_parent = add("automatic-parent", area_m2=128, price_ty=2.6,
+                                   posted_at="2026-05-02 08:00:00")
+            pricier_same_day = add("pricier-same-day", area_m2=128, price_ty=3.0,
+                                   posted_at="2026-05-02 12:00:00")
+            cheaper_older = add("cheaper-older", area_m2=128, price_ty=2.5,
+                               posted_at="2026-05-01 12:00:00")
+            for row in (automatic_parent, pricier_same_day, cheaper_older):
                 pin(row)
             targets = build_guland_duplicate_targets(conn, excluded_ids={anchor, same_post})
-            self.assertEqual(targets.get(automatic_parent), automatic_child)
+            self.assertEqual(targets.get(pricier_same_day), automatic_parent)
+            self.assertEqual(targets.get(cheaper_older), automatic_parent)
             self.assertTrue({ambiguous, left, right, full_anchor, full_candidate}.isdisjoint(targets))
             conn.execute("""
                 INSERT INTO price_history (listing_id, price_ty, price_per_m2, recorded_at)
