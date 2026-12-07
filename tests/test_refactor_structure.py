@@ -59,7 +59,7 @@ def test_index_loads_main_js_feature_files_in_dependency_order():
         assert (ROOT / "static" / asset).exists(), f"missing static/{asset}"
 
     assert "window.RADAR_ASSETS" in html
-    assert "modal: \"{{ url_for('static', filename='js/main/modal.js') }}?v=comparison-20261126\"" in html
+    assert "modal: \"{{ url_for('static', filename='js/main/modal.js') }}?v=history-related-prices\"" in html
     assert "market: \"{{ url_for('static', filename='js/main/market.js') }}?v=market-analysis-date-default-20261021a\"" in html
     assert "listings: \"{{ url_for('static', filename='js/main/listings.js') }}?v=listings-perf-20261021\"" in html
     assert "auth: \"{{ url_for('static', filename='js/auth.js') }}?v=" in html
@@ -357,7 +357,8 @@ def test_signal_modal_history_uses_compact_timeline_ui():
         "SM_HISTORY_VISIBLE_LIMIT = 3",
         "renderSignalHistoryRows",
         "_historyChartTimeline",
-        "const chartTimeline = _historyChartTimeline(decoratedTimeline)",
+        "historyRowsWithRelatedAds(decoratedTimeline, data.related_guland_prices)",
+        "const chartTimeline = _historyChartTimeline(displayRows)",
         "signal-detail-regression-20260729",
         "toggleSignalHistoryRows",
         "sm-history-summary",
