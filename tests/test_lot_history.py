@@ -158,8 +158,15 @@ class LotHistoryApiTest(unittest.TestCase):
                 title="Đất nền đường DX43", price_ty=2.5, frontage_m=5, depth_m=20,
                 possibly_duplicate=1, duplicate_of_id=self.canonical_id, posted_at="2026-05-01",
             )
-            self.assertEqual(summary(), {"kind": "repost", "previous_price_ty": 2.0,
-                                         "change_pct": 0, "date": "2026-05-10"})
+            for index in range(10):
+                self._insert_listing(
+                    conn, source_id=f"unchanged-{index}-{self.token}",
+                    url=f"{self.url_prefix}/unchanged-{index}",
+                    title="Đất nền đường DX43", price_ty=2.0, frontage_m=5, depth_m=20,
+                    possibly_duplicate=1, duplicate_of_id=self.canonical_id, posted_at="2026-05-08",
+                )
+            self.assertEqual(summary(), {"kind": "repost", "previous_price_ty": 2.5,
+                                         "change_pct": -20, "date": "2026-05-10"})
             conn.execute("UPDATE listings SET price_ty=2.4 WHERE id=?", (self.facebook_same_price_id,))
             self.assertEqual(summary()["change_pct"], -16.67)
             conn.execute("UPDATE listings SET review_hidden=1 WHERE id=?", (self.facebook_same_price_id,))
@@ -172,6 +179,31 @@ class LotHistoryApiTest(unittest.TestCase):
                                          "change_pct": -9.09, "date": "2026-05-12"})
             card["price_ty"] = 1.9
             self.assertIsNone(summary())  # A stale projection cannot describe a new price.
+
+    def test_guland_card_compares_confirmed_same_day_lot_prices(self):
+        from db.connection import get_conn
+        from services.signal_price_history import load_card_price_history
+
+        with get_conn() as conn:
+            conn.execute("UPDATE listings SET review_hidden=1 WHERE duplicate_of_id=?", (self.canonical_id,))
+            conn.execute("""
+                UPDATE listings SET source='guland', price_ty=4.3, posted_at='2026-11-05'
+                WHERE id=?
+            """, (self.canonical_id,))
+            older = self._insert_listing(
+                conn, source='guland', source_id='lot-price-' + self.token,
+                url=self.url_prefix + '/same-day-price', price_ty=4.99,
+                posted_at='2026-11-05', possibly_duplicate=1, duplicate_of_id=self.canonical_id,
+            )
+            card = {"id": self.canonical_id, "source": "guland", "price_ty": 4.3}
+            summary = load_card_price_history(conn, [card], "admin")[self.canonical_id]
+            self.assertEqual(summary, {"kind": "same_lot", "previous_price_ty": 4.99,
+                                       "change_pct": -13.83, "date": "2026-11-05"})
+            self.assertEqual(load_card_price_history(conn, [card], "guest"), {})
+            conn.execute("UPDATE listings SET review_hidden=1 WHERE id=?", (older,))
+            self.assertIsNone(load_card_price_history(conn, [card], "admin")[self.canonical_id])
+            card["price_ty"] = 4.0
+            self.assertNotIn(self.canonical_id, load_card_price_history(conn, [card], "admin"))
 
     def test_guest_comparison_counts_only_distinct_visible_sales_in_the_segment(self):
         from db.connection import get_conn

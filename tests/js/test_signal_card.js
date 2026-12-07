@@ -170,6 +170,9 @@ assert.match(historyCard({ kind: 'same_post', previous_price_ty: 2.5 }),
 assert.match(historyCard({ kind: 'repost', previous_price_ty: 1.6 }),
   /Cùng lô đăng lại, tăng 25% từ 1,6 tỷ/);
 assert.match(historyCard({ kind: 'same_price' }), /trên tin này cùng giá/);
+assert.match(api.render({ ...item, price_ty: 4.3,
+  price_history_summary: { kind: 'same_lot', previous_price_ty: 4.99, date: '2026-11-05' },
+}, { context: 'signal' }), /Cùng lô, giảm 13,8% từ 4,99 tỷ/);
 assert.match(historyCard({ kind: 'uncertain' }), /cần xác minh/);
 assert.match(legacyFeed, /valuation-sep/);
 assert.match(legacyFeed, /valuation-total-row/);

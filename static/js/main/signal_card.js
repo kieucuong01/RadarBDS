@@ -174,18 +174,18 @@
     if (history.kind === 'same_price') return 'Các lần ghi nhận gần nhất trên tin này cùng giá.';
     var before = positive(history.previous_price_ty);
     var current = positive(item.price_ty);
-    if (!before || !current || ['same_post', 'repost'].indexOf(history.kind) === -1) {
+    if (!before || !current || ['same_post', 'repost', 'same_lot'].indexOf(history.kind) === -1) {
       return 'Chưa đủ lịch sử để so giá.';
     }
     var dateParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(history.date);
     var when = dateParts ? ' (' + dateParts[3] + '/' + dateParts[2] + '/' + dateParts[1] + ')' : '';
-    if (history.kind === 'repost' && Math.abs(before - current) < 0.000001) {
-      return 'Cùng lô đăng lại, giữ giá' + when + '.';
+    var subject = history.kind === 'same_lot' ? 'Cùng lô' : (history.kind === 'repost' ? 'Cùng lô đăng lại' : 'Cùng tin rao');
+    if (history.kind !== 'same_post' && Math.abs(before - current) < 0.000001) {
+      return subject + ', giữ giá' + when + '.';
     }
-    var subject = history.kind === 'repost' ? 'Cùng lô đăng lại' : 'Cùng tin rao';
     var delta = Math.abs((current - before) / before * 100);
-    if (history.kind === 'repost' && delta < 1) {
-      return 'Cùng lô đăng lại, giá chênh dưới 1% so với lần rao trước' + when + '.';
+    if (history.kind !== 'same_post' && delta < 1) {
+      return subject + ', giá chênh dưới 1% so với lần rao trước' + when + '.';
     }
     return subject + ', ' + (current < before ? 'giảm ' : 'tăng ')
       + (delta < 0.1 ? 'dưới 0,1' : format(delta)) + '% từ '
