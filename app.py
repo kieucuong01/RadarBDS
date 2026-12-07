@@ -7612,14 +7612,16 @@ def admin_api_qc_duplicates_merge():
     note = (payload.get("note") or "").strip()[:500]
     if not listing_id or not target_id or listing_id == target_id:
         return jsonify({"ok": False, "error": "invalid_ids"}), 400
-    with db_mod.get_conn() as conn:
-        result = admin_duplicate_qc.merge_duplicate(
-            conn,
-            listing_id=listing_id,
-            target_id=target_id,
-            note=note,
-            audit_writer=_write_admin_audit,
-        )
+    try:
+        with db_mod.get_conn() as conn:
+            result = admin_duplicate_qc.merge_duplicate(
+                conn, listing_id=listing_id, target_id=target_id,
+                note=note, audit_writer=_write_admin_audit,
+            )
+    except admin_duplicate_qc.DuplicateQcError as exc:
+        return jsonify({"ok": False, "error": exc.code}), 400
+    from services.public_data_publish import publish_public_data
+    publish_public_data(listing_ids=())
     clear_admin_read_cache("duplicates")
     clear_admin_read_cache("data_quality_summary")
     clear_admin_read_cache("qc_signals")
@@ -7650,6 +7652,8 @@ def admin_api_qc_duplicates_merge_bulk():
             )
     except admin_duplicate_qc.DuplicateQcError as exc:
         return jsonify({"ok": False, "error": exc.code}), 400
+    from services.public_data_publish import publish_public_data
+    publish_public_data(listing_ids=())
     clear_admin_read_cache("duplicates")
     clear_admin_read_cache("data_quality_summary")
     clear_admin_read_cache("qc_signals")
@@ -7664,14 +7668,16 @@ def admin_api_qc_duplicates_split():
     note = (payload.get("note") or "").strip()[:500]
     if not listing_id or not target_id or listing_id == target_id:
         return jsonify({"ok": False, "error": "invalid_ids"}), 400
-    with db_mod.get_conn() as conn:
-        result = admin_duplicate_qc.split_duplicate(
-            conn,
-            listing_id=listing_id,
-            target_id=target_id,
-            note=note,
-            audit_writer=_write_admin_audit,
-        )
+    try:
+        with db_mod.get_conn() as conn:
+            result = admin_duplicate_qc.split_duplicate(
+                conn, listing_id=listing_id, target_id=target_id,
+                note=note, audit_writer=_write_admin_audit,
+            )
+    except admin_duplicate_qc.DuplicateQcError as exc:
+        return jsonify({"ok": False, "error": exc.code}), 400
+    from services.public_data_publish import publish_public_data
+    publish_public_data(listing_ids=())
     clear_admin_read_cache("duplicates")
     clear_admin_read_cache("data_quality_summary")
     clear_admin_read_cache("qc_signals")

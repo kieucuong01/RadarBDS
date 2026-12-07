@@ -222,11 +222,15 @@ def test_resolve_duplicate_targets_flattens_nested_canonical_chain():
         635: 51480,
         51480: 56447,
     }
-
     assert dedup_module._resolve_duplicate_targets(parent_by_id) == {
         635: 56447,
         51480: 56447,
     }
+
+
+def test_resolve_duplicate_targets_breaks_cycles_and_keeps_one_root():
+    targets = dedup_module._resolve_duplicate_targets({10: 20, 20: 10, 30: 10, 40: 30})
+    assert targets == {20: 10, 30: 10, 40: 10}
 
 
 def test_ascii_fold_normalizes_vietnamese_d_stroke_for_location_matching():

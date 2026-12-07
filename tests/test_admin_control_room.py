@@ -551,7 +551,7 @@ class AdminControlRoomGateTest(unittest.TestCase):
                 ),
             )
             child_ids = []
-            for idx, area in enumerate((112.0, 124.0), start=1):
+            for idx, area in enumerate((112.0, 114.0), start=1):
                 raw_child = conn.execute(
                     "INSERT INTO raw_listings (source, source_id, url, raw_json) VALUES (?, ?, ?, ?)",
                     (
@@ -1021,6 +1021,42 @@ class AdminControlRoomGateTest(unittest.TestCase):
         self.assertEqual((override["action"], override["note"], override["active"]), ("split", "service_split", 1))
         self.assertEqual(audits[0][:3], ("dedup_split", "listing", listing_id))
         self.assertEqual(audits[0][3]["reason"], "service_split")
+
+    def test_duplicate_representative_switch_cannot_create_a_cycle_and_is_published(self):
+        from db.connection import get_conn
+        from services import admin_duplicate_qc
+        from cleansing.dedup import _apply_dedup_overrides
+
+        first, second = self._insert_review_duplicate_pair()
+        with get_conn() as conn:
+            for child, parent in ((second, first), (first, second)):
+                admin_duplicate_qc.merge_duplicate(
+                    conn, listing_id=child, target_id=parent, note="reviewed",
+                    audit_writer=lambda *args, **kwargs: None,
+                )
+            _apply_dedup_overrides(conn)
+            rows = {r["id"]: r["duplicate_of_id"] for r in conn.execute(
+                "SELECT id, duplicate_of_id FROM listings WHERE id=ANY(?)", ([first, second],)
+            ).fetchall()}
+            projected = {r["listing_id"]: r["duplicate_of_id"] for r in conn.execute(
+                "SELECT listing_id, duplicate_of_id FROM signal_card_read_model WHERE listing_id=ANY(?)",
+                ([first, second],),
+            ).fetchall()}
+            self.assertEqual(rows, {first: second, second: None})
+            self.assertEqual(projected, rows)
+
+    def test_duplicate_merge_rejects_conflict_in_an_existing_family(self):
+        from db.connection import get_conn
+        from services import admin_duplicate_qc
+
+        first, second = self._insert_review_duplicate_pair()
+        with get_conn() as conn:
+            conn.execute("UPDATE listings SET ward='Conflicting ward' WHERE id=?", (second,))
+            with self.assertRaisesRegex(admin_duplicate_qc.DuplicateQcError, 'conflicting_duplicate_group'):
+                admin_duplicate_qc.merge_duplicate(
+                    conn, listing_id=second, target_id=first, note="conflict",
+                    audit_writer=lambda *args, **kwargs: None,
+                )
 
     def test_duplicate_service_bulk_merge_rejects_nonmember(self):
         from db.connection import get_conn

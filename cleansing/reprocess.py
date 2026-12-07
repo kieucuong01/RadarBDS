@@ -868,6 +868,8 @@ def _run_full_reprocess(source: str = None, since: str = None, full: bool = Fals
             listing_ids=None if full else tuple(dict.fromkeys([
                 *processed_ids, *listing_stats.get("publisher_changed_ids", []),
                 *dedup_stats.get("guland_changed_ids", []),
+                *dedup_stats.get("changed_ids", []),
+                *(row["id"] for row in delisted_list),
             ])),
             market_changed=True,
             strict=False,

@@ -1173,6 +1173,9 @@ def _duplicate_components(listings: list[dict], cache_path: Path | None) -> list
 
 def flag_duplicates_in_db(conn: Any, *, match_cache: Path | None = None) -> dict:
     """Flag duplicate reposts and reliable repost price drops."""
+    conn.execute("SELECT pg_advisory_xact_lock(hashtext('radar-dedup-groups'))")
+    tracked_fields = "id, duplicate_of_id, possibly_duplicate, price_dropped, price_drop_pct, price_first_ty, suspicious_bait, area_m2, price_per_m2"
+    previous_rows = {row["id"]: tuple(row) for row in conn.execute(f"SELECT {tracked_fields} FROM listings").fetchall()}
     existing_cols = {
         r["column_name"]
         for r in conn.execute(
@@ -1333,6 +1336,13 @@ def flag_duplicates_in_db(conn: Any, *, match_cache: Path | None = None) -> dict
         if old_parent != row["duplicate_of_id"]:
             guland_changed_ids.update((row["id"], old_parent, row["duplicate_of_id"]))
     flagged = len(targets)
+    changed_ids = set()
+    for row in conn.execute(f"SELECT {tracked_fields} FROM listings").fetchall():
+        previous = previous_rows.get(row["id"])
+        if previous != tuple(row):
+            changed_ids.update((row["id"], row["duplicate_of_id"]))
+            if previous:
+                changed_ids.add(previous[1])
 
     stats = {
         "total": n,
@@ -1342,6 +1352,7 @@ def flag_duplicates_in_db(conn: Any, *, match_cache: Path | None = None) -> dict
         "price_drops": price_drops_detected,
         "inherited_fields": inherited_fields,
         "guland_changed_ids": sorted(guland_changed_ids - {None}),
+        "changed_ids": sorted(changed_ids - {None}),
     }
     logger.info(
         f"Dedup: {n} listings -> {len(dup_groups)} groups -> "
@@ -1354,14 +1365,20 @@ def flag_duplicates_in_db(conn: Any, *, match_cache: Path | None = None) -> dict
 
 def _resolve_duplicate_targets(parent_by_id: dict[int, int]) -> dict[int, int]:
     resolved: dict[int, int] = {}
-    for listing_id, initial_target_id in parent_by_id.items():
-        target_id = initial_target_id
-        seen = {listing_id}
-        while target_id in parent_by_id and target_id not in seen:
-            seen.add(target_id)
+    for listing_id in parent_by_id:
+        path = []
+        positions = {}
+        target_id = listing_id
+        while target_id in parent_by_id and target_id not in resolved:
+            if target_id in positions:
+                target_id = min(path[positions[target_id]:])
+                break
+            positions[target_id] = len(path)
+            path.append(target_id)
             target_id = parent_by_id[target_id]
-        resolved[listing_id] = initial_target_id if target_id in seen else target_id
-    return resolved
+        root = resolved.get(target_id, target_id)
+        resolved.update((member, root) for member in path)
+    return {member: root for member, root in resolved.items() if member != root}
 
 
 def _flatten_duplicate_chains(conn: Any) -> set[int]:
@@ -1374,12 +1391,14 @@ def _flatten_duplicate_chains(conn: Any) -> set[int]:
         for row in rows
         if row["duplicate_of_id"] is not None
     }
-    for listing_id, target_id in _resolve_duplicate_targets(parent_by_id).items():
+    resolved = _resolve_duplicate_targets(parent_by_id)
+    for listing_id in parent_by_id:
+        target_id = resolved.get(listing_id)
         if target_id == parent_by_id[listing_id]:
             continue
         conn.execute(
-            "UPDATE listings SET duplicate_of_id=? WHERE id=?",
-            (target_id, listing_id),
+            "UPDATE listings SET duplicate_of_id=?, possibly_duplicate=? WHERE id=?",
+            (target_id, int(target_id is not None), listing_id),
         )
         changed_ids.add(listing_id)
     return changed_ids
@@ -1542,8 +1561,8 @@ def _apply_dedup_overrides(conn: Any) -> None:
             )
         elif action == "split":
             conn.execute(
-                "UPDATE listings SET possibly_duplicate=0, duplicate_of_id=NULL WHERE id IN (?, ?)",
-                (lid, tid),
+                "UPDATE listings SET possibly_duplicate=0, duplicate_of_id=NULL WHERE id=?",
+                (lid,),
             )
     _flatten_duplicate_chains(conn)
 

@@ -7,12 +7,15 @@ scopes, cache handling, and JSON response construction.
 from __future__ import annotations
 
 import re
+from itertools import combinations
 from collections import defaultdict
 from typing import Callable
 
 from cleansing.dedup import (
     _combined_text,
     _has_reliable_lot_signature,
+    _lot_attribute_conflict,
+    _same_source_id,
     _road_tokens,
     _text_similarity,
 )
@@ -842,6 +845,65 @@ def _hydrate_duplicate_canonical(conn, target_id: int, listing_ids: list[int]) -
     )
 
 
+def _lock_duplicate_family(conn, listing_ids):
+    conn.execute("SELECT pg_advisory_xact_lock(hashtext('radar-dedup-groups'))")
+    links = conn.execute("SELECT id, duplicate_of_id FROM listings WHERE duplicate_of_id IS NOT NULL").fetchall()
+    neighbors = defaultdict(set)
+    for link in links:
+        neighbors[link["id"]].add(link["duplicate_of_id"])
+        neighbors[link["duplicate_of_id"]].add(link["id"])
+    family = set(listing_ids)
+    pending = list(family)
+    while pending:
+        for neighbor in neighbors[pending.pop()] - family:
+            family.add(neighbor)
+            pending.append(neighbor)
+    rows = conn.execute("SELECT * FROM listings WHERE id=ANY(?) ORDER BY id FOR UPDATE", (sorted(family),)).fetchall()
+    if set(listing_ids) - {row["id"] for row in rows}:
+        raise DuplicateQcError("listing_not_found")
+    return {row["id"]: dict(row) for row in rows}
+
+
+def _validate_duplicate_family(rows):
+    for first, second in combinations(rows.values(), 2):
+        if _same_source_id(first, second):
+            continue
+        different_segment = any(
+            first.get(field) and second.get(field) and first[field] != second[field]
+            for field in ("ward", "property_type", "tx_type")
+        )
+        if different_segment or _lot_attribute_conflict(first, second):
+            raise DuplicateQcError("conflicting_duplicate_group")
+
+
+def _refresh_duplicate_family(conn, rows):
+    from services.signal_read_model import refresh_signal_card_read_model
+
+    refresh_signal_card_read_model(conn, listing_ids=tuple(rows))
+
+
+def _merge_duplicate_family(conn, rows, target_id, note):
+    _validate_duplicate_family(rows)
+    ids = list(rows)
+    # Replace superseded decisions so later daily dedup cannot recreate a cycle.
+    conn.execute("""
+        UPDATE dedup_overrides SET active=0, updated_at=datetime('now')
+        WHERE active=1 AND listing_id=ANY(?)
+          AND (action='merge' OR target_listing_id=ANY(?))
+    """, (ids, ids))
+    conn.execute("UPDATE listings SET duplicate_of_id=NULL, possibly_duplicate=0 WHERE id=?", (target_id,))
+    for listing_id in ids:
+        if listing_id == target_id:
+            continue
+        conn.execute("""
+            INSERT INTO dedup_overrides (action, listing_id, target_listing_id, note, active)
+            VALUES ('merge', ?, ?, ?, 1)
+        """, (listing_id, target_id, note or None))
+        conn.execute("UPDATE listings SET possibly_duplicate=1, duplicate_of_id=? WHERE id=?", (target_id, listing_id))
+    _hydrate_duplicate_canonical(conn, target_id, [i for i in ids if i != target_id])
+    _refresh_duplicate_family(conn, rows)
+
+
 def merge_duplicate(
     conn,
     *,
@@ -850,22 +912,12 @@ def merge_duplicate(
     note: str,
     audit_writer: AuditWriter,
 ) -> dict:
+    rows = _lock_duplicate_family(conn, (listing_id, target_id))
     before = conn.execute(
         "SELECT id, possibly_duplicate, duplicate_of_id FROM listings WHERE id=?",
         (listing_id,),
     ).fetchone()
-    conn.execute(
-        """
-        INSERT INTO dedup_overrides (action, listing_id, target_listing_id, note, active, updated_at)
-        VALUES ('merge', ?, ?, ?, 1, datetime('now'))
-        """,
-        (listing_id, target_id, note or None),
-    )
-    conn.execute(
-        "UPDATE listings SET possibly_duplicate=1, duplicate_of_id=? WHERE id=?",
-        (target_id, listing_id),
-    )
-    _hydrate_duplicate_canonical(conn, target_id, [listing_id])
+    _merge_duplicate_family(conn, rows, target_id, note)
     audit_writer(
         conn,
         "dedup_merge",
@@ -896,6 +948,8 @@ def merge_duplicate_group(
     if not group:
         raise DuplicateQcError("not_in_duplicate_review_group")
 
+    rows = _lock_duplicate_family(conn, [target_id, *listing_ids])
+    _validate_duplicate_family(rows)
     merged = 0
     for listing_id in listing_ids:
         before = conn.execute(
@@ -904,17 +958,6 @@ def merge_duplicate_group(
         ).fetchone()
         if not before:
             continue
-        conn.execute(
-            """
-            INSERT INTO dedup_overrides (action, listing_id, target_listing_id, note, active, updated_at)
-            VALUES ('merge', ?, ?, ?, 1, datetime('now'))
-            """,
-            (listing_id, target_id, note or None),
-        )
-        conn.execute(
-            "UPDATE listings SET possibly_duplicate=1, duplicate_of_id=? WHERE id=?",
-            (target_id, listing_id),
-        )
         audit_writer(
             conn,
             "dedup_bulk_merge",
@@ -925,7 +968,7 @@ def merge_duplicate_group(
             reason=note or "bulk_merge",
         )
         merged += 1
-    _hydrate_duplicate_canonical(conn, target_id, listing_ids)
+    _merge_duplicate_family(conn, rows, target_id, note)
     return {
         "ok": True,
         "merged": merged,
@@ -942,10 +985,20 @@ def split_duplicate(
     note: str,
     audit_writer: AuditWriter,
 ) -> dict:
+    rows = _lock_duplicate_family(conn, (listing_id, target_id))
     before = conn.execute(
         "SELECT id, possibly_duplicate, duplicate_of_id FROM listings WHERE id=?",
         (listing_id,),
     ).fetchone()
+    conn.execute("""
+        UPDATE dedup_overrides SET active=0, updated_at=datetime('now')
+        WHERE active=1 AND action='merge' AND listing_id=?
+    """, (listing_id,))
+    children = [i for i, row in rows.items() if row["duplicate_of_id"] == listing_id]
+    if children:
+        replacement = max(children, key=lambda i: (rows[i]["posted_at"] or rows[i]["crawled_at"] or '', i))
+        remaining = {i: row for i, row in rows.items() if i != listing_id}
+        _merge_duplicate_family(conn, remaining, replacement, note)
     conn.execute(
         """
         INSERT INTO dedup_overrides (action, listing_id, target_listing_id, note, active, updated_at)
@@ -966,4 +1019,5 @@ def split_duplicate(
         after={"id": listing_id, "possibly_duplicate": 0, "duplicate_of_id": None},
         reason=note or "split",
     )
+    _refresh_duplicate_family(conn, rows)
     return {"ok": True}
