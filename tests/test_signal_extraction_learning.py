@@ -2003,3 +2003,74 @@ def test_residential_dec06_fun_phrase_controls(text, expected):
 def test_residential_dec06_suffix_count_controls(text, total, expected):
     from cleansing.feature_extractor import extract_tho_cu
     assert extract_tho_cu(text, total)["tho_cu_m2"] == expected
+
+
+# REVIEWED 05 December: four distinct sale-address fragments, no contacts.
+NUMBERED_ROADS_DEC07 = [
+    (91669, "BÁN ĐẤT – ĐƯỜNG LÁI THIÊU 20 | P. LÁI THIÊU | TP. HCM; Kích thước: 6,22 × 26 m; Diện tích: 163 m²", "Lai Thieu 20"),
+    (91670, "Nhà cấp 4 sân xe tải mặt tiền Lái Thiêu 13 khu chợ nhỏ Bình Hoà - Lái Thiêu; Dt: 154m2 ( 5 nở hậu 5,2 x 30,2 ), thổ cư: 100%", "Lai Thieu 13"),
+    (91671, "NHÀ CẤP 4 – BÌNH NHÂM, LÁI THIÊU TP.HCM; Vị trí đường Bình Nhâm 68, gần Ngã 4 Nhà Đỏ.", "Binh Nham 68"),
+    (91642, "Bán đất đường Bc 20. Củ . nay thuộc thuận giao hcm.mới . DT .5 x 20 thổ cư 100%. 2 mặt tiền trước sau", "BC20"),
+]
+
+
+@pytest.mark.parametrize("listing_id,text,expected", NUMBERED_ROADS_DEC07)
+def test_numbered_roads_dec07_reviewed_names(listing_id, text, expected):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("listing_id,text,expected", NUMBERED_ROADS_DEC07)
+def test_numbered_roads_dec07_reviewed_normalization(listing_id, text, expected):
+    record = normalize_record({"source": "facebook", "url": "https://example.invalid/numbered-road-controls", "title": text})
+    assert record is not None and record["road_name"] == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Mặt tiền đường Lái Thiêu 020", "Lai Thieu 20"),
+    ("ĐƯỜNG BÌNH NHÂM 068; diện tích 100m2", "Binh Nham 68"),
+    ("Nhánh đường Lái Thiêu 13", "Lai Thieu 13"),
+    ("Mặt tiền BC020", "BC20"),
+    ("Đường bc20; 5x20m", "BC20"),
+    ("Nhánh đường BC20", "BC20"),
+    ("Đường DX072; gần Lái Thiêu 20", "DX72"),
+    ("Gần đường Lái Thiêu 20; mặt tiền đường Hồng Hà", "Hong Ha"),
+    ("Đường An Tây 030", "An Tay 030"),
+    ("Đường Nguyễn Bình", "Nguyen Binh"),
+])
+def test_numbered_roads_dec07_positive_controls(text, expected):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "Lái Thiêu 20; đất bán",
+    "Bình Nhâm 68; đất bán",
+    "BC20; đất bán",
+    "Lô BC20; đất bán",
+    "Block BC20",
+    "Gần đường BC20",
+    "Cách đường BC20 100m",
+    "Đường thông ra BC20",
+    "Gần đường Lái Thiêu 20",
+    "Cách đường Bình Nhâm 68 100m",
+    "Đường Lái Thiêu 20m",
+    "Đường Lái Thiêu 20 m2",
+    "Đường Bình Nhâm 68,5m",
+    "Đường Lái Thiêu 20A",
+    "Đường BC20A",
+    "Đường BC20m",
+    "Đường BC20,5m",
+    "Đường Bình Nhâm 68000",
+])
+def test_numbered_roads_dec07_measurements_and_landmarks_are_not_streets(text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("listing_id,text,expected", [
+    (84645, "Vị trí đường BC12, cạnh trường Tiểu học", "BC12"),
+    (84620, "đường mặt tiền Bình Nhâm 30", "Binh Nham 30"),
+    (88719, "mặt tiền Lái Thiêu 13 khu chợ nhỏ Bình Hoà", "Lai Thieu 13"),
+])
+def test_numbered_roads_dec07_collateral_source_controls(listing_id, text, expected):
+    # Exact-ID bounded snapshot fragments; 88719/91670 share sale copy.
+    record = normalize_record({"source": "facebook", "url": "https://example.invalid/numbered-road-cohort", "title": text})
+    assert record is not None and record["road_name"] == expected
