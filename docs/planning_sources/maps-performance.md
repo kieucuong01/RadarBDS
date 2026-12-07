@@ -245,3 +245,25 @@ The same headless Chrome pan at zoom 14/16/18 remained about 16.8 ms p95 frame
 interval with no interval over 50 ms. The baseline also did not reproduce the
 reported lag; this proves removal of excess clipping/large offscreen overlays,
 not a measured FPS gain or real-phone performance. Changes are local, not deployed.
+
+## Parcel cache permissions incident — 2026-12-07
+
+Cold snapshot and live cells returned 503 at the origin, independently of Cloudflare
+and external GIS. The database belonged to runtime user `radar` (uid 105), but its
+WAL/SHM files belonged to `deploy` (uid 1000), mode 0644. Restoring runtime group
+write on those two temporary files changed the same Tân An cell from 503 to 200
+(258 features). This is a different failure from GIS returning HTML
+`Request Rejected` during the public guest handshake or parcel queries.
+
+`planning_parcel_tiles.install` now creates a private 0700 child directory named
+`parcel-cells-uid-<effective uid>` beneath the configured tile-cache directory.
+All workers with that UID share its SQLite cache; deploy-account inspections
+use another namespace and cannot recreate the runtime journals. Windows uses
+`parcel-cells-runtime`. Existing shared cache files are disposable and are not
+migrated; verified parcel snapshots are unchanged. Do not open or chmod a live
+SQLite database as another user. Inspect immutable snapshot assets with read-only
+connections; exercise the runtime cache through its HTTP routes.
+
+Verification: 13 cache tests passed on native Linux in an isolated `/tmp` copy,
+including private directory permissions, cross-UID isolation and snapshot/live
+responses. This does not prove recovery of upstream-dependent HCM/BRVT parcels.

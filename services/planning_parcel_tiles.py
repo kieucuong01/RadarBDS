@@ -3,6 +3,7 @@ import gzip
 from contextlib import contextmanager
 import json
 import math
+import os
 from pathlib import Path
 import sqlite3
 import time
@@ -130,7 +131,13 @@ def install(app, catalog, expanded, directory, release):
     from services.planning_live_parcels import SourceBusy
     from shapely.errors import GEOSException
     import requests
-    cache = CellCache(Path(directory)/'parcel-cells-v1.sqlite')
+    # Keep SQLite journals private to the runtime user, including during deploy checks.
+    runtime = f'parcel-cells-uid-{os.geteuid()}' if hasattr(os, 'geteuid') else 'parcel-cells-runtime'
+    cache_directory = Path(directory) / runtime
+    cache_directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if hasattr(os, 'geteuid'):
+        cache_directory.chmod(0o700)
+    cache = CellCache(cache_directory / 'parcel-cells-v1.sqlite')
     template = '/api/planning/parcel-cells/'+release+'/snapshot/{x}/{y}.json'
     app.extensions['planning_parcel_cells'] = dict(template=template, zoom=ZOOM,
         live_template=template.replace('/snapshot/','/live/'),
