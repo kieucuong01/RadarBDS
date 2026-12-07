@@ -177,6 +177,14 @@ class LotHistoryApiTest(unittest.TestCase):
                   (self.canonical_id, 2, "2026-05-13")])
             self.assertEqual(summary(), {"kind": "same_post", "previous_price_ty": 2.2,
                                          "change_pct": -9.09, "date": "2026-05-12"})
+            conn.executemany("""
+                INSERT INTO price_history(listing_id, price_ty, recorded_at) VALUES (?, ?, ?)
+            """, [(self.canonical_id, 1.8, "2026-05-14"), (self.canonical_id, 2, "2026-05-15")])
+            from services.signal_read_model import refresh_signal_card_read_model
+            refresh_signal_card_read_model(conn, listing_ids=(self.canonical_id,))
+            self.assertEqual(summary()["change_pct"], 11.11)
+            self.assertFalse(conn.execute("SELECT price_dropped FROM listings WHERE id=?", (self.canonical_id,)).fetchone()[0])
+            self.assertFalse(conn.execute("SELECT price_dropped FROM signal_card_read_model WHERE listing_id=?", (self.canonical_id,)).fetchone()[0])
             card["price_ty"] = 1.9
             self.assertIsNone(summary())  # A stale projection cannot describe a new price.
 
@@ -199,6 +207,12 @@ class LotHistoryApiTest(unittest.TestCase):
             summary = load_card_price_history(conn, [card], "admin")[self.canonical_id]
             self.assertEqual(summary, {"kind": "same_lot", "previous_price_ty": 4.99,
                                        "change_pct": -13.83, "date": "2026-11-05"})
+            from services.signal_read_model import refresh_signal_card_read_model
+            refresh_signal_card_read_model(conn, listing_ids=(self.canonical_id,))
+            raw = conn.execute("SELECT price_dropped, price_drop_pct FROM listings WHERE id=?", (self.canonical_id,)).fetchone()
+            projected = conn.execute("SELECT price_dropped, price_drop_pct FROM signal_card_read_model WHERE listing_id=?", (self.canonical_id,)).fetchone()
+            self.assertEqual(tuple(raw), (1, 13.83))
+            self.assertEqual(tuple(projected), (True, 13.83))
             self.assertEqual(load_card_price_history(conn, [card], "guest"), {})
             conn.execute("UPDATE listings SET review_hidden=1 WHERE id=?", (older,))
             self.assertIsNone(load_card_price_history(conn, [card], "admin")[self.canonical_id])
@@ -355,6 +369,7 @@ class LotHistoryApiTest(unittest.TestCase):
         self.assertEqual([row["id"] for row in reviewed["related_guland_prices"]], [review_child])
         self.assertEqual([row["id"] for row in reviewed_child["related_guland_prices"]], [review_parent])
         self.assertEqual(reviewed["related_guland_prices"][0]["price_ty"], 3.1)
+        self.assertEqual(reviewed["price_comparison"]["previous_price_ty"], 3.1)
         self.assertEqual(reviewed["history"], [])
         self.assertEqual([row["id"] for row in reviewed["lot_history"]], [review_parent])
         self.assertEqual([row["price_ty"] for row in body["history"]], [3.1])

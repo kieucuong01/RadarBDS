@@ -361,7 +361,8 @@ def test_related_price_drop_rows_are_materialized_once():
     )
 
     assert "related_price_drops AS MATERIALIZED (" in RELATED_PRICE_DROP_CTE
-    assert "GROUP BY drop_child.duplicate_of_id" in RELATED_PRICE_DROP_CTE
+    assert "l.price_drop_pct>1 AND l.price_drop_pct<=40" in RELATED_PRICE_DROP_CTE
+    assert "MAX(" not in RELATED_PRICE_DROP_CTE
     join_sql = related_price_drop_join_sql("l", "related_drop")
     assert "LEFT JOIN related_price_drops related_drop" in join_sql
     assert "GROUP BY" not in join_sql

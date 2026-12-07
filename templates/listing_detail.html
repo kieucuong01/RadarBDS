@@ -1439,16 +1439,17 @@ function combinedHistory(data) {
   return Array.from(byKey.values());
 }
 
-function renderHistoryStats(rows) {
+function renderHistoryStats(rows, comparison) {
   const target = document.getElementById('detail-history-stats');
   if (!target) return;
   const latest = rows[rows.length - 1];
-  const delta = historyDelta(rows);
-  const changeLabel = rows.some(row => row.related_ad_id) ? 'Chênh giá rao' : 'Biến động';
+  const delta = comparison === undefined ? historyDelta(rows) : comparison?.change_pct;
+  const deltaLabel = Number.isFinite(delta) ? `${delta > 0 ? '+' : ''}${delta.toFixed(1)}%` : '—';
+  const currentPrice = currentListing.price_ty || latest?.price_ty;
   target.innerHTML = `
     <div class="listing-history-stat"><strong>${rows.length}</strong><span>Mốc giá</span></div>
-    <div class="listing-history-stat"><strong>${priceLabel(latest && latest.price_ty)}</strong><span>Mới nhất</span></div>
-    <div class="listing-history-stat"><strong>${delta > 0 ? '+' : ''}${delta.toFixed(1)}%</strong><span>${changeLabel}</span></div>
+    <div class="listing-history-stat"><strong>${priceLabel(currentPrice)}</strong><span>Giá đang rao</span></div>
+    <div class="listing-history-stat"><strong>${deltaLabel}</strong><span>So mốc giá trước</span></div>
   `;
 }
 
@@ -1725,7 +1726,7 @@ async function renderHistoryAndComps() {
     target.innerHTML = displayRows.length
       ? `<div class="sm-history-timeline">${renderHistoryRows(displayRows)}</div>`
       : '<div class="sm-empty-state">Chưa có lịch sử giá cho lô này.</div>';
-    renderHistoryStats(displayRows);
+    renderHistoryStats(displayRows, data.price_comparison);
     await renderHistoryChart(displayRows);
   } catch (err) {
     const rows = decorateHistoryTimeline(combinedHistory(null));

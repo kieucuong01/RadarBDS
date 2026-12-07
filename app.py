@@ -6092,10 +6092,14 @@ def get_price_history(listing_id):
         comparison = load_listing_comparison(conn, listing_id, tier=tier, limit=18)
 
         lot_history = _get_lot_history(conn, listing_id, tier=tier)
+        from services.signal_price_history import load_card_price_history
+        price_row = conn.execute("SELECT id,source,price_ty FROM listings WHERE id=?", (listing_id,)).fetchone()
+        price_comparison = load_card_price_history(conn, [price_row], tier).get(listing_id) if price_row else None
         # History is open for all tiers (decision 2026-05-15) — price/lot
         # timelines are not commission-sensitive, and they're a key conversion
         # driver. SĐT/URL commission protection is handled elsewhere.
-        return jsonify({'history': history, 'lot_history': lot_history, **comparison, **related, 'tier': tier})
+        return jsonify({'history': history, 'lot_history': lot_history, 'price_comparison': price_comparison,
+                        **comparison, **related, 'tier': tier})
 
 
 def _get_lot_history(conn, listing_id, tier: str = "guest"):

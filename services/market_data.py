@@ -50,29 +50,20 @@ _READ_CONNECTION_FACTORY = ContextVar(
     default=None,
 )
 
-def repost_drop_identity_sql(child: str, parent: str) -> str:
-    return f"""(
-        ({child}.source <> 'guland' AND {parent}.source <> 'guland')
-        OR ({child}.source = {parent}.source AND NULLIF({child}.source_id, '') = {parent}.source_id)
-    )"""
+def _drop_reference_price_sql(alias="l"):
+    # price_first_ty retains the original baseline. The published percentage
+    # describes the nearest distinct price in the confirmed lot history.
+    return f"""CASE WHEN {alias}.price_drop_pct > 1 AND {alias}.price_drop_pct <= 40
+        THEN {alias}.price_ty / (1 - {alias}.price_drop_pct / 100.0)
+        ELSE {alias}.price_first_ty END"""
 
 
 RELATED_PRICE_DROP_CTE = f"""
 related_price_drops AS MATERIALIZED (
-    SELECT drop_child.duplicate_of_id AS listing_id,
-           MAX(drop_child.price_ty) AS first_price
-    FROM listings drop_child
-    JOIN listings drop_parent ON drop_parent.id = drop_child.duplicate_of_id
-    WHERE drop_child.duplicate_of_id IS NOT NULL
-      AND {repost_drop_identity_sql('drop_child', 'drop_parent')}
-      AND (drop_child.probably_sold=0 OR drop_child.probably_sold IS NULL)
-      AND (drop_child.is_blacklisted=0 OR drop_child.is_blacklisted IS NULL)
-      AND (drop_child.review_hidden=0 OR drop_child.review_hidden IS NULL)
-      AND drop_child.price_ty IS NOT NULL
-      AND drop_parent.price_ty IS NOT NULL
-      AND drop_child.price_ty > drop_parent.price_ty * 1.01
-      AND drop_parent.price_ty >= drop_child.price_ty * 0.60
-    GROUP BY drop_child.duplicate_of_id
+    SELECT l.id AS listing_id, {_drop_reference_price_sql()} AS first_price
+    FROM listings l
+    WHERE l.price_dropped=1 AND COALESCE(l.suspicious_bait,0)=0
+      AND l.price_drop_pct>1 AND l.price_drop_pct<=40
 )
 """
 
@@ -498,34 +489,18 @@ def keyword_search_filter(keyword, prefix=""):
 
 
 def group_price_drop_filter_sql(prefix=""):
-    col = lambda name: f"{prefix}{name}" if prefix else name
-    return f"""(
-        {_valid_price_drop_sql(prefix)}
-        OR {col('id')} IN (
-            SELECT drop_child.duplicate_of_id
-            FROM listings drop_child
-            JOIN listings drop_parent ON drop_parent.id = drop_child.duplicate_of_id
-            WHERE drop_child.duplicate_of_id IS NOT NULL
-              AND {repost_drop_identity_sql('drop_child', 'drop_parent')}
-              AND COALESCE(drop_child.probably_sold,0)=0
-              AND COALESCE(drop_child.is_blacklisted,0)=0
-              AND COALESCE(drop_child.review_hidden,0)=0
-              AND drop_child.price_ty IS NOT NULL
-              AND drop_parent.price_ty IS NOT NULL
-              AND drop_child.price_ty > drop_parent.price_ty * 1.01
-              AND drop_parent.price_ty >= drop_child.price_ty * 0.60
-        )
-    )"""
+    return _valid_price_drop_sql(prefix)
 
 
 def _valid_price_drop_sql(prefix=""):
     col = lambda name: f"{prefix}{name}" if prefix else name
     return f"""(
         COALESCE({col('price_dropped')},0)=1
-        AND {col('price_first_ty')} IS NOT NULL
+        AND COALESCE({col('suspicious_bait')},0)=0
         AND {col('price_ty')} IS NOT NULL
-        AND {col('price_ty')} < {col('price_first_ty')} * 0.99
-        AND {col('price_ty')} >= {col('price_first_ty')} * 0.60
+        AND (({col('price_drop_pct')} > 1 AND {col('price_drop_pct')} <= 40)
+          OR ({col('price_drop_pct')} IS NULL AND {col('price_ty')} < {col('price_first_ty')} * 0.99
+            AND {col('price_ty')} >= {col('price_first_ty')} * 0.60))
     )"""
 
 
@@ -559,7 +534,8 @@ def effective_price_drop_select_sql(
                END AS price_drop_pct,
                CASE
                    WHEN {first_price} IS NOT NULL THEN {first_price}
-                   ELSE {alias}.price_first_ty
+                   WHEN {valid_raw_drop} THEN {alias}.price_first_ty
+                   ELSE {alias}.price_ty
                END AS price_first_ty"""
 
 
@@ -1542,7 +1518,8 @@ def load_dashboard_summary(db_path, sources=None, wards=None, prop_types=None, o
 
     stats_row = conn.execute(f"""
         WITH filtered AS (
-            SELECT id, is_hot, posted_at, crawled_at, price_dropped, price_ty, price_first_ty
+            SELECT id, is_hot, posted_at, crawled_at, price_dropped, price_ty, price_first_ty,
+                   price_drop_pct, suspicious_bait
             FROM listings
             WHERE {where_sql}
         )

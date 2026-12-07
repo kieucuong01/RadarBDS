@@ -126,6 +126,9 @@ def test_full_refresh_bumps_version_after_final_insert(monkeypatch):
     class _Cursor:
         rowcount = 0
 
+        def fetchall(self):
+            return []
+
     class _Connection:
         def execute(self, sql, params=None):
             events.append(("sql", sql, params))
@@ -287,6 +290,9 @@ def test_more_than_five_hundred_ids_uses_full_refresh(monkeypatch):
 
     class _Cursor:
         rowcount = 0
+
+        def fetchall(self):
+            return []
 
     class _Connection:
         def execute(self, _sql, _params=None):

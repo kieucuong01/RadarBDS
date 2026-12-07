@@ -1152,26 +1152,26 @@ function _decorateSignalHistoryTimeline(timeline) {
   });
 }
 
-function _historySummaryHtml(timeline, fallbackCurrentPrice) {
+function _historySummaryHtml(timeline, fallbackCurrentPrice, comparison) {
   if (!timeline.length) return '';
   const first = timeline[0];
   const latest = timeline[timeline.length - 1];
   const firstPrice = Number(first.price_ty);
-  const latestPrice = Number(latest.price_ty || fallbackCurrentPrice);
-  const netPct = Number.isFinite(firstPrice) && firstPrice > 0 && Number.isFinite(latestPrice)
+  const latestPrice = Number(fallbackCurrentPrice || latest.price_ty);
+  const historyPct = Number.isFinite(firstPrice) && firstPrice > 0 && Number.isFinite(latestPrice)
     ? ((latestPrice - firstPrice) / firstPrice) * 100
     : null;
+  const netPct = comparison === undefined ? historyPct : comparison?.change_pct;
   const netClass = Number.isFinite(netPct) && netPct < 0 ? 'is-down' : (Number.isFinite(netPct) && netPct > 0 ? 'is-up' : 'is-flat');
   const netText = Number.isFinite(netPct)
     ? `${netPct > 0 ? '+' : ''}${netPct.toFixed(1)}%`
     : '-';
-  const changeLabel = timeline.some(row => row.related_ad_id) ? 'chênh giá rao' : 'biến động';
 
   return `
     <div class="sm-history-summary" aria-label="Tóm tắt lịch sử giá">
       <span><strong>${timeline.length}</strong><small>mốc giá</small></span>
-      <span><strong>${_historyPriceLabel(latestPrice)}</strong><small>mới nhất</small></span>
-      <span class="${netClass}"><strong>${netText}</strong><small>${changeLabel}</small></span>
+      <span><strong>${_historyPriceLabel(latestPrice)}</strong><small>giá đang rao</small></span>
+      <span class="${netClass}"><strong>${netText}</strong><small>so mốc giá trước</small></span>
     </div>
   `;
 }
@@ -1284,7 +1284,7 @@ async function loadSignalHistory(listingId, currentPrice, area, ward, currentMet
     if (historyEl) {
       historyEl.innerHTML = `
         <div class="sm-section-label sm-history-label">Lịch sử giá lô này</div>
-        ${_historySummaryHtml(displayRows, currentPrice)}
+        ${_historySummaryHtml(displayRows, currentPrice, data.price_comparison)}
         <div class="sm-history-timeline">
           ${renderSignalHistoryRows(displayRows, { isAdmin })}
         </div>

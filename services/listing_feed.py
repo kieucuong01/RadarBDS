@@ -18,6 +18,8 @@ from services.market_data import (
     _open_read_conn,
     _range_filters,
     _row_get,
+    _drop_reference_price_sql,
+    _valid_price_drop_sql,
     build_listing_filters,
     keyword_search_filter,
     listing_activity_at_sql,
@@ -25,7 +27,6 @@ from services.market_data import (
     listing_card_activity,
     listing_date_range_filter,
     redact_for_tier,
-    repost_drop_identity_sql,
     signal_badge_metadata,
 )
 from services.signal_quality import LATEST_VALUATION_CTE, actionable_signal_sql
@@ -515,7 +516,7 @@ def _load_listing_feed_legacy(
     display_fair_expr = _display_fair_sql("v", "sv")
     display_mos_expr = _display_mos_sql("v", "sv", actual_expr)
     signal_condition = (
-        f"({actionable_signal_sql('v')}) "
+        f"COALESCE(l.suspicious_bait,0)=0 AND ({actionable_signal_sql('v')}) "
         f"AND ({actionable_signal_sql('sv')})"
     )
     selected_sort = sort_by if sort_by in VALID_LISTING_SORTS else "date"
@@ -543,6 +544,8 @@ def _load_listing_feed_legacy(
             WITH {LATEST_VALUATION_CTE},
                  {LATEST_SHADOW_VALUATION_CTE}
             SELECT l.*,
+                   CASE WHEN {_valid_price_drop_sql('l.')} THEN {_drop_reference_price_sql('l')}
+                        ELSE l.price_ty END AS effective_price_first_ty,
                    l.price_per_m2 AS listing_price_per_m2,
                    {listing_activity_at_sql('l')} AS activity_at,
                    ({display_mos_expr}) AS mos_pct,
@@ -577,35 +580,6 @@ def _load_listing_feed_legacy(
         listing_ids = [int(_row_get(row, "id")) for row in rows]
         images, primary_images = _image_map(conn, listing_ids)
 
-        related_drop_map = {}
-        if listing_ids:
-            markers = ",".join("?" for _ in listing_ids)
-            drop_rows = conn.execute(
-                f"""
-                SELECT drop_child.duplicate_of_id AS listing_id,
-                       MAX(drop_child.price_ty) AS first_price
-                FROM listings drop_child
-                JOIN listings parent
-                  ON parent.id=drop_child.duplicate_of_id
-                WHERE drop_child.duplicate_of_id IN ({markers})
-                  AND {repost_drop_identity_sql('drop_child', 'parent')}
-                  AND COALESCE(drop_child.probably_sold,0)=0
-                  AND COALESCE(drop_child.is_blacklisted,0)=0
-                  AND COALESCE(drop_child.review_hidden,0)=0
-                  AND drop_child.price_ty IS NOT NULL
-                  AND parent.price_ty IS NOT NULL
-                  AND drop_child.price_ty > parent.price_ty * 1.01
-                  AND parent.price_ty >= drop_child.price_ty * 0.60
-                GROUP BY drop_child.duplicate_of_id
-                """,
-                listing_ids,
-            ).fetchall()
-            related_drop_map = {
-                int(_row_get(row, "listing_id")): _row_get(
-                    row, "first_price"
-                )
-                for row in drop_rows
-            }
     finally:
         conn.close()
 
@@ -613,17 +587,7 @@ def _load_listing_feed_legacy(
     for row in rows:
         record = _row_dict(row)
         listing_id = int(record["id"])
-        related_first = related_drop_map.get(listing_id)
-        if related_first is not None and record.get("price_ty"):
-            record["price_first_ty"] = related_first
-            record["price_drop_pct"] = round(
-                (
-                    (float(related_first) - float(record["price_ty"]))
-                    / float(related_first)
-                    * 100
-                ),
-                2,
-            )
+        record["price_first_ty"] = record.pop("effective_price_first_ty", record.get("price_ty"))
         listings.append(
             _format_listing_row(
                 record,

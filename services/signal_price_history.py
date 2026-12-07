@@ -96,15 +96,23 @@ def load_card_price_history(conn, cards, tier):
         LEFT JOIN LATERAL (
             SELECT json_agg(s ORDER BY s.recorded_at DESC, s.id DESC) AS items
             FROM (
-                SELECT id, recorded_at, price_ty FROM price_history
-                WHERE listing_id = l.id ORDER BY recorded_at DESC, id DESC LIMIT 8
+                SELECT id, recorded_at, price_ty FROM (
+                    SELECT id, recorded_at, price_ty,
+                           LAG(price_ty) OVER (ORDER BY recorded_at, id) AS previous_price
+                    FROM price_history WHERE listing_id=l.id
+                ) changes
+                WHERE previous_price IS NULL OR price_ty IS NULL
+                   OR ABS(price_ty - previous_price) >= 0.000001
+                ORDER BY recorded_at DESC, id DESC LIMIT 8
             ) s
         ) snap ON TRUE
         LEFT JOIN LATERAL (
             SELECT json_agg(p ORDER BY p.posted_at DESC, p.id DESC) AS items
             FROM (
                 SELECT id, {_LOT_COLUMNS} FROM listings old
-                WHERE old.duplicate_of_id = l.id AND l.source IN ('facebook', 'guland')
+                WHERE (old.duplicate_of_id = COALESCE(l.duplicate_of_id,l.id)
+                    OR old.id=COALESCE(l.duplicate_of_id,l.id))
+                  AND old.id<>l.id AND l.source IN ('facebook', 'guland')
                   AND old.source = l.source AND old.source_id <> l.source_id
                   AND old.source_id <> '' AND l.source_id <> ''
                   AND ((l.source='guland' AND LEFT(old.posted_at, 10) <= LEFT(l.posted_at, 10))
@@ -128,3 +136,32 @@ def load_card_price_history(conn, cards, tier):
         if _same_price_snapshot(prices[row["id"]], row["price_ty"]):
             evidence[row["id"]] = _price_evidence(row, row["snapshots"] or [], row["reposts"] or [])
     return evidence
+
+
+def reconcile_lot_price_drops(conn, listing_ids=None):
+    """Publish the same nearest-price comparison used by cards and charts."""
+    scope = "WHERE id=ANY(?)" if listing_ids is not None else ""
+    params = (list(listing_ids),) if listing_ids is not None else ()
+    rows = conn.execute(f"""
+        SELECT id,source,price_ty,price_dropped,price_drop_pct,suspicious_bait
+        FROM listings {scope} ORDER BY id
+    """, params).fetchall()
+    changes = []
+    for offset in range(0, len(rows), 200):
+        batch = rows[offset:offset + 200]
+        evidence = load_card_price_history(conn, batch, "admin")
+        for row in batch:
+            summary = evidence.get(row["id"]) or {}
+            change = summary.get("change_pct")
+            dropped = change is not None and -40 <= change < -1 and not row["suspicious_bait"]
+            pct = -change if dropped else None
+            if (bool(row["price_dropped"]), row["price_drop_pct"]) != (dropped, pct):
+                changes.append((row["id"], int(dropped), pct, row["price_ty"]))
+    if changes:
+        conn.execute("""
+            UPDATE listings l SET price_dropped=c.dropped, price_drop_pct=c.pct
+            FROM unnest(?::bigint[], ?::integer[], ?::numeric[], ?::double precision[]) AS c(id,dropped,pct,price)
+            WHERE l.id=c.id AND l.price_ty IS NOT DISTINCT FROM c.price
+              AND (c.dropped=0 OR COALESCE(l.suspicious_bait,0)=0)
+        """, tuple([row[index] for row in changes] for index in range(4)))
+    return [row[0] for row in changes]

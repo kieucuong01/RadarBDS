@@ -155,7 +155,7 @@ def _select_sql(listing_ids: tuple[int, ...] | None) -> tuple[str, tuple[int, ..
         f"(({complete_listing_expr}) AND ({actionable_expr}))"
     )
     listing_is_signal_expr = (
-        f"(({actionable_signal_sql('v')}) "
+        f"(COALESCE(l.suspicious_bait,0)=0 AND ({actionable_signal_sql('v')}) "
         f"AND ({actionable_signal_sql('sv')}))"
     )
     public_visibility_expr = publisher_visibility_from_join_sql("l", "feed_sp")
@@ -324,6 +324,9 @@ def refresh_signal_card_read_model(
         return SignalReadModelRefresh("noop", 0, versions, 0.0)
     if ids is not None and len(ids) > 500:
         ids = None
+
+    from services.signal_price_history import reconcile_lot_price_drops
+    reconcile_lot_price_drops(conn, ids)
 
     if ids is None:
         conn.execute("DROP TABLE IF EXISTS signal_card_read_model_stage")

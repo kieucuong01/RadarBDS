@@ -21,7 +21,7 @@ def detect_price_drops(conn: Any) -> int:
     Trả về số listing vừa được phát hiện giảm giá.
     """
     rows = conn.execute("""
-        SELECT id, price_ty, price_first_ty, price_dropped, suspicious_bait
+        SELECT id, price_ty, price_first_ty, price_dropped, price_drop_pct, suspicious_bait
         FROM listings
         WHERE price_ty IS NOT NULL
           AND price_first_ty IS NOT NULL
@@ -40,6 +40,8 @@ def detect_price_drops(conn: Any) -> int:
         bait = bool(row["suspicious_bait"]) or current < first * 0.60
         dropped = not bait and current < first * 0.99
         drop_pct = round((first - current) / first * 100, 2) if dropped else None
+        if (bool(already_dropped), row["price_drop_pct"], bool(row["suspicious_bait"])) == (dropped, drop_pct, bait):
+            continue
         conn.execute("""
             UPDATE listings SET price_dropped=?, price_drop_pct=?, suspicious_bait=?
             WHERE id=?

@@ -59,7 +59,7 @@ def test_index_loads_main_js_feature_files_in_dependency_order():
         assert (ROOT / "static" / asset).exists(), f"missing static/{asset}"
 
     assert "window.RADAR_ASSETS" in html
-    assert "modal: \"{{ url_for('static', filename='js/main/modal.js') }}?v=history-related-prices\"" in html
+    assert "modal: \"{{ url_for('static', filename='js/main/modal.js') }}?v=lot-price-comparison\"" in html
     assert "market: \"{{ url_for('static', filename='js/main/market.js') }}?v=market-analysis-date-default-20261021a\"" in html
     assert "listings: \"{{ url_for('static', filename='js/main/listings.js') }}?v=listings-perf-20261021\"" in html
     assert "auth: \"{{ url_for('static', filename='js/auth.js') }}?v=" in html
