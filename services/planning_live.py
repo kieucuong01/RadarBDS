@@ -143,7 +143,9 @@ def planning_response_headers(response):
     if request.path.startswith('/api/planning/'):
         anonymous = (request.method in ('GET','HEAD') and response.status_code==200
                      and not request.cookies and 'Authorization' not in request.headers
-                     and 'Set-Cookie' not in response.headers)
+                     and 'Set-Cookie' not in response.headers
+                     and response.headers.get('X-Radar-Cell-Cache') != 'STALE'
+                     and not response.cache_control.private and not response.cache_control.no_store)
         if request.endpoint=='planning_parcel_cell' and anonymous:
             response.headers['Cache-Control']='public, max-age='+response.headers.pop('X-Radar-Cell-TTL','300')
             response.vary.add('Cookie');response.vary.add('Authorization')

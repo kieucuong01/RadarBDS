@@ -562,3 +562,9 @@ viewport hiện có. Logo chung/index/detail bỏ khẩu hiệu giới hạn Bì
 `parcel-cells-runtime`). Inspect through HTTP; do not open its WAL database as
 `deploy`. Cross-user WAL/SHM creation previously caused origin 503 even for
 local snapshot cells; see `planning_sources/maps-performance.md`.
+
+2026-12-07: expired live cells may retain a same-key successful nonempty fallback
+for at most seven days, within existing cache size/count caps. Fallback is marked
+`source_stale`/`cached_at`, private/no-store, and must show its download date in a
+visible map notice. Never treat failed/empty/expired-out fallback as current GIS
+data. Details: `planning_sources/maps-performance.md`.

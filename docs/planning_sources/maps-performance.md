@@ -267,3 +267,36 @@ connections; exercise the runtime cache through its HTTP routes.
 Verification: 13 cache tests passed on native Linux in an isolated `/tmp` copy,
 including private directory permissions, cross-UID isolation and snapshot/live
 responses. This does not prove recovery of upstream-dependent HCM/BRVT parcels.
+
+## Bounded live-cell outage recovery — 2026-12-07
+
+The GIS returned HTML `Request Rejected` during guest/ward queries earlier in
+the incident. Later production viewport samples returned 141 parcels in Quận 1
+and 490 in Bà Rịa. This is an intermittent source dependency: it must not turn
+previously visible parcels into a blank map when the five-minute live TTL ends.
+A bounded ward-capture retry still failed; no complete HCM snapshot was activated.
+
+Live cells keep their last successful nonempty payload for fallback for at most
+seven days from its download timestamp (`cached_at`, Unix seconds). Normal live
+freshness remains 300 seconds; original 32 MB/2048-cell bounds still evict entries
+when necessary. This is a maximum fallback age, not guaranteed storage for every
+cell or geographic coverage. Legacy rows derive their download time from their
+recorded expiry minus 300 seconds, without a DB migration or changing release keys.
+
+Source/busy failures may return that same release/cell with `source_stale:true`
+and `X-Radar-Cell-Cache: STALE`. Empty, too-old, corrupt or uncached rows cannot
+turn a source failure into a successful empty response. Storage/local processing
+errors retain their controlled errors. A fallback never extends the original
+expiry; a successful refresh replaces it normally.
+
+Fallback responses are private/no-store, including anonymous requests. Nginx
+and Cloudflare must respect that origin policy. The browser preserves snapshot
+plus live geometry and displays the download date and GIS interruption notice
+outside the closed search menu. Uncached failures are also visible there. The
+notice clears after successful recovery or leaving the affected cells. This
+never describes the download time as an official cadastral update date.
+
+The independent full 331-area HCM capture path remains a separate draft until
+the real source can supply complete validated data. Current Bình Dương snapshot
+checks sampled all 91 historical wards successfully; those samples do not prove
+every parcel's coverage or a physical-phone render.

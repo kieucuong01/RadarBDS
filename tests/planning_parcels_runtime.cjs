@@ -4,8 +4,8 @@ const nodes = [], pending = [], layers = new Set(), events = {};
 const parcelEvents=[];let clearedTools=0;
 const doc = {querySelector:()=>null, createElement(tag) {
   const el = {tag,style:{},attributes:{},children:[],events:{},textContent:'',
-    appendChild(child){this.children.push(child);return child;},
-    replaceChildren(){this.children=[];},remove(){},focus(){this.focused=true;},
+    appendChild(child){this.children.push(child);child.parentNode=this;return child;},
+    replaceChildren(){this.children=[];},remove(){if(this.parentNode)this.parentNode.children=this.parentNode.children.filter(child=>child!==this);},focus(){this.focused=true;},
     setAttribute(k,v){this.attributes[k]=v;},addEventListener(k,fn){this.events[k]=fn;}};
   nodes.push(el);return el;
 }};
@@ -193,5 +193,35 @@ const feature={type:'Feature',id:900,geometry:{type:'Polygon',coordinates:[]},
   deliver(cornersIndex,outline);await flush();
   assert.equal(map.fitted,null);assert.equal(fired.length,beforeLate,'Late corners cannot redraw after a manual pan');
   disposeProduction();
-  console.log('Parcel viewport, multi-area selection, toggle and cleanup passed');
+  // Exercise the real cell-to-widget status callback with settings hidden and menus closed.
+  const root=doc.createElement('div'),shared={root,panels:[],areaSlot:doc.createElement('div'),parcelSlot:doc.createElement('div'),layerBody:doc.createElement('div')};
+  shared.layerBody.hidden=true;root.appendChild(shared.areaSlot);root.appendChild(shared.parcelSlot);root.appendChild(shared.layerBody);
+  L.canvas=()=>({});L.layerGroup=()=>({addTo(){return this;},addLayer(){},removeLayer(){},clearLayers(){}});
+  const cellsEnv={...env,RadarParcelTools:undefined,RadarParcelCells:require('../static/js/main/planning_parcel_cells.js')};
+  const configIndex=pending.length,disposeCells=api.mount(map,L,cellsEnv,shared);
+  const visibleNotice=root.children.find(n=>n.className==='planning-parcel-source-status');
+  assert(visibleNotice,'Boundary failures need a badge outside hidden settings and closed search menus');
+  assert.equal(visibleNotice.hidden,true,'Normal map use has no persistent status badge');
+  assert.equal(visibleNotice.attributes.role,'status');
+  deliver(configIndex,{min_zoom:17,areas:[{area_id:'25813',ward:'Mỹ Phước',city:'Bến Cát',district:'721',bounds:[[11.02,106.65],[11.03,106.66]]}],parcel_cells:{template:'/cells/{x}/{y}',live_template:'/cells/live/{x}/{y}',zoom:16}});await flush();
+  const cellFeature={...feature,geometry:{type:'Polygon',coordinates:[[[west,11.02],[west+.004,11.02],[west,11.024],[west,11.02]]]}};
+  deliver(configIndex+1,{type:'FeatureCollection',features:[],needs_live:true});await flush();
+  deliver(configIndex+2,{type:'FeatureCollection',features:[cellFeature],source_stale:true,cached_at:1796522400});await flush();
+  assert.equal(visibleNotice.hidden,false);
+  assert.ok(visibleNotice.textContent.includes('Ranh đã lưu lúc '+new Date(1796522400000).toLocaleString('vi-VN')));
+  assert.ok(shared.panels.every(panel=>!panel.open),'The warning is visible without opening a menu');
+  const sourceToggle=nodes.filter(n=>n.attributes['aria-label']==='Bật ranh thửa đất').at(-1);
+  sourceToggle.checked=false;sourceToggle.events.change();assert.equal(visibleNotice.hidden,true,'Turning boundaries off hides the warning');
+  sourceToggle.checked=true;sourceToggle.events.change();assert.equal(visibleNotice.hidden,false,'Reenabling warm saved boundaries restores the warning');
+  west+=.01;events.moveend();env.tick();
+  pending.at(-1).resolve({ok:false,status:502});await flush();
+  assert.equal(visibleNotice.hidden,false);assert.ok(visibleNotice.textContent.includes('chưa tải được'));
+  west+=.01;events.moveend();env.tick();
+  assert.equal(visibleNotice.hidden,true,'Busy reads alone do not show an error badge');
+  deliver(pending.length-1,{type:'FeatureCollection',features:[cellFeature],cached_at:1796608800});await flush();
+  assert.equal(visibleNotice.hidden,true,'Fresh recovery removes the failure warning');
+  const css=require('node:fs').readFileSync('static/css/main/planning_parcels.css','utf8');
+  assert.match(css,/\.planning-parcel-source-status\s*\{[^}]*pointer-events:none/);
+  disposeCells();assert.ok(!root.children.includes(visibleNotice),'Shared map roots remove the parcel-owned badge on disposal');
+  console.log('Parcel viewport, multi-area selection, toggle, visible source status and cleanup passed');
 })().catch(e=>{console.error(e);process.exitCode=1;});

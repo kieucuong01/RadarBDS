@@ -1,5 +1,6 @@
 """Fixed public parcel cells: shared bounded cache, never cache private lookups."""
 import gzip
+from io import BytesIO
 from contextlib import contextmanager
 import json
 import math
@@ -7,9 +8,12 @@ import os
 from pathlib import Path
 import sqlite3
 import time
+import zlib
 
 ZOOM = 17
 MAX_BYTES = 32_000_000
+MAX_CELL_BYTES = 2_000_000
+LIVE_STALE_SECONDS = 7 * 86400
 FIELDS = ('id', 'area_id', 'sheet', 'parcel', 'area', 'ward', 'city',
           'membership_method', 'source_ward_code', 'source_district_code')
 
@@ -26,6 +30,10 @@ def bounds(x, y):
 
 
 class CellBusy(Exception):
+    pass
+
+
+class CellSourceUnavailable(Exception):
     pass
 
 
@@ -67,10 +75,11 @@ class CellCache:
         try:
             payload = gzip.compress(json.dumps(loader(), ensure_ascii=False, allow_nan=False,
                                               separators=(',', ':')).encode(), mtime=0)
-            if len(payload) > 2_000_000:
+            if len(payload) > MAX_CELL_BYTES:
                 raise ValueError('Unbounded parcel tile')
             with self.connect() as db:
-                db.execute('DELETE FROM cells WHERE expires<?', (now,))
+                db.execute("DELETE FROM cells WHERE expires<? AND (key NOT LIKE '%:live:%' OR expires<?)",
+                           (now, now-LIVE_STALE_SECONDS))
                 db.execute('INSERT OR REPLACE INTO cells VALUES (?,?,?)', (key, now+ttl, payload))
                 size, count = db.execute('SELECT coalesce(sum(length(payload)),0), count(*) FROM cells').fetchone()
                 while size > MAX_BYTES or count > 2048:
@@ -82,6 +91,50 @@ class CellCache:
         finally:
             with self.connect() as db:
                 db.execute('DELETE FROM leases WHERE key=?', (lease_key,))
+
+    def stale(self, key):
+        """Only a recent, nonempty, bounded live collection can survive a source outage."""
+        from shapely.geometry import shape
+        from shapely.errors import GEOSException
+        now = time.time()
+        with self.connect() as db:
+            row = db.execute('SELECT expires,payload FROM cells WHERE key=? AND expires<=?', (key, now)).fetchone()
+        if row is None or len(row[1]) > MAX_CELL_BYTES:
+            return None
+        try:
+            with gzip.GzipFile(fileobj=BytesIO(row[1])) as stream:
+                raw = stream.read(MAX_BYTES+1)
+            if len(raw) > MAX_BYTES:
+                return None
+            data = json.loads(raw)
+            if not isinstance(data, dict) or data.get('type') != 'FeatureCollection':
+                return None
+            features = data.get('features')
+            if not isinstance(features, list) or not 0 < len(features) <= 1500:
+                return None
+            cached_at = data.get('cached_at', row[0]-300)
+            if type(cached_at) not in (int, float) or not 0 <= now-cached_at <= LIVE_STALE_SECONDS:
+                return None
+            for feature in features:
+                if (not isinstance(feature, dict) or feature.get('type') != 'Feature'
+                        or not isinstance(feature.get('properties'), dict)
+                        or not isinstance(feature.get('geometry'), dict)
+                        or feature['geometry'].get('type') not in ('Polygon', 'MultiPolygon')
+                        or not isinstance(feature['geometry'].get('coordinates'), list)):
+                    return None
+                geometry = shape(feature['geometry'])
+                if geometry.is_empty or not geometry.is_valid:
+                    return None
+                west, south, east, north = geometry.bounds
+                if not (102 <= west < east <= 110 and 8 <= south < north <= 24):
+                    return None
+            data['features'] = [dict(public_feature(f), display_only=True) for f in features]
+            data.update(source_stale=True, cached_at=cached_at)
+            payload = gzip.compress(json.dumps(data, ensure_ascii=False, allow_nan=False,
+                                               separators=(',', ':')).encode(), mtime=0)
+            return payload if len(payload) <= MAX_CELL_BYTES else None
+        except (OSError, EOFError, zlib.error, ValueError, TypeError, KeyError, GEOSException):
+            return None
 
     def originals(self, release, features, ttl):
         now=time.time()
@@ -169,18 +222,33 @@ def install(app, catalog, expanded, directory, release):
                 features,count=getattr(catalog,'cell',catalog.viewport)(box)
                 truncated=count>1500
             elif remote:
-                result=expanded.viewport(box)
+                try:
+                    result=expanded.viewport(box)
+                except (ValueError, requests.RequestException, GEOSException) as error:
+                    raise CellSourceUnavailable() from error
                 features=result['features'];truncated=result.get('truncated',False)
             else:
                 features=[];truncated=False
             features=[public_feature(f) for f in features]
             if kind=='live':
                 cache.originals(release,features,900)
-            return dict(type='FeatureCollection',features=display_features(features,box),
-                        truncated=truncated,needs_live=remote and kind=='snapshot')
+            result = dict(type='FeatureCollection',features=display_features(features,box),
+                          truncated=truncated,needs_live=remote and kind=='snapshot')
+            if kind=='live':
+                result['cached_at'] = time.time()
+            return result
+        stale = False
+        key = f'{release}:{kind}:{x}:{y}'
         try:
-            payload, hit = cache.get(f'{release}:{kind}:{x}:{y}', load, 300 if kind=='live' else 86400,group=kind)
-        except (CellBusy, SourceBusy, sqlite3.OperationalError):
+            try:
+                payload, hit = cache.get(key, load, 300 if kind=='live' else 86400,group=kind)
+            except (CellBusy, SourceBusy, CellSourceUnavailable) as error:
+                payload = cache.stale(key) if kind=='live' else None
+                if payload is None:
+                    status = 502 if isinstance(error, CellSourceUnavailable) else 503
+                    return Response(status=status, headers={'Retry-After': '2'} if status==503 else {})
+                stale = True
+        except sqlite3.OperationalError:
             return Response(status=503, headers={'Retry-After': '2'})
         except (ValueError, requests.RequestException, GEOSException):
             return Response(status=502)
@@ -189,6 +257,9 @@ def install(app, catalog, expanded, directory, release):
         if encoded:
             response.headers['Content-Encoding'] = 'gzip'
         response.vary.add('Accept-Encoding')
-        response.headers['X-Radar-Cell-Cache'] = 'HIT' if hit else 'MISS'
-        response.headers['X-Radar-Cell-TTL'] = '300' if kind=='live' else '86400'
+        response.headers['X-Radar-Cell-Cache'] = 'STALE' if stale else 'HIT' if hit else 'MISS'
+        if stale:
+            response.headers['Cache-Control'] = 'private, no-store'
+        else:
+            response.headers['X-Radar-Cell-TTL'] = '300' if kind=='live' else '86400'
         return response

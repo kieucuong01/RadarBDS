@@ -249,3 +249,211 @@ def test_runtime_cache_directory_is_owned_and_private_even_when_reused(tmp_path)
     assert directory.stat().st_uid == os.geteuid()
     for file in directory.iterdir():
         assert file.stat().st_uid == os.geteuid()
+
+
+@pytest.fixture
+def live_cell(tmp_path, monkeypatch):
+    import services.planning_parcel_tiles as tiles
+    from services.planning_live import planning_response_headers
+    import app as radar_app
+    clock = [1800000000.0]
+    monkeypatch.setattr(tiles.time, 'time', lambda: clock[0])
+    west, south, east, north = bounds(104354, 61498)
+    feature = dict(type='Feature', id=7, properties={'id': 7, 'owner': 'private'}, geometry={
+        'type': 'Polygon', 'coordinates': [[[west, south], [east, south], [east, north], [west, south]]]})
+    class Catalog:
+        areas = []
+        def viewport(self, bbox): return [], 0
+        def feature(self, identifier): return None
+    class Live:
+        error = None
+        features = [feature]
+        def needs_viewport(self, *args): return True
+        def viewport(self, bbox):
+            if self.error is not None: raise self.error
+            return {'features': self.features}
+    app = Flask(__name__)
+    app.after_request(radar_app.add_response_headers)
+    live = Live()
+    install(app, Catalog(), live, tmp_path, 'release')
+    app.after_request(planning_response_headers)
+    cache = CellCache(next(tmp_path.rglob('parcel-cells-v1.sqlite')))
+    return app.test_client(), live, cache, clock
+
+
+def test_successful_live_cell_records_download_time_and_retains_public_fresh_policy(live_cell):
+    client, live, cache, clock = live_cell
+    response = client.get('/api/planning/parcel-cells/release/live/104354/61498.json')
+    assert response.status_code == 200
+    assert response.json['cached_at'] == 1800000000
+    assert 'source_stale' not in response.json
+    assert response.headers['Cache-Control'] == 'public, max-age=300'
+
+
+@pytest.mark.parametrize('failure', ['request', 'value', 'geometry', 'source_busy', 'cell_busy'])
+@pytest.mark.parametrize('legacy', [False, True])
+def test_live_source_outage_returns_previous_nonempty_cell_privately(live_cell, failure, legacy):
+    import requests
+    from shapely.errors import GEOSException
+    from services.planning_live_parcels import SourceBusy
+    client, live, cache, clock = live_cell
+    url = '/api/planning/parcel-cells/release/live/104354/61498.json'
+    fresh = client.get(url)
+    assert fresh.status_code == 200
+    if legacy:
+        with cache.connect() as db:
+            raw = json.loads(gzip.decompress(db.execute('SELECT payload FROM cells').fetchone()[0]))
+            raw.pop('cached_at', None)
+            db.execute('UPDATE cells SET payload=?', (gzip.compress(json.dumps(raw).encode()),))
+    clock[0] += 400
+    live.error = {'request': requests.Timeout(), 'value': ValueError('source invalid'),
+                  'geometry': GEOSException(), 'source_busy': SourceBusy(), 'cell_busy': CellBusy()}[failure]
+    response = client.get(url, headers={'Accept-Encoding': 'gzip'})
+    assert response.status_code == 200
+    stale = json.loads(gzip.decompress(response.data))
+    assert stale['features'] == fresh.json['features']
+    assert stale['source_stale'] is True
+    assert stale['cached_at'] == 1800000000
+    assert response.headers['X-Radar-Cell-Cache'] == 'STALE'
+    assert response.headers['Cache-Control'] == 'private, no-store'
+    assert 'X-Radar-Public-Cache' not in response.headers
+    assert 'X-Radar-Cell-TTL' not in response.headers
+    with cache.connect() as db:
+        assert db.execute('SELECT count(*) FROM leases').fetchone()[0] == 0
+    live.error = None
+    recovered = client.get(url)
+    assert recovered.headers['X-Radar-Cell-Cache'] == 'MISS'
+    assert recovered.json['cached_at'] == clock[0]
+    assert 'source_stale' not in recovered.json
+
+
+@pytest.mark.parametrize('scenario', ['empty', 'too_old', 'other_release', 'never_loaded'])
+def test_source_outage_never_uses_empty_old_or_other_release_cells(live_cell, scenario):
+    import requests
+    client, live, cache, clock = live_cell
+    url = '/api/planning/parcel-cells/release/live/104354/61498.json'
+    if scenario == 'empty': live.features = []
+    if scenario != 'never_loaded': assert client.get(url).status_code == 200
+    if scenario == 'other_release':
+        with cache.connect() as db:
+            db.execute("UPDATE cells SET key='old-release:live:104354:61498'")
+    clock[0] += 604801 if scenario == 'too_old' else 400
+    live.error = requests.Timeout()
+    response = client.get(url)
+    assert response.status_code == 502
+    assert response.headers['Cache-Control'] == 'private, no-store'
+    with cache.connect() as db:
+        assert db.execute('SELECT count(*) FROM leases').fetchone()[0] == 0
+
+
+def test_snapshot_write_retains_expired_live_fallback_but_enforces_cache_bounds(live_cell, monkeypatch):
+    import requests
+    import services.planning_parcel_tiles as tiles
+    client, live, cache, clock = live_cell
+    url = '/api/planning/parcel-cells/release/live/104354/61498.json'
+    assert client.get(url).status_code == 200
+    clock[0] += 400
+    cache.get('release:snapshot:other:cell', lambda: {}, 86400)
+    live.error = requests.Timeout()
+    assert client.get(url).status_code == 200
+    monkeypatch.setattr(tiles, 'MAX_BYTES', 40)
+    cache.get('bounded', lambda: {}, 86400)
+    with cache.connect() as db:
+        size, count = db.execute('SELECT coalesce(sum(length(payload)),0),count(*) FROM cells').fetchone()
+        assert size <= 40 and count <= 2048
+
+
+@pytest.mark.parametrize('failure', ['storage', 'display_validation'])
+def test_storage_and_local_validation_failures_never_hide_behind_stale(live_cell, monkeypatch, failure):
+    import sqlite3
+    import services.planning_parcel_tiles as tiles
+    client, live, cache, clock = live_cell
+    url = '/api/planning/parcel-cells/release/live/104354/61498.json'
+    assert client.get(url).status_code == 200
+    clock[0] += 400
+    def fail(*args, **kwargs):
+        if failure == 'storage': raise sqlite3.OperationalError('disk failure')
+        raise ValueError('invalid local display geometry')
+    monkeypatch.setattr(CellCache if failure == 'storage' else tiles,
+                        'get' if failure == 'storage' else 'display_features', fail)
+    response = client.get(url)
+    assert response.status_code == (503 if failure == 'storage' else 502)
+    assert response.headers['Cache-Control'] == 'private, no-store'
+
+
+@pytest.mark.parametrize('corruption', ['geometry', 'gzip', 'timestamp', 'size'])
+def test_corrupt_or_unbounded_live_rows_never_become_successful_fallback(live_cell, monkeypatch, corruption):
+    import requests
+    import services.planning_parcel_tiles as tiles
+    client, live, cache, clock = live_cell
+    url = '/api/planning/parcel-cells/release/live/104354/61498.json'
+    assert client.get(url).status_code == 200
+    with cache.connect() as db:
+        raw = json.loads(gzip.decompress(db.execute('SELECT payload FROM cells').fetchone()[0]))
+        if corruption == 'geometry': raw['features'][0]['geometry']['coordinates'] = [[]]
+        if corruption == 'timestamp': raw['cached_at'] = clock[0]+1000
+        payload = b'broken gzip' if corruption == 'gzip' else gzip.compress(json.dumps(raw).encode())
+        db.execute('UPDATE cells SET payload=?', (payload,))
+    if corruption == 'size': monkeypatch.setattr(tiles, 'MAX_BYTES', 20)
+    clock[0] += 400
+    live.error = requests.Timeout()
+    response = client.get(url)
+    assert response.status_code == 502
+    assert response.headers['Cache-Control'] == 'private, no-store'
+
+
+def test_busy_live_lease_can_serve_stale_without_releasing_other_workers_lease(live_cell):
+    client, live, cache, clock = live_cell
+    url = '/api/planning/parcel-cells/release/live/104354/61498.json'
+    assert client.get(url).status_code == 200
+    clock[0] += 400
+    with cache.connect() as db:
+        db.execute('INSERT INTO leases VALUES (?,?)', ('live:release:live:104354:61498', clock[0]+300))
+    response = client.get(url)
+    assert response.status_code == 200
+    assert response.headers['X-Radar-Cell-Cache'] == 'STALE'
+    with cache.connect() as db:
+        assert db.execute('SELECT count(*) FROM leases').fetchone()[0] == 1
+
+
+@pytest.mark.parametrize('legacy', [False, True])
+def test_stale_age_limit_uses_download_time_and_never_extends_on_reads(live_cell, legacy):
+    import requests
+    client, live, cache, clock = live_cell
+    url = '/api/planning/parcel-cells/release/live/104354/61498.json'
+    assert client.get(url).status_code == 200
+    if legacy:
+        with cache.connect() as db:
+            raw = json.loads(gzip.decompress(db.execute('SELECT payload FROM cells').fetchone()[0]))
+            raw.pop('cached_at')
+            db.execute('UPDATE cells SET payload=?', (gzip.compress(json.dumps(raw).encode()),))
+    clock[0] += 604800
+    live.error = requests.Timeout()
+    assert client.get(url).status_code == 200
+    clock[0] += 1
+    assert client.get(url).status_code == 502
+
+
+@pytest.mark.parametrize('corruption', ['too_many_features', 'outside_country', 'recompressed_size'])
+def test_stale_fallback_enforces_feature_country_and_output_bounds(live_cell, monkeypatch, corruption):
+    import requests
+    import services.planning_parcel_tiles as tiles
+    client, live, cache, clock = live_cell
+    url = '/api/planning/parcel-cells/release/live/104354/61498.json'
+    assert client.get(url).status_code == 200
+    with cache.connect() as db:
+        payload = db.execute('SELECT payload FROM cells').fetchone()[0]
+        raw = json.loads(gzip.decompress(payload))
+        if corruption == 'too_many_features':
+            raw['features'] *= 1501
+        elif corruption == 'outside_country':
+            raw['features'][0]['geometry']['coordinates'] = [[[0, 0], [1, 0], [1, 1], [0, 0]]]
+        else:
+            monkeypatch.setattr(tiles, 'MAX_CELL_BYTES', len(payload)+1, raising=False)
+        if corruption != 'recompressed_size':
+            db.execute('UPDATE cells SET payload=?', (gzip.compress(json.dumps(raw).encode()),))
+    clock[0] += 400
+    live.error = requests.Timeout()
+    response = client.get(url)
+    assert response.status_code == 502
+    assert response.headers['Cache-Control'] == 'private, no-store'

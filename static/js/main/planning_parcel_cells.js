@@ -12,7 +12,7 @@
   function mount(map,L,env,options){
     var cache=new Map(),bytes=0,requests=new Map(),wanted=new Set(),features=new Map(),active=true,disposed=false,retries=new Map(),attempts=new Map();
     var group=L.layerGroup().addTo(map),renderer=L.canvas({pane:'planningParcels',padding:.1}),frame,run=0,queue=[],incomplete=false,failed=false;
-    var underneath=null,hoverFrame;
+    var underneath=null,hoverFrame,staleNotice='';
     function syncInteraction(){
       var canvas=renderer._container,interactive=active&&features.size>0;
       if(canvas)canvas.style.pointerEvents=interactive?'auto':'none';
@@ -68,17 +68,21 @@
           options.select(original);
         }).catch(function(error){if(!disposed&&error.name!=='AbortError')status('Đã chọn thửa; chưa tải được hình học gốc để đo cạnh.',false);});
     }
-    function status(message,busy){if(!disposed)options.status(message,busy);}
+    function status(message,busy,metadata){if(!disposed)options.status(message,busy,metadata);}
+    function viewStatus(busy){status(features.size+' ranh trong vùng xem'+staleNotice+(failed?' · Một phần ranh chưa tải được.':incomplete?' · Phóng gần để xem đủ ranh.':''),busy,{source_stale:!!staleNotice,load_failed:failed});}
     function draw(){
       if(!active||disposed)return;
       var sequence=++run;cancel(frame);
-      var desired=new Map(),truncated=false;
+      var desired=new Map(),truncated=false,stale=false,cachedAt=null;
       var view=map.getBounds();
       var east=view.getEast(),west=view.getWest(),north=view.getNorth(),south=view.getSouth();
-      wanted.forEach(function(key){var entry=cache.get(key);if(!entry)return;truncated=truncated||entry.data.truncated;entry.rows.forEach(function(row){
+      wanted.forEach(function(key){var entry=cache.get(key);if(!entry)return;truncated=truncated||entry.data.truncated;
+        if(entry.data.source_stale){stale=true;if(Number.isFinite(entry.data.cached_at)&&entry.data.cached_at>0)cachedAt=cachedAt===null?entry.data.cached_at:Math.min(cachedAt,entry.data.cached_at);}
+        entry.rows.forEach(function(row){
         var b=row.bounds;if(b[0]>east||b[2]<west||b[1]>north||b[3]<south)return;
         if(desired.size<4000)desired.set(row.feature.id,row.feature);else truncated=true;
       });});
+      staleNotice=stale?' · Ranh đã lưu'+(cachedAt===null?'':' lúc '+new Date(cachedAt*1000).toLocaleString('vi-VN'))+' · GIS đang gián đoạn.':'';
       incomplete=truncated;
       features.forEach(function(layer,id){if(!desired.has(id)){group.removeLayer(layer);features.delete(id);}});
       var additions=Array.from(desired.values()).filter(function(f){return !features.has(f.id);}),offset=0;
@@ -102,7 +106,7 @@
         }
         syncInteraction();
         if(offset<additions.length)frame=raf(chunk);
-        else status(features.size+' ranh trong vùng xem'+(failed?' · Một phần ranh chưa tải được.':truncated?' · Phóng gần để xem đủ ranh.':''),requests.size>0||queue.length>0);
+        else viewStatus(requests.size>0||queue.length>0);
       }
       chunk();
     }
@@ -132,16 +136,16 @@
             .then(function(data){if(disposed||request.signal.aborted)return;if(data.type!=='FeatureCollection'||!Array.isArray(data.features)||data.features.length>1500)throw new Error('Invalid cell');if(live){
                 var old=cache.get(base);if(!old)return;
                 var merged=new Map(old.data.features.map(function(f){return [f.id,f];}));data.features.forEach(function(f){merged.set(f.id,f);});
-                data={type:'FeatureCollection',features:Array.from(merged.values()),truncated:old.data.truncated||data.truncated,needs_live:false};
+                data={type:'FeatureCollection',features:Array.from(merged.values()),truncated:old.data.truncated||data.truncated,needs_live:false,source_stale:data.source_stale,cached_at:data.cached_at};
               }
               put(base,data);if(relevant(cell))draw();
               if(!live&&data.needs_live&&options.liveTemplate&&relevant(cell))queue.unshift(base+'/live');})
             .catch(function(error){if(!disposed&&error.name!=='AbortError'){
               if(error.status===503&&relevant(cell)&&!attempts.has(cell)){
                 attempts.set(cell,1);retries.set(cell,env.setTimeout(function(){retries.delete(cell);if(!disposed&&active&&relevant(cell)){queue.push(cell);pump();}},2000));
-              }else{failed=true;var cached=cache.get(base);if(live&&cached)cached.retryAt=Date.now()+30000;status('Một phần ranh chưa tải được. Các ranh đã tải vẫn được giữ lại.',false);}
+              }else{failed=true;var cached=cache.get(base);if(live&&cached)cached.retryAt=Date.now()+30000;status('Một phần ranh chưa tải được. Các ranh đã tải vẫn được giữ lại.'+staleNotice,false,{source_stale:!!staleNotice,load_failed:true});}
             }})
-            .finally(function(){if(requests.get(cell)===request)requests.delete(cell);pump();if(!disposed&&!requests.size&&!queue.length)status(features.size+' ranh trong vùng xem'+(failed?' · Một phần ranh chưa tải được.':incomplete?' · Phóng gần để xem đủ ranh.':''),false);});
+            .finally(function(){if(requests.get(cell)===request)requests.delete(cell);pump();if(!disposed&&!requests.size&&!queue.length)viewStatus(false);});
         })(key,controller);
       }
     }
@@ -160,7 +164,7 @@
       attempts.forEach(function(value,key){if(!relevant(key))attempts.delete(key);});
       requests.forEach(function(request,key){if(!relevant(key)){request.abort();requests.delete(key);}});
       queue=[];
-      if(!active){cancel(frame);++run;features.clear();group.clearLayers();syncInteraction();status('Phóng to hoặc bật ranh thửa để xem.',false);return;}
+      if(!active){cancel(frame);++run;features.clear();group.clearLayers();syncInteraction();status('Phóng to hoặc bật ranh thửa để xem.',false,{source_stale:false,load_failed:false});return;}
       cells.forEach(function(key){var entry=cache.get(key);if(entry&&entry.expires>Date.now()){
         cache.delete(key);cache.set(key,entry);
         if(entry.retryAt>Date.now())failed=true;

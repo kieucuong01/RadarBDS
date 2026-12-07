@@ -49,6 +49,7 @@
       var label = node('label', parent, title), input = node(tag, label);
       input.setAttribute('aria-label', title); return input;
     }
+    var sourceStatus=node('p',ui.root);sourceStatus.className='planning-parcel-source-status';sourceStatus.hidden=true;sourceStatus.setAttribute('role','status');
     var areaMenu = popover(ui.areaSlot, 'Khu vực', 'planning-area-menu');
     if (ui.onToggleFilters) areaMenu.hidden = true;
     var areaForm = node('form', areaMenu); areaForm.className = 'planning-map-form';
@@ -314,13 +315,14 @@
           if(!disposed&&sequence===selectionSeq){requestState.pending=false;button.disabled=false;button.setAttribute('aria-busy','false');busy('parcel-detail',false);if(!requestState.loaded)button.textContent='Tra quy hoạch của thửa';}
         });
     }
-    function setBoundaryStatus(message) {
+    function setBoundaryStatus(message,metadata) {
       status.textContent = message;
+      if(metadata){sourceStatus.hidden=!(metadata.source_stale||metadata.load_failed);sourceStatus.textContent=sourceStatus.hidden?'':message;}
       refreshLocationSummary();
     }
     function setInactiveBoundaryStatus(visible) {
       setBoundaryStatus(!toggle.checked ? 'Ranh thửa đang tắt.' : !visible
-        ? 'Chưa có dữ liệu ranh thửa cho vùng đang xem.' : 'Phóng to để xem ranh thửa.');
+        ? 'Chưa có dữ liệu ranh thửa cho vùng đang xem.' : 'Phóng to để xem ranh thửa.',{source_stale:false,load_failed:false});
     }
     var cellsView;
     function loadViewport(retryAttempt) {
@@ -331,7 +333,7 @@
         if(!cellsView)cellsView=env.RadarParcelCells.mount(map,L,env,{
           template:config.parcel_cells.template,featureTemplate:config.parcel_cells.feature_template,liveTemplate:config.parcel_cells.live_template,zoom:config.parcel_cells.zoom,select:select,
           enabled:function(){return toggle.checked&&map.getZoom()>=config.min_zoom&&(config.coverage_bounds?map.getBounds().intersects(config.coverage_bounds):config.areas.some(function(a){return map.getBounds().intersects(a.bounds);}));},
-          status:function(message,loading){setBoundaryStatus(message);busy('parcel-view',loading,message);}
+          status:function(message,loading,metadata){setBoundaryStatus(message,metadata);busy('parcel-view',loading,message);}
         });
         cellsView.update();
         if (!toggle.checked || !visible || map.getZoom() < config.min_zoom) {
@@ -673,6 +675,7 @@
       if(cardObserver)cardObserver.disconnect();if(parcelTools)parcelTools.dispose();
       ['parcel-view','parcel-detail','parcel-search','parcel-area','parcel-sample'].forEach(function(key){busy(key,false);});
       remove(layer); remove(highlight);remove(coordinateMarker);
+      sourceStatus.remove();
       if (!sharedUI) ui.root.remove();
     }
     map.on('unload', dispose);
