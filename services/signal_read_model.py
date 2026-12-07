@@ -438,6 +438,7 @@ def _read_model_filters(
     prop_types = normalize_property_types(prop_types)
     clauses = [
         "rm.is_actionable",
+        "NOT rm.suspicious_bait",
         "(? OR rm.publisher_visible_public)",
         "(rm.source <> 'guland' OR ? OR rm.publisher_signal_eligible)",
         "COALESCE(rm.mos_pct, 0) >= ?",

@@ -794,6 +794,7 @@ def build_deal_sql(mos_min: float) -> DealSql:
 def _signal_listing_data_sql(alias: str = "l") -> str:
     col = lambda name: f"{alias}.{name}" if alias else name
     return " AND ".join([
+        f"COALESCE({col('suspicious_bait')},0)=0",
         f"NULLIF(TRIM(COALESCE({col('ward')},'')), '') IS NOT NULL",
         f"{col('price_ty')} IS NOT NULL AND {col('price_ty')} > 0",
         f"{col('area_m2')} IS NOT NULL AND {col('area_m2')} > 0",

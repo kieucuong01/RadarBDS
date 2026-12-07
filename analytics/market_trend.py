@@ -21,7 +21,7 @@ def detect_price_drops(conn: Any) -> int:
     Trả về số listing vừa được phát hiện giảm giá.
     """
     rows = conn.execute("""
-        SELECT id, price_ty, price_first_ty, price_dropped
+        SELECT id, price_ty, price_first_ty, price_dropped, suspicious_bait
         FROM listings
         WHERE price_ty IS NOT NULL
           AND price_first_ty IS NOT NULL
@@ -35,17 +35,18 @@ def detect_price_drops(conn: Any) -> int:
         current         = row["price_ty"]
         first           = row["price_first_ty"]
         already_dropped = row["price_dropped"]
-        if current and first and current < first * 0.99:
-            drop_pct = round((first - current) / first * 100, 2)
-            conn.execute("""
-                UPDATE listings
-                SET price_dropped  = 1,
-                    price_drop_pct = ?
-                WHERE id = ?
-            """, (drop_pct, lid))
-            if not already_dropped:
-                count += 1
-                logger.info(f"Price drop detected listing_id={lid}: {first:.2f}→{current:.2f} ty (-{drop_pct}%)")
+        if not current or not first or current <= 0 or first <= 0:
+            continue
+        bait = bool(row["suspicious_bait"]) or current < first * 0.60
+        dropped = not bait and current < first * 0.99
+        drop_pct = round((first - current) / first * 100, 2) if dropped else None
+        conn.execute("""
+            UPDATE listings SET price_dropped=?, price_drop_pct=?, suspicious_bait=?
+            WHERE id=?
+        """, (int(dropped), drop_pct, int(bait), lid))
+        if dropped and not already_dropped:
+            count += 1
+            logger.info(f"Price drop detected listing_id={lid}: {first:.2f}→{current:.2f} ty (-{drop_pct}%)")
 
     if count:
         logger.info(f"detect_price_drops: {count} new price drops found")

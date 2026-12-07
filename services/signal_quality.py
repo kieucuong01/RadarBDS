@@ -74,6 +74,8 @@ def _row_value(row, key, default=None):
 def is_actionable_signal(row) -> bool:
     if not bool(_row_value(row, "is_signal", False)):
         return False
+    if bool(_row_value(row, "suspicious_bait", False)):
+        return False
     flags = split_quality_flags(_row_value(row, "source_quality_flags", ""))
     return not (flags & ACTIONABLE_SUPPRESS_FLAGS)
 
@@ -93,6 +95,7 @@ def actionable_listing_sql(alias: str = "l", *, allow_price_drops: bool = False)
         f"COALESCE({alias}.probably_sold,0)=0",
         f"COALESCE({alias}.is_blacklisted,0)=0",
         f"COALESCE({alias}.review_hidden,0)=0",
+        f"COALESCE({alias}.suspicious_bait,0)=0",
     ]
     if allow_price_drops:
         parts.append(
