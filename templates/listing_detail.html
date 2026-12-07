@@ -1444,10 +1444,11 @@ function renderHistoryStats(rows) {
   if (!target) return;
   const latest = rows[rows.length - 1];
   const delta = historyDelta(rows);
+  const changeLabel = rows.some(row => row.related_ad_id) ? 'Chênh giá rao' : 'Biến động';
   target.innerHTML = `
     <div class="listing-history-stat"><strong>${rows.length}</strong><span>Mốc giá</span></div>
     <div class="listing-history-stat"><strong>${priceLabel(latest && latest.price_ty)}</strong><span>Mới nhất</span></div>
-    <div class="listing-history-stat"><strong>${delta > 0 ? '+' : ''}${delta.toFixed(1)}%</strong><span>Biến động</span></div>
+    <div class="listing-history-stat"><strong>${delta > 0 ? '+' : ''}${delta.toFixed(1)}%</strong><span>${changeLabel}</span></div>
   `;
 }
 
@@ -1482,6 +1483,7 @@ async function renderHistoryChart(rows) {
   const isDark = document.documentElement.dataset.theme === 'dark';
   const gridColor = isDark ? 'rgba(148, 163, 184, 0.20)' : 'rgba(148, 163, 184, 0.24)';
   const tickColor = isDark ? '#94a3b8' : '#64748b';
+  const hasRelatedAds = rows.some(row => row.related_ad_id);
   const fill = ctx.createLinearGradient(0, 0, 0, canvas.clientHeight || 230);
   fill.addColorStop(0, 'rgba(37, 99, 235, 0.24)');
   fill.addColorStop(1, 'rgba(37, 99, 235, 0.02)');
@@ -1537,10 +1539,12 @@ async function renderHistoryChart(rows) {
             },
             afterLabel(item) {
               const row = rows[item.dataIndex];
-              const change = Number(row && row._change_pct);
+              if (row?.related_ad_id) return `Tin #${row.related_ad_id} · Tin cùng lô`;
+              const change = row?._change_pct;
               if (!Number.isFinite(change)) return 'Mốc đầu';
-              if (Math.abs(change) < 0.05) return 'Không đổi so với mốc trước';
-              return `${change > 0 ? 'Tăng' : 'Giảm'} ${Math.abs(change).toFixed(1)}% so với mốc trước`;
+              const previous = hasRelatedAds ? 'mốc trước của tin này' : 'mốc trước';
+              if (Math.abs(change) < 0.05) return `Không đổi so với ${previous}`;
+              return `${change > 0 ? 'Tăng' : 'Giảm'} ${Math.abs(change).toFixed(1)}% so với ${previous}`;
             }
           }
         }
@@ -1721,8 +1725,8 @@ async function renderHistoryAndComps() {
     target.innerHTML = displayRows.length
       ? `<div class="sm-history-timeline">${renderHistoryRows(displayRows)}</div>`
       : '<div class="sm-empty-state">Chưa có lịch sử giá cho lô này.</div>';
-    renderHistoryStats(rows);
-    await renderHistoryChart(rows);
+    renderHistoryStats(displayRows);
+    await renderHistoryChart(displayRows);
   } catch (err) {
     const rows = decorateHistoryTimeline(combinedHistory(null));
     if (!rows.length) {

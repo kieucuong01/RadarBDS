@@ -1,5 +1,7 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const api = require(path.join(
   __dirname,
@@ -33,6 +35,28 @@ assert.equal(historyRows[1]._change_pct, undefined);
 assert.equal(historyRows[3]._is_latest, true);
 assert.equal(history.length, 1);
 
+async function checkDetailHistoryChart() {
+  const template = fs.readFileSync(path.join(__dirname, '../../templates/listing_detail.html'), 'utf8');
+  const historyElement = { innerHTML: '' };
+  const payload = { history, related_guland_prices: [{ id: 87546, date: '2026-11-05', price_ty: 4.3 }] };
+  let chartRows;
+  const sandbox = vm.createContext({
+    window: { RadarListingDetailActions: api },
+    document: { getElementById: () => historyElement },
+    fetch: async () => ({ ok: true, json: async () => payload }),
+    combinedHistory: (data) => data.history,
+    decorateHistoryTimeline: (rows) => rows,
+    renderComps() {},
+    renderHistoryRows: () => '',
+    renderHistoryStats() {},
+    renderHistoryChart: (rows) => { chartRows = rows; },
+  });
+  const loader = template.match(/^async function renderHistoryAndComps\(\) \{[\s\S]*?^}/m)[0];
+  await vm.runInContext(`${loader}\nrenderHistoryAndComps()`, sandbox);
+  assert.deepEqual(chartRows.map(row => row.price_ty), [4.3, 4.99]);
+  assert.equal(chartRows[0].related_ad_id, 87546);
+}
+
 assert.equal(api.resolveListingId('42', '99', '100'), 42);
 assert.equal(api.resolveListingId('', '99', '100'), 99);
 assert.equal(api.resolveListingId('', '', '100'), 100);
@@ -54,6 +78,7 @@ assert.equal(api.normalizeReportPayload('unknown', ''), null);
 assert.equal(api.normalizeReportPayload('other', 'x'.repeat(501)), null);
 
 (async () => {
+  await checkDetailHistoryChart();
   const calls = [];
   const result = await api.submitReport(async (url, options) => {
     calls.push({ url, options });

@@ -1165,12 +1165,13 @@ function _historySummaryHtml(timeline, fallbackCurrentPrice) {
   const netText = Number.isFinite(netPct)
     ? `${netPct > 0 ? '+' : ''}${netPct.toFixed(1)}%`
     : '-';
+  const changeLabel = timeline.some(row => row.related_ad_id) ? 'chênh giá rao' : 'biến động';
 
   return `
     <div class="sm-history-summary" aria-label="Tóm tắt lịch sử giá">
       <span><strong>${timeline.length}</strong><small>mốc giá</small></span>
       <span><strong>${_historyPriceLabel(latestPrice)}</strong><small>mới nhất</small></span>
-      <span class="${netClass}"><strong>${netText}</strong><small>biến động</small></span>
+      <span class="${netClass}"><strong>${netText}</strong><small>${changeLabel}</small></span>
     </div>
   `;
 }
@@ -1213,6 +1214,10 @@ function renderSignalHistoryRows(timeline, opts = {}) {
 
 function _historyChartTimeline(timeline) {
   return Array.isArray(timeline) ? timeline : [];
+}
+
+function relatedAdHistoryLabel(row) {
+  return row?.related_ad_id ? `Tin #${row.related_ad_id} · Tin cùng lô` : '';
 }
 
 function toggleSignalHistoryRows(button) {
@@ -1279,15 +1284,15 @@ async function loadSignalHistory(listingId, currentPrice, area, ward, currentMet
     if (historyEl) {
       historyEl.innerHTML = `
         <div class="sm-section-label sm-history-label">Lịch sử giá lô này</div>
-        ${_historySummaryHtml(decoratedTimeline, currentPrice)}
+        ${_historySummaryHtml(displayRows, currentPrice)}
         <div class="sm-history-timeline">
           ${renderSignalHistoryRows(displayRows, { isAdmin })}
         </div>
       `;
     }
 
-    smHistoryChartTimeline = decoratedTimeline;
-    const chartTimeline = _historyChartTimeline(decoratedTimeline);
+    smHistoryChartTimeline = displayRows;
+    const chartTimeline = _historyChartTimeline(displayRows);
     const labels = chartTimeline.map((h) => _historyShortDate(h.date));
 
     if (labels.length > 0 && chartEl) {
@@ -1325,7 +1330,8 @@ async function loadSignalHistory(listingId, currentPrice, area, ward, currentMet
             legend: { display: false },
             tooltip: {
               callbacks: {
-                label: (ctx) => `Giá rao: ${_historyPriceLabel(ctx.parsed.y)}`
+                label: (ctx) => `Giá rao: ${_historyPriceLabel(ctx.parsed.y)}`,
+                afterLabel: ({ dataIndex }) => relatedAdHistoryLabel(chartTimeline[dataIndex]),
               }
             }
           },
@@ -1369,10 +1375,11 @@ async function openHistory(id, title) {
     const data = await res.json();
     if (modal.dataset.listingId !== String(id)) return;
     const snapshots = Array.isArray(data) ? data : (data.history || []);
+    let chartRows = snapshots;
     if (data.related_guland_prices?.length) {
-      const timeline = _decorateSignalHistoryTimeline(snapshots);
-      const rows = window.RadarListingDetailActions?.historyRowsWithRelatedAds(timeline, data.related_guland_prices) || timeline;
-      historyRows.innerHTML = renderSignalHistoryRows(rows, { isAdmin: window.USER_TIER === 'admin' });
+      const timeline = _decorateSignalHistoryTimeline(snapshots.length ? snapshots : (data.lot_history || []));
+      chartRows = window.RadarListingDetailActions?.historyRowsWithRelatedAds(timeline, data.related_guland_prices) || timeline;
+      historyRows.innerHTML = renderSignalHistoryRows(chartRows, { isAdmin: window.USER_TIER === 'admin' });
     }
 
     if (historyChartInstance) historyChartInstance.destroy();
@@ -1383,10 +1390,10 @@ async function openHistory(id, title) {
     historyChartInstance = new Chart(ctx, {
       type: 'line',
       data: {
-        labels: snapshots.map(d => d.date),
+        labels: chartRows.map(d => d.date),
         datasets: [{
           label: 'Giá (tỷ)',
-          data: snapshots.map(d => d.price_ty),
+          data: chartRows.map(d => d.price_ty),
           borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)',
           borderWidth: 3, tension: 0.1, fill: true, stepped: true,
           pointRadius: 6, pointHoverRadius: 8,
@@ -1394,7 +1401,10 @@ async function openHistory(id, title) {
       },
       options: {
         responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { afterLabel: ({ dataIndex }) => relatedAdHistoryLabel(chartRows[dataIndex]) } },
+        },
         scales: {
           y: { title: { display: true, text: 'Tổng giá (tỷ)' } },
           x: { grid: { display: false } }

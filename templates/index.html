@@ -104,7 +104,7 @@
     window.RADAR_SAVED_PAGE = {{ saved_page | default(false) | tojson }};
     window.INITIAL_WARDS_BY_CITY = {{ wards_by_city | tojson }};
     window.RADAR_ASSETS = {
-      modal: "{{ url_for('static', filename='js/main/modal.js') }}?v=history-related-rows",
+      modal: "{{ url_for('static', filename='js/main/modal.js') }}?v=history-related-prices",
       market: "{{ url_for('static', filename='js/main/market.js') }}?v=market-analysis-date-default-20261021a",
       listings: "{{ url_for('static', filename='js/main/listings.js') }}?v=listings-perf-20261021",
       auth: "{{ url_for('static', filename='js/auth.js') }}?v=account-menu-20261020",
