@@ -72,3 +72,42 @@ its source ward: 26740 / 40 / 74 and 26551 / 19 / 100 respectively.
 The UI keeps faint unselected borders and listing markers above parcel paths.
 Search and Khu vực use historic names explicitly; no unverified new-ward
 crosswalk is invented. Source gaps and service errors have distinct messages.
+
+## Independent snapshot path — 2026-12-07
+
+A separate failure from the parcel SQLite permissions incident is the public GIS
+returning HTML `Request Rejected` (sometimes HTTP 200) instead of guest or parcel
+responses. A global count succeeded from Windows, but bounded ward capture and
+the native query both failed. Origin live cells at Quận 1 and Bà Rịa returned 502.
+No expanded HCM snapshot was captured or activated during that check.
+
+`scripts/build_hcm_parcel_snapshot.py` prepares a separate immutable supplement
+for exactly 331 registered old HCM/BRVT areas, excluding the 91 existing Bình Dương
+areas. It reuses the source field whitelist and exact ID/count/CRS/membership/
+geometry validation. Zero-record wards retain source-backed zero counts; their
+reference windows are navigation metadata and never invented parcel geometry.
+
+Run a bounded source smoke from a machine that has authorized public access:
+
+```powershell
+& $py -X utf8 scripts/build_hcm_parcel_snapshot.py --directory D:/CodexRuntime/hcm-parcels --area 26740 --max-areas 1 --max-batches 1
+```
+
+Remove area/budget options for a full capture only after the source smoke succeeds.
+All HTTP calls, including the guest handshake, are spaced at least one second
+apart. Completed wards resume after hash validation; an unfinished ward restarts.
+A complete publication requires all 331 ward captures, reconciled accepted/
+excluded totals and a verified SQLite index. A global source-count difference
+is reported as unmapped/changed rows, never silently described as complete GIS
+coverage. The previously published immutable manifest survives a failed build.
+
+Transfer only the resulting `catalog.json` and content-addressed SQLite index to
+`data/planning/hcm-parcels/` on production, verify their hashes, then restart.
+The optional reader checks the full area scope, hashes, byte sizes, totals and
+identifier collisions before adding it to the existing Bình Dương/Bình Phước
+catalogs. Missing/invalid assets retain the existing sources. A valid supplement
+provides cells, exact search and original geometry without live HCM queries;
+detailed planning lookup remains a separate upstream operation.
+
+No runtime capture/index belongs in Git. Fixture tests verify publication and
+no-upstream behavior; they do not prove real source access or geographic coverage.
