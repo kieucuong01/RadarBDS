@@ -556,3 +556,9 @@ khác bằng sentinel ward trước cache/read model, không trả lẫn dữ li
 tin tỉnh khác phải bổ sung province identity vào dữ liệu và read model trước;
 không suy tỉnh chỉ từ tên phường có thể trùng nhau. Kéo Maps vẫn theo hợp đồng
 viewport hiện có. Logo chung/index/detail bỏ khẩu hiệu giới hạn Bình Dương.
+
+2026-12-07: parcel-cell SQLite cache lives under a runtime-private 0700
+`parcel-cells-uid-<effective uid>` child of tile-cache (Windows:
+`parcel-cells-runtime`). Inspect through HTTP; do not open its WAL database as
+`deploy`. Cross-user WAL/SHM creation previously caused origin 503 even for
+local snapshot cells; see `planning_sources/maps-performance.md`.

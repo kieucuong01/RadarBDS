@@ -1,5 +1,7 @@
 import gzip
 import json
+import os
+import stat
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
@@ -163,3 +165,87 @@ def test_original_geometry_is_exact_and_never_uses_remote_lookup(tmp_path):
     exact=client.get('/api/planning/parcel-original/release/10.json').json
     assert exact['geometry']==original['geometry']
     assert 'owner' not in exact['properties']
+
+
+@pytest.mark.parametrize('kind', ['snapshot', 'live'])
+def test_routes_ignore_old_shared_cache_and_share_with_same_runtime_user(tmp_path, kind):
+    class Catalog:
+        areas = []
+        calls = 0
+        def viewport(self, bbox):
+            self.calls += 1
+            return [], 0
+        def feature(self, identifier):
+            return None
+    class Live:
+        calls = 0
+        def needs_viewport(self, *args):
+            return True
+        def viewport(self, bbox):
+            self.calls += 1
+            return {'features': []}
+
+    legacy = CellCache(tmp_path / 'parcel-cells-v1.sqlite')
+    legacy.get(f'release:{kind}:104354:61498', lambda: {'legacy_shared': True}, 86400)
+    catalog, live = Catalog(), Live()
+    first = Flask(__name__)
+    install(first, catalog, live, tmp_path, 'release')
+    url = f'/api/planning/parcel-cells/release/{kind}/104354/61498.json'
+    response = first.test_client().get(url)
+    assert response.status_code == 200
+    assert response.json.get('features') == []
+    assert 'legacy_shared' not in response.json
+    assert response.headers['X-Radar-Cell-Cache'] == 'MISS'
+
+    second = Flask(__name__)
+    install(second, catalog, live, tmp_path, 'release')
+    assert second.test_client().get(url).headers['X-Radar-Cell-Cache'] == 'HIT'
+    assert (catalog.calls, live.calls) == ((1, 0) if kind == 'snapshot' else (0, 1))
+    payload, hit = legacy.get(f'release:{kind}:104354:61498', lambda: pytest.fail('legacy cache modified'), 86400)
+    assert hit and json.loads(gzip.decompress(payload)) == {'legacy_shared': True}
+
+
+def test_runtime_users_do_not_share_sqlite_or_journals(tmp_path, monkeypatch):
+    class Catalog:
+        areas = []
+        calls = 0
+        def viewport(self, bbox):
+            self.calls += 1
+            return [], 0
+        def feature(self, identifier):
+            return None
+
+    catalog = Catalog()
+    url = '/api/planning/parcel-cells/release/snapshot/104354/61498.json'
+    for uid, expected_cache in ((105, 'MISS'), (1000, 'MISS'), (105, 'HIT')):
+        monkeypatch.setattr(os, 'geteuid', lambda uid=uid: uid, raising=False)
+        app = Flask(__name__)
+        install(app, catalog, None, tmp_path, 'release')
+        response = app.test_client().get(url)
+        assert response.status_code == 200
+        assert response.headers['X-Radar-Cell-Cache'] == expected_cache
+    assert catalog.calls == 2
+    assert (tmp_path / 'parcel-cells-uid-105' / 'parcel-cells-v1.sqlite').is_file()
+    assert (tmp_path / 'parcel-cells-uid-1000' / 'parcel-cells-v1.sqlite').is_file()
+
+
+@pytest.mark.skipif(not hasattr(os, 'geteuid'), reason='POSIX ownership and directory mode')
+def test_runtime_cache_directory_is_owned_and_private_even_when_reused(tmp_path):
+    class Catalog:
+        areas = []
+        def viewport(self, bbox):
+            return [], 0
+        def feature(self, identifier):
+            return None
+
+    directory = tmp_path / f'parcel-cells-uid-{os.geteuid()}'
+    directory.mkdir(mode=0o770)
+    directory.chmod(0o770)
+    app = Flask(__name__)
+    install(app, Catalog(), None, tmp_path, 'release')
+    response = app.test_client().get('/api/planning/parcel-cells/release/snapshot/104354/61498.json')
+    assert response.status_code == 200
+    assert stat.S_IMODE(directory.stat().st_mode) == 0o700
+    assert directory.stat().st_uid == os.geteuid()
+    for file in directory.iterdir():
+        assert file.stat().st_uid == os.geteuid()
