@@ -122,7 +122,7 @@ class RegionalParcels:
     def point(self, longitude, latitude):
         features, truncated = [], False
         for provider in self.providers:
-            if self._intersects(provider, (longitude, latitude, longitude, latitude)):
+            if not self._covered(provider) and self._intersects(provider, (longitude, latitude, longitude, latitude)):
                 result = provider.point(longitude, latitude)
                 features.extend(result['features'])
                 truncated = truncated or result['truncated']

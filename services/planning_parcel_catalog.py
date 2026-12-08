@@ -9,7 +9,7 @@ import sqlite3
 from services.planning_parcels import SOURCE
 
 
-def build_catalog(directory, areas):
+def build_catalog(directory, areas, *, coordinate_bounds=(106.25,10.75,107.1,11.65), allow_empty=False):
     """Publish one complete, verified index atomically; keep the previous on failure."""
     from shapely.geometry import shape
     from config.listing_map import LISTING_MAP_WARD_REGISTRY_PATH
@@ -40,25 +40,41 @@ def build_catalog(directory, areas):
                 data = json.loads(raw)
                 features = data['features']
                 if (data['area_id'] != area['code'] or data['ward'] != area['ward'] or data['city'] != area['city']
-                        or not 0 < len(features) == data['count'] <= 100000
+                        or not (0 if allow_empty else 1) <= len(features) == data['count'] <= 100000
                         or data['count']+data['excluded_count'] != data['source_count']):
                     raise ValueError('Incomplete or wrong-area parcel capture')
                 extent = [math.inf, math.inf, -math.inf, -math.inf]
                 sample, sample_score = None, math.inf
                 shapes = []
                 for feature in features:
-                    if (feature['id'] != feature['properties']['id']
+                    if (set(feature) != {'type','id','properties','geometry'}
+                            or feature['type'] != 'Feature'
+                            or set(feature['geometry']) != {'type','coordinates'}
+                            or type(feature['id']) is not int or not 0 < feature['id'] < 2**31
+                            or set(feature['properties']) != {'id','area_id','ward','city','sheet','parcel','area'}
+                            or (feature['properties']['ward'],feature['properties']['city']) != (area['ward'],area['city'])
+                            or feature['id'] != feature['properties']['id']
                             or feature['properties'].get('area_id') != area['code']):
                         raise ValueError('Parcel area membership mismatch')
+                    for value in (feature['properties'][key] for key in ('sheet','parcel','area')):
+                        if value is not None and (type(value) not in (str,int,float)
+                                or isinstance(value,str) and (len(value)>100 or any(ord(c)<32 for c in value))
+                                or type(value) in (int,float) and not math.isfinite(value)):
+                            raise ValueError('Invalid captured parcel attribute')
                     geometry = shape(feature['geometry'])
                     w, s, e, n = geometry.bounds
-                    if not geometry.is_valid or geometry.is_empty or not (106.25 < w <= e < 107.1 and 10.75 < s <= n < 11.65):
+                    if (not geometry.is_valid or geometry.is_empty or geometry.geom_type not in ('Polygon','MultiPolygon')
+                            or not (coordinate_bounds[0] < w <= e < coordinate_bounds[2]
+                                    and coordinate_bounds[1] < s <= n < coordinate_bounds[3])):
                         raise ValueError('Invalid captured parcel geometry')
                     extent = [min(extent[0],w),min(extent[1],s),max(extent[2],e),max(extent[3],n)]
                     shapes.append((feature, geometry))
                     value = json.dumps(feature,ensure_ascii=False,separators=(',',':'))
                     conn.execute('INSERT INTO parcels VALUES (?,?,?)',(feature['id'],area['code'],value))
                     conn.execute('INSERT INTO bounds VALUES (?,?,?,?,?)',(feature['id'],w,e,s,n))
+                if not features:
+                    # Administrative navigation bounds describe the empty ward, never parcel geometry.
+                    extent = [area['bounds'][0][1],area['bounds'][0][0],area['bounds'][1][1],area['bounds'][1][0]]
                 cx, cy = centers.get((area['city'].casefold(),area['ward'].casefold()),
                                      ((extent[0]+extent[2])/2,(extent[1]+extent[3])/2))
                 for feature, geometry in shapes:
@@ -68,7 +84,7 @@ def build_catalog(directory, areas):
                         score = -1
                     if score < sample_score:
                         sample, sample_score = feature['id'], score
-                metadata.update(bounds=[[extent[1],extent[0]],[extent[3],extent[2]]],
+                metadata.update(code=area['code'], bounds=[[extent[1],extent[0]],[extent[3],extent[2]]],
                                 center=[cy,cx],sample_id=sample)
                 conn.execute('INSERT INTO areas VALUES (?,?)',(area['code'],json.dumps(metadata,ensure_ascii=False)))
             conn.execute("""CREATE INDEX parcel_lookup ON parcels(
@@ -138,7 +154,7 @@ class ParcelCatalog:
         return [f for f in features if shape(f['geometry']).covers(point)]
 
 
-def install_catalog(app, path, prefix='/local-planning/parcels', expanded=None, supplemental=None):
+def install_catalog(app, path, prefix='/local-planning/parcels', expanded=None, supplemental=None, hcm_supplemental=None):
     """Adapt the existing loopback routes; retain lookup guards and bounded cache."""
     from flask import abort, jsonify, request
     from services.planning_parcels import install_planning_lookup
@@ -149,6 +165,12 @@ def install_catalog(app, path, prefix='/local-planning/parcels', expanded=None, 
             catalog = CombinedCatalog(catalog, load_catalog(supplemental))
         except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
             app.logger.warning('Binh Phuoc snapshot unavailable; keeping existing parcel sources')
+    if hcm_supplemental is not None and (Path(hcm_supplemental)/'catalog.json').is_file():
+        from services.planning_hcm_catalog import CombinedCatalog, load_catalog
+        try:
+            catalog = CombinedCatalog(catalog, load_catalog(hcm_supplemental))
+        except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
+            app.logger.warning('HCM snapshot unavailable; keeping existing parcel sources')
     areas = {a['area_id']:a for a in catalog.areas}
     if expanded is True:
         from services.planning_dongnai_parcels import RegionalParcels
@@ -174,7 +196,9 @@ def install_catalog(app, path, prefix='/local-planning/parcels', expanded=None, 
     def feature_by_id(identifier):
         area = request.args.get('area')
         feature = catalog.feature(identifier, area)
-        return feature or (expanded.feature(identifier, area) if expanded else None)
+        if feature is not None or area in areas:
+            return feature
+        return expanded.feature(identifier, area) if expanded else None
 
     @app.context_processor
     def parcel_context():
@@ -194,7 +218,7 @@ def install_catalog(app, path, prefix='/local-planning/parcels', expanded=None, 
                           regional_sources=hasattr(expanded, 'dongnai'),
                           count_scope='historic_binh_duong_snapshot')
             if getattr(catalog, 'version', None):
-                result['count_scope'] = 'historic_binh_duong_and_binh_phuoc_snapshot'
+                result['count_scope'] = 'verified_regional_snapshots' if getattr(catalog,'hcm_snapshot',False) else 'historic_binh_duong_and_binh_phuoc_snapshot'
         if 'planning_parcel_cells' in app.extensions:
             result['parcel_cells'] = app.extensions['planning_parcel_cells']
         return jsonify(result)

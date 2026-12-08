@@ -135,42 +135,59 @@ def complete_identifiers(client, where, limit=4000):
     return collect(where)
 
 
-def capture(directory, client=None, area=None):
+def capture(directory, client=None, area=None, *, allow_expanded=False, batch_size=500):
     """Bounded, ward-filtered snapshot; no owner, address or contact fields are requested."""
     from shapely.geometry import shape
     from config.planning_parcels import PARCEL_AREAS
     from hashlib import sha256
     area = area or next(a for a in PARCEL_AREAS if a['code'] == '25765')
-    if area not in PARCEL_AREAS:
+    bounds = (106.25, 10.75, 107.1, 11.65)
+    allowed = PARCEL_AREAS
+    if allow_expanded:
+        from services.planning_live_parcels import LiveParcels, LEGACY_DISTRICTS
+        allowed = [a for a in LiveParcels().areas if a['district'] not in LEGACY_DISTRICTS]
+        bounds = LiveParcels.coordinate_bounds
+    if area not in allowed:
         raise ValueError('Unknown parcel area')
+    if type(batch_size) is not int or not 1 <= batch_size <= 1000:
+        raise ValueError('Invalid parcel batch size')
     where = "MaPhuongXa = '%s' AND MaQuanHuyen = '%s'" % (area['code'], area['district'])
     client = client or PublicGIS()
     identifiers = complete_identifiers(client, where)
     count = len(identifiers)
-    if not count:
+    if not count and not allow_expanded:
         raise ValueError('Source has no parcels for '+area['ward'])
     features, seen, excluded = [], set(), []
-    for offset in range(0, count, 500):
-        requested = identifiers[offset:offset+500]
+    for offset in range(0, count, batch_size):
+        requested = identifiers[offset:offset+batch_size]
         data = client.request('/rest/thua-dat/query', params={'f': 'json',
             'where': where+' AND OBJECTID IN ('+','.join(map(str, requested))+')',
             'outFields': FIELDS, 'returnGeometry': 'true', 'outSR': 4326,
-            'orderByFields': 'OBJECTID ASC', 'resultRecordCount': min(500, count-offset)})
+            'orderByFields': 'OBJECTID ASC', 'resultRecordCount': min(batch_size, count-offset)})
         if data.get('spatialReference', {}).get('wkid') != 4326:
             raise ValueError('Unexpected coordinate system')
         page = data.get('features', [])
-        if len(page) != min(500, count-offset):
+        if len(page) != min(batch_size, count-offset):
             raise ValueError('Incomplete parcel page')
         for row in page:
             attributes = row['attributes']
             identifier = attributes['OBJECTID']
-            if identifier in seen or str(attributes.get('MaPhuongXa')) != area['code'] or str(attributes.get('MaQuanHuyen')) != area['district']:
+            if type(identifier) is not int or not 0 < identifier < 2**31 or identifier in seen or str(attributes.get('MaPhuongXa')) != area['code'] or str(attributes.get('MaQuanHuyen')) != area['district']:
                 raise ValueError('Duplicate or outside selected ward parcel')
             seen.add(identifier)
+            for value in (attributes.get('SoTo'), attributes.get('SoThua'), attributes.get('DienTich')):
+                if value is not None and (type(value) not in (str, int, float)
+                        or isinstance(value, str) and (len(value) > 100 or any(ord(c) < 32 for c in value))
+                        or type(value) in (int, float) and not math.isfinite(value)):
+                    raise ValueError('Invalid parcel attribute')
             rings = (row.get('geometry') or {}).get('rings', [])
-            if not rings or any(len(ring) < 4 or ring[0] != ring[-1] or any(
-                len(p) != 2 or not all(math.isfinite(v) for v in p)
-                or not (106.25 < p[0] < 107.1 and 10.75 < p[1] < 11.65) for p in ring) for ring in rings):
+            if (not isinstance(rings, list) or not rings or len(rings) > 100
+                    or any(not isinstance(ring, list) for ring in rings)
+                    or sum(len(ring) for ring in rings) > 20000 or any(
+                len(ring) < 4 or ring[0] != ring[-1] or any(
+                not isinstance(p, list) or len(p) != 2
+                or any(type(v) not in (int, float) or not math.isfinite(v) for v in p)
+                or not (bounds[0] < p[0] < bounds[2] and bounds[1] < p[1] < bounds[3]) for p in ring) for ring in rings)):
                 excluded.append({'id': identifier, 'reason': 'invalid_source_ring_or_outside_coverage'})
                 continue
             from shapely.errors import GEOSException
@@ -202,12 +219,16 @@ def capture(directory, client=None, area=None):
     temporary = directory/'parcels.geojson.download'
     temporary.write_text(json.dumps(result, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
     temporary.replace(target)
-    (directory/'excluded.json').write_text(json.dumps(excluded, indent=2), encoding='utf8')
+    temporary = directory/'excluded.json.download'
+    temporary.write_text(json.dumps(excluded, indent=2), encoding='utf8')
+    temporary.replace(directory/'excluded.json')
     metadata = {k:v for k,v in result.items() if k != 'features'}
-    metadata.update(sha256=sha256(target.read_bytes()).hexdigest(),
+    metadata.update(district=area['district'], bytes=target.stat().st_size, sha256=sha256(target.read_bytes()).hexdigest(),
                     ids_sha256=sha256(json.dumps(identifiers).encode()).hexdigest(),
                     query_endpoint='/rest/thua-dat/query', pagination='verified disjoint OBJECTID predicates')
-    (directory/'metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf8')
+    temporary = directory/'metadata.json.download'
+    temporary.write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf8')
+    temporary.replace(directory/'metadata.json')
     return result
 
 
