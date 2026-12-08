@@ -121,7 +121,7 @@
   }
 
   function defaultBaseLayer() {
-    return "satellite";
+    return "street";
   }
 
   function sharedMapView(href) {
@@ -214,37 +214,16 @@
     }
   }
 
-  function bindStreetTileFallback(map, street, definition, notify) {
-    var switched = false;
-    var backupFailed = false;
-    var disposed = false;
-    var fallback = definition.fallback;
+  function bindStreetTileFallback(map, street, definition, notify, switchToSatellite) {
     function onError(event) {
-      if (disposed || !map.hasLayer(street)) return;
+      if (!map.hasLayer(street)) return;
       var url = event.tile && (event.tile.currentSrc || event.tile.src || "");
-      var expected = switched ? fallback.url : definition.url;
-      if (!url || url.indexOf(expected.split("{")[0]) !== 0) return;
-      if (switched) {
-        if (!backupFailed) {
-          backupFailed = true;
-          notify("Bản đồ đường phố chưa tải được. Bạn có thể chọn Ảnh vệ tinh.");
-        }
-        return;
-      }
-      switched = true;
-      if (map.attributionControl) {
-        map.attributionControl.removeAttribution(street.options.attribution);
-        map.attributionControl.addAttribution(fallback.attribution);
-      }
-      street.options.attribution = fallback.attribution;
-      street.setUrl(fallback.url);
-      notify("Bản đồ đường phố đang dùng nguồn dự phòng Esri.");
+      if (!url || url.indexOf(definition.url.split("{")[0]) !== 0) return;
+      switchToSatellite();
+      notify("Bản đồ đường phố không tải được; đã chuyển sang ảnh vệ tinh.");
     }
     street.on("tileerror", onError);
-    map.once("unload", function () {
-      disposed = true;
-      street.off("tileerror", onError);
-    });
+    map.once("unload", function () { street.off("tileerror", onError); });
   }
 
   function precisionCopy(value) {
@@ -1696,7 +1675,9 @@
       base.on('remove',function(){if(state.map===currentMap)setMapTask('basemap',false);});
     });
     bindStreetTileFallback(currentMap, state.baseLayers.street, definitions.street, function (message) {
-      if (state.map === currentMap && state.activeBaseLayer === "street") setStatus(message, false);
+      if (state.map === currentMap) setStatus(message, false);
+    }, function () {
+      if (state.map === currentMap && state.activeBaseLayer === "street") activateBaseLayer("satellite");
     });
     state.activeBaseLayer = state.sharedView ? state.sharedView.base : defaultBaseLayer(state.planningTheme);
     state.baseLayers[state.activeBaseLayer].addTo(state.map);
@@ -1724,9 +1705,8 @@
     });
     state.baseLayers.satellite.on("tileerror", function () {
       if (state.activeBaseLayer === "satellite") {
-        activateBaseLayer("street");
         setStatus(
-          "Ảnh vệ tinh không tải được; đã chuyển về bản đồ đường phố.",
+          "Ảnh vệ tinh không tải được. Vui lòng thử lại.",
           false
         );
       }
