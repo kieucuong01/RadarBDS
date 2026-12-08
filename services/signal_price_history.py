@@ -23,6 +23,8 @@ def _day(value):
 
 
 def _comparison(kind, before, now, observed_day):
+    before = float(before)
+    now = float(now)
     pct = (now - before) / before * 100
     if not isfinite(pct) or pct < -40:
         return {"kind": "uncertain"}

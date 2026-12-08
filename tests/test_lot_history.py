@@ -181,7 +181,13 @@ class LotHistoryApiTest(unittest.TestCase):
                 INSERT INTO price_history(listing_id, price_ty, recorded_at) VALUES (?, ?, ?)
             """, [(self.canonical_id, 1.8, "2026-05-14"), (self.canonical_id, 2, "2026-05-15")])
             from services.signal_read_model import refresh_signal_card_read_model
-            refresh_signal_card_read_model(conn, listing_ids=(self.canonical_id,))
+            second_id = self._insert_listing(conn, source='guland', source_id='mixed-current-' + self.token,
+                                             url=self.url_prefix + '/mixed-current', price_ty=2.5,
+                                             posted_at='2026-11-05')
+            self._insert_listing(conn, source='guland', source_id='mixed-previous-' + self.token,
+                                 url=self.url_prefix + '/mixed-previous', price_ty=3,
+                                 posted_at='2026-11-05', possibly_duplicate=1, duplicate_of_id=second_id)
+            refresh_signal_card_read_model(conn, listing_ids=(self.canonical_id, second_id))
             self.assertEqual(summary()["change_pct"], 11.11)
             self.assertFalse(conn.execute("SELECT price_dropped FROM listings WHERE id=?", (self.canonical_id,)).fetchone()[0])
             self.assertFalse(conn.execute("SELECT price_dropped FROM signal_card_read_model WHERE listing_id=?", (self.canonical_id,)).fetchone()[0])
