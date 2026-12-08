@@ -23,7 +23,7 @@ test('moving Maps replaces the URL without new history entries and retains modal
  assert.equal(entry,null,'Settled duplicate events must not rewrite an identical URL');
 });
 
-test('opening a shared non-Binh-Duong view restores its area, explicit visibility and default satellite',async()=>{
+test('opening a shared non-Binh-Duong view restores its area, explicit visibility and default OpenStreetMap',async()=>{
  const el={hidden:true,classList:{add(){},toggle(){}},setAttribute(){},focus(){}};
  const ctx={URLSearchParams,DIRECTORY_BATCH_SIZE:100,state:{open:false},VALID_PLANNING_THEMES:['partition'],
  normalizedSnapshot:x=>x,sharedMapView:api.sharedMapView,buildMapShareUrl:api.buildMapShareUrl,
@@ -31,7 +31,7 @@ test('opening a shared non-Binh-Duong view restores its area, explicit visibilit
  root:{document:{body:el},RADAR_LANDUSE_AREAS:[{id:'binh-phuoc',region_id:'binh-phuoc-legacy',bounds:[[11,106],[12,107]],districts:[{id:'689',bounds:[[11.5,106.8],[11.6,107]]}]}],location:{href:'https://radarbds.vn/?map=1#map=11.536,106.893,20&province=binh-phuoc&district=689&listings=0'},history:{state:{},replaceState(){}}}};
  vm.createContext(ctx);vm.runInContext(fn('open'),ctx);await ctx.open({mode:'all',query:''},{initialSharedOpen:true,locateArea:true,planningTheme:'partition'});
  assert.equal(ctx.state.locateOnOpen,false,'A shared view must never be replaced by geolocation');
- assert.equal(ctx.state.initialPlanningArea.province,'binh-phuoc');assert.equal(ctx.state.initialPlanningArea.district,'689');assert.equal(ctx.state.listingsVisible,false);assert.equal(ctx.state.sharedView.base,'satellite');
+ assert.equal(ctx.state.initialPlanningArea.province,'binh-phuoc');assert.equal(ctx.state.initialPlanningArea.district,'689');assert.equal(ctx.state.listingsVisible,false);assert.equal(ctx.state.sharedView.base,'street');
 });
 
 test('satellite overzooms available level 18 while street retains level 19',()=>{
