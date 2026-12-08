@@ -931,6 +931,31 @@ body.listing-map-focus-mode .listing-map-workspace {
   gap: 8px;
 }
 
+.listing-map-items-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.75rem;
+}
+
+.listing-map-items-page {
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--border, #d8e2dc);
+  border-radius: 8px;
+  background: var(--card, #fff);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.listing-map-items-page:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .listing-map-admin-badge {
   display: inline-flex;
   width: fit-content;

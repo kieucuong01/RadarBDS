@@ -293,9 +293,7 @@
       canEdit: canEdit,
       canEditGroup: canEditGroup,
       canEditListing: canEditListing,
-      listingLabel: canEditListing
-        ? (precision === "exact" ? "Sửa vị trí" : "Đặt vị trí chính xác")
-        : ""
+      listingLabel: canEditListing ? "Sửa định vị tin này" : ""
     };
   }
 
@@ -314,12 +312,7 @@
     if (!enabled || !group || safeCount(group.listing_count) !== 1) {
       return null;
     }
-    var precision = String(group.precision || "");
-    if (precision === "exact") return "listing";
-    if (["road", "landmark", "ward"].indexOf(precision) >= 0) {
-      return "group";
-    }
-    return null;
+    return "listing";
   }
 
   function parseAdminCoordinateInput(value) {
@@ -2851,15 +2844,8 @@
   }
 
   function adminGroupSelectionOutcome(group, adminEditMode, payload) {
-    if (!adminEditMode || !group || safeCount(group.listing_count) !== 1) {
-      return groupSelectionOutcome(group, payload).kind;
-    }
-    var precision = String(group.precision || "");
-    if (precision === "exact") return "listing-editor";
-    if (["road", "landmark", "ward"].indexOf(precision) >= 0) {
-      return "group-editor";
-    }
-    return "items";
+    return adminEditTargetKind(group, adminEditMode) === "listing"
+      ? "listing-editor" : groupSelectionOutcome(group, payload).kind;
   }
 
   function openListingFromMap(targetRoot, item) {
@@ -3143,6 +3129,10 @@
       precisionCopy(group.precision).badge + ". "
         + precisionCopy(group.precision).detail
     ));
+    if (isAdminUser() && state.adminEditMode) {
+      shell.appendChild(create("p", "listing-map-admin-help",
+        "Chọn tin bên dưới để sửa định vị riêng. Sửa điểm chung sẽ di chuyển cả nhóm."));
+    }
     var groupActions = adminEditActionModel(root && root.USER_TIER, group, null);
     if (groupActions.canEditGroup) {
       var editGroup = create(
@@ -3171,6 +3161,16 @@
     }
     var list = create("div", "listing-map-item-list");
     (payload.items || []).forEach(function (item) {
+      var itemAction = adminEditActionModel(root && root.USER_TIER, group, item);
+      function editItem() {
+        beginAdminEdit({
+          kind: "listing",
+          listingId: item.id,
+          label: item.title || "",
+          lat: group.lat,
+          lng: group.lng
+        });
+      }
       var cardShell = create("div", "listing-map-item-shell");
       var card = create("button", "listing-map-item-card");
       card.type = "button";
@@ -3210,10 +3210,10 @@
       }
       card.appendChild(content);
       card.addEventListener("click", function () {
-        openPreview(item, group);
+        if (state.adminEditMode && itemAction.canEditListing) editItem();
+        else openPreview(item, group);
       });
       cardShell.appendChild(card);
-      var itemAction = adminEditActionModel(root && root.USER_TIER, group, item);
       if (itemAction.canEditListing) {
         var itemAdminRow = create("div", "listing-map-item-admin-row");
         if (item.manual_override === "listing") {
@@ -3229,15 +3229,7 @@
           itemAction.listingLabel
         );
         editListing.type = "button";
-        editListing.addEventListener("click", function () {
-          beginAdminEdit({
-            kind: "listing",
-            listingId: item.id,
-            label: item.title || "",
-            lat: group.lat,
-            lng: group.lng
-          });
-        });
+        editListing.addEventListener("click", editItem);
         itemAdminRow.appendChild(editListing);
         cardShell.appendChild(itemAdminRow);
       }
@@ -3251,6 +3243,23 @@
       ));
     }
     shell.appendChild(list);
+    if (safeCount(payload.pages) > 1) {
+      var page = safeCount(payload.page) || 1;
+      var pagination = create("nav", "listing-map-items-pagination");
+      pagination.setAttribute("aria-label", "Các trang tin tại vị trí này");
+      var previous = create("button", "listing-map-items-page", "Trang trước");
+      previous.type = "button";
+      previous.disabled = page <= 1;
+      previous.addEventListener("click", function () { selectGroup(group, page - 1); });
+      pagination.appendChild(previous);
+      pagination.appendChild(create("span", "", "Trang " + page + "/" + safeCount(payload.pages)));
+      var next = create("button", "listing-map-items-page", "Trang sau");
+      next.type = "button";
+      next.disabled = page >= safeCount(payload.pages);
+      next.addEventListener("click", function () { selectGroup(group, page + 1); });
+      pagination.appendChild(next);
+      shell.appendChild(pagination);
+    }
     target.appendChild(shell);
     if (isMobileSheet(target)) target.scrollTop = 0;
   }
@@ -3408,24 +3417,13 @@
     setPanelView("directory");
   }
 
-  function selectGroup(group) {
+  function selectGroup(group, page) {
     if (!state.open || !state.listingsVisible || !state.snapshot) return;
     closePreview();
     state.selectedGroup = group;
     if(state.map&&state.map.fire)state.map.fire('planning:listing-selected');
     setGroupPanelOpen(!isSingleListingGroup(group)||state.adminEditMode);
     var adminTargetKind = adminEditTargetKind(group, state.adminEditMode);
-    if (adminTargetKind === "group") {
-      setMobileSheetExpanded(true);
-      beginAdminEdit({
-        kind: "group",
-        locationKey: group.location_key,
-        label: group.label,
-        lat: group.lat,
-        lng: group.lng
-      });
-      return;
-    }
     var singleListingGroup = isSingleListingGroup(group);
     if (!singleListingGroup || adminTargetKind === "listing") {
       setMobileSheetExpanded(true);
@@ -3439,7 +3437,7 @@
     var url = buildItemsUrl(
       state.viewSnapshot || state.snapshot,
       group.location_key,
-      1,
+      page || 1,
       20
     );
     if (!url) return;
@@ -3456,6 +3454,7 @@
       if (adminTargetKind === "listing") {
         var listingItem = singleGroupItem(group, payload);
         if (listingItem) {
+          setPanelView("items", group, payload);
           beginAdminEdit({
             kind: "listing",
             listingId: listingItem.id,

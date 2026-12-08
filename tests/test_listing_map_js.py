@@ -811,7 +811,7 @@ def test_admin_edit_actions_are_scoped_by_tier_precision_and_listing():
         "canEdit": True,
         "canEditGroup": True,
         "canEditListing": True,
-        "listingLabel": "Đặt vị trí chính xác",
+        "listingLabel": "Sửa định vị tin này",
     }
     assert _run_node(
         "mapApi.adminEditActionModel('admin',{precision:'exact'},"
@@ -820,7 +820,7 @@ def test_admin_edit_actions_are_scoped_by_tier_precision_and_listing():
         "canEdit": True,
         "canEditGroup": False,
         "canEditListing": True,
-        "listingLabel": "Sửa vị trí",
+        "listingLabel": "Sửa định vị tin này",
     }
 
 
@@ -1060,7 +1060,7 @@ def test_admin_group_selection_outcome_routes_singletons_to_editors_when_on():
             "mapApi.adminGroupSelectionOutcome("
             f"{{precision:'{precision}',listing_count:1}},true,"
             "{items:[{id:42}]})"
-        ) == "group-editor"
+        ) == "listing-editor"
 
 
 def test_admin_group_selection_outcome_keeps_multi_listing_groups_in_items_view():
@@ -1111,7 +1111,7 @@ def test_admin_edit_target_kind_only_routes_singletons_to_the_expected_editor():
         assert _run_node(
             "mapApi.adminEditTargetKind("
             f"{{precision:'{precision}',listing_count:1}},true)"
-        ) == "group"
+        ) == "listing"
     assert _run_node(
         "mapApi.adminEditTargetKind({precision:'road',listing_count:2},true)"
     ) is None

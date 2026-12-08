@@ -102,6 +102,10 @@ dashboard; không có route công khai `/maps` ở baseline này.
   Không dùng refit làm mất vị trí đang xem chỉ để sửa ô lưới nền.
 - Marker tin rao phải nhận click trước ranh. Nhóm nhiều tin mở rail bên phải
   trên desktop hoặc sheet mobile. Đóng modal tin rao trở lại cùng Maps/viewport.
+- Chế độ admin “Sửa định vị”: điểm một tin mở sửa riêng tin ở mọi độ chính xác;
+  nhóm nhiều tin mở danh sách, bấm thẻ hoặc “Sửa định vị tin này” để sửa riêng.
+  “Sửa điểm chung” là thao tác riêng cho đường/khu vực/phường. Danh sách nhóm
+  có chuyển trang để truy cập cả những tin ngoài 20 tin đầu; giữ filter/viewport.
 - Loading dùng task key riêng, qua sự kiện `planning:busy`; task kết thúc/lỗi/hủy
   phải clear key, không để một lớp giữ spinner của cả map vô hạn.
 - Vị trí của tôi chỉ xin quyền sau click. Cần HTTPS và Permissions-Policy
