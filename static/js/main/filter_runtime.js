@@ -60,5 +60,20 @@
     }
   }
 
-  return Object.freeze({ canonicalize, runSignalFirst });
+  function feedStatusHtml(state, feed, hasKeyword = false) {
+    const empty = state === 'empty';
+    const retry = feed === 'listings' ? 'retryListings()' : 'retrySignals()';
+    const title = empty ? 'Không có tin phù hợp với bộ lọc hiện tại.'
+      : state === 'more-error' ? 'Chưa tải được các tin tiếp theo.' : 'Không tải được danh sách tin.';
+    const actions = empty
+      ? (hasKeyword ? '<button type="button" onclick="clearActiveFilter(\'keyword\')">Xóa từ khóa</button>' : '')
+        + '<button type="button" onclick="window.openAreaScopeFilterSheet()">Chỉnh bộ lọc</button>'
+        + '<button type="button" onclick="clearActiveFilter(\'all\')">Xóa bộ lọc</button>'
+      : `<button type="button" onclick="${retry}">Thử lại</button>`;
+    return `<div class="feed-status" role="status"><p>${title}</p><small>${empty
+      ? 'Thử bớt điều kiện, đổi khu vực hoặc mở rộng khoảng giá.'
+      : 'Có thể kết nối đang gián đoạn. Bạn có thể thử tải lại.'}</small><div class="feed-status-actions">${actions}</div></div>`;
+  }
+
+  return Object.freeze({ canonicalize, runSignalFirst, feedStatusHtml });
 });

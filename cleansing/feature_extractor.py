@@ -65,7 +65,31 @@ _HISTORICAL_PRICE_AMOUNT = (
     r'|(?:triệu|trieu|tr))\b'
 )
 
+_DISCOUNT_AMOUNT_PATTERN = (
+    r'\b(?:giảm|giam|hạ|ha|bớt|bot)\s*'
+    r'(?:(?:giá|gia|ngay|gấp|gap|mạnh|manh|sâu|sau|thêm|them)\s*){0,3}'
+    r'[:：\-]?\s*\d+(?:[,.]\d+)?\s*'
+    r'(?:tỷ|ty|tỉ|ti|triệu|trieu|tr|t)'
+    r'(?:\s*\d{1,3}(?:\s*(?:triệu|trieu|tr))?)?(?!\w)'
+)
+
+
+def has_discount_amount(text: str) -> bool:
+    return bool(re.search(_DISCOUNT_AMOUNT_PATTERN, unicodedata.normalize('NFKC', text or ''), re.IGNORECASE))
+
+
+def discount_amount_matches(text: str, price: Optional[float]) -> bool:
+    if not price:
+        return False
+    for match in re.finditer(_DISCOUNT_AMOUNT_PATTERN, unicodedata.normalize('NFKC', text or ''), re.IGNORECASE):
+        amount = extract_price(re.sub(r'^[^\d]+', '', match.group()))
+        if amount is not None and abs(amount - float(price)) < 0.0001:
+            return True
+    return False
+
+
 _NON_ASKING_PRICE_PATTERNS = [
+    _DISCOUNT_AMOUNT_PATTERN,
     # Completed purchases and sold lots are not the current asking price.
     rf'\b(?:đã|da|vừa|vua)\s+mua\s+{_HISTORICAL_PRICE_AMOUNT}',
     rf'\bmua\s+{_HISTORICAL_PRICE_AMOUNT}'
@@ -144,6 +168,7 @@ def extract_price(text: str) -> Optional[float]:
     t = unicodedata.normalize("NFKC", text or "").lower().strip()
     # Normalize "tỉ" (biến thể không chuẩn) → "tỷ" để pattern match thống nhất
     t = t.replace('tỉ', 'tỷ')
+    discount_context = has_discount_amount(t)
     # Spaces around a decimal separator do not split one tỷ amount in two.
     t = re.sub(r'(?<![\d,.])(\d+)\s*([,.])\s*(\d+)(?=\s*(?:tỷ|ty|ti)\b)',
                r'\1\2\3', t)
@@ -180,8 +205,9 @@ def extract_price(text: str) -> Optional[float]:
     if m:
         return _parse_ty_rest(m.group(1), m.group(2))
 
+    remaining_price_cue = r'\b(?:con|xuong|chi\s*con)' if discount_context else r'\bchi\s*con'
     m = re.search(
-        r'\b(?:giam|ha|bot)\b.{0,80}?\b(?:con|xuong|chi\s*con)\s*'
+        rf'(?:\b(?:giam|ha|bot)\b.{{0,80}}?\b(?:con|xuong|chi\s*con)|{remaining_price_cue})\s*'
         r'(\d+[,.]?\d*)\s*(?:ty|ti)\s*(\d{1,3})?(?!\d)',
         t_fold,
         re.IGNORECASE,

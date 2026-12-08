@@ -51,6 +51,7 @@ const inputs = {
 };
 const document = {
   querySelectorAll(selector) {
+    if (selector === '[data-active-filters]') return [];
     const kindMatch = selector.match(/data-range-kind="([^"]+)"/);
     const activeOnly = selector.includes('.active');
     return chips.filter((chip) => {

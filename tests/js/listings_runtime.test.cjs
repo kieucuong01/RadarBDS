@@ -94,6 +94,24 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
+test('grid sorting resets to page one with the selected server sort and keeps current filters', async () => {
+  const { context: c, element, events } = harness();
+  await c.loadListings(1);
+  await c.loadListings(2);
+  await c.setListingSort('price:asc');
+  const url = new URL(events.filter(([name]) => name === 'fetch').at(-1)[1], 'https://test');
+  assert.equal(url.searchParams.get('page'), '1');
+  assert.equal(url.searchParams.get('sort_by'), 'price');
+  assert.equal(url.searchParams.get('sort_dir'), 'asc');
+  assert.equal(url.searchParams.get('city'), 'TDM');
+  assert.equal(c.loadedListings.length, 1);
+  assert.equal(element('listingSortSelect').value, 'price:asc');
+  const count = events.length;
+  await c.setListingSort('price:asc');
+  await c.setListingSort('invalid:asc');
+  assert.equal(events.length, count);
+});
+
 test('new filter aborts the old request and late results never overwrite the new cards', async () => {
   const requests = [];
   const { context: c, events } = harness({ fetcher: () => {
@@ -142,6 +160,35 @@ test('append removes repeated IDs while advancing page only after success', asyn
   await c.loadListings(2);
   assert.deepEqual(Array.from(c.loadedListings, (x) => x.id), [1, 2, 3]);
   assert.equal(c.currentPageNo, 2);
+});
+
+test('empty listing results explain how to adjust filters', async () => {
+  const {context:c,element} = harness({fetcher:async()=>({listings:[],total:0,has_more:false})});
+  await c.loadListings(1);
+  assert.match(element('listingsGrid').innerHTML,/Chỉnh bộ lọc/);
+  assert.match(element('listingsGrid').innerHTML,/Không có tin/);
+});
+
+test('page-two failure preserves cards, pauses automatic retries and explicitly retries that page once', async () => {
+  let calls=0;
+  const {context:c,element,events} = harness({fetcher:async()=>{
+    calls++;
+    if (calls===2) throw new Error('network');
+    return {listings:[{id:calls===1 ? 1 : 2}],has_more:true,total:3};
+  }});
+  c.console = {error() {}};
+  await c.loadListings(1);
+  await c.loadListings(2);
+  assert.deepEqual(Array.from(c.loadedListings,x=>x.id),[1]);
+  assert.equal(c.currentPageNo,1);
+  assert.match(element('listingsGridSentinel').innerHTML,/Thử lại/);
+  await c.loadListings(2);
+  assert.equal(calls,2);
+  await Promise.all([c.retryListings(),c.retryListings()]);
+  assert.equal(calls,3);
+  assert.equal(c.currentPageNo,2);
+  assert.deepEqual(Array.from(c.loadedListings,x=>x.id),[1,2]);
+  assert.equal(new URL(events.filter(([name])=>name==='fetch').at(-1)[1],'https://test').searchParams.get('page'),'2');
 });
 
 test('header waits for actual counts and displays a measured zero', () => {

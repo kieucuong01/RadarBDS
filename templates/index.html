@@ -82,7 +82,7 @@
 
   {% set css_base = url_for('static', filename='css/main/base.css') ~ '?v=mobile-scroll-lock-20260802' %}
   {% set css_layout = url_for('static', filename='css/main/layout.css') ~ '?v=product-navigation-20261103-2' %}
-  {% set css_filters = url_for('static', filename='css/main/filters.css') ~ '?v=listing-province-20261104' %}
+  {% set css_filters = url_for('static', filename='css/main/filters.css') ~ '?v=listing-search-20261208' %}
   {% set css_cards = url_for('static', filename='css/main/cards.css') ~ '?v=signal-history-20261126' %}
   {% set css_modal = url_for('static', filename='css/main/modal.css') ~ '?v=comparison-20261126' %}
   {% set css_market = url_for('static', filename='css/main/market.css') ~ '?v=market-analysis-p0-p2-20260807b' %}
@@ -106,7 +106,7 @@
     window.RADAR_ASSETS = {
       modal: "{{ url_for('static', filename='js/main/modal.js') }}?v=lot-price-comparison",
       market: "{{ url_for('static', filename='js/main/market.js') }}?v=market-analysis-date-default-20261021a",
-      listings: "{{ url_for('static', filename='js/main/listings.js') }}?v=listings-perf-20261021",
+      listings: "{{ url_for('static', filename='js/main/listings.js') }}?v=listing-search-20261208",
       auth: "{{ url_for('static', filename='js/auth.js') }}?v=account-menu-20261020",
       authCta: "{{ url_for('static', filename='js/main/auth_cta.js') }}?v=radar-ask-launcher-20260805",
       radarAsk: "{{ url_for('static', filename='js/radar_ask.js') }}?v=radar-ask-workspace-v3",
@@ -207,7 +207,7 @@
             stroke-width="2.5">
             <polyline points="6 9 12 15 18 9" />
           </svg>
-        </div>
+        </button>
         <div class="filter-body">
           <div id="sourceFilters" class="source-grid">
             <label class="filter-option"><input type="checkbox" name="source" value="facebook" checked> Facebook</label>
@@ -221,7 +221,7 @@
       </div>
       {% endif %}
 
-      <div class="filter-group date-range-filter" data-collapsible>
+      <div class="filter-group date-range-filter" data-filter-order="date" data-collapsible>
         <button type="button" class="filter-title" onclick="toggleFilterSection(this)" aria-expanded="false">
           <span class="filter-title-left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2">
@@ -246,10 +246,10 @@
             <label class="filter-option"><input type="radio" name="date_range" value="all"> Toàn bộ</label>
             {% endif %}
           </div>
-        </button>
+        </div>
       </div>
 
-      <div class="filter-group signal-filter" data-collapsible>
+      <div class="filter-group signal-filter" data-filter-order="location" data-collapsible>
         <button type="button" class="filter-title" onclick="toggleFilterSection(this)" aria-expanded="true">
           <span class="filter-title-left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2">
@@ -300,7 +300,7 @@
         </div>
       </div>
 
-      <div class="filter-group finance-filter" data-collapsible>
+      <div class="filter-group finance-filter" data-filter-order="budget" data-collapsible>
         <button type="button" class="filter-title" onclick="toggleFilterSection(this)" aria-expanded="true">
           <span class="filter-title-left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2">
@@ -367,7 +367,7 @@
               stroke="currentColor" stroke-width="2">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
               <polyline points="9 22 9 12 15 12 15 22" />
-            </svg> LOẠI HÌNH</span>
+            </svg> LOẠI BĐS</span>
           <svg class="filter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2.5">
             <polyline points="6 9 12 15 18 9" />
@@ -769,6 +769,7 @@
             <button type="button" class="keyword-clear" aria-label="Xóa tìm kiếm" onclick="clearKeywordSearch()">×</button>
           </label>
         </div>
+        <div class="active-filters" data-active-filters="signals" aria-label="Bộ lọc Săn Deal đang áp dụng"></div>
         <div class="command-bar">
           <div class="command-bar-left">
             <!-- <button type="button" class="super-signal-btn command-super-signal" onclick="activateSuperSignal()">
@@ -1041,6 +1042,7 @@
           </button>
           <button class="tf-btn tf-btn-reset" onclick="resetTableFilters()">Xóa</button>
         </div> -->
+        <div class="active-filters" data-active-filters="all" aria-label="Bộ lọc Tin rao đang áp dụng"></div>
         <div class="listings-toolbar">
           <label class="keyword-search listings-keyword-search" for="keywordSearchListings">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -1053,6 +1055,18 @@
             <button type="button" class="keyword-clear" aria-label="Xóa tìm kiếm" onclick="clearKeywordSearch()">×</button>
           </label>
           <div class="listings-view-bar" aria-label="Chọn kiểu hiển thị tin rao">
+            <label class="listing-sort-control" for="listingSortSelect">
+              <span>Sắp xếp</span>
+              <select id="listingSortSelect" class="command-sort-select" onchange="setListingSort(this.value)">
+                <option value="date:desc">Mới nhất</option>
+                <option value="price:asc">Giá thấp nhất</option>
+                <option value="price:desc">Giá cao nhất</option>
+                <option value="price_m2:asc">Giá/m² thấp nhất</option>
+                <option value="area:asc">Diện tích nhỏ nhất</option>
+                <option value="area:desc">Diện tích lớn nhất</option>
+                <option value="" disabled hidden>Theo cột trong bảng</option>
+              </select>
+            </label>
             <button type="button" id="completeListingsOnly" class="listings-quality-toggle" aria-pressed="false">
               Tin đủ thông tin
             </button>
@@ -1617,13 +1631,13 @@
   <script src="{{ url_for('static', filename='js/main/account_menu.js') }}?v=account-menu-20261020"></script>
   {% endif %}
   <script src="{{ url_for('static', filename='js/main/core.js') }}?v=map-area-defaults-v1"></script>
-  <script src="{{ url_for('static', filename='js/main/filter_runtime.js') }}?v=homepage-perf-20260801"></script>
-  <script src="{{ url_for('static', filename='js/main/filters.js') }}?v=stats-loading-20261119"></script>
+  <script src="{{ url_for('static', filename='js/main/filter_runtime.js') }}?v=listing-search-20261208"></script>
+  <script src="{{ url_for('static', filename='js/main/filters.js') }}?v=listing-search-20261208"></script>
   <script src="{{ url_for('static', filename='js/main/detail_location_map.js') }}?v=signal-detail-regression-20260729"></script>
   {% include "partials/signal_card_script.html" %}
   <script src="{{ url_for('static', filename='js/main/comparable_carousel.js') }}?v=comparison-20261126"></script>
   <script src="{{ url_for('static', filename='js/main/listing_detail_actions.js') }}?v=history-related-rows"></script>
-  <script src="{{ url_for('static', filename='js/main/signals.js') }}?v=fav-map-20261203"></script>
+  <script src="{{ url_for('static', filename='js/main/signals.js') }}?v=listing-search-20261208"></script>
   <script src="{{ url_for('static', filename='js/main/web_vitals.js') }}?v=homepage-perf-20260801"></script>
   <script src="{{ url_for('static', filename='js/main/area_scope.js') }}?v=maps-controls-20261028"></script>
   <script src="{{ url_for('static', filename='js/main/boot.js') }}?v=listing-province-20261104"></script>

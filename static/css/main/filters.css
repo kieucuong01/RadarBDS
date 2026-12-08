@@ -1859,3 +1859,32 @@ body.area-scope-modal-open {
 .listing-province-notice{font-size:12px;line-height:1.5;color:var(--text-secondary,#53665f)}
 #listingProvinceDistricts[hidden],#listingProvinceNotice[hidden]{display:none}
 body[data-listing-province]:not([data-listing-province="binh-duong"]) #areaScopeBar{display:none}
+
+.listing-sort-control { display:flex; align-items:center; gap:8px; font-size:.8rem; color:var(--text-muted); }
+.listing-sort-control select { min-height:44px; max-width:190px; }
+.listings-view-bar { flex-wrap:wrap; }
+#filterForm { display:flex; flex-direction:column; }
+#filterForm > .filter-group { order:2; }
+#filterForm > [data-filter-order="location"] { order:0; }
+#filterForm > [data-filter-order="budget"] { order:1; }
+#filterForm > [data-filter-order="date"] { order:3; }
+.active-filters { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 12px; }
+.active-filter-context,.active-filter-chip,.active-filter-edit,.active-filter-reset {
+  min-height:36px; padding:7px 11px; border-radius:18px; font:inherit; font-size:.78rem;
+}
+.active-filter-context { color:var(--text-muted); }
+.active-filter-chip { border:1px solid var(--border); background:var(--surface-solid); color:var(--text); cursor:pointer; }
+.active-filter-chip span { margin-left:6px; }
+.active-filter-edit,.active-filter-reset { border:0; background:transparent; color:var(--primary); cursor:pointer; }
+.active-filters button:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.feed-status { grid-column:1 / -1; padding:24px 16px; text-align:center; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); }
+.feed-status p { margin:0 0 8px; color:var(--text); font-weight:700; }
+.feed-status-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px; }
+.feed-status-actions button { min-height:44px; padding:8px 14px; border:1px solid var(--border); border-radius:8px; background:var(--surface-solid); color:var(--primary); font:inherit; cursor:pointer; }
+#listingsSentinel:has(.feed-status),#listingsGridSentinel:has(.feed-status),#sig-scroll-sentinel:has(.feed-status) { height:auto !important; min-height:100px; }
+@media (max-width:760px) {
+  .active-filter-chip,.active-filter-edit,.active-filter-reset { min-height:44px; }
+  .listings-toolbar .listings-view-bar { grid-column:1 / -1; width:100%; }
+  .listing-sort-control { flex:1 0 100%; justify-content:space-between; }
+  .listing-sort-control select { flex:1; max-width:none; }
+}

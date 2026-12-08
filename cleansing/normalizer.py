@@ -21,7 +21,7 @@ from cleansing.feature_extractor import (
     _NAMED_ROADS,
     classify_property_type, extract_tho_cu, extract_road_tier,
     extract_legal, extract_phone, extract_road_type, parse_facebook_post,
-    extract_url_hint, has_ambiguous_masked_price,
+    extract_url_hint, has_ambiguous_masked_price, has_discount_amount, discount_amount_matches,
     extract_explicit_land_total,
     is_multi_lot_listing,
 )  # extract_legal đã có sẵn — dùng cho has_so detection
@@ -879,6 +879,14 @@ def normalize_record(raw: Dict) -> Optional[Dict]:
             re.IGNORECASE,
         ))
         _has_ambiguous_masked_price = source_name == "facebook" and has_ambiguous_masked_price(_parse_text)
+        _has_discount_only_price = (
+            source_name == "facebook" and not _fb_parsed.get("price_total")
+            and not _fb_parsed.get("price_per_m2") and has_discount_amount(_parse_text)
+        )
+        if source_name == "facebook" and discount_amount_matches(_parse_text, _float_or_none(price_ty)):
+            # A known discount is never a valid cached asking price, even within the 15% tolerance.
+            price_ty = _fb_parsed.get("price_total")
+            price_per_m2 = None
         structured_frontage = _float_or_none(raw.get("frontage_m"))
         structured_depth = _float_or_none(raw.get("depth_m"))
         text_frontage = _float_or_none(_fb_parsed.get("frontage_m"))
@@ -913,7 +921,7 @@ def normalize_record(raw: Dict) -> Optional[Dict]:
                     and _has_labeled_dimensions
                 )
             ),
-            ambiguous_price=_has_ambiguous_masked_price,
+            ambiguous_price=_has_ambiguous_masked_price or _has_discount_only_price,
             multi_lot=is_multi_lot_listing(title, description),
             parsed_area_is_labeled_dimension=_has_labeled_dimensions,
         )
@@ -921,6 +929,8 @@ def normalize_record(raw: Dict) -> Optional[Dict]:
         area_m2 = integrity.area_m2
         price_per_m2 = integrity.price_per_m2
         extraction_quality_flags = ",".join(integrity.flags)
+        if _has_discount_only_price:
+            extraction_quality_flags = ",".join(filter(None, [extraction_quality_flags, "ambiguous_price_text"]))
 
         # Sanity check
         if price_per_m2 and (price_per_m2 < 0.1 or price_per_m2 > 500_000):
@@ -1086,7 +1096,7 @@ def normalize_record(raw: Dict) -> Optional[Dict]:
             "raw_json":      raw,
             "extraction_quality_flags": extraction_quality_flags,
             "_integrity_repairs": integrity.repairs,
-            "_clear_stale_measurements": bool(_has_ambiguous_masked_price),
+            "_clear_stale_measurements": bool(_has_ambiguous_masked_price or _has_discount_only_price),
         }
     except Exception as e:
         logger.error(f"Normalize error: {e} | url={raw.get('url', '')}")

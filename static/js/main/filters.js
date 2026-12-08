@@ -286,6 +286,90 @@ function deferCountsRefresh(useCache = false, shouldRun = () => true) {
   }
 }
 
+function activeFilterParts(query = currentFilters, feed = 'signals') {
+  const params = new URLSearchParams(query);
+  const scopeApi = window.RadarAreaScope;
+  const scope = scopeApi?.getCurrentScope?.();
+  const parts = (scopeApi?.scopeStatusParts?.(scope, params) || []).map(part => ({
+    ...part, removable: part.kind !== 'location' || scope?.mode !== 'city_all',
+  }));
+  if (params.get('province') && params.get('province') !== 'binh-duong') {
+    const select = document.getElementById('listingProvince');
+    const label = select?.selectedOptions?.[0]?.textContent || params.get('province');
+    return [{kind:'location',label,removable:false}, ...parts.filter(p=>p.kind !== 'location'),
+      ...activeFeedFilterParts(params, feed)];
+  }
+  return parts.concat(activeFeedFilterParts(params, feed));
+}
+
+function activeFeedFilterParts(params, feed) {
+  const parts = [];
+  const dateLabels = {'1w':'1 tuần','1m':'1 tháng','3m':'3 tháng','6m':'6 tháng','1y':'1 năm',all:'Toàn bộ'};
+  if (params.get('date_range') && params.get('date_range') !== 'all') {
+    const lastDate = Array.from(document.querySelectorAll('input[name="date_range"]')).at(-1);
+    parts.push({kind:'date',label:dateLabels[params.get('date_range')] || params.get('date_range'), removable:params.get('date_range') !== lastDate?.value});
+  }
+  if (params.get('q')) parts.push({kind:'keyword',label:`Từ khóa: ${params.get('q')}`});
+  const mos = document.getElementById('mosSlider');
+  if (feed === 'signals' && Number(params.get('mos_min')) > 0 && mos && !mos.disabled) {
+    parts.push({kind:'mos',label:`Rẻ hơn ≥ ${params.get('mos_min')}%`});
+  }
+  if (feed === 'signals' && params.get('only_drops') === '1') parts.push({kind:'drops',label:'Có giảm giá'});
+  if (feed === 'all' && window.RadarListingsState?.isCompleteOnly?.()) parts.push({kind:'complete',label:'Tin đủ thông tin'});
+  const sources = params.getAll('source');
+  if (sources.length === 1) parts.push({kind:'source',label:sources[0] === 'facebook' ? 'Facebook' : 'Guland'});
+  return parts;
+}
+
+function renderActiveFilters(query = currentFilters) {
+  document.querySelectorAll('[data-active-filters]').forEach(root => {
+    const parts = activeFilterParts(query, root.getAttribute('data-active-filters'));
+    root.innerHTML = parts.map(part => part.removable === false
+      ? `<span class="active-filter-context">${escHtml(part.label)}</span>`
+      : `<button type="button" class="active-filter-chip" onclick="clearActiveFilter('${part.kind}')" aria-label="Bỏ lọc ${escHtml(part.label)}">${escHtml(part.label)} <span aria-hidden="true">×</span></button>`
+    ).join('') + '<button type="button" class="active-filter-edit" onclick="window.openAreaScopeFilterSheet()">Chỉnh bộ lọc</button>'
+      + (parts.some(part => part.removable !== false) ? '<button type="button" class="active-filter-reset" onclick="clearActiveFilter(\'all\')">Xóa bộ lọc</button>' : '');
+  });
+}
+
+function clearActiveFilter(kind) {
+  clearTimeout(filterDebounceTimer);
+  const all = kind === 'all';
+  if (all || kind === 'price' || kind === 'area') {
+    (all ? ['price','area'] : [kind]).forEach(range => {
+      applyRangeParamsFromUrl(range, []);
+      setRangeInputs(range, '', '');
+    });
+  }
+  if (all || kind === 'type' || kind === 'source') {
+    (all ? ['prop_type','source'] : [kind === 'type' ? 'prop_type' : 'source']).forEach(name => {
+      document.querySelectorAll(`input[name="${name}"]`).forEach(input => { input.checked = true; });
+    });
+  }
+  if (all || kind === 'keyword') syncKeywordSearchInputs('');
+  if (all || kind === 'date') {
+    const dates = Array.from(document.querySelectorAll('input[name="date_range"]'));
+    dates.forEach((input, index) => { input.checked = index === dates.length - 1; });
+  }
+  if (all || kind === 'mos') {
+    const mos = document.getElementById('mosSlider');
+    if (mos && !mos.disabled) mos.value = mos.min || '0';
+  }
+  if (all || kind === 'drops') {
+    const drops = document.querySelector('input[name="only_drops"]');
+    if (drops && !drops.disabled) drops.checked = false;
+  }
+  if ((all || kind === 'complete') && window.RadarListingsState?.clearCompleteOnly) window.RadarListingsState.clearCompleteOnly();
+  if (all || kind === 'location') {
+    const api = window.RadarAreaScope;
+    const scope = api?.getCurrentScope?.();
+    const city = scope?.activeCity;
+    if (city) api.applyDashboardScope({version:2,activeCity:city,mode:'city_all',selections:{[city]:globalWardsByCity[city] || []}}, {apply:false,updateUrl:false});
+  }
+  syncCoreFilterVisuals();
+  applyFilters();
+}
+
 function applyFilters() {
   const applyRunId = ++filterApplyRunSeq;
   currentFilters = getFilterQuery();
@@ -300,6 +384,7 @@ function applyFilters() {
     window.RadarAreaScope.refreshCurrentScopeUi();
   }
   syncListingProvince();
+  renderActiveFilters();
   const filterSnapshot = currentFilters;
   const tab = activeTabId();
   const mapIsOpen = Boolean(

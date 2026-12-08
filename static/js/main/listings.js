@@ -9,10 +9,16 @@ let listingsInFlightKey = '';
 let listingsLoadPromise = null;
 let renderedListingIds = new Set();
 let listingsCacheIdentity = '';
+let listingsFailedPage = null;
 // Keep one page size for the session so resizing cannot skip or repeat offsets.
 const LISTINGS_PAGE_SIZE = window.matchMedia('(max-width: 760px)').matches ? 12 : 50;
 window.RadarListingsState = window.RadarListingsState || {};
 window.RadarListingsState.isCompleteOnly = () => completeListingsOnly;
+window.RadarListingsState.clearCompleteOnly = () => {
+  completeListingsOnly = false;
+  try { localStorage.removeItem('completeListingsOnly'); } catch (e) {}
+  syncCompleteListingsToggle();
+};
 
 function listingQueryParams() {
   const params = new URLSearchParams(currentFilters);
@@ -54,6 +60,33 @@ function restoreListingsScroll() {
   });
 }
 
+function syncListingSortControls() {
+  const select = document.getElementById('listingSortSelect');
+  if (select) {
+    const value = `${tableSort.col}:${tableSort.dir}`;
+    select.value = value;
+    if (select.value !== value) select.value = '';
+  }
+  document.querySelectorAll('.th-sort').forEach(th => {
+    const active = th.dataset.col === tableSort.col;
+    th.classList.toggle('sort-asc', active && tableSort.dir === 'asc');
+    th.classList.toggle('sort-desc', active && tableSort.dir === 'desc');
+    th.setAttribute('aria-sort', active ? (tableSort.dir === 'asc' ? 'ascending' : 'descending') : 'none');
+    const icon = th.querySelector('.sort-icon');
+    if (icon) icon.textContent = active ? (tableSort.dir === 'asc' ? '↑' : '↓') : '↕';
+  });
+}
+
+function setListingSort(value) {
+  const [col, dir] = String(value || '').split(':');
+  if (!['date', 'price', 'price_m2', 'area', 'fair', 'ward', 'prop_type'].includes(col)
+      || !['asc', 'desc'].includes(dir)) return Promise.resolve(false);
+  if (tableSort.col === col && tableSort.dir === dir) return Promise.resolve(false);
+  tableSort = { col, dir };
+  syncListingSortControls();
+  return loadListings(1);
+}
+
 function sortTable(th) {
   const col = th.dataset.col;
   if (tableSort.col === col) {
@@ -62,12 +95,7 @@ function sortTable(th) {
     tableSort.col = col;
     tableSort.dir = 'asc';
   }
-  document.querySelectorAll('.th-sort').forEach(el => {
-    el.classList.remove('sort-asc', 'sort-desc');
-    el.querySelector('.sort-icon').textContent = '↕';
-  });
-  th.classList.add(tableSort.dir === 'asc' ? 'sort-asc' : 'sort-desc');
-  th.querySelector('.sort-icon').textContent = tableSort.dir === 'asc' ? '↑' : '↓';
+  syncListingSortControls();
   loadListings(1);
 }
 
@@ -208,11 +236,28 @@ function renderListingCards(items, options = {}) {
 }
 
 function renderLoadedListings() {
+  if (!loadedListings.length && loadedListingsQueryKey) {
+    renderListingsStatus('empty');
+    return;
+  }
   if (listingsView === 'grid') {
     renderListingCards(loadedListings, { append: false });
   } else {
     renderListingRows(loadedListings, { append: false });
   }
+}
+
+function renderListingsStatus(state) {
+  const html = window.RadarFilterRuntime.feedStatusHtml(state, 'listings', new URLSearchParams(currentFilters).has('q'));
+  const grid = document.getElementById('listingsGrid');
+  const tbody = document.getElementById('listingsTableBody');
+  if (grid) grid.innerHTML = html;
+  if (tbody) tbody.innerHTML = `<tr><td colspan="8">${html}</td></tr>`;
+}
+
+function retryListings() {
+  if (listingsLoading || !listingsFailedPage) return Promise.resolve(false);
+  return loadListings(listingsFailedPage, {retry:true});
 }
 
 function setListingsSentinelText(text) {
@@ -249,6 +294,7 @@ function syncCompleteListingsToggle() {
 }
 
 function setupListingsViewToggle() {
+  syncListingSortControls();
   let savedView = 'grid';
   try { savedView = localStorage.getItem('listingsViewV2') || 'grid'; } catch (e) {}
   setListingsView(savedView, { render: false });
@@ -258,6 +304,7 @@ function setupListingsViewToggle() {
       || localStorage.getItem('completeListingsOnly') === '1';
   } catch (e) {}
   syncCompleteListingsToggle();
+  if (typeof renderActiveFilters === 'function') renderActiveFilters();
   if (listingsToggleHandlersBound) return;
   listingsToggleHandlersBound = true;
   document.querySelectorAll('.listings-view-btn').forEach(btn => {
@@ -267,6 +314,7 @@ function setupListingsViewToggle() {
     completeListingsOnly = !completeListingsOnly;
     try { localStorage.setItem('completeListingsOnly', completeListingsOnly ? '1' : '0'); } catch (e) {}
     syncCompleteListingsToggle();
+    if (typeof renderActiveFilters === 'function') renderActiveFilters();
     loadListings(1);
   });
 }
@@ -289,10 +337,12 @@ function loadListings(page, options = {}) {
   if (listingsLoading && listingsInFlightKey === requestKey) return listingsLoadPromise;
   if (page > 1 && listingsLoading) return Promise.resolve(false);
   if (page > 1 && loadedListingsQueryKey !== queryKey) return loadListings(1);
+  if (page > 1 && listingsFailedPage === page && !options.retry) return Promise.resolve(false);
   if (requestControllers.listings) requestControllers.listings.abort();
   const runId = ++listingsRunSeq;
   listingsInFlightKey = requestKey;
   listingsLoading = true;
+  listingsFailedPage = null;
   const tbody = document.getElementById('listingsTableBody');
   const grid = document.getElementById('listingsGrid');
   if (page === 1) {
@@ -314,7 +364,7 @@ function loadListings(page, options = {}) {
   listingsLoadPromise = (async () => {
     try {
       params.set('page', page);
-      const data = await fetchJSONCached('listings', `/api/listings?${window.RadarFilterRuntime.canonicalize(params)}`);
+      const data = await fetchJSONCached('listings', `/api/listings?${window.RadarFilterRuntime.canonicalize(params)}`, !options.retry);
       if (!isCurrent()) return false;
       currentPageNo = page;
       listingsHasMore = (typeof data.has_more === 'boolean') ? data.has_more : ((data.listings || []).length >= LISTINGS_PAGE_SIZE);
@@ -326,6 +376,11 @@ function loadListings(page, options = {}) {
       });
       loadedListings = page === 1 ? items.slice() : loadedListings.concat(items);
       loadedListingsQueryKey = queryKey;
+      if (page === 1 && !items.length) {
+        setListingsSentinelText('');
+        renderListingsStatus('empty');
+        return true;
+      }
       if (listingsView === 'grid') {
         renderListingCards(items, { append: page !== 1 });
       } else {
@@ -335,11 +390,17 @@ function loadListings(page, options = {}) {
     } catch (e) {
       if (!isCurrent() || e.name === 'AbortError') return false;
       console.error(e);
+      listingsFailedPage = page;
       if (page === 1) {
-        if (tbody) tbody.innerHTML = '<tr><td colspan="8" class="indicator-empty-row">Không tải được dữ liệu. Vui lòng thử lại.</td></tr>';
-        if (grid) grid.innerHTML = '<div class="listing-grid-empty">Không tải được dữ liệu. Vui lòng thử lại.</div>';
+        renderListingsStatus('error');
       }
       setListingsSentinelText('');
+      if (page > 1) {
+        ['listingsSentinel','listingsGridSentinel'].forEach(id => {
+          const sentinel = document.getElementById(id);
+          if (sentinel) sentinel.innerHTML = window.RadarFilterRuntime.feedStatusHtml('more-error', 'listings');
+        });
+      }
       return false;
     } finally {
       if (runId === listingsRunSeq) {

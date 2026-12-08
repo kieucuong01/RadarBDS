@@ -1,5 +1,6 @@
 // Signal feed, insights panels, and infinite-scroll card rendering.
 let _sigObserver = null;
+let signalFailedPage = null;
 let favoriteListingIds = new Set();
 let favoriteAlertSettings = new Map();
 let favoriteAlertDropThreshold = 5;
@@ -460,14 +461,15 @@ function renderSignalSkeleton() {
   `).join('');
 }
 
-function renderSignalError(message) {
+function renderSignalError(state = 'error') {
   const grid = document.getElementById('signalsGrid');
   if (!grid) return;
-  grid.innerHTML = `
-    <div role="status" style="grid-column: 1/-1; padding: 48px 20px; text-align: center; border: 1px dashed var(--border); border-radius: 16px; margin-top: 20px; color: var(--text-muted);">
-      ${message}
-    </div>
-  `;
+  grid.innerHTML = window.RadarFilterRuntime.feedStatusHtml(state, 'signals', new URLSearchParams(currentFilters).has('q'));
+}
+
+function retrySignals() {
+  if (signalLoading || !signalFailedPage) return Promise.resolve(false);
+  return loadSignals(signalFailedPage, {reset:signalFailedPage === 1,retry:true});
 }
 
 function setSignalLoadingUI(isLoading, message = 'Đang lọc signal...') {
@@ -521,6 +523,9 @@ function setSignalLoadMoreUI(isLoading) {
   if (!sentinel) return;
   sentinel.classList.toggle('is-loading', Boolean(isLoading));
   sentinel.textContent = isLoading ? 'Đang tải thêm...' : '';
+  if (!isLoading && signalFailedPage > 1) {
+    sentinel.innerHTML = window.RadarFilterRuntime.feedStatusHtml('more-error', 'signals');
+  }
 }
 
 function ensureSignalScrollRoot(opts = {}) {
@@ -846,10 +851,12 @@ async function loadSignals(page = 1, opts = {}) {
     window.performance.mark('radar-signals-request-start');
   }
   const queryKey = signalQuery(page);
+  if (!reset && signalFailedPage === page && !opts.retry) return;
   if (reset && signalLoading && inflightSignalQueryKey === queryKey) return;
   const runId = reset ? ++signalRunSeq : signalRunSeq;
   if (signalLoading && !reset) return;
   signalLoading = true;
+  signalFailedPage = null;
   inflightSignalQueryKey = queryKey;
   if (reset) {
     if (_sigObserver) _sigObserver.disconnect();
@@ -888,9 +895,11 @@ async function loadSignals(page = 1, opts = {}) {
       hideLoader();
     }
   } catch (err) {
-    if (err.name !== 'AbortError') {
+    if (runId === signalRunSeq && err.name !== 'AbortError') {
       console.error(err);
-      renderSignalError('Không tìm thấy signal theo bộ lọc hiện tại.');
+      signalFailedPage = page;
+      if (reset || page === 1) renderSignalError('error');
+      if (_sigObserver) _sigObserver.disconnect();
       if (!firstSignalsLoaded) {
         firstSignalsLoaded = true;
         hideLoader();
@@ -919,7 +928,7 @@ function renderSignals(signals, options = {}) {
     if (Number.isFinite(id)) renderedSignalIds.add(id);
   }
   if (!freshSignals || freshSignals.length === 0) {
-    if (!append) renderSignalError('Không tìm thấy signal theo bộ lọc hiện tại.');
+    if (!append) renderSignalError('empty');
     return;
   }
 
