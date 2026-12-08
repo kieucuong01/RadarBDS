@@ -576,6 +576,11 @@ class GuestVisibilityTest(unittest.TestCase):
                 ),
             )
             self.listing_ids.append(cur.lastrowid)
+            # A reviewed group is published before it is exposed by drop filters.
+            conn.execute("UPDATE listings SET title='Same lot DX43', description='Same lot DX43', frontage_m=5, depth_m=20 WHERE id=ANY(?)",
+                         ([self.listing_id,cur.lastrowid],))
+            from services.signal_read_model import refresh_signal_card_read_model
+            refresh_signal_card_read_model(conn, listing_ids=(self.listing_id,))
 
         result = load_signals(
             self.db_path,

@@ -51,19 +51,21 @@ _READ_CONNECTION_FACTORY = ContextVar(
 )
 
 def _drop_reference_price_sql(alias="l"):
-    # price_first_ty retains the original baseline. The published percentage
-    # describes the nearest distinct price in the confirmed lot history.
-    return f"""CASE WHEN {alias}.price_drop_pct > 1 AND {alias}.price_drop_pct <= 40
-        THEN {alias}.price_ty / (1 - {alias}.price_drop_pct / 100.0)
-        ELSE {alias}.price_first_ty END"""
+    col = lambda name: f"{alias}.{name}" if alias else name
+    return f"""COALESCE((SELECT CASE WHEN pc.change_pct < -1 AND pc.change_pct >= -40
+          THEN pc.previous_price_ty ELSE {col('price_ty')} END
+        FROM listing_price_comparisons pc
+        WHERE pc.listing_id={col('id')} AND pc.current_price_ty={col('price_ty')}
+        ), {col('price_first_ty')})"""
 
 
 RELATED_PRICE_DROP_CTE = f"""
 related_price_drops AS MATERIALIZED (
-    SELECT l.id AS listing_id, {_drop_reference_price_sql()} AS first_price
-    FROM listings l
+    SELECT l.id AS listing_id, pc.previous_price_ty AS first_price
+    FROM listings l JOIN listing_price_comparisons pc ON pc.listing_id=l.id
+      AND pc.current_price_ty=l.price_ty
     WHERE l.price_dropped=1 AND COALESCE(l.suspicious_bait,0)=0
-      AND l.price_drop_pct>1 AND l.price_drop_pct<=40
+      AND pc.change_pct < -1 AND pc.change_pct >= -40
 )
 """
 
@@ -494,13 +496,14 @@ def group_price_drop_filter_sql(prefix=""):
 
 def _valid_price_drop_sql(prefix=""):
     col = lambda name: f"{prefix}{name}" if prefix else name
+    alias = prefix.rstrip('.')
+    reference = _drop_reference_price_sql(alias)
     return f"""(
         COALESCE({col('price_dropped')},0)=1
         AND COALESCE({col('suspicious_bait')},0)=0
         AND {col('price_ty')} IS NOT NULL
-        AND (({col('price_drop_pct')} > 1 AND {col('price_drop_pct')} <= 40)
-          OR ({col('price_drop_pct')} IS NULL AND {col('price_ty')} < {col('price_first_ty')} * 0.99
-            AND {col('price_ty')} >= {col('price_first_ty')} * 0.60))
+        AND {col('price_ty')} < ({reference}) * 0.99
+        AND {col('price_ty')} >= ({reference}) * 0.60
     )"""
 
 

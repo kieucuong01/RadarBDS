@@ -1000,6 +1000,7 @@ def init_schema() -> None:
                 )
             """)
             conn.executescript(SCHEMA_SQL)
+            _migrate_listing_price_comparisons(conn)
             # Migration: thêm cột mới cho DB cũ (ALTER TABLE idempotent)
             _run_migrations(conn)
         except Exception as exc:
@@ -1009,6 +1010,7 @@ def init_schema() -> None:
                 except Exception:
                     pass
                 if _core_schema_exists(conn):
+                    _migrate_listing_price_comparisons(conn)
                     try:
                         required_public_tables = (
                             "public_dataset_versions",
@@ -1087,6 +1089,19 @@ def _is_insufficient_privilege_error(exc: Exception) -> bool:
 
 def _core_schema_exists(conn: Any) -> bool:
     return all(_table_exists(conn, name) for name in ("raw_listings", "listings", "valuation_results", "crawl_runs"))
+
+
+def _migrate_listing_price_comparisons(conn: Any) -> None:
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS listing_price_comparisons (
+            listing_id INTEGER PRIMARY KEY REFERENCES listings(id) ON DELETE CASCADE,
+            current_price_ty DOUBLE PRECISION,
+            previous_price_ty DOUBLE PRECISION,
+            change_pct DOUBLE PRECISION,
+            kind TEXT NOT NULL,
+            comparison_date TEXT
+        )
+    """)
 
 
 def _migrate_listing_map_locations(conn: Any) -> None:

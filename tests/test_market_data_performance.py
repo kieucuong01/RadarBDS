@@ -289,7 +289,7 @@ def test_load_signals_fast_page_skips_total_count_and_uses_limit_plus_one(monkey
 
         def execute(self, sql, params=None):
             self.queries.append((sql, params))
-            if "FROM price_history" in sql:
+            if "FROM price_history" in sql or "pc.comparison_date" in sql:
                 return _FakeCursor(rows=[])
             return _FakeCursor(rows=[_signal_row(i) for i in range(1, 4)])
 
@@ -319,8 +319,8 @@ def test_load_signals_fast_page_skips_total_count_and_uses_limit_plus_one(monkey
     assert params[-2:] == [3, 0]
     assert len(conn.queries) == 2
     history_sql, history_params = conn.queries[1]
-    assert "WHERE l.id = ANY(?)" in history_sql
-    assert history_params == ([1, 2], True)
+    assert "WHERE l.id=ANY(?)" in history_sql
+    assert history_params == ([1, 2],)
     assert len(result["signals"]) == 2
     assert result["has_more"] is True
     assert "total" not in result
@@ -361,7 +361,7 @@ def test_related_price_drop_rows_are_materialized_once():
     )
 
     assert "related_price_drops AS MATERIALIZED (" in RELATED_PRICE_DROP_CTE
-    assert "l.price_drop_pct>1 AND l.price_drop_pct<=40" in RELATED_PRICE_DROP_CTE
+    assert "pc.change_pct < -1 AND pc.change_pct >= -40" in RELATED_PRICE_DROP_CTE
     assert "MAX(" not in RELATED_PRICE_DROP_CTE
     join_sql = related_price_drop_join_sql("l", "related_drop")
     assert "LEFT JOIN related_price_drops related_drop" in join_sql

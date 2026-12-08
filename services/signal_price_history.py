@@ -80,7 +80,7 @@ def _price_evidence(anchor, snapshots, reposts):
     return None
 
 
-def load_card_price_history(conn, cards, tier):
+def _compute_card_price_history(conn, cards, tier):
     prices = {
         row["id"]: row["price_ty"] for row in cards
         if row["source"] == "facebook" or tier == "admin"
@@ -138,6 +138,35 @@ def load_card_price_history(conn, cards, tier):
     return evidence
 
 
+def load_card_price_history(conn, cards, tier):
+    prices = {row["id"]: row["price_ty"] for row in cards if row["source"] == "facebook" or tier == "admin"}
+    if not prices:
+        return {}
+    rows = conn.execute("""
+        SELECT l.id,l.price_ty,l.source,l.suspicious_bait,l.review_hidden,l.is_blacklisted,
+               pc.current_price_ty,pc.previous_price_ty,pc.change_pct,pc.kind,pc.comparison_date
+        FROM listings l LEFT JOIN listing_price_comparisons pc ON pc.listing_id=l.id
+        WHERE l.id=ANY(?)
+    """, (list(prices),)).fetchall()
+    evidence = {}
+    missing = []
+    for row in rows:
+        if not _same_price_snapshot(prices[row["id"]], row["price_ty"]):
+            continue
+        if row["suspicious_bait"] or row["review_hidden"] or row["is_blacklisted"]:
+            evidence[row["id"]] = None
+        elif row["kind"] and _same_price_snapshot(row["current_price_ty"], row["price_ty"]):
+            kind = row["kind"]
+            value = {"kind": kind} if kind != "unknown" else None
+            if value is not None and row["previous_price_ty"] is not None:
+                value.update(previous_price_ty=row["previous_price_ty"], change_pct=row["change_pct"], date=row["comparison_date"])
+            evidence[row["id"]] = value
+        else:
+            missing.append(row)
+    evidence.update(_compute_card_price_history(conn, missing, tier))
+    return evidence
+
+
 def reconcile_lot_price_drops(conn, listing_ids=None):
     """Publish the same nearest-price comparison used by cards and charts."""
     scope = "WHERE id=ANY(?)" if listing_ids is not None else ""
@@ -149,7 +178,26 @@ def reconcile_lot_price_drops(conn, listing_ids=None):
     changes = []
     for offset in range(0, len(rows), 200):
         batch = rows[offset:offset + 200]
-        evidence = load_card_price_history(conn, batch, "admin")
+        evidence = _compute_card_price_history(conn, batch, "admin")
+        conn.execute("""
+            INSERT INTO listing_price_comparisons
+                (listing_id,current_price_ty,previous_price_ty,change_pct,kind,comparison_date)
+            SELECT * FROM unnest(?::integer[],?::double precision[],?::double precision[],
+                                ?::double precision[],?::text[],?::text[])
+            ON CONFLICT (listing_id) DO UPDATE SET
+                current_price_ty=EXCLUDED.current_price_ty,previous_price_ty=EXCLUDED.previous_price_ty,
+                change_pct=EXCLUDED.change_pct,kind=EXCLUDED.kind,comparison_date=EXCLUDED.comparison_date
+            WHERE (listing_price_comparisons.current_price_ty,listing_price_comparisons.previous_price_ty,
+                   listing_price_comparisons.change_pct,listing_price_comparisons.kind,listing_price_comparisons.comparison_date)
+              IS DISTINCT FROM (EXCLUDED.current_price_ty,EXCLUDED.previous_price_ty,
+                   EXCLUDED.change_pct,EXCLUDED.kind,EXCLUDED.comparison_date)
+        """, (
+            [row["id"] for row in batch], [row["price_ty"] for row in batch],
+            [(evidence.get(row["id"]) or {}).get("previous_price_ty") for row in batch],
+            [(evidence.get(row["id"]) or {}).get("change_pct") for row in batch],
+            [(evidence.get(row["id"]) or {}).get("kind", "unknown") for row in batch],
+            [(evidence.get(row["id"]) or {}).get("date") for row in batch],
+        ))
         for row in batch:
             summary = evidence.get(row["id"]) or {}
             change = summary.get("change_pct")

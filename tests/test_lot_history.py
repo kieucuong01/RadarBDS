@@ -215,6 +215,7 @@ class LotHistoryApiTest(unittest.TestCase):
             self.assertEqual(tuple(projected), (True, 13.83))
             self.assertEqual(load_card_price_history(conn, [card], "guest"), {})
             conn.execute("UPDATE listings SET review_hidden=1 WHERE id=?", (older,))
+            refresh_signal_card_read_model(conn, listing_ids=(self.canonical_id,))
             self.assertIsNone(load_card_price_history(conn, [card], "admin")[self.canonical_id])
             card["price_ty"] = 4.0
             self.assertNotIn(self.canonical_id, load_card_price_history(conn, [card], "admin"))
