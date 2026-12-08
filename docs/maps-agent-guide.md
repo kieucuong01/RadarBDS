@@ -96,6 +96,8 @@ dashboard; không có route công khai `/maps` ở baseline này.
   đang chọn cho raster 2030; các nguồn khác vẫn load theo viewport/coverage.
 - Toolbar, summary, dock và popup thửa căn theo **canvas map**, loại phần
   sidebar/rail ra khỏi phép căn giữa. Dock có nút riêng, không nền trắng bao ngoài.
+- Header Maps giữ đủ chiều rộng cho các nút bên phải; tên ứng dụng/khu vực
+  thu gọn bằng dấu “…” khi thiếu chỗ, không để chữ đè lên nút đóng/sửa định vị.
 - Click ngoài Bộ lọc/Khu vực/Tờ-thửa/Lớp bản đồ đóng panel; giữ thao tác bàn phím.
   Mobile có toolbar/dock gọn, dock sát đáy và không có nút thoát focus/fullscreen.
 - ResizeObserver gọi cập nhật kích thước Leaflet khi sidebar/rail đổi kích thước.

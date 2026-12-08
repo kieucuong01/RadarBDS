@@ -1493,8 +1493,10 @@ body.listing-map-open .mobile-bottom-nav {
 
 /* Area picker shares the header, with no duplicate toolbar button. */
 .listing-map-workspace .listing-map-workspace-head{z-index:1200}
-.listing-map-workspace .listing-map-workspace-head{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr)}
+.listing-map-workspace .listing-map-workspace-head{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto}
+.listing-map-workspace .listing-map-head-main h2{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .listing-map-head-actions{justify-content:flex-end}
+.listing-map-head-actions>button{flex-shrink:0}
 .listing-map-area-host{min-width:0;text-align:center}
 .listing-map-area-host .planning-area-menu>summary{min-height:32px;max-width:100%;padding:0 8px;border-radius:6px;font:700 12px/1.3 Inter,system-ui,sans-serif;box-shadow:none;cursor:pointer}
 .listing-map-area-host .planning-area-menu>summary{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:30px}

@@ -37,6 +37,45 @@ def _map_asset_versions(markup: str) -> dict[str, str]:
     return versions
 
 
+def test_admin_map_header_keeps_controls_separate_at_narrow_widths():
+    playwright = pytest.importorskip("playwright.sync_api")
+    from jinja2 import Template
+
+    template = Template(Path("templates/partials/listing_map_workspace.html").read_text(encoding="utf-8"))
+    css = "\n".join(Path(path).read_text(encoding="utf-8") for path in (
+        "static/css/main/base.css", "static/css/main/listing_map.css"))
+    with playwright.sync_playwright() as driver:
+        browser = driver.chromium.launch(executable_path=_chrome_executable(), headless=True)
+        for width, grouped in ((320, False), (390, False), (565, False), (1100, False), (1100, True)):
+            page = browser.new_page(viewport={"width": width, "height": 844})
+            page.set_content(f"<style>{css}</style>" + template.render(USER_TIER="admin"))
+            page.evaluate("""grouped => {
+              const workspace = document.getElementById('listingMapWorkspace');
+              workspace.hidden = false;
+              workspace.classList.add('is-focus-mode');
+              workspace.classList.toggle('has-group-panel', grouped);
+              document.getElementById('listingMapAreaHost').innerHTML =
+                '<details class="planning-area-menu"><summary>Thủ Dầu Một · Bình Dương</summary></details>';
+            }""", grouped)
+            layout = page.locator('.listing-map-workspace-head').evaluate("""header => {
+              const rect = node => {const r = node.getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};};
+              const visible = selector => Array.from(header.querySelectorAll(selector)).filter(n => n.getClientRects().length);
+              return {header:rect(header), columns:visible(':scope > div').map(rect),
+                buttons:visible('.listing-map-head-actions button').map(n => ({...rect(n),fits:n.scrollWidth <= n.clientWidth})),
+                title:rect(header.querySelector('h2')),
+                area:rect(header.querySelector('.listing-map-area-control'))};
+            }""")
+            for left, right in zip(layout["columns"], layout["columns"][1:]):
+                assert left["right"] <= right["left"] + 1, (width, grouped, layout)
+            for left, right in zip(layout["buttons"], layout["buttons"][1:]):
+                assert left["right"] <= right["left"] + 1, (width, grouped, layout)
+            assert all(button["fits"] for button in layout["buttons"]), (width, grouped, layout)
+            assert all(layout["header"]["left"] <= b["left"] and b["right"] <= layout["header"]["right"] for b in layout["buttons"]), (width, grouped, layout)
+            assert layout["title"]["right"] <= layout["area"]["left"], (width, grouped, layout)
+            page.close()
+        browser.close()
+
+
 def test_dashboard_renders_lazy_accessible_map_launcher_and_workspace():
     response = _client().get("/")
 
