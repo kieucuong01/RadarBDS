@@ -276,7 +276,7 @@ def test_load_signals_joins_publisher_activity_once(monkeypatch):
     assert sql.count("LEFT JOIN source_publishers feed_sp") == 1
     assert sql.count("FROM publisher_listing_observations repost_obs") == 1
     assert "FROM listing_publishers trust_lp" not in sql
-    assert "SELECT CASE" not in sql
+    assert "FROM source_publishers" not in sql
 
 
 def test_load_signals_fast_page_skips_total_count_and_uses_limit_plus_one(monkeypatch):
