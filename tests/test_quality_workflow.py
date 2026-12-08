@@ -73,11 +73,12 @@ def test_development_dependencies_pin_pip_audit():
     assert "pip-audit==2.10.1" in requirements
 
 
-def test_quality_workflow_is_pr_main_only_and_production_safe():
+def test_quality_workflow_includes_isolated_release_branch_and_is_production_safe():
     text = WORKFLOW.read_text(encoding="utf-8")
 
     assert "pull_request:" in text
-    assert text.count("branches: [main]") == 2
+    assert text.count("branches: [main]") == 1
+    assert "push:\n    branches: [main, codex/listing-search-80-20]" in text
     assert "postgres:17" in text
     assert "python-version: '3.12'" in text
     assert "node-version: '24'" in text

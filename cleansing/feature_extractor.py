@@ -70,26 +70,41 @@ _DISCOUNT_AMOUNT_PATTERN = (
     r'(?:(?:giá|gia|ngay|gấp|gap|mạnh|manh|sâu|sau|thêm|them)\s*){0,3}'
     r'[:：\-]?\s*\d+(?:[,.]\d+)?\s*'
     r'(?:tỷ|ty|tỉ|ti|triệu|trieu|tr|t)'
-    r'(?:\s*\d{1,3}(?:\s*(?:triệu|trieu|tr))?)?(?!\w)'
+    r'(?:[ \t]*\d{1,3}(?:[ \t]*(?:triệu|trieu|tr))?)?(?![ \t]*[\dx*])(?!\w)'
 )
 
 
+def _is_discount_amount_match(text, match) -> bool:
+    prefix = _ascii_fold(text[max(0, match.start()-35):match.start()])
+    tail = _ascii_fold(text[match.end():match.end()+45])
+    if (_ascii_fold(match.group()).startswith('giam') and re.search(r'\bgia(?:\s+ban)?\s*$', prefix)
+            and not re.search(r'\b(?:con|xuong)\s*\d', tail)):
+        return False
+    return not bool(re.match(r'\s*(?:con\s+(?:noi\s+chuyen|thuong\s+luong|tl)|tl\b|chot\b)', tail))
+
+
 def has_discount_amount(text: str) -> bool:
-    return bool(re.search(_DISCOUNT_AMOUNT_PATTERN, unicodedata.normalize('NFKC', text or ''), re.IGNORECASE))
+    text = unicodedata.normalize('NFKC', text or '')
+    return any(_is_discount_amount_match(text, match) for match in re.finditer(_DISCOUNT_AMOUNT_PATTERN, text, re.I))
 
 
 def discount_amount_matches(text: str, price: Optional[float]) -> bool:
     if not price:
         return False
-    for match in re.finditer(_DISCOUNT_AMOUNT_PATTERN, unicodedata.normalize('NFKC', text or ''), re.IGNORECASE):
+    text = unicodedata.normalize('NFKC', text or '')
+    matches = list(re.finditer(_DISCOUNT_AMOUNT_PATTERN, text, re.IGNORECASE))
+    for match in reversed(matches):
+        if not _is_discount_amount_match(text, match):
+            continue
         amount = extract_price(re.sub(r'^[^\d]+', '', match.group()))
         if amount is not None and abs(amount - float(price)) < 0.0001:
-            return True
+            # A later asking price must support replacing a near-equal cached value.
+            return extract_price(text[match.end():]) is not None
     return False
 
 
 _NON_ASKING_PRICE_PATTERNS = [
-    _DISCOUNT_AMOUNT_PATTERN,
+    rf'\b(?:giá|gia)\s+(?:cũ|cu)\s*[:：\-]?\s*{_HISTORICAL_PRICE_AMOUNT}',
     # Completed purchases and sold lots are not the current asking price.
     rf'\b(?:đã|da|vừa|vua)\s+mua\s+{_HISTORICAL_PRICE_AMOUNT}',
     rf'\bmua\s+{_HISTORICAL_PRICE_AMOUNT}'
@@ -120,7 +135,9 @@ _NON_ASKING_PRICE_PATTERNS = [
 
 
 def _strip_non_asking_price_phrases(text: str) -> str:
-    out = text or ""
+    out = re.sub(_DISCOUNT_AMOUNT_PATTERN,
+                 lambda match: ' ' if _is_discount_amount_match(text, match) else match.group(),
+                 text or '', flags=re.I)
     for pattern in _NON_ASKING_PRICE_PATTERNS:
         pattern = pattern.replace("|nh)", r"|\bnh\b)")
         out = re.sub(pattern, " ", out, flags=re.IGNORECASE)
@@ -169,6 +186,8 @@ def extract_price(text: str) -> Optional[float]:
     # Normalize "tỉ" (biến thể không chuẩn) → "tỷ" để pattern match thống nhất
     t = t.replace('tỉ', 'tỷ')
     discount_context = has_discount_amount(t)
+    # "Giá bán giảm 3,95 tỷ chốt" names the new asking price, not a discount amount.
+    t = re.sub(r'\b((?:giá|gia)(?:\s+(?:bán|ban))?\s+)(?:giảm|giam)(?=\s*\d)', r'\1', t)
     # Spaces around a decimal separator do not split one tỷ amount in two.
     t = re.sub(r'(?<![\d,.])(\d+)\s*([,.])\s*(\d+)(?=\s*(?:tỷ|ty|ti)\b)',
                r'\1\2\3', t)
@@ -192,10 +211,29 @@ def extract_price(text: str) -> Optional[float]:
 
     not_area_after_rest = r'(?!\s*(?:m\s*vuong|m[²2]|met\s*vuong)\b)'
 
+    # Explicit reduced prices win over an earlier exact old price.
+    remaining_price_cue = r'\b(?:con|xuong|chi\s*con)' if discount_context else r'\bchi\s*con'
+    amount_pattern = (r'(?P<amount>\d+(?:[,.]\d+)?[ \t]*(?:ty|ti)'
+                      r'(?:[ \t]*\d{1,3})?(?:[ \t]*[x*]+)?(?:[ \t]*(?:trieu|tr))?)'
+                      r'(?![ \t]*[\dx*])(?!\w)')
+    reduced = list(re.finditer(
+        rf'(?:\b(?:giam|ha|bot)\b.{{0,80}}?\b(?:con|xuong|chi\s*con)|{remaining_price_cue})\s*'
+        + amount_pattern, t_fold, re.I,
+    ))
+    if reduced:
+        match = reduced[-1]
+        amount = match.group('amount')
+        price = extract_price(amount)
+        if price is not None and re.fullmatch(r'\d+[ \t]*(?:ty|ti)', amount):
+            # Generated titles can stop at "còn 1ty" before a complete price in the body.
+            for complete in re.finditer(r'\bgia(?:\s+(?:chinh\s+xac|ban))?\s*[:：]?\s*' + amount_pattern, t_fold[match.end():], re.I):
+                clarified = extract_price(complete.group('amount'))
+                if clarified is not None and int(clarified) == int(price) and clarified > price:
+                    return clarified
+        return price
+
     # If the post has both exact compact price and later fuzzy shorthand,
     # trust the exact value: "1ty350tr ... 1ty3xx" -> 1.35, not 1.3.
-    # This must run before "ha/giam ... con Xty" because Facebook titles can
-    # be truncated at "con 1ty" while the description still has "con 1ty550".
     m = re.search(
         rf'(?<![\d,.])(\d+)\s*(?:ty|ti)\s*(\d{{2,3}})'
         rf'(?:\s*(?:tr|trieu))?\b{not_area_after_rest}',
@@ -204,18 +242,6 @@ def extract_price(text: str) -> Optional[float]:
     )
     if m:
         return _parse_ty_rest(m.group(1), m.group(2))
-
-    remaining_price_cue = r'\b(?:con|xuong|chi\s*con)' if discount_context else r'\bchi\s*con'
-    m = re.search(
-        rf'(?:\b(?:giam|ha|bot)\b.{{0,80}}?\b(?:con|xuong|chi\s*con)|{remaining_price_cue})\s*'
-        r'(\d+[,.]?\d*)\s*(?:ty|ti)\s*(\d{1,3})?(?!\d)',
-        t_fold,
-        re.IGNORECASE,
-    )
-    if m:
-        if m.group(2):
-            return _parse_ty_rest(m.group(1), m.group(2))
-        return round(float(m.group(1).replace(',', '.')), 4)
 
     # Masked shorthand: "3ty**" hides hundreds, but "3t5x" keeps hundreds clear.
     if re.search(rf'\d+\s*(?:t|ty|ti)\s*\d+\s*[x*]+\s*(?:tr|trieu)?{_MASKED_PRICE_SUFFIX}', t_fold, re.IGNORECASE):
@@ -811,6 +837,10 @@ def extract_price_per_m2(text: str) -> Optional[float]:
     """
     t = unicodedata.normalize("NFKC", text or "").lower()
     t_fold = _ascii_fold(t)
+    reduced = re.search(r'\b(?:giam|ha|bot)\s+(?:con|xuong|chi\s*con)\s*'
+                        r'(\d+(?:[,.]\d+)?)\s*(?:trieu|tr)\s*/\s*m(?:2|²)?\b', t_fold)
+    if reduced:
+        return float(reduced.group(1).replace(',', '.'))
 
     # tr/m² hoặc triệu/m²
     m = re.search(r'([\d]+[,.]?[\d]*)\s*tr(?:iệu)?[/\s]*m[²2]', t)
