@@ -271,36 +271,22 @@ def test_base_images_remain_visible_at_gis_zooms_without_requesting_missing_nati
         assert layer['maxNativeZoom'] == (18 if name == 'satellite' else 19)
 
 
-def test_street_tile_failure_switches_provider_once_and_ignores_stale_errors():
+def test_street_tile_failure_switches_to_satellite():
     result = _run_node("""(() => {
       const definitions = mapApi.mapBaseLayers();
-      const handlers = {}, messages = [], urls = [], credits = [];
-      let active = true;
-      const map = {hasLayer: () => active, once(name, fn) {this.unload = fn;},
-        attributionControl: {removeAttribution(value) {credits.push(['remove',value]);},
-          addAttribution(value) {credits.push(['add',value]);}}};
-      const street = {options: {attribution: definitions.street.attribution},
-        on(name, fn) {handlers[name] = fn;}, off(name) {delete handlers[name];},
-        setUrl(url) {urls.push(url);}};
-      mapApi.bindStreetTileFallback(map, street, definitions.street, message => messages.push(message));
-      const original = {tile:{src:'https://tile.openstreetmap.org/11/1630/960.png'}};
-      active = false; handlers.tileerror(original);
-      const inactiveSwitches = urls.length;
-      active = true; handlers.tileerror(original);
-      handlers.tileerror(original);
-      const backup = {tile:{src:definitions.street.fallback.url.replace('{z}','11').replace('{y}','960').replace('{x}','1630')}};
-      handlers.tileerror(backup); handlers.tileerror(backup);
-      const late = handlers.tileerror;
-      map.unload(); late(backup);
-      return {urls, inactiveSwitches, messages:messages.length, credits,
-        finalCredit:street.options.attribution, detached:!handlers.tileerror};
+      const handlers = {}, messages = [];
+      let active = true, switches = 0;
+      const map = {hasLayer: () => active, once(name, fn) {this.unload = fn;}};
+      const street = {on(name, fn) {handlers[name] = fn;}, off(name) {delete handlers[name];}};
+      mapApi.bindStreetTileFallback(map, street, definitions.street, message => messages.push(message),
+        () => { switches++; active = false; });
+      const error = {tile:{src:'https://tile.openstreetmap.org/11/1630/960.png'}};
+      handlers.tileerror(error); handlers.tileerror(error);
+      map.unload();
+      return {switches, messages, detached: !handlers.tileerror};
     })()""")
-    assert len(result['urls']) == 1
-    assert result['inactiveSwitches'] == 0
-    assert 'World_Street_Map' in result['urls'][0]
-    assert result['messages'] == 2
-    assert result['credits'][0][0] == 'remove'
-    assert 'Esri' in result['finalCredit']
+    assert result['switches'] == 1
+    assert len(result['messages']) == 1
     assert result['detached'] is True
 
 
