@@ -2074,3 +2074,46 @@ def test_numbered_roads_dec07_collateral_source_controls(listing_id, text, expec
     # Exact-ID bounded snapshot fragments; 88719/91670 share sale copy.
     record = normalize_record({"source": "facebook", "url": "https://example.invalid/numbered-road-cohort", "title": text})
     assert record is not None and record["road_name"] == expected
+
+
+# Source-backed house-context cluster. 92310/92062 share the same lot copy:
+# they are two reviewed IDs, not independent evidence. Leading sale decorators
+# are retained because they expose the full-record house-keyword fallback.
+NONASSET_VILLAS_DEC09 = [
+    (92687, "Gần 400m2 đất xây biệt thự nhà vườn Chánh Mỹ cũ (phường Chánh Hiệp-TP.HCM) sát bên Khu Đô Thị Chánh Mỹ", "", 377.5, 160),
+    (92310, "❌ Đất Mt Dx043 Phú mỹ đường nhựa 8m thông, khu toàn biệt thự, đối diện KDC Hiệp Thành 3.", "Diện tích : 4,5x18,7 = 84m2 (thổ cư 60m2)", 84, 60),
+    (92062, "📣📣 Cần bán lô Đất MT Kinh doanh Dx43 Phú Mỹ", "Đường nhựa 8m thông suốt , khu toàn biệt thự, đối diện KDC Hiệp Thành 3. Diện tích 84m2 thổ cư 60m2.", 84, 60),
+]
+
+
+@pytest.mark.parametrize("listing_id,title,description,area,tho_cu", NONASSET_VILLAS_DEC09)
+def test_nonasset_villas_dec09_classify_reviewed_land(listing_id, title, description, area, tho_cu):
+    assert classify_property_type(title, description, area, tho_cu) == "dat_nen"
+
+
+@pytest.mark.parametrize("listing_id,title,description,area,tho_cu", NONASSET_VILLAS_DEC09)
+def test_nonasset_villas_dec09_full_normalization(listing_id, title, description, area, tho_cu):
+    record = normalize_record({"source": "facebook", "url": "https://example.invalid/nonasset-villa", "title": title, "description": description, "area_m2": area})
+    assert record is not None and record["property_type"] == "dat_nen"
+    assert record["area_m2"] == area
+
+
+@pytest.mark.parametrize("title,description,expected", [
+    ("Gần 400m2 đất xây biệt thự nhà vườn", "", "dat_nen"),
+    ("❌ Đất xây biệt thự nhà vườn", "", "dat_nen"),
+    ("❌ Dat xay biet thu nha vuon", "", "dat_nen"),
+    ("❌ Đất mặt tiền DX43", "Khu toàn biệt thự", "dat_nen"),
+    ("❌ Dat mat tien DX43", "KHU TOAN BIET THU", "dat_nen"),
+    ("❌ Đất mặt tiền DX43", "Khu toàn villa", "dat_nen"),
+    ("Bán biệt thự nhà vườn", "", "nha_dat"),
+    ("Bán nhà cấp 4", "Khu toàn biệt thự", "nha_dat"),
+    ("❌ Đất có nhà cấp 4 mới", "Khu toàn biệt thự", "nha_dat"),
+    ("❌ Đất xây biệt thự nhà vườn", "Có nhà cấp 4 mới, 2PN, 1WC", "nha_dat"),
+    ("❌ Đất mặt tiền DX43", "Khu toàn biệt thự. Trên đất có nhà cấp 4", "nha_dat"),
+    ("Biệt thự gần khu toàn nhà ở", "3PN, bếp, sân ô tô", "nha_dat"),
+    ("Bán biệt thự nhà vườn mới xây", "Sân ô tô, 3PN, 2WC", "nha_dat"),
+    ("Bán căn hộ chung cư", "Gần khu toàn biệt thự", "chung_cu"),
+    ("Bán dãy nhà trọ", "Khu toàn biệt thự", "nha_tro"),
+])
+def test_nonasset_villas_dec09_positive_and_existing_asset_controls(title, description, expected):
+    assert classify_property_type(title, description, 377.5, 160) == expected

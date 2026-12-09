@@ -2155,7 +2155,13 @@ def classify_property_type(
     )
     text_for_nha_ascii = re.sub(
         r'\b(?:gan|sat|canh|ke|doi\s*dien|cach|duong\s*vao|noi\s*co|khu\s*do\s*thi)\b.{0,140}'
-        r'\b(?:nha\s*o\s*lien\s*ke|biet\s*thu|villa)\b',
+        r'\b(?:nha\s*o\s*lien\s*ke|biet\s*thu|villa)\b(?:\s+nha\s+vuon)?',
+        ' ', text_for_nha_ascii, flags=re.IGNORECASE,
+    )
+    # A neighbourhood of villas is not a villa on this lot. Keep the match
+    # phrase-local so a separate existing-house description is not swallowed.
+    text_for_nha_ascii = re.sub(
+        r'\bkhu\s+toan\s+(?:biet\s*thu|villa)\b',
         ' ', text_for_nha_ascii, flags=re.IGNORECASE,
     )
     text_for_nha_ascii = re.sub(
