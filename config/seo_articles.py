@@ -22891,535 +22891,219 @@ SEO_ARTICLES = {
             }
         ]
     },
-    "dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia": {
-        "variant": "knowledge",
-        "path": "/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia",
-        "category": {
-            "key": "kiem-tra-tin-rao",
-            "label": "Kiểm tra tin rao"
-        },
-        "title": "Đất nền Thủ Dầu Một phường nào có nhiều tin giảm giá? | Radar BDS",
-        "description": "Đất nền Thủ Dầu Một phường nào có nhiều tin giảm giá? Xem 121 tin Facebook, tỷ lệ theo phường, giá rao trung vị đất nền và cách kiểm tra trước khi đi xem.",
-        "keywords": "đất nền Thủ Dầu Một giảm giá, tin đất nền giảm giá, giá đất Thủ Dầu Một, Định Hòa, Phú Hòa, Radar BDS",
-        "breadcrumb_label": "Đất nền Thủ Dầu Một phường nào có nhiều tin giảm giá?",
-        "hero_badge": "Kiểm tra tin rao · dữ liệu Facebook",
-        "hero_title": "Đất nền Thủ Dầu Một phường nào có nhiều tin giảm giá?",
-        "hero_text": "Trong snapshot dữ liệu Facebook từ 07 đến 12/09/2026, Định Hòa có tỷ lệ tin đất nền giảm giá cao nhất trong 12 phường có dữ liệu: 3/18 tin, tương đương 16,7%. Phú Hòa là 1/10 tin và Hiệp An là 1/11 tin. Đây là dấu hiệu để xếp thứ tự kiểm tra, không phải kết luận một tin đang rẻ.",
-        "scope_label": "Thủ Dầu Một · đất nền · dữ liệu Facebook",
-        "map_label": "Tin đất nền giảm giá theo phường",
-        "hero_checks": [
-            "121 tin đất nền Facebook trong snapshot; đây là số dòng tin, không phải số lô duy nhất",
-            "6 tin có cờ giảm giá, tương đương 5,0% tổng mẫu đất nền",
-            "Định Hòa: 3/18 tin, tỷ lệ 16,7%; giá rao trung vị đất nền 12,2 tr/m²",
-            "Nhà đất trong cùng snapshot: 13/179 tin giảm giá, tương đương 7,3%"
-        ],
-        "primary_cta": "Mở dashboard Thủ Dầu Một",
-        "primary_href": "/?tab=signals&city=TH%E1%BB%A6%20D%E1%BA%A6U%20M%E1%BB%98T&date_range=all&utm_source=seo&utm_medium=article&utm_campaign=dat_nen_giam_gia_tdm_20260920",
-        "secondary_cta": "Xem báo cáo thị trường",
-        "secondary_href": "/bao-cao",
-        "property_card": {
-            "status": "Tin đất nền giảm giá — cần kiểm tra thêm",
-            "title": "Định Hòa đứng đầu tỷ lệ trong mẫu đất nền",
-            "price": "Đất nền Định Hòa: 12,2 tr/m² giá rao trung vị",
-            "metric_a": "Tin đất nền",
-            "metric_a_value": "18 tin",
-            "metric_b": "Có cờ giảm giá",
-            "metric_b_value": "3 tin · 16,7%"
-        },
-        "hero_metric": {
-            "label": "Tin đất nền có cờ giảm giá",
-            "value": "6 tin",
-            "delta": "5,0% trên 121 tin",
-            "note": "Snapshot crawl 07–12/09/2026, nguồn Facebook"
-        },
-        "value_cards": [
-            {
-                "title": "Định Hòa có tỷ lệ cao nhất trong mẫu",
-                "body": "Định Hòa có 3/18 tin đất nền có cờ giảm giá, tương đương 16,7%. Mẫu 18 tin vẫn cần đọc cùng giá/m², diện tích và vị trí."
-            },
-            {
-                "title": "Phải tách đất nền với nhà đất",
-                "body": "Đất nền có 6/121 tin giảm giá, còn nhà đất có 13/179 tin. Giá rao trung vị là 19,7 tr/m² cho đất nền và 34,4 tr/m² cho nhà đất."
-            },
-            {
-                "title": "Giảm giá chỉ là điểm bắt đầu",
-                "body": "Cờ giảm giá cho biết tin đã thay đổi giá trong dữ liệu theo dõi. Người mua vẫn cần xác minh giá mới, giấy tờ, quy hoạch, đường vào và hiện trạng."
-            }
-        ],
-        "dashboard_preview": {
-            "eyebrow": "Từ bảng số liệu sang tin thực tế",
-            "title": "Lọc riêng đất nền Thủ Dầu Một",
-            "body": "Mở dashboard, chọn Thủ Dầu Một, tách đất nền rồi đọc từng tin có dấu hiệu giảm giá.",
-            "image": "/static/images/seo/dashboard-preview.png",
-            "alt": "Dashboard Radar BDS lọc tin đất nền giảm giá tại Thủ Dầu Một",
-            "cta": "Mở dashboard",
-            "metrics": [
-                {
-                    "value": "121 tin",
-                    "label": "đất nền"
-                },
-                {
-                    "value": "6 tin",
-                    "label": "có cờ giảm giá"
-                },
-                {
-                    "value": "12 phường",
-                    "label": "có dữ liệu"
-                }
-            ]
-        },
-        "market_snapshot": {
-            "eyebrow": "Snapshot crawl 07–12/09/2026",
-            "title": "Tin đất nền giảm giá theo phường",
-            "body": "Nguồn là listings Facebook đang theo dõi với source='facebook', is_active=1, is_blacklisted=0 và review_hidden=0.",
-            "columns": [
-                "Phường",
-                "Tin đất nền",
-                "Tin giảm giá",
-                "Tỷ lệ",
-                "Giá rao trung vị/m² đất nền"
-            ],
-            "rows": [
-                {
-                    "ward": "Định Hòa",
-                    "tracked": "18",
-                    "dropped": "3",
-                    "rate": "16,7%",
-                    "median_m2": "12,2 tr/m²"
-                },
-                {
-                    "ward": "Phú Hòa",
-                    "tracked": "10",
-                    "dropped": "1",
-                    "rate": "10,0%",
-                    "median_m2": "29,7 tr/m²"
-                },
-                {
-                    "ward": "Hiệp An",
-                    "tracked": "11",
-                    "dropped": "1",
-                    "rate": "9,1%",
-                    "median_m2": "12,3 tr/m²"
-                },
-                {
-                    "ward": "Phú Mỹ",
-                    "tracked": "16",
-                    "dropped": "1",
-                    "rate": "6,3%",
-                    "median_m2": "19,0 tr/m²"
-                },
-                {
-                    "ward": "Phú Tân",
-                    "tracked": "16",
-                    "dropped": "0",
-                    "rate": "0,0%",
-                    "median_m2": "20,0 tr/m²"
-                },
-                {
-                    "ward": "Phú Lợi",
-                    "tracked": "15",
-                    "dropped": "0",
-                    "rate": "0,0%",
-                    "median_m2": "27,7 tr/m²"
-                },
-                {
-                    "ward": "Hiệp Thành",
-                    "tracked": "15",
-                    "dropped": "0",
-                    "rate": "0,0%",
-                    "median_m2": "23,3 tr/m²"
-                },
-                {
-                    "ward": "Tân An",
-                    "tracked": "6",
-                    "dropped": "0",
-                    "rate": "0,0%",
-                    "median_m2": "15,2 tr/m²"
-                },
-                {
-                    "ward": "Chánh Mỹ",
-                    "tracked": "5",
-                    "dropped": "0",
-                    "rate": "0,0%",
-                    "median_m2": "23,1 tr/m²"
-                },
-                {
-                    "ward": "Phú Cường",
-                    "tracked": "4",
-                    "dropped": "0",
-                    "rate": "0,0%",
-                    "median_m2": "26,5 tr/m²"
-                },
-                {
-                    "ward": "Chánh Nghĩa",
-                    "tracked": "3",
-                    "dropped": "0",
-                    "rate": "0,0%",
-                    "median_m2": "32,5 tr/m²"
-                },
-                {
-                    "ward": "Tương Bình Hiệp",
-                    "tracked": "2",
-                    "dropped": "0",
-                    "rate": "0,0%",
-                    "median_m2": "28,8 tr/m²"
-                }
-            ],
-            "cards": [
-                {
-                    "title": "Toàn mẫu đất nền",
-                    "value": "121 tin",
-                    "body": "6 tin có cờ giảm giá · 5,0%"
-                },
-                {
-                    "title": "Tỷ lệ cao nhất",
-                    "value": "Định Hòa 16,7%",
-                    "body": "3/18 tin đất nền"
-                }
-            ]
-        },
-        "local_links_title": "Mở dữ liệu và đọc thêm",
-        "local_links": [
-            {
-                "label": "Trang khu vực Thủ Dầu Một",
-                "href": "/binh-duong/thu-dau-mot",
-                "description": "Xem tổng quan khu vực và các phường trước khi lọc tin."
-            },
-            {
-                "label": "Lọc tin Thủ Dầu Một trên Radar",
-                "href": "/?tab=signals&city=TH%E1%BB%A6%20D%E1%BA%A6U%20M%E1%BB%98T&date_range=all&utm_source=seo&utm_medium=article&utm_campaign=dat_nen_giam_gia_tdm_20260920",
-                "description": "Chọn đất nền, phường và ngân sách để mở từng tin cần kiểm tra."
-            },
-            {
-                "label": "Báo cáo thị trường Bình Dương",
-                "href": "/bao-cao",
-                "description": "Đọc các báo cáo theo tháng để có thêm bối cảnh giá rao."
-            },
-            {
-                "label": "Công cụ định giá BĐS",
-                "href": "/dinh-gia-bds",
-                "description": "Dùng thêm một mốc tham khảo cho tin cụ thể, không thay thẩm định."
-            },
-            {
-                "label": "Tỷ lệ giảm giá nhà đất Thủ Dầu Một",
-                "href": "/tin-tuc/ty-le-cat-mau-nha-dat-thu-dau-mot-phuong-nao-can-kiem-tra",
-                "description": "Đọc bài phân tích riêng cho nhà đất để tránh gộp hai loại hình."
-            },
-            {
-                "label": "5 bước kiểm tra giá rao trước khi đi xem đất",
-                "href": "/tin-tuc/5-buoc-kiem-tra-gia-rao-truoc-khi-di-xem-dat-binh-duong",
-                "description": "Checklist sau khi đã lọc được nhóm tin cần mở trước."
-            }
-        ],
-        "process_title": "Cách kiểm tra một tin đất nền giảm giá",
-        "process": [
-            {
-                "title": "1. Xác nhận giá mới",
-                "body": "Hỏi lại giá hiện tại, thời điểm thay đổi và xem mức giá trên tin có còn hiệu lực không."
-            },
-            {
-                "title": "2. So cùng loại hình",
-                "body": "Đối chiếu với đất nền cùng phường, diện tích tương đương và loại đường tương đương; không lấy nhà đất làm mốc thay thế."
-            },
-            {
-                "title": "3. Kiểm tra điều kiện lô đất",
-                "body": "Đọc lại diện tích, thổ cư, mặt tiền, đường vào, vị trí thực tế và thông tin giấy tờ."
-            },
-            {
-                "title": "4. Xác minh độc lập",
-                "body": "Giá rao không phải giá chốt. Hãy kiểm tra quy hoạch, pháp lý và giá giao dịch tham khảo trước khi đặt cọc."
-            }
-        ],
-        "faq": [
-            {
-                "q": "Phường nào có nhiều tin đất nền giảm giá nhất ở Thủ Dầu Một?",
-                "a": "Trong snapshot 07–12/09/2026, Định Hòa có 3 tin đất nền có cờ giảm giá trên 18 tin, tương đương 16,7%. Phú Hòa, Hiệp An và Phú Mỹ mỗi phường có 1 tin. Đây là số liệu trong mẫu theo dõi, không phải xếp hạng toàn bộ thị trường."
-            },
-            {
-                "q": "Tỷ lệ 16,7% ở Định Hòa có nghĩa là đất nền đang bán rẻ không?",
-                "a": "Không. Tỷ lệ này chỉ cho biết 3/18 dòng tin đất nền có ghi nhận giảm giá trong dữ liệu theo dõi. Người mua vẫn phải kiểm tra lý do giảm, giá mới, vị trí, giấy tờ, quy hoạch và giá chốt tham khảo."
-            },
-            {
-                "q": "Vì sao phải tách đất nền và nhà đất khi đọc tin giảm giá?",
-                "a": "Hai loại hình có giá/m², tổng giá và điều kiện tài sản khác nhau. Trong cùng snapshot, đất nền có 6/121 tin giảm giá, còn nhà đất có 13/179 tin; giá rao trung vị lần lượt là 19,7 tr/m² và 34,4 tr/m²."
-            },
-            {
-                "q": "Giá đất nền Thủ Dầu Một trong bài là giá chốt giao dịch phải không?",
-                "a": "Không. Các mốc trong bài là giá rao trung vị từ tin Facebook đang được Radar BDS theo dõi, không phải giá chốt."
-            },
-            {
-                "q": "Dữ liệu trong bài được cập nhật từ nguồn nào?",
-                "a": "Bài dùng listings nguồn Facebook với source='facebook', is_active=1, is_blacklisted=0 và review_hidden=0. Cửa sổ truy vấn là 07–20/09/2026, còn các dòng trong mẫu có crawled_at từ 07 đến 12/09/2026. Số dòng tin có thể gồm bài đăng lại của cùng một bất động sản."
-            }
-        ],
-        "article": {
-            "published_at": "2026-09-20",
-            "modified_at": "2026-09-20",
-            "intro": [
-                "Trong snapshot dữ liệu Facebook từ 07 đến 12/09/2026, Định Hòa có tỷ lệ tin đất nền giảm giá cao nhất trong 12 phường có dữ liệu: 3/18 tin, tương đương 16,7%. Phú Hòa là 1/10 tin và Hiệp An là 1/11 tin. Đây là dấu hiệu để xếp thứ tự kiểm tra, không phải kết luận một tin đang rẻ.",
-                "Bài này chỉ dùng tin đất nền để tránh gộp lẫn với nhà đất. Số liệu là giá rao và listing rows trong dữ liệu Facebook, có thể gồm bài đăng lại của cùng một bất động sản."
-            ],
-            "summary_cards": [
-                {
-                    "label": "Tin đất nền Facebook",
-                    "value": "121 tin",
-                    "note": "12 phường · crawl 07–12/09/2026"
-                },
-                {
-                    "label": "Có cờ giảm giá",
-                    "value": "6 tin · 5,0%",
-                    "note": "Trên mẫu đất nền"
-                },
-                {
-                    "label": "Giá rao trung vị đất nền",
-                    "value": "19,7 tr/m²",
-                    "note": "84 tin đủ giá/m²"
-                },
-                {
-                    "label": "Nhà đất đối chiếu",
-                    "value": "13/179 · 7,3%",
-                    "note": "Giá rao trung vị 34,4 tr/m²"
-                }
-            ],
-            "data_tables": [
-                {
-                    "eyebrow": "Bảng · Tách theo phường",
-                    "title": "Phường nào có tin đất nền giảm giá?",
-                    "note": "Tỷ lệ = tin đất nền có price_dropped=1 chia cho tổng tin đất nền trong cùng snapshot. Giá là giá rao trung vị/m² đất nền.",
-                    "columns": [
-                        {
-                            "key": "ward",
-                            "label": "Phường"
-                        },
-                        {
-                            "key": "tracked",
-                            "label": "Tin đất nền"
-                        },
-                        {
-                            "key": "dropped",
-                            "label": "Tin giảm giá"
-                        },
-                        {
-                            "key": "rate",
-                            "label": "Tỷ lệ"
-                        },
-                        {
-                            "key": "median_m2",
-                            "label": "Giá rao trung vị/m² đất nền"
-                        }
-                    ],
-                    "rows": [
-                        {
-                            "ward": "Định Hòa",
-                            "tracked": "18",
-                            "dropped": "3",
-                            "rate": "16,7%",
-                            "median_m2": "12,2 tr/m²"
-                        },
-                        {
-                            "ward": "Phú Hòa",
-                            "tracked": "10",
-                            "dropped": "1",
-                            "rate": "10,0%",
-                            "median_m2": "29,7 tr/m²"
-                        },
-                        {
-                            "ward": "Hiệp An",
-                            "tracked": "11",
-                            "dropped": "1",
-                            "rate": "9,1%",
-                            "median_m2": "12,3 tr/m²"
-                        },
-                        {
-                            "ward": "Phú Mỹ",
-                            "tracked": "16",
-                            "dropped": "1",
-                            "rate": "6,3%",
-                            "median_m2": "19,0 tr/m²"
-                        },
-                        {
-                            "ward": "Phú Tân",
-                            "tracked": "16",
-                            "dropped": "0",
-                            "rate": "0,0%",
-                            "median_m2": "20,0 tr/m²"
-                        },
-                        {
-                            "ward": "Phú Lợi",
-                            "tracked": "15",
-                            "dropped": "0",
-                            "rate": "0,0%",
-                            "median_m2": "27,7 tr/m²"
-                        },
-                        {
-                            "ward": "Hiệp Thành",
-                            "tracked": "15",
-                            "dropped": "0",
-                            "rate": "0,0%",
-                            "median_m2": "23,3 tr/m²"
-                        },
-                        {
-                            "ward": "Tân An",
-                            "tracked": "6",
-                            "dropped": "0",
-                            "rate": "0,0%",
-                            "median_m2": "15,2 tr/m²"
-                        },
-                        {
-                            "ward": "Chánh Mỹ",
-                            "tracked": "5",
-                            "dropped": "0",
-                            "rate": "0,0%",
-                            "median_m2": "23,1 tr/m²"
-                        },
-                        {
-                            "ward": "Phú Cường",
-                            "tracked": "4",
-                            "dropped": "0",
-                            "rate": "0,0%",
-                            "median_m2": "26,5 tr/m²"
-                        },
-                        {
-                            "ward": "Chánh Nghĩa",
-                            "tracked": "3",
-                            "dropped": "0",
-                            "rate": "0,0%",
-                            "median_m2": "32,5 tr/m²"
-                        },
-                        {
-                            "ward": "Tương Bình Hiệp",
-                            "tracked": "2",
-                            "dropped": "0",
-                            "rate": "0,0%",
-                            "median_m2": "28,8 tr/m²"
-                        }
-                    ]
-                }
-            ],
-            "charts": [
-                {
-                    "eyebrow": "Nhìn nhanh theo tỷ lệ",
-                    "title": "Bốn phường có tin đất nền giảm giá trong mẫu",
-                    "note": "Các phường còn lại không có dòng đất nền mang cờ giảm giá trong snapshot này.",
-                    "alt": "Biểu đồ tỷ lệ tin đất nền giảm giá tại Định Hòa, Phú Hòa, Hiệp An và Phú Mỹ",
-                    "rows": [
-                        {
-                            "label": "Định Hòa",
-                            "value_label": "16,7% · 3/18",
-                            "width": 100,
-                            "color": "#0f766e"
-                        },
-                        {
-                            "label": "Phú Hòa",
-                            "value_label": "10,0% · 1/10",
-                            "width": 60,
-                            "color": "#0f766e"
-                        },
-                        {
-                            "label": "Hiệp An",
-                            "value_label": "9,1% · 1/11",
-                            "width": 55,
-                            "color": "#0f766e"
-                        },
-                        {
-                            "label": "Phú Mỹ",
-                            "value_label": "6,3% · 1/16",
-                            "width": 38,
-                            "color": "#0f766e"
-                        }
-                    ]
-                }
-            ],
-            "sections": [
-                {
-                    "id": "dinh-hoa-dan-dau-ty-le",
-                    "heading": "Định Hòa đứng đầu tỷ lệ, nhưng phải nhìn cùng số tin",
-                    "paragraphs": [
-                        "Định Hòa có 3 tin đất nền giảm giá trên 18 tin đang theo dõi, tương đương 16,7%. Đây là tỷ lệ cao nhất trong 12 phường có dữ liệu đất nền. Giá rao trung vị của đất nền Định Hòa là 12,2 tr/m² trên 12 tin đủ giá/m².",
-                        "Phú Hòa là 1/10 tin, Hiệp An 1/11 tin và Phú Mỹ 1/16 tin. Không nên xếp hạng chỉ theo phần trăm: 1 tin trên 10 tin có thể biến động mạnh hơn 3 tin trên 18 tin."
-                    ],
-                    "bullets": [
-                        "Định Hòa: 3/18 tin đất nền, 16,7%.",
-                        "Phú Hòa: 1/10 tin đất nền, 10,0%.",
-                        "Hiệp An: 1/11 tin đất nền, 9,1%.",
-                        "Phú Mỹ: 1/16 tin đất nền, 6,3%."
-                    ]
-                },
-                {
-                    "id": "tach-dat-nen-nha-dat",
-                    "heading": "Đất nền và nhà đất không thể dùng chung một tỷ lệ",
-                    "paragraphs": [
-                        "Trong cùng cửa sổ dữ liệu, đất nền có 6/121 tin giảm giá, tương đương 5,0%. Nhà đất có 13/179 tin, tương đương 7,3%. Giá rao trung vị là 19,7 tr/m² cho đất nền và 34,4 tr/m² cho nhà đất.",
-                        "Chênh lệch này không có nghĩa nhà đất luôn dễ thương lượng hơn hoặc đất nền đang giữ giá hơn. Hai nhóm có diện tích, tài sản gắn liền với đất và cách rao khác nhau."
-                    ],
-                    "bullets": [
-                        "Đất nền: 121 tin, 6 tin giảm giá, 19,7 tr/m².",
-                        "Nhà đất: 179 tin, 13 tin giảm giá, 34,4 tr/m².",
-                        "Không lấy tỷ lệ nhà đất để suy ra đất nền cùng phường."
-                    ]
-                },
-                {
-                    "id": "kiem-tra-tin-dat-nen-giam-gia",
-                    "heading": "Một tin đất nền giảm giá cần kiểm tra gì?",
-                    "paragraphs": [
-                        "Cờ giảm giá chỉ trả lời tin có thay đổi giá trong dữ liệu theo dõi hay không. Nó chưa trả lời vì sao giảm, giá mới còn hiệu lực không, lô đất có đúng vị trí mô tả không hay giấy tờ đã đủ để giao dịch chưa.",
-                        "Sau khi mở tin, hãy ghi lại giá cũ nếu có, giá mới, diện tích, giá/m², thổ cư, mặt tiền và loại đường. Tiếp đó đối chiếu với tin đất nền khác cùng phường."
-                    ],
-                    "bullets": [
-                        "Xác nhận thời điểm và mức giá sau khi giảm.",
-                        "So giá/m² với đất nền cùng phường và điều kiện tương đương.",
-                        "Kiểm tra diện tích, thổ cư, đường vào, vị trí và giấy tờ.",
-                        "Xác minh quy hoạch và giá chốt tham khảo bằng nguồn độc lập."
-                    ]
-                },
-                {
-                    "id": "loc-radar-thu-dau-mot",
-                    "heading": "Dùng Radar để lọc thứ tự, không thay việc thẩm định",
-                    "paragraphs": [
-                        "Bạn có thể mở dashboard Thủ Dầu Một, chọn đất nền rồi đọc Định Hòa, Phú Hòa, Hiệp An và Phú Mỹ trước. Hãy đặt ngân sách, diện tích và phường cần xem; sau đó mở từng tin thay vì xem tỷ lệ tổng như một kết luận mua.",
-                        "Nguồn của snapshot là listings Facebook với source='facebook', is_active=1, is_blacklisted=0 và review_hidden=0. Radar BDS là bộ lọc dữ liệu ban đầu, không thay thẩm định pháp lý, quy hoạch hay cam kết lợi nhuận."
-                    ],
-                    "bullets": [
-                        "Mở dashboard và chọn đúng khu vực Thủ Dầu Một.",
-                        "Tách đất nền với nhà đất trước khi so giá.",
-                        "Đọc giá rao trung vị cùng số tin làm mẫu.",
-                        "Kiểm tra thực địa, pháp lý, quy hoạch và giá chốt trước khi đặt cọc."
-                    ]
-                }
-            ],
-            "checklist": [
-                "Đã hiểu tỷ lệ giảm giá là tỷ lệ dòng tin có thay đổi giá, không phải tỷ lệ lô đất chắc chắn đang bán rẻ.",
-                "Đã đọc cả tỷ lệ và số tin làm mẫu.",
-                "Đã tách đất nền và nhà đất trước khi so giá.",
-                "Đã kiểm tra giá mới, diện tích, giá/m², thổ cư, đường vào và vị trí.",
-                "Đã nhớ rằng giá rao không phải giá chốt giao dịch."
-            ]
-        },
-        "faq_note": "Giá trong bài là giá đang rao từ tin Facebook, không phải giá chốt giao dịch. Radar BDS là bộ lọc dữ liệu ban đầu, không thay thẩm định pháp lý, quy hoạch hay cam kết lợi nhuận.",
-        "final_cta": {
-            "title": "Mở Radar để kiểm tra từng tin đất nền",
-            "body": "Bắt đầu với Định Hòa, Phú Hòa, Hiệp An hoặc Phú Mỹ, sau đó tách đất nền và đọc giá rao cùng điều kiện của từng tin.",
-            "button": "Mở dashboard Thủ Dầu Một",
-            "button_href": "/?tab=signals&city=TH%E1%BB%A6%20D%E1%BA%A6U%20M%E1%BB%98T&date_range=all&utm_source=seo&utm_medium=article&utm_campaign=dat_nen_giam_gia_tdm_20260920"
-        },
-        "breadcrumbs": [
-            {
-                "name": "Trang chủ",
-                "href": "/",
-                "url": "https://radarbds.vn/"
-            },
-            {
-                "name": "Tin tức",
-                "href": "/tin-tuc",
-                "url": "https://radarbds.vn/tin-tuc"
-            },
-            {
-                "name": "Đất nền Thủ Dầu Một phường nào có nhiều tin giảm giá?",
-                "href": "/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia",
-                "url": "https://radarbds.vn/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia"
-            }
-        ]
-    },
+    'dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia': {'variant': 'knowledge',
+     'path': '/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia',
+     'category': {'key': 'kiem-tra-tin-rao', 'label': 'Kiểm tra tin rao'},
+     'title': 'Đất Thủ Dầu Một giảm giá: kiểm tra cùng lô | Radar BDS',
+     'description': 'Tin đất nền Thủ Dầu Một ghi giảm giá cần đối chiếu cùng lô, hai mốc giá và ngày quan sát. '
+                    'Xem ví dụ tính mức giảm; không dùng bảng phường cũ để chọn nơi mua.',
+     'keywords': 'đất nền Thủ Dầu Một giảm giá, kiểm tra lịch sử giá đất, cùng một lô đất, giá rao giảm',
+     'breadcrumb_label': 'Kiểm tra tin đất nền giảm giá',
+     'hero_badge': 'Kiểm tra tin rao',
+     'hero_title': 'Đất nền Thủ Dầu Một giảm giá: có đúng cùng một lô?',
+     'hero_text': 'Trước khi tính mức giảm, cần đối chiếu đúng lô và hai mốc giá có ngày ghi nhận. Bài không '
+                  'dùng bảng phường tháng 9 để kết luận khu nào đang có nhiều tin giảm giá.',
+     'scope_label': 'Thủ Dầu Một · đất nền',
+     'map_label': 'Kiểm tra tin đất nền giảm giá',
+     'hero_checks': ['Đối chiếu cùng một lô',
+                     'Ghi riêng giá và ngày quan sát',
+                     'Tính trên cùng diện tích',
+                     'Giá rao giảm không phải giá đã giao dịch'],
+     'primary_cta': 'Đối chiếu thông tin để nhận đúng lô',
+     'primary_href': '#doi-chieu-cung-lo',
+     'secondary_cta': 'Đọc cách tính tổng tiền mua đất',
+     'secondary_href': '/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao',
+     'next_step_text': 'Nút đưa tới bước đối chiếu vị trí, diện tích và điều kiện lô đất ngay trong bài; không '
+                       'mở danh sách tin giảm giá đã được xác nhận.',
+     'hero_metric': {'label': 'Trước khi tính mức giảm',
+                     'value': 'Nhận đúng lô',
+                     'delta': 'Hai mốc giá phải so được',
+                     'note': 'Hướng dẫn biên tập ngày 09/12/2026; không phải thống kê thị trường mới.'},
+     'property_card': {'status': 'Hướng dẫn đối chiếu',
+                       'title': 'Cùng lô, cùng điều kiện, khác mốc giá',
+                       'price': 'Chưa rõ thì chưa tính mức giảm',
+                       'metric_a': 'Loại hình',
+                       'metric_a_value': 'Đất nền',
+                       'metric_b': 'Ví dụ số',
+                       'metric_b_value': 'Giả định'},
+     'local_links_title': 'Đọc tiếp theo điều cần kiểm tra',
+     'local_links': [{'label': 'Đơn giá thấp có vừa tổng ngân sách?',
+                      'href': '/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao',
+                      'description': 'Ví dụ tính tổng tiền, giữ đúng diện tích và tách đất nền khỏi nhà đất.'},
+                     {'label': 'Thủ Dầu Một: đọc tin theo ngân sách đến 3 tỷ',
+                      'href': '/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon',
+                      'description': 'Hướng dẫn đọc tổng giá và loại hình, không phải danh sách tài sản đã xác '
+                                     'nhận.'}],
+     'faq': [{'q': 'Phường nào ở Thủ Dầu Một hiện có nhiều tin đất nền giảm giá?',
+              'a': 'Bài chưa có dữ liệu mới đã đối soát để xếp hạng phường. Bảng từ bản ngày 20/09/2026 đã được '
+                   'gỡ, không dùng để chọn khu vực hiện tại. Thiếu dữ liệu không có nghĩa là không có tin giảm '
+                   'giá.'},
+             {'q': 'Tin ghi cắt lỗ có chứng minh giá đã giảm không?',
+              'a': 'Chưa. Lời rao không thay cho hai mốc giá có ngày ghi nhận của đúng cùng một lô. Giá rao giảm '
+                   'cũng không chứng minh người bán lỗ vì chưa biết giá mua và chi phí của họ.'},
+             {'q': 'Không tìm được giá cũ thì tính phần trăm giảm thế nào?',
+              'a': 'Chưa tính. Ghi chưa có mốc đối chiếu và hỏi lại giá cũ, thời điểm, diện tích và điều kiện đi '
+                   'kèm. Không lấy giá của lô khác hoặc một con số tự điền làm giá cũ.'},
+             {'q': 'Giảm 5% trong ví dụ có phải mức giảm tại Thủ Dầu Một không?',
+              'a': 'Không. Đây là ví dụ giả định: giá rao từ 2.400 xuống 2.280 triệu đồng trên cùng diện tích '
+                   '100 m², chênh 120 triệu đồng, bằng 5% giá cũ. Không phải tin đang bán, giá giao dịch hay '
+                   'thống kê địa bàn.'},
+             {'q': 'Tin mới có diện tích khác tin cũ thì còn so mức giảm được không?',
+              'a': 'Chưa thể so trực tiếp. Cần làm rõ đó có còn là cùng tài sản, cùng diện tích và cùng điều '
+                   'kiện chào bán hay không. Tổng giá thấp hơn có thể đi cùng phần diện tích nhỏ hơn; không tự '
+                   'ghi là giảm giá của cùng một lô.'}],
+     'article': {'published_at': '2026-09-20',
+                 'modified_at': '2026-12-09',
+                 'illustration': {'src': '/static/images/seo/tdm-price-drop-check-20261209.webp',
+                                  'alt': 'Ví dụ giả định cùng lô 100 m²: giá rao từ 2.400 xuống 2.280 triệu '
+                                         'đồng, giảm 120 triệu đồng bằng 5% giá cũ',
+                                  'caption': 'Sơ đồ gốc do Radar BDS biên soạn ngày 09/12/2026. Toàn bộ số là '
+                                             'giả định để kiểm phép tính, không phải tin rao, giá thị trường hay '
+                                             'ảnh hiện trường.',
+                                  'width': 1200,
+                                  'height': 630},
+                 'intro': ['Tin đất nền Thủ Dầu Một ghi giảm giá chỉ đáng đối chiếu khi hai mốc giá thuộc đúng '
+                           'cùng một lô và có ngày ghi nhận. Cần kiểm lại diện tích, điều kiện chào bán và giá '
+                           'hiện tại. Một lời rao cắt lỗ chưa chứng minh tài sản đã giảm giá.',
+                           'Biên tập ngày 09/12/2026: bài chưa có dữ liệu mới đã đối soát để xếp hạng phường '
+                           'theo tin giảm giá. Bảng, biểu đồ và gợi ý thứ tự phường từ bản ngày 20/09/2026 đã '
+                           'được gỡ. Phần dưới hướng dẫn kiểm một tin cụ thể; không phải bảng giá hay thống kê '
+                           'địa bàn cập nhật.'],
+                 'summary_cards': [{'label': 'Câu hỏi đầu tiên',
+                                    'value': 'Có đúng cùng lô?',
+                                    'note': 'So vị trí, diện tích và điều kiện chào bán trước khi so số tiền.'},
+                                   {'label': 'Mốc cần ghi',
+                                    'value': 'Giá và ngày quan sát',
+                                    'note': 'Ngày đọc được tin không mặc định là ngày người bán đổi giá.'},
+                                   {'label': 'Phạm vi bài',
+                                    'value': 'Hướng dẫn kiểm tra',
+                                    'note': 'Không xếp hạng phường hoặc suy thanh khoản từ tin giảm giá.'}],
+                 'data_tables': [{'eyebrow': 'Ví dụ tính toán · không phải thống kê thị trường',
+                                  'title': 'Từ 2,4 xuống 2,28 tỷ: giảm bao nhiêu nếu đúng cùng lô?',
+                                  'note': 'Ví dụ giả định do Radar BDS biên soạn, không phải tin rao. Giả sử '
+                                          'cùng lô, cùng diện tích toàn thửa và điều kiện chào bán; hai mốc quan '
+                                          'sát chỉ minh họa trình tự, không gắn với ngày thị trường.',
+                                  'columns': [{'key': 'observation', 'label': 'Mốc giả định'},
+                                              {'key': 'price_million', 'label': 'Giá rao (triệu đồng)'},
+                                              {'key': 'area_m2', 'label': 'Toàn thửa (m²)'},
+                                              {'key': 'unit_million', 'label': 'Đơn giá (triệu đồng/m²)'},
+                                              {'key': 'meaning', 'label': 'Cách đọc'}],
+                                  'rows': [{'observation': 'Lần quan sát trước',
+                                            'price_million': '2400',
+                                            'area_m2': '100',
+                                            'unit_million': '24',
+                                            'meaning': 'Mốc giá cũ để đối chiếu'},
+                                           {'observation': 'Lần quan sát sau',
+                                            'price_million': '2280',
+                                            'area_m2': '100',
+                                            'unit_million': '22,8',
+                                            'meaning': 'Thấp hơn 120 triệu đồng, bằng 5% giá cũ'}]}],
+                 'charts': [],
+                 'sections': [{'id': 'khong-xep-hang-phuong',
+                               'heading': 'Chưa đủ dữ liệu mới để chọn phường theo tin giảm giá',
+                               'paragraphs': ['Bài không xác nhận phường nào ở Thủ Dầu Một đang có nhiều đất nền '
+                                              'giảm giá. Một bảng đếm dòng tin trong thời gian ngắn trước đây '
+                                              'không đủ để xếp thứ tự nơi nên đi xem hiện tại, nhất là khi có '
+                                              'tin đăng lại và các phường có ít mẫu.',
+                                              'Số tin ghi giảm, số lô riêng biệt và mức giảm giá là ba điều khác '
+                                              'nhau. Một lô được đăng nhiều lần không trở thành nhiều lô giảm '
+                                              'giá. Muốn lập thống kê mới cần cùng kỳ, cùng loại hình, nhận đúng '
+                                              'lô và đủ mẫu; bài này không thay các dữ kiện còn thiếu bằng số '
+                                              'toàn khu vực.']},
+                              {'id': 'doi-chieu-cung-lo',
+                               'heading': 'Đối chiếu thông tin nào để biết có đúng cùng một lô?',
+                               'paragraphs': ['Đặt mô tả ở hai mốc cạnh nhau và kiểm tra vị trí cụ thể, diện '
+                                              'tích toàn thửa, kích thước, phần đất ở được nêu và đường vào. '
+                                              'Cùng tên phường hoặc cùng một mức diện tích chưa đủ. Nếu có điểm '
+                                              'khác, hỏi rõ trước khi gọi đó là lịch sử giá của một lô.',
+                                              'Chẳng hạn, hai tin cùng ghi 100 m² nhưng một tin mô tả lô góc, '
+                                              'tin kia không nêu; chưa thể coi đó là cùng tài sản hoặc tự kết '
+                                              'luận tin sau đã đổi giá. Ảnh và mô tả là đầu mối để kiểm tra, '
+                                              'không tự chứng minh quyền sở hữu hay hiện trạng. Thông tin người '
+                                              'đăng cần được ghi riêng với điều đã xác minh.'],
+                               'bullets': ['Vị trí: cùng đoạn đường, khu vực và dấu hiệu nhận biết hay mới chỉ '
+                                           'cùng phường?',
+                                           'Diện tích: toàn thửa, kích thước và phần đất ở có thống nhất không?',
+                                           'Đường vào: hiện trạng, bề rộng và cách tính có thay đổi trong lời mô '
+                                           'tả không?',
+                                           'Phạm vi bán: còn nguyên lô hay đã đổi phần diện tích, công trình '
+                                           'hoặc điều kiện giá?',
+                                           'Chưa rõ một điểm quan trọng: ghi chưa xác nhận cùng lô, không tự nối '
+                                           'hai giá.']},
+                              {'id': 'hai-moc-gia',
+                               'heading': 'Ghi hai mốc giá cùng ngày quan sát, đừng đoán ngày đổi giá',
+                               'paragraphs': ['Mỗi mốc cần giá rao, đơn vị tiền, diện tích đi kèm và ngày bạn '
+                                              'đọc được thông tin. Ngày quan sát sau chỉ cho biết lúc đó bạn '
+                                              'thấy giá nào; chưa cho biết chính xác người bán đổi giá vào lúc '
+                                              'nào. Nếu có ngày người bán xác nhận, ghi riêng cùng nguồn xác '
+                                              'nhận.',
+                                              'Lời ghi giảm sâu hoặc cắt lỗ chưa cho biết giá cũ. Nếu không tìm '
+                                              'được mốc cũ thuộc đúng lô, để trống phần mức giảm và hỏi lại. '
+                                              'Đừng lấy giá một lô lân cận, giá cao được nhắc trong quảng cáo '
+                                              'hoặc giá mua tự suy làm mốc thay thế.',
+                                              'Giá rao mới cũng cần hỏi còn hiệu lực không và áp dụng cho toàn '
+                                              'lô hay theo một điều kiện khác. Không xem một nhãn tự động là '
+                                              'bằng chứng đã xác minh từng lần đổi giá. Nếu dữ kiện không khớp, '
+                                              'quay lại kiểm lô và đơn vị thay vì cố tính ra phần trăm.']},
+                              {'id': 'tinh-muc-giam',
+                               'heading': 'Tính mức giảm trên giá cũ, giữ nguyên diện tích',
+                               'paragraphs': ['Mức giảm bằng giá cũ trừ giá mới. Phần trăm giảm bằng mức giảm '
+                                              'chia giá cũ rồi nhân 100; giá cũ phải lớn hơn 0 và hai số phải '
+                                              'cùng đơn vị. Chỉ áp dụng phép so trực tiếp khi đã giữ nguyên tài '
+                                              'sản và điều kiện chào bán.',
+                                              'Trong bảng giả định, 2.400 trừ 2.280 bằng 120 triệu đồng; 120 '
+                                              'chia 2.400 nhân 100 bằng 5%. Trên diện tích toàn thửa 100 m² '
+                                              'không đổi, đơn giá từ 24 xuống 22,8 triệu đồng/m². Các số chỉ '
+                                              'minh họa cách tính, không phải giá một lô ở Thủ Dầu Một.',
+                                              'Nếu diện tích sau khác trước, tổng tiền thấp hơn chưa đủ để nói '
+                                              'cùng lô đã giảm giá. Cũng không đổi mẫu số từ toàn thửa sang phần '
+                                              'đất ở giữa hai lần tính. Muốn đối chiếu mức giảm, phải làm rõ '
+                                              'thay đổi đó trước.'],
+                               'links': [{'label': 'Đọc ví dụ đơn giá × diện tích để kiểm lại tổng tiền',
+                                          'href': '/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao',
+                                          'track': 'article_read_unit_price_guide'}]},
+                              {'id': 'giam-gia-khong-phai-loi-nhuan',
+                               'heading': 'Giá rao giảm chưa có nghĩa tài sản rẻ hoặc đã có người mua',
+                               'paragraphs': ['Giá rao thấp hơn trước không tự chứng minh giá mới thấp hơn các '
+                                              'lô tương đồng. Sau khi kiểm được hai mốc, vẫn cần nhóm so sánh '
+                                              'phù hợp về vị trí, diện tích, đường vào và thông tin đất ở. Tách '
+                                              'đất nền khỏi nhà đất có công trình; không dùng chung một tỷ lệ để '
+                                              'chọn loại tài sản.',
+                                              'Mức giảm cũng không chứng minh người bán lỗ vì chưa biết giá mua '
+                                              'và chi phí của họ. Giá rao không phải giá giao dịch; số tin giảm '
+                                              'giá không đo thanh khoản. Một tin không còn xuất hiện có thể có '
+                                              'nhiều nguyên nhân, không đủ để tự ghi đã bán.']},
+                              {'id': 'nguon-va-gioi-han',
+                               'heading': 'Nguồn biên tập, giới hạn và bước tiếp theo',
+                               'paragraphs': ['Nguồn của bản sửa là toàn văn bài Radar BDS xuất bản ngày '
+                                              '20/09/2026 và phần hướng dẫn đối chiếu do Radar BDS biên soạn '
+                                              'ngày 09/12/2026. Bảng và sơ đồ mới là ví dụ tính toán giả định; '
+                                              'không lấy dữ liệu tin riêng tư, không công bố một mẫu giá thị '
+                                              'trường mới.',
+                                              'Bạn có thể tự ghi một dòng cho mỗi mốc gồm ngày quan sát, giá, '
+                                              'diện tích, điều kiện và thông tin chưa rõ. Nếu chưa xác nhận cùng '
+                                              'lô, dừng ở câu hỏi cần hỏi lại. Nếu đã đối chiếu được, tính mức '
+                                              'giảm rồi mới so với các tài sản tương đồng; không bỏ qua kiểm tra '
+                                              'thực địa và hồ sơ trước quyết định giao dịch.'],
+                               'links': [{'label': 'Hướng dẫn đọc tổng giá và diện tích ở Thủ Dầu Một — sửa ngày '
+                                                   '06/12/2026',
+                                          'href': '/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao',
+                                          'track': 'article_read_budget_math'}]}],
+                 'checklist': ['Đã xác nhận có đủ thông tin để đối chiếu đúng cùng một lô.',
+                               'Đã ghi hai mốc giá, đơn vị và ngày quan sát; không đoán ngày đổi giá.',
+                               'Đã giữ nguyên diện tích và điều kiện chào bán khi tính mức giảm.',
+                               'Thiếu giá cũ thì ghi chưa có mốc đối chiếu, không tự điền số.',
+                               'Đã tách đất nền khỏi nhà đất và lời người đăng khỏi thông tin xác minh.',
+                               'Không suy giá giao dịch, thua lỗ hay thanh khoản từ nhãn giảm giá.']},
+     'final_cta': {'title': 'Đối chiếu đúng lô trước khi tính mức giảm',
+                   'body': 'Quay lại các thông tin nhận diện và ghi riêng điều chưa rõ.',
+                   'button': 'Đối chiếu thông tin để nhận đúng lô',
+                   'button_href': '#doi-chieu-cung-lo'},
+     'breadcrumbs': [{'name': 'Trang chủ', 'href': '/', 'url': 'https://radarbds.vn/'},
+                     {'name': 'Tin tức', 'href': '/tin-tuc', 'url': 'https://radarbds.vn/tin-tuc'},
+                     {'name': 'Kiểm tra tin đất nền giảm giá',
+                      'href': '/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia',
+                      'url': 'https://radarbds.vn/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia'}]},
     "dat-nen-ben-cat-duoi-2-ty-khu-nao-con-nhieu-tin": {
         "variant": "knowledge",
         "path": "/tin-tuc/dat-nen-ben-cat-duoi-2-ty-khu-nao-con-nhieu-tin",
