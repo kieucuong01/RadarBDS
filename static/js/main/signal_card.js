@@ -337,7 +337,9 @@
       + '<div class="price-fair"><span class="price-label price-label-fair">ĐỊNH GIÁ</span>'
       + valuationHtml(item) + '</div></div>'
       + (isSignal ? signalEvidence(item, mos) : '')
-      + (compareAsking ? '<div class="sc-evidence"><div><strong>Ghi nhận</strong> '
+      + (compareAsking ? '<div class="sc-evidence">'
+        + (item.comparison_label ? '<div><strong>' + esc(item.comparison_label) + '</strong></div>' : '')
+        + '<div><strong>Ghi nhận</strong> '
         + esc(item.observed_at_label || 'Chưa rõ thời điểm') + '</div><div>'
         + esc(item.comparison_note || '') + '</div></div>' : '')
       + '<div class="sc-meta-chips">'

@@ -1,41 +1,25 @@
 """Compact, tier-safe comparable listing cards for detail surfaces."""
 from __future__ import annotations
 
-import re
-import unicodedata
-
 from services.market_data import (
     LATEST_SHADOW_VALUATION_CTE,
     _display_fair_sql,
     _display_mos_sql,
     format_signal_card_record,
     resolve_image_url,
+    listing_date_range_filter,
+    listing_activity_at_sql,
+    listing_activity_sort_sql,
 )
-from services.signal_quality import LATEST_VALUATION_CTE
-from services.comparison_evidence import add_comparison_evidence, comparison_summary
+from services.signal_quality import ACTIONABLE_SUPPRESS_FLAGS, LATEST_VALUATION_CTE
+from services.comparison_evidence import (
+    add_comparison_evidence, comparison_fit, comparison_summary, residential_ratio,
+)
 
-
-def _fold(value: object) -> str:
-    text = str(value or "").replace("Đ", "D").replace("đ", "d")
-    return "".join(
-        char
-        for char in unicodedata.normalize("NFD", text)
-        if unicodedata.category(char) != "Mn"
-    ).lower()
-
-
-def _title_tokens(value: object) -> set[str]:
-    return {
-        token
-        for token in re.findall(r"[a-z0-9]+", _fold(value))
-        if len(token) >= 2
-    }
-
-
-def _jaccard(left: set[str], right: set[str]) -> float:
-    if not left or not right:
-        return 0.0
-    return len(left & right) / len(left | right)
+# Asking-price evidence is independent of a model's over/under-valuation verdict.
+_UNRELIABLE_MEASUREMENT_FLAGS = "|".join(sorted(
+    (ACTIONABLE_SUPPRESS_FLAGS - {"review_bad_valuation"}) | {"approximate_price_text"}
+))
 
 
 def load_listing_comparison(conn, listing_id: int, tier: str, limit: int = 18) -> dict:
@@ -66,7 +50,10 @@ def load_listing_comparison(conn, listing_id: int, tier: str, limit: int = 18) -
         "l.tx_type = 'ban'",
         "l.price_per_m2 > 0",
         "COALESCE(l.suspicious_bait,0)=0",
-        "COALESCE(l.extraction_quality_flags,'') !~ 'ambiguous_price_text|multi_lot_listing|area_dimension_conflict'",
+        "COALESCE(l.extraction_quality_flags,'') !~ ?",
+        "COALESCE(v.source_quality_flags,'') !~ ?",
+        "COALESCE(sv.source_quality_flags,'') !~ ?",
+        "COALESCE(l.source_status,'unknown') <> 'inactive'",
         "l.ward = ?",
         "l.property_type = ?",
         "l.price_ty > 0",
@@ -77,7 +64,8 @@ def load_listing_comparison(conn, listing_id: int, tier: str, limit: int = 18) -
         "COALESCE(l.possibly_duplicate,0)=0",
     ]
     params: list[object] = [
-        listing_id, current.get("duplicate_of_id") or listing_id, current["ward"],
+        listing_id, current.get("duplicate_of_id") or listing_id,
+        *[_UNRELIABLE_MEASUREMENT_FLAGS] * 3, current["ward"],
         current["property_type"], area * 0.75, area * 1.30,
     ]
     if tier != "admin":
@@ -85,6 +73,13 @@ def load_listing_comparison(conn, listing_id: int, tier: str, limit: int = 18) -
     if current.get("source_id"):
         where.append("(l.source, l.source_id) IS DISTINCT FROM (?, ?)")
         params.extend([current["source"], current["source_id"]])
+
+    date_where, date_params = listing_date_range_filter("3m", "l.")
+    where.extend(date_where)
+    params.extend(date_params)
+    target_ratio = residential_ratio(current.get("tho_cu_m2"), area)
+    land_gap_sql = "ABS(l.tho_cu_m2 / l.area_m2 - ?)"
+    valid_land_sql = "l.tho_cu_m2 BETWEEN 0 AND l.area_m2"
 
     rows = conn.execute(
         f"""
@@ -94,7 +89,8 @@ def load_listing_comparison(conn, listing_id: int, tier: str, limit: int = 18) -
                l.area_m2, l.frontage_m, l.depth_m, l.price_per_m2,
                l.property_type, l.road_tier, l.road_name, l.road_type,
                l.road_width_m, l.tho_cu_m2, l.tho_cu_ratio,
-               l.posted_at, l.crawled_at, l.last_seen_at, l.source, l.is_hot,
+               l.posted_at, l.crawled_at, l.last_seen_at, l.price_updated_at, l.first_seen_at,
+               {listing_activity_at_sql('l')} AS activity_at, l.source, l.is_hot,
                l.price_dropped, l.suspicious_bait, l.price_drop_pct,
                l.price_first_ty, l.duplicate_of_id, l.has_so,
                COALESCE(v.actual_ppm2, sv.actual_ppm2, l.price_per_m2) AS actual_ppm2,
@@ -135,39 +131,39 @@ def load_listing_comparison(conn, listing_id: int, tier: str, limit: int = 18) -
             WHERE li.listing_id = l.id
         ) img_count ON TRUE
         WHERE {" AND ".join(where)}
-        ORDER BY CASE WHEN l.road_tier = ? AND l.road_tier > 0 THEN 0 ELSE 1 END,
+        ORDER BY CASE WHEN l.road_tier = ? AND l.road_tier BETWEEN 1 AND 5
+                           AND {valid_land_sql} AND ((l.tho_cu_m2 > 0) = (? > 0))
+                           AND {land_gap_sql} <= 0.200000001 THEN 0 ELSE 1 END,
+                 CASE WHEN l.road_tier = ? AND l.road_tier BETWEEN 1 AND 5 THEN 0 ELSE 1 END,
+                 CASE WHEN {valid_land_sql} THEN {land_gap_sql} ELSE NULL END ASC NULLS LAST,
                  ABS(l.area_m2 - ?) ASC,
-                 COALESCE(l.last_seen_at, l.crawled_at) DESC NULLS LAST, l.id DESC
+                 {listing_activity_sort_sql('l')} DESC NULLS LAST, l.id DESC
         LIMIT 40
         """,
-        params + [current["road_tier"], area],
+        params + [current["road_tier"], target_ratio, target_ratio, current["road_tier"], target_ratio, area],
     ).fetchall()
 
-    current_tokens = _title_tokens(current["title"])
     ranked = []
     for row in rows:
         candidate_area = float(row["area_m2"] or 0)
         area_gap = abs(candidate_area - area) / area if area and candidate_area else 0.0
-        road_gap = 0
-        if current["road_tier"]:
-            road_gap = abs(row["road_tier"] - current["road_tier"]) if row["road_tier"] else 2
-        score = 100.0
-        score -= min(45.0, area_gap * 55.0)
-        score -= min(12.0, road_gap * 6.0)
-        score += min(12.0, _jaccard(current_tokens, _title_tokens(row["title"])) * 12.0)
-        ranked.append((round(max(0.0, min(99.0, score)), 1), area_gap, row))
+        close, same_road, land_gap = comparison_fit(row, area=area, road_tier=current["road_tier"], tho_cu=current.get("tho_cu_m2"))
+        ranked.append(((not close, not same_road, land_gap if land_gap is not None else 2, area_gap), close, row))
 
-    ranked.sort(key=lambda item: (-item[0], item[1]))
+    ranked.sort(key=lambda item: item[0])
     output = []
-    for score, _area_gap, row in ranked[: min(max(int(limit or 18), 1), 18)]:
+    for _rank, close, row in ranked[: min(max(int(limit or 18), 1), 18)]:
         primary = resolve_image_url(row["primary_local_path"], row["primary_img_url"])
         item = format_signal_card_record(row, primary, tier=tier)
         item["detail_url"] = f"/listing/{int(row['id'])}"
-        item["match_score"] = score
+        item["comparison_group"] = "close" if close else "supplemental"
+        item["comparison_label"] = "Gần đặc điểm" if close else "Tham khảo thêm"
         output.append(add_comparison_evidence(
             item, row, area=area, road_tier=current["road_tier"], tho_cu=current.get("tho_cu_m2"),
         ))
-    return {"comps": output, "comparison_summary": comparison_summary(current["price_per_m2"], output)}
+    summary = comparison_summary(current["price_per_m2"], output, close_only=True)
+    summary += " Cùng khu vực, cùng loại BĐS, diện tích 75–130%, đăng hoặc đổi giá trong 3 tháng. Nhóm gần đặc điểm có cùng nhóm đường và tỷ lệ thổ cư tương đương. Đây là giá rao, chưa phải giá giao dịch."
+    return {"comps": output, "comparison_summary": summary}
 
 
 def load_listing_comparables(conn, listing_id: int, tier: str, limit: int = 18) -> list[dict]:

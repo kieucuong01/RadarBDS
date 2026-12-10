@@ -90,6 +90,17 @@ Use this when a task touches user-facing deal quality, dedup/history, valuation,
 
 ## Valuation Rules
 
+Listing-detail/modal “lô tương tự” are asking-price comparisons, not confirmed
+transactions or model training samples. Keep the same normalized ward, sale/type
+and 75–130% area range; use genuine post/price activity within three months,
+exclude inactive/hidden/duplicate and unreliable measurement records. Rank known
+road and residential-land fit before area/time, without promotional title scores.
+Only the same known road group, the same presence/absence of residential land,
+and residential ratios within 20 percentage points form the close subset used
+for summary statistics. Other eligible rows are labeled supplemental; missing
+road/thổ cư evidence must not imply a close match. `listings.area` is a ward/cache
+field, not proof of parent-city/province identity.
+
 - Facebook is the primary valuation baseline.
 - If a canonical segment has fewer than 35 Facebook samples, strict-pass Guland rows may supplement training with weight `0.4`.
 - Strict Guland baseline rows must have no source/valuation quality flags, no old-post/extreme/bait/cluster/human-bad flags, valid ward/area/price, and known `road_tier` for `dat_vuon` or lots >= 1000 m2.

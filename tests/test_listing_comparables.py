@@ -36,6 +36,7 @@ def _current():
         "tx_type": "ban",
         "road_tier": 2,
         "price_per_m2": 20.0,
+        "tho_cu_m2": 60.0,
     }
 
 
@@ -133,7 +134,8 @@ def test_comparison_uses_observed_asking_prices_and_lists_the_lot_differences():
                  road_tier=3, last_seen_at="2026-11-21T21:30:00+00:00")
             for i, price in enumerate([13, 16, 22, 30, 85])]
     result = load_listing_comparison(_ComparableConnection(subject, rows), 1, "guest")
-    assert "5 tin dưới đây: 22 triệu/m²" in result["comparison_summary"]
+    assert "5 tin chỉ để tham khảo thêm" in result["comparison_summary"]
+    assert "Trung vị" not in result["comparison_summary"]
     first = result["comps"][0]
     assert first["asking_ppm2"] == 13
     assert first["observed_at_label"] == "22/11/2026 04:30"
@@ -141,12 +143,58 @@ def test_comparison_uses_observed_asking_prices_and_lists_the_lot_differences():
     assert "Thổ cư ít hơn 20 m²" in first["comparison_note"]
 
 
+def test_close_matches_rank_before_promotion_copy_and_do_not_pool_supplemental_prices():
+    from services.listing_comparables import load_listing_comparison
+
+    close = [dict(_candidate(i), price_per_m2=price, area_m2=100,
+                  title="Khác cách viết") for i, price in enumerate([13, 16, 22, 30, 35])]
+    broad = dict(_candidate(10), title="Current listing", area_m2=100,
+                 road_tier=1, price_per_m2=999)
+    land_mismatch = dict(_candidate(11), title="Current listing", area_m2=100,
+                         tho_cu_m2=0, price_per_m2=888)
+    result = load_listing_comparison(_ComparableConnection(_current(), [broad, land_mismatch, *close]), 1, "guest")
+    assert [row["id"] for row in result["comps"][:5]] == [row["id"] for row in close]
+    assert all(row["comparison_group"] == "close" for row in result["comps"][:5])
+    assert all(row["comparison_group"] == "supplemental" for row in result["comps"][5:])
+    assert "5 tin gần đặc điểm: 22 triệu/m²" in result["comparison_summary"]
+    assert "2 tin chỉ để tham khảo thêm" in result["comparison_summary"]
+    assert "%" not in result["comps"][0]["comparison_label"]
+
+
+def test_missing_land_or_road_information_never_creates_a_close_match():
+    from services.listing_comparables import load_listing_comparison
+
+    for missing in ({"tho_cu_m2":None}, {"road_tier":0}):
+        result = load_listing_comparison(_ComparableConnection(dict(_current(), **missing), [_candidate(0)]), 1, "guest")
+        assert result["comps"][0]["comparison_group"] == "supplemental"
+        assert "Trung vị" not in result["comparison_summary"]
+        assert "Chưa có tin đủ gần đặc điểm" in result["comparison_summary"]
+
+
+def test_legacy_area_cache_is_not_mistaken_for_a_parent_city_key():
+    from services.listing_comparables import load_listing_comparison
+
+    for area in (None, "", "Phú Lợi", "Thủ Dầu Một"):
+        conn = _ComparableConnection(dict(_current(), area=area), [_candidate(0)])
+        result = load_listing_comparison(conn, 1, "guest")
+        assert len(result["comps"]) == 1
+        assert "l.area =" not in conn.queries[-1]
+
+
+def test_no_residential_land_is_not_pooled_with_even_a_small_residential_share():
+    from services.listing_comparables import load_listing_comparison
+
+    result = load_listing_comparison(_ComparableConnection(dict(_current(), tho_cu_m2=0),
+                                    [dict(_candidate(0), tho_cu_m2=10)]), 1, "guest")
+    assert result["comps"][0]["comparison_group"] == "supplemental"
+
+
 def test_small_and_empty_comparisons_explain_available_evidence():
     from services.listing_comparables import load_listing_comparison
 
-    row = dict(_candidate(0), crawled_at=None, posted_at="2026-11-21")
+    row = dict(_candidate(0), crawled_at=None, posted_at="2026-11-21", tho_cu_m2=None)
     result = load_listing_comparison(_ComparableConnection(_current(), [row]), 1, "guest")
-    assert "Chỉ có 1 tin rao" in result["comparison_summary"]
+    assert "1 tin chỉ để tham khảo thêm" in result["comparison_summary"]
     assert "Trung vị" not in result["comparison_summary"]
     assert result["comps"][0]["observed_at_label"] is None
     assert "Chưa đủ dữ liệu đối chiếu thổ cư" in result["comps"][0]["comparison_note"]

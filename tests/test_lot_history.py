@@ -227,11 +227,16 @@ class LotHistoryApiTest(unittest.TestCase):
             self.assertNotIn(self.canonical_id, load_card_price_history(conn, [card], "admin"))
 
     def test_guest_comparison_counts_only_distinct_visible_sales_in_the_segment(self):
+        from datetime import date, timedelta
         from db.connection import get_conn
 
         with get_conn() as conn:
             eligible = self._insert_listing(conn, url=self.url_prefix + "/sale", source_id="sale-" + self.token,
-                                            price_per_m2=45)
+                                            price_per_m2=45, posted_at=date.today().isoformat())
+            # A recrawl cannot make an old post a fresh comparison.
+            old = self._insert_listing(conn, url=self.url_prefix + "/old", source_id="old-" + self.token,
+                                       posted_at=(date.today()-timedelta(days=120)).isoformat())
+            conn.execute("UPDATE listings SET last_seen_at=CURRENT_TIMESTAMP WHERE id=?", (old,))
             self._insert_listing(conn, url=self.url_prefix + "/same-post", source_id="fb-old-" + self.token)
             for column, value in [
                 ("tx_type", "thue"), ("area_m2", 200), ("property_type", "nha_dat"),
@@ -241,10 +246,43 @@ class LotHistoryApiTest(unittest.TestCase):
                 listing = self._insert_listing(conn, url=self.url_prefix + "/" + column,
                                                source_id=column + self.token)
                 conn.execute(f"UPDATE listings SET {column}=? WHERE id=?", (value, listing))
+            for column, value in [
+                ("source_status", "inactive"),
+                ("extraction_quality_flags", "price_area_inconsistent"),
+                ("extraction_quality_flags", "review_bad_extraction"),
+                ("extraction_quality_flags", "missing_area_evidence"),
+                ("extraction_quality_flags", "approximate_price_text"),
+            ]:
+                listing = self._insert_listing(conn, url=self.url_prefix + "/bad-" + str(len(self.listing_ids)),
+                                               source_id="bad-" + str(len(self.listing_ids)) + self.token,
+                                               posted_at=date.today().isoformat())
+                conn.execute(f"UPDATE listings SET {column}=? WHERE id=?", (value, listing))
         data = self.client.get(f"/api/history/{self.canonical_id}").get_json()
         self.assertEqual([r["id"] for r in data["comps"]], [eligible])
         self.assertEqual(data["comps"][0]["asking_ppm2"], 45)
-        self.assertIn("Chỉ có 1 tin rao", data["comparison_summary"])
+        self.assertIn("1 tin chỉ để tham khảo thêm", data["comparison_summary"])
+
+    def test_close_comparison_survives_candidate_cap_and_uses_real_price_activity(self):
+        from datetime import date, timedelta
+        from db.connection import get_conn
+        from services.listing_comparables import load_listing_comparison
+
+        with get_conn() as conn:
+            conn.execute("UPDATE listings SET road_tier=2, tho_cu_m2=60 WHERE id=?", (self.canonical_id,))
+            for index in range(42):
+                row_id = self._insert_listing(conn, url=f"{self.url_prefix}/broad-{index}",
+                                              source_id=f"broad-{index}-{self.token}",
+                                              posted_at=date.today().isoformat())
+                conn.execute("UPDATE listings SET road_tier=2 WHERE id=?", (row_id,))
+            close_id = self._insert_listing(conn, url=self.url_prefix+"/close", source_id="close-"+self.token,
+                                            area_m2=110, posted_at=(date.today()-timedelta(days=120)).isoformat())
+            conn.execute("UPDATE listings SET road_tier=2, tho_cu_m2=66, price_updated_at=CURRENT_TIMESTAMP WHERE id=?", (close_id,))
+            result = load_listing_comparison(conn, self.canonical_id, "guest")
+            self.assertEqual(result["comps"][0]["id"], close_id)
+            self.assertEqual(result["comps"][0]["comparison_group"], "close")
+            self.assertEqual(result["comps"][0]["card_date_reason"], "price_updated")
+            self.assertIn("Chỉ có 1 tin rao gần đặc điểm", result["comparison_summary"])
+            self.assertEqual(len(result["comps"]), 18)
 
     def test_lot_history_includes_facebook_same_price_and_non_facebook_drop_only(self):
         response = self.client.get(f"/api/history/{self.canonical_id}")

@@ -52,6 +52,13 @@ assert.doesNotMatch(comparable, /favorite-btn/);
 assert.doesNotMatch(comparable, /Ráp mối/);
 assert.match(comparable, /onerror="RadarSignalCard\.useFallbackImage\(this\)"/);
 
+const comparisonEvidence = api.render({ ...item, asking_ppm2: 20,
+  comparison_label: 'Tham khảo thêm <script>', comparison_note: 'Khác nhóm đường',
+}, { context: 'comparable', showFavorite: false, showContact: false });
+assert.match(comparisonEvidence, /Tham khảo thêm &lt;script&gt;/);
+assert.match(comparisonEvidence, /Khác nhóm đường/);
+assert.doesNotMatch(comparisonEvidence, /<script>|% khớp|Rẻ hơn/);
+
 const withoutImage = api.render({ ...item, primary_img: '', imgs: [] }, {
   context: 'comparable',
   openMode: 'link',

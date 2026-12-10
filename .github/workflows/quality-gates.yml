@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, codex/listing-search-80-20]
+    branches: [main, codex/listing-search-80-20, codex/comparables-quality]
 
 permissions:
   contents: read

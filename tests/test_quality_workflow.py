@@ -78,7 +78,7 @@ def test_quality_workflow_includes_isolated_release_branch_and_is_production_saf
 
     assert "pull_request:" in text
     assert text.count("branches: [main]") == 1
-    assert "push:\n    branches: [main, codex/listing-search-80-20]" in text
+    assert "push:\n    branches: [main, codex/listing-search-80-20, codex/comparables-quality]" in text
     assert "postgres:17" in text
     assert "python-version: '3.12'" in text
     assert "node-version: '24'" in text
