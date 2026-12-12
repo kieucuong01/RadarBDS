@@ -727,29 +727,30 @@ SEO_ARTICLES = {
      'path': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
      'category': {'key': 'huong-dan-doc-du-lieu', 'label': 'Hướng dẫn đọc dữ liệu'},
      'title': 'Cách đọc giá/m² đất nền Bình Dương: 6 bước trước khi gọi môi giới | Radar BDS',
-     'description': 'Hướng dẫn cách đọc giá/m² đất nền Bình Dương theo phường, diện tích, tổng giá, thổ cư, đường/hẻm và '
-                    'giá rao trung vị để tránh so sai.',
-     'keywords': 'cách đọc giá m2 đất nền, giá m2 đất nền Bình Dương, xem giá đất Bình Dương, so giá đất nền, Radar BDS',
+     'description': 'Cách đọc giá/m² đất nền Bình Dương: tính đúng diện tích toàn thửa, tách phần đất ở, kiểm kỳ '
+                    'và số mẫu trước khi so giá hai tin.',
+     'keywords': 'cách đọc giá m2 đất nền, giá m2 đất nền Bình Dương, xem giá đất Bình Dương, so giá đất nền, '
+                 'Radar BDS',
      'breadcrumb_label': 'Cách đọc giá/m² đất nền Bình Dương',
      'hero_badge': 'Checklist đọc giá/m²',
      'hero_title': 'Cách đọc giá/m² đất nền Bình Dương: 6 bước trước khi gọi môi giới',
-     'hero_text': 'Giá/m² đất nền chỉ có ý nghĩa khi bạn so cùng phường, cùng loại đường, cùng tình trạng thổ cư và cùng '
-                  'thời điểm. Đừng chỉ nhìn tổng giá rẻ; hãy quy về m², kiểm tra diện tích, pháp lý và vị trí trước khi '
-                  'gọi môi giới.',
+     'hero_text': 'Giá/m² đất nền là tổng giá rao chia cho diện tích được dùng làm mẫu số. Trước khi so hai tin, '
+                  'hãy ghi rõ diện tích toàn thửa hay phần đất ở, tách đất nền khỏi nhà đất và đối chiếu cùng '
+                  'khu vực, điều kiện, thời điểm.',
      'scope_label': 'Bình Dương · Đất nền',
-     'hero_checks': ['So cùng phường trước khi so liên phường',
+     'hero_checks': ['Ghi rõ mẫu số diện tích',
                      'Tách đất nền khỏi nhà đất',
-                     'Đọc giá/m² song song với tổng giá',
-                     'Kiểm tra thổ cư, đường/hẻm, quy hoạch và pháp lý'],
-     'primary_cta': 'Mở dashboard để lọc đất nền',
-     'primary_href': '/?tab=signals',
+                     'Đọc đơn giá cùng tổng giá',
+                     'Đối chiếu cùng kỳ và điều kiện tài sản'],
+     'primary_cta': 'Ghi thông tin hai tin trước khi so',
+     'primary_href': '#ghi-thong-tin-so-sanh',
      'secondary_cta': 'Đọc bài giá trung vị',
-     'secondary_href': '/tin-tuc',
+     'secondary_href': '/tin-tuc/gia-trung-vi-la-gi-khi-xem-gia-dat',
      'map_label': 'Tin tức / Hướng dẫn đọc dữ liệu',
      'hero_metric': {'label': 'Quy tắc nhớ nhanh',
                      'value': '6 bước',
                      'delta': 'trước khi gọi',
-                     'note': 'Khu vực → loại hình → m² → tổng giá → pháp lý → thực địa'},
+                     'note': 'Khu vực → loại hình → mẫu số → tổng giá → điều kiện → thực địa'},
      'property_card': {'status': 'Checklist đất nền',
                        'title': 'Giá/m² thấp chưa chắc là đất rẻ',
                        'price': 'Cần đọc cùng tổng giá, đường/hẻm, thổ cư và quy hoạch',
@@ -761,9 +762,10 @@ SEO_ARTICLES = {
      'local_links': [{'label': 'Giá trung vị là gì khi xem giá đất',
                       'href': '/tin-tuc/gia-trung-vi-la-gi-khi-xem-gia-dat',
                       'description': 'Nền tảng để hiểu giá rao trung vị.'},
-                     {'label': 'Phường nào Thủ Dầu Một giá đất còn dễ mua?',
-                      'href': '/tin-tuc/phuong-nao-thu-dau-mot-gia-dat-con-de-mua',
-                      'description': 'Ứng dụng vào so 13 phường Thủ Dầu Một.'},
+                     {'label': 'Đất nền Thủ Dầu Một dưới 20 triệu/m²: tính tổng tiền trước',
+                      'href': '/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao',
+                      'description': 'Ví dụ giả định để đối chiếu đơn giá với tổng ngân sách, không phải danh '
+                                     'sách tin đang bán.'},
                      {'label': 'Báo cáo thị trường BĐS Bình Dương',
                       'href': '/bao-cao',
                       'description': 'Xem báo cáo tháng đã chốt dữ liệu.'},
@@ -771,33 +773,62 @@ SEO_ARTICLES = {
                       'href': '/binh-duong',
                       'description': 'Đi từ hub về từng phường và báo cáo.'}],
      'faq': [{'q': 'Giá/m² đất nền là gì?',
-              'a': 'Giá/m² đất nền là tổng giá rao chia cho diện tích đất. Con số này giúp so các lô khác diện tích, nhưng '
-                   'chỉ nên so khi cùng khu vực và điều kiện tương tự.'},
+              'a': 'Giá/m² đất nền là tổng giá rao chia cho diện tích đất. Con số này giúp so các lô khác diện '
+                   'tích, nhưng chỉ nên so khi cùng khu vực và điều kiện tương tự.'},
              {'q': 'Vì sao tổng giá thấp chưa chắc là đất rẻ?',
-              'a': 'Một lô có tổng giá thấp có thể do diện tích nhỏ, hẻm nhỏ, pháp lý chưa rõ hoặc vị trí kém. Cần xem cả '
-                   'giá/m² và điều kiện tài sản.'},
+              'a': 'Một lô có tổng giá thấp có thể do diện tích nhỏ, hẻm nhỏ, pháp lý chưa rõ hoặc vị trí kém. '
+                   'Cần xem cả giá/m² và điều kiện tài sản.'},
              {'q': 'Có nên so giá/m² đất nền với nhà đất không?',
-              'a': 'Không nên. Nhà đất đã gồm công trình và hiện trạng sử dụng nên phải tách khỏi đất nền khi so mặt bằng '
-                   'giá.'},
-             {'q': 'Radar BDS giúp đọc giá/m² như thế nào?',
-              'a': 'Radar BDS giúp lọc tin theo phường, loại hình và giá/m² để bạn đọc mặt bằng ban đầu nhanh hơn, sau đó '
-                   'vẫn cần kiểm tra từng tin cụ thể.'}],
+              'a': 'Không nên. Nhà đất đã gồm công trình và hiện trạng sử dụng nên phải tách khỏi đất nền khi so '
+                   'mặt bằng giá.'},
+             {'q': 'Nút cuối bài có mở danh sách đất nền đã lọc không?',
+              'a': 'Không. Nút mở phần ghi thông tin hai tin ngay trong bài. Bạn cần ghi rõ tổng giá, diện tích '
+                   'và mẫu số trước khi so; bài không xác nhận một danh sách tin đang bán.'},
+             {'q': 'Lấy giá cả lô chia diện tích đất ở có ra giá riêng phần đất ở không?',
+              'a': 'Không. Tử số vẫn là giá cả lô. Đó là phép chia dùng mẫu số khác, không tách được giá trị '
+                   'phần đất ở khỏi phần diện tích còn lại.'}],
      'article': {'published_at': '2026-07-25',
-                 'modified_at': '2026-07-25',
-                 'intro': ['Giá/m² đất nền là tổng giá rao chia cho diện tích đất. Con số này hữu ích để so các lô khác '
-                           'diện tích, nhưng chỉ đúng khi bạn so cùng phường, cùng loại đường, cùng tình trạng thổ cư và '
-                           'cùng thời điểm.',
-                           'Bài này là checklist thực dụng trước khi gọi môi giới. Dữ liệu Radar BDS là giá rao tham khảo, '
-                           'không phải giá giao dịch đã chốt hoặc kết quả thẩm định chính thức.'],
-                 'summary_cards': [{'label': 'Bước đầu',
-                                    'value': 'Chọn phường',
-                                    'note': 'Không so toàn Bình Dương bằng một mức giá'},
-                                   {'label': 'Loại hình', 'value': 'Đất nền', 'note': 'Tách khỏi nhà đất/căn nhà xây sẵn'},
+                 'modified_at': '2026-12-12',
+                 'intro': ['Giá/m² đất nền là tổng giá rao chia cho diện tích được dùng làm mẫu số. Trước khi so '
+                           'hai tin, hãy ghi rõ diện tích toàn thửa hay phần đất ở, tách đất nền khỏi nhà đất và '
+                           'đối chiếu cùng khu vực, điều kiện, thời điểm.',
+                           'Bản sửa ngày 12/12/2026 bổ sung cách kiểm mẫu số, thay biểu đồ thanh không có đại '
+                           'lượng đo bằng sơ đồ phép chia và sửa lối đọc tiếp. Các số minh họa dưới đây là giả '
+                           'định, không phải tin rao, giá thị trường hoặc giá giao dịch đã chốt.'],
+                 'summary_cards': [{'label': 'Trước khi chia',
+                                    'value': 'Rõ diện tích',
+                                    'note': 'Toàn thửa và phần đất ở phải ghi riêng'},
+                                   {'label': 'Loại hình',
+                                    'value': 'Đất nền',
+                                    'note': 'Tách khỏi nhà đất/căn nhà xây sẵn'},
                                    {'label': 'Đơn vị', 'value': 'tr/m²', 'note': 'So song song với tổng giá'},
-                                   {'label': 'Bắt buộc', 'value': 'Xác minh', 'note': 'Pháp lý, quy hoạch, thực địa'}],
-                 'data_tables': [{'eyebrow': '6 bước đọc nhanh',
+                                   {'label': 'Bắt buộc',
+                                    'value': 'Xác minh',
+                                    'note': 'Pháp lý, quy hoạch, thực địa'}],
+                 'data_tables': [{'eyebrow': 'Ví dụ tính toán · không phải thống kê thị trường',
+                                  'title': 'Cùng tổng giá, đổi mẫu số sẽ đổi đơn giá',
+                                  'note': 'Hai phép chia giả định trên cùng tổng giá toàn lô, không phải tin '
+                                          'rao. Lô minh họa có diện tích toàn thửa 120 m², trong đó giả định 60 '
+                                          'm² đất ở; không xác định loại đất của phần còn lại.',
+                                  'columns': [{'key': 'basis', 'label': 'Diện tích dùng làm mẫu số'},
+                                              {'key': 'price_million', 'label': 'Giá toàn lô (triệu đồng)'},
+                                              {'key': 'denominator_m2', 'label': 'Mẫu số (m²)'},
+                                              {'key': 'unit_million', 'label': 'Thương số (triệu đồng/m²)'},
+                                              {'key': 'meaning', 'label': 'Cách hiểu'}],
+                                  'rows': [{'basis': 'Toàn thửa',
+                                            'price_million': '2400',
+                                            'denominator_m2': '120',
+                                            'unit_million': '20',
+                                            'meaning': 'Đơn giá quy trên diện tích toàn thửa.'},
+                                           {'basis': 'Chỉ phần đất ở',
+                                            'price_million': '2400',
+                                            'denominator_m2': '60',
+                                            'unit_million': '40',
+                                            'meaning': 'Vẫn dùng giá toàn lô; không phải giá riêng của phần đất '
+                                                       'ở.'}]},
+                                 {'eyebrow': '6 bước đọc nhanh',
                                   'title': 'Checklist đọc giá/m² đất nền trước khi gọi môi giới',
-                                  'note': 'Đi lần lượt để tránh bị một con số giá rẻ làm lệch quyết định.',
+                                  'note': 'Bảng hướng dẫn thao tác, không phải thống kê giá hay mức giảm rủi ro.',
                                   'columns': [{'key': 'buoc', 'label': 'Bước'},
                                               {'key': 'cach_lam', 'label': 'Cách làm'},
                                               {'key': 'ly_do', 'label': 'Lý do'}],
@@ -807,9 +838,10 @@ SEO_ARTICLES = {
                                            {'buoc': '2. Chọn đất nền',
                                             'cach_lam': 'Bỏ nhà đất/căn nhà xây sẵn khỏi phép so',
                                             'ly_do': 'Khác loại hình sẽ làm sai giá/m²'},
-                                           {'buoc': '3. Xem giá/m²',
-                                            'cach_lam': 'So với giá rao trung vị cùng phường',
-                                            'ly_do': 'Biết tin đang thấp/cao hơn mặt bằng'},
+                                           {'buoc': '3. Kiểm mẫu số và kỳ',
+                                            'cach_lam': 'Chia tổng giá cho đúng diện tích; nếu dùng trung vị, '
+                                                        'xem cùng loại hình, cùng kỳ và số mẫu',
+                                            'ly_do': 'Cùng phường chưa đủ để kết luận một tin rẻ hay đắt'},
                                            {'buoc': '4. Xem tổng giá',
                                             'cach_lam': 'Kiểm tra tổng ngân sách, thuế phí, chi phí thêm',
                                             'ly_do': 'Giá/m² thấp nhưng tổng tiền có thể vượt khả năng'},
@@ -822,69 +854,131 @@ SEO_ARTICLES = {
                                  {'eyebrow': 'Lỗi thường gặp',
                                   'title': 'Những cách so giá/m² dễ sai',
                                   'note': 'Nếu mắc một trong các lỗi này, kết luận rẻ/đắt thường không đáng tin.',
-                                  'columns': [{'key': 'loi', 'label': 'Lỗi'}, {'key': 'sua', 'label': 'Cách sửa'}],
+                                  'columns': [{'key': 'loi', 'label': 'Lỗi'},
+                                              {'key': 'sua', 'label': 'Cách sửa'}],
                                   'rows': [{'loi': 'So đất nền với nhà đất', 'sua': 'Tách đúng loại hình trước'},
                                            {'loi': 'So khác phường quá xa',
                                             'sua': 'Bắt đầu trong cùng phường hoặc khu lân cận'},
-                                           {'loi': 'Chỉ nhìn tổng giá', 'sua': 'Quy về giá/m² rồi kiểm tra diện tích'},
-                                           {'loi': 'Bỏ qua thổ cư/quy hoạch', 'sua': 'Hỏi giấy tờ và kiểm tra độc lập'}]}],
-                 'charts': [{'eyebrow': 'Luồng so giá',
-                             'title': 'Đọc giá/m² theo thứ tự giảm rủi ro',
-                             'note': 'Mỗi bước bỏ qua đều làm tăng nguy cơ so sai.',
-                             'alt': '6 bước đọc giá m2 đất nền Bình Dương',
-                             'rows': [{'label': 'Phường', 'value_label': 'đúng khu', 'width': 24, 'color': '#2563eb'},
-                                      {'label': 'Loại hình', 'value_label': 'đất nền', 'width': 40, 'color': '#16a34a'},
-                                      {'label': 'Giá/m²', 'value_label': 'mặt bằng', 'width': 58, 'color': '#0f766e'},
-                                      {'label': 'Tổng giá', 'value_label': 'ngân sách', 'width': 72, 'color': '#f59e0b'},
-                                      {'label': 'Pháp lý', 'value_label': 'rủi ro', 'width': 86, 'color': '#dc2626'},
-                                      {'label': 'Thực địa', 'value_label': 'xác minh', 'width': 100, 'color': '#7c3aed'}]}],
-                 'sections': [{'id': 'gia-m2-chi-la-buoc-dau',
+                                           {'loi': 'Chỉ nhìn tổng giá',
+                                            'sua': 'Quy về giá/m² rồi kiểm tra diện tích'},
+                                           {'loi': 'Bỏ qua thổ cư/quy hoạch',
+                                            'sua': 'Hỏi giấy tờ và kiểm tra độc lập'}]}],
+                 'charts': [],
+                 'sections': [{'id': 'giu-dung-mau-so',
+                               'heading': 'Toàn thửa hay phần đất ở: phải hỏi rõ mẫu số',
+                               'paragraphs': ['Muốn tính đơn giá trên diện tích toàn thửa, lấy tổng giá rao cả '
+                                              'lô chia cho diện tích toàn thửa. Nếu thay bằng phần diện tích đất '
+                                              'ở, kết quả đã dùng mẫu số khác; không thể so ngang với tin tính '
+                                              'trên toàn thửa.',
+                                              'Trong ví dụ giả định ở bảng, 2.400 triệu đồng chia 120 m² bằng 20 '
+                                              'triệu đồng/m²; chia 60 m² bằng 40 triệu đồng/m². Phép chia thứ '
+                                              'hai vẫn dùng giá cả lô, không phải giá riêng của phần đất ở. '
+                                              'Không dùng chênh lệch này để kết luận giá đất ở cao gấp đôi hoặc '
+                                              'phần còn lại không có giá trị.',
+                                              'Nếu mô tả chỉ ghi có thổ cư mà không nêu diện tích, để trống mục '
+                                              'diện tích đất ở và hỏi lại. Đây là lời người đăng cần đối chiếu '
+                                              'với hồ sơ; không tự điền toàn bộ diện tích thành đất ở. Bài không '
+                                              'xác minh mục đích sử dụng đất của một thửa cụ thể.']},
+                              {'id': 'gia-m2-chi-la-buoc-dau',
                                'heading': 'Giá/m² chỉ là bước đầu, không phải kết luận cuối',
-                               'paragraphs': ['Giá/m² giúp bạn so các lô đất khác diện tích. Nhưng bất động sản không đồng '
-                                              'nhất: cùng một phường vẫn có đường lớn, hẻm nhỏ, gần tiện ích, xa tiện ích, '
-                                              'thổ cư khác nhau.',
-                                              'Vì vậy, hãy đọc giá/m² như bộ lọc ban đầu. Nếu một tin thấp hơn mặt bằng, '
-                                              'mở ra kiểm tra kỹ hơn thay vì kết luận ngay là rẻ.'],
+                               'paragraphs': ['Giá/m² giúp bạn so các lô đất khác diện tích. Nhưng bất động sản '
+                                              'không đồng nhất: cùng một phường vẫn có đường lớn, hẻm nhỏ, gần '
+                                              'tiện ích, xa tiện ích, thổ cư khác nhau.',
+                                              'Nếu một tin thấp hơn mức tham khảo, trước hết kiểm tra mức đó '
+                                              'thuộc kỳ nào, có bao nhiêu mẫu và có cùng loại hình, điều kiện '
+                                              'tài sản không. Giá rao trung vị của cả phường không tự chứng minh '
+                                              'một lô cụ thể đang rẻ. Thiếu nhóm so sánh phù hợp thì ghi chưa đủ '
+                                              'dữ liệu.'],
                                'bullets': ['Dùng để lọc nhanh',
                                            'Không thay kiểm tra pháp lý',
                                            'Không thay đi xem thực tế']},
                               {'id': 'luon-tach-loai-hinh',
                                'heading': 'Luôn tách đất nền khỏi nhà đất',
-                               'paragraphs': ['Đất nền là đất trống hoặc đất chưa tính giá trị công trình. Nhà đất đã gồm '
-                                              'căn nhà, hiện trạng sử dụng và nhiều yếu tố khác. Nếu gộp chung, giá/m² sẽ '
-                                              'bị méo.',
-                                              'Khi đọc bài giá phường trên Radar BDS, hãy nhìn riêng hai nhóm đất nền và '
-                                              'nhà đất để tránh lấy sai mặt bằng.'],
-                               'bullets': ['Đất nền so đất nền', 'Nhà đất so nhà đất', 'Không dùng một giá chung']},
+                               'paragraphs': ['Đất nền là đất trống hoặc đất chưa tính giá trị công trình. Nhà '
+                                              'đất đã gồm căn nhà, hiện trạng sử dụng và nhiều yếu tố khác. Nếu '
+                                              'gộp chung, giá/m² sẽ bị méo.',
+                                              'Khi đọc bài giá phường trên Radar BDS, hãy nhìn riêng hai nhóm '
+                                              'đất nền và nhà đất để tránh lấy sai mặt bằng.'],
+                               'bullets': ['Đất nền so đất nền',
+                                           'Nhà đất so nhà đất',
+                                           'Không dùng một giá chung']},
                               {'id': 'xem-tong-gia-song-song',
                                'heading': 'Xem tổng giá song song với giá/m²',
-                               'paragraphs': ['Một lô đất có giá/m² hợp lý nhưng diện tích lớn thì tổng tiền vẫn có thể '
-                                              'vượt ngân sách. Ngược lại, tổng giá thấp có thể do diện tích quá nhỏ hoặc '
-                                              'điều kiện sử dụng kém.',
-                                              'Vì vậy khi lọc tin, hãy nhìn cả giá/m² lẫn tổng giá, sau đó mới gọi môi '
-                                              'giới để hỏi sâu.'],
+                               'paragraphs': ['Một lô đất có giá/m² hợp lý nhưng diện tích lớn thì tổng tiền vẫn '
+                                              'có thể vượt ngân sách. Ngược lại, tổng giá thấp có thể do diện '
+                                              'tích quá nhỏ hoặc điều kiện sử dụng kém.',
+                                              'Vì vậy khi lọc tin, hãy nhìn cả giá/m² lẫn tổng giá, sau đó mới '
+                                              'gọi môi giới để hỏi sâu.'],
                                'bullets': ['Giá/m² cho mặt bằng',
                                            'Tổng giá cho ngân sách',
                                            'Phí và chi phí thêm cũng cần tính']},
                               {'id': 'kiem-tra-phap-ly-quy-hoach',
                                'heading': 'Kiểm tra pháp lý và quy hoạch trước khi đặt cọc',
-                               'paragraphs': ['Giá tốt nhưng pháp lý không rõ thì rủi ro vẫn cao. Trước khi đặt cọc, cần '
-                                              'kiểm tra sổ, thổ cư, quy hoạch, lộ giới, tranh chấp và người có quyền bán.',
-                                              'Radar BDS giúp bạn chọn tin đáng kiểm tra, không thay cơ quan chuyên môn '
-                                              'hoặc tư vấn pháp lý.'],
+                               'paragraphs': ['Giá tốt nhưng pháp lý không rõ thì rủi ro vẫn cao. Trước khi đặt '
+                                              'cọc, cần kiểm tra sổ, thổ cư, quy hoạch, lộ giới, tranh chấp và '
+                                              'người có quyền bán.',
+                                              'Radar BDS giúp bạn chọn tin đáng kiểm tra, không thay cơ quan '
+                                              'chuyên môn hoặc tư vấn pháp lý.'],
                                'bullets': ['Hỏi sổ và thổ cư',
                                            'Kiểm tra quy hoạch/lộ giới',
                                            'Đối chiếu người bán',
-                                           'Không đặt cọc khi chưa rõ giấy tờ']}],
+                                           'Không đặt cọc khi chưa rõ giấy tờ']},
+                              {'id': 'ghi-thong-tin-so-sanh',
+                               'heading': 'Ghi thông tin hai tin trước khi so',
+                               'paragraphs': ['Lập hai dòng ghi chép với cùng các cột: tổng giá rao, diện tích '
+                                              'toàn thửa, diện tích đất ở nếu được nêu, mẫu số tính đơn giá, vị '
+                                              'trí cụ thể, đường vào và ngày đọc tin. Tự chia lại tổng giá cho '
+                                              'diện tích rồi ghi điểm chưa khớp. Đây là mẫu ghi chép của người '
+                                              'mua, không phải kết quả Radar đã xác minh từng lô.',
+                                              'Với hai tin cùng một phường Thủ Dầu Một, đừng dừng ở tên phường. '
+                                              'Hỏi rõ đường vào là hiện trạng hay mô tả dự kiến, diện tích được '
+                                              'nêu cho cả lô hay một phần, và giá có áp dụng cho cùng điều kiện '
+                                              'bán hay không. Chưa trả lời được thì chưa xếp hai tin vào cùng '
+                                              'nhóm so giá.',
+                                              'Sau bước này, đọc hướng dẫn tính tổng tiền ở liên kết bên dưới '
+                                              'nếu bạn đang dùng ngưỡng đơn giá để chọn đất. Hướng dẫn có ví dụ '
+                                              'giả định, không mở danh sách đất nền đã được lọc hoặc xác nhận '
+                                              'còn bán.'],
+                               'bullets': ['Giữ nguyên lời người đăng và ghi riêng thông tin chưa xác minh.',
+                                           'Không điền thiếu thành 0 hoặc suy phần đất ở từ một nhãn thổ cư.',
+                                           'Không lấy số tin, nhãn giảm giá hay đơn giá thấp làm bằng chứng '
+                                           'thanh khoản.'],
+                               'links': [{'label': 'Đối chiếu đơn giá với tổng tiền mua đất ở Thủ Dầu Một',
+                                          'href': '/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao'}]},
+                              {'id': 'nguon-va-gioi-han',
+                               'heading': 'Nguồn ví dụ và giới hạn của hướng dẫn',
+                               'paragraphs': ['Phép tính, bảng kiểm và sơ đồ do Radar BDS biên soạn ngày '
+                                              '12/12/2026. Số giả định chỉ dùng để kiểm phép chia; không lấy từ '
+                                              'tin bán đất, không mô tả giá hiện tại của Thủ Dầu Một hoặc toàn '
+                                              'Bình Dương. Hướng dẫn không bổ sung một cặp tin thực đã xác minh.',
+                                              'Các nhãn đất nền và nhà đất dùng để tách nhóm khi đọc dữ liệu. '
+                                              'Thông tin đường vào, diện tích đất ở, giấy tờ hay tình trạng bán '
+                                              'trong mô tả vẫn cần xác minh độc lập. Không dùng bài này thay '
+                                              'thẩm định pháp lý, quy hoạch hoặc giá giao dịch.']}],
                  'checklist': ['Đã lọc đúng phường.',
                                'Đã tách đất nền khỏi nhà đất.',
+                               'Đã ghi riêng diện tích toàn thửa, diện tích đất ở và mẫu số tính đơn giá.',
                                'Đã xem giá/m² và tổng giá.',
                                'Đã kiểm tra thổ cư, đường/hẻm, quy hoạch.',
-                               'Đã xác minh thực địa trước khi đặt cọc.']},
-     'final_cta': {'title': 'Mở Radar để kiểm tra tin thực tế',
-                   'body': 'Dùng Radar để lọc đất nền theo phường và giá/m², rồi mở từng tin để kiểm tra điều kiện pháp '
-                           'lý, vị trí và tổng ngân sách.',
-                   'button': 'Mở dashboard Radar'}},
+                               'Đã xác minh thực địa trước khi đặt cọc.',
+                               'Đã đối chiếu loại hình, kỳ, số mẫu nếu dùng thống kê làm mốc tham khảo.'],
+                 'illustration': {'src': '/static/images/seo/m2-denominator-20261212.webp',
+                                  'alt': 'Ví dụ giả định: 2.400 triệu chia 120 m² bằng 20, chia 60 m² bằng 40 '
+                                         'triệu đồng mỗi m²',
+                                  'width': 1200,
+                                  'height': 630,
+                                  'caption': 'Sơ đồ gốc do Radar BDS biên soạn ngày 12/12/2026. Số giả định để '
+                                             'kiểm mẫu số; không phải tin rao, giá thị trường hoặc ảnh hiện '
+                                             'trường.'}},
+     'final_cta': {'title': 'Ghi thông tin hai tin trước khi so',
+                   'body': 'Mở phần hướng dẫn ghi thông tin ngay trong bài; nút này không mở danh sách đất nền '
+                           'hay tự áp dụng bộ lọc. Nếu chưa rõ diện tích dùng để tính đơn giá, ghi câu hỏi còn '
+                           'thiếu trước khi so.',
+                   'button': 'Ghi thông tin hai tin trước khi so',
+                   'button_href': '#ghi-thong-tin-so-sanh'},
+     'next_step_text': 'Mở phần hướng dẫn ghi thông tin ngay trong bài; nút này không mở danh sách đất nền hay '
+                       'tự áp dụng bộ lọc. Nếu chưa rõ diện tích dùng để tính đơn giá, ghi câu hỏi còn thiếu '
+                       'trước khi so.'},
     'vi-sao-khong-nen-so-nha-dat-chung-voi-dat-nen': {'variant': 'knowledge',
      'path': '/tin-tuc/vi-sao-khong-nen-so-nha-dat-chung-voi-dat-nen',
      'category': {'key': 'huong-dan-doc-du-lieu', 'label': 'Hướng dẫn đọc dữ liệu'},
