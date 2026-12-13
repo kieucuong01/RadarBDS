@@ -271,10 +271,10 @@ def _clean_named_road(value: str) -> str | None:
     # Ba-gac access and small-retail claims describe the road, not its name.
     if re.match(
         r"^(?:toi\s+dat|dat\s+xe|xe\s+(?:ba|3)\s+gac|ba\s*gac|"
-        r"(?:kd|kinh\s+doanh)\s+nho\s+le)\b", folded,
+        r"kd\s+nho\s+le|kinh\s+doanh|buon\s+ban)\b", folded,
     ):
         return None
-    if re.match(r"^dx\s+(?:nhua|be\s*tong|thong|rong|duong)\b", folded):
+    if re.match(r"^dx\s+(?:nhua|be\s*tong|thong|rong|duong|tai)\b", folded):
         return None
     if re.match(r"^(?:duong\s+)?(?:nhua|be tong|o to|oto|xe hoi|xe\s+(?:oto|o\s+to)|thong|rong|lon|nho|so)\b", name):
         return None
