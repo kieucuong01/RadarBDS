@@ -1150,168 +1150,259 @@ SEO_ARTICLES = {
                    'button': 'Mở dashboard Radar'}},
     'gia-trung-vi-la-gi-khi-xem-gia-dat': {'variant': 'knowledge',
      'path': '/tin-tuc/gia-trung-vi-la-gi-khi-xem-gia-dat',
-     'title': 'Giá trung vị là gì khi xem giá đất? Vì sao Radar BDS không dùng một giá trung bình | Radar BDS',
-     'description': 'Giải thích bình dân giá trung vị là gì khi xem giá đất Bình Dương, vì sao nên dùng giá trung vị thay '
-                    'vì giá trung bình và cách đọc với dữ liệu Radar BDS.',
+     'title': 'Giá trung vị là gì? Cách đọc khi ít mẫu giá đất | Radar BDS',
+     'description': 'Giá trung vị là gì khi xem giá đất? Tự tính với mẫu lẻ, chẵn, giá trùng nhau và biết khi '
+                    'nào chưa đủ mẫu để dùng làm mốc so giá ở Thủ Dầu Một.',
      'keywords': 'giá trung vị là gì, giá đất trung vị, giá rao trung vị, cách xem giá đất Bình Dương, Radar BDS',
      'breadcrumb_label': 'Giá trung vị là gì khi xem giá đất',
      'hero_badge': 'Hướng dẫn đọc dữ liệu',
      'hero_title': 'Giá trung vị là gì khi xem giá đất? Vì sao không nên chỉ nhìn giá trung bình',
-     'hero_text': 'Giá trung vị là mức ở giữa của một nhóm tin: một nửa số tin thấp hơn mức này và một nửa cao hơn. Khi '
-                  'xem giá đất, giá trung vị thường đỡ bị méo bởi vài tin rao quá cao hoặc quá thấp.',
+     'hero_text': 'Giá trung vị là mức giữa sau khi sắp các giá từ thấp đến cao. Mẫu lẻ lấy giá chính giữa; mẫu '
+                  'chẵn lấy trung bình hai giá giữa. Nếu nhiều giá trùng nhau, số tin thấp hơn và cao hơn trung '
+                  'vị không nhất thiết chia đều.',
      'scope_label': 'Bình Dương · Cách đọc giá',
-     'hero_checks': ['Giá trung vị giúp đọc mặt bằng giá rao đỡ bị méo bởi outlier',
-                     'Luôn tách đất nền và nhà đất trước khi so',
-                     'Giá rao trung vị không phải giá giao dịch đã chốt',
-                     'Nên dùng cùng số tin, cùng phường và cùng cửa sổ thời gian'],
-     'primary_cta': 'Mở dashboard để xem giá rao theo phường',
-     'primary_href': '/?tab=signals',
-     'secondary_cta': 'Xem tin tức dữ liệu',
-     'secondary_href': '/tin-tuc',
+     'hero_checks': ['Sắp giá trước khi lấy mức giữa',
+                     'Có thể có nhiều giá bằng trung vị',
+                     'Xem kỳ, phạm vi và số mẫu',
+                     'Giá rao không phải giá chốt'],
+     'primary_cta': 'Đọc cách xử lý khi phường ít mẫu',
+     'primary_href': '#mau-it-doc-the-nao',
+     'secondary_cta': 'Kiểm cách tính giá/m²',
+     'secondary_href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
      'map_label': 'Tin tức / Giá trung vị',
-     'hero_metric': {'label': 'Cách hiểu ngắn',
-                     'value': '50/50',
-                     'delta': 'một nửa thấp hơn, một nửa cao hơn',
-                     'note': 'Đây là cách đọc giá trung vị bình dân'},
-     'property_card': {'status': 'Hướng dẫn đọc giá',
-                       'title': 'Đừng để vài tin rao cực cao làm lệch cảm nhận giá',
-                       'price': 'Giá trung vị ≠ giá trung bình ≠ giá chốt',
-                       'metric_a': 'Dễ hiểu',
-                       'metric_a_value': '50/50',
-                       'metric_b': 'Nên tách',
-                       'metric_b_value': 'loại hình'},
-     'local_links_title': 'Đọc tiếp bằng dữ liệu thật',
-     'local_links': [{'label': 'Phường nào Thủ Dầu Một giá đất còn dễ mua?',
-                      'href': '/tin-tuc/phuong-nao-thu-dau-mot-gia-dat-con-de-mua',
-                      'description': 'Ứng dụng giá trung vị để so 13 phường Thủ Dầu Một.'},
-                     {'label': 'Giá đất Phú Tân hiện bao nhiêu',
-                      'href': '/tin-tuc/gia-dat-phu-tan-hien-bao-nhieu',
-                      'description': 'Ví dụ đọc riêng đất nền và nhà đất theo phường.'},
-                     {'label': 'Báo cáo thị trường BĐS Bình Dương',
+     'hero_metric': {'label': 'Cách đọc',
+                     'value': 'Mức giữa',
+                     'delta': 'Lấy theo thứ tự, không chia tổng giá',
+                     'note': 'Giá trùng nhau vẫn được giữ trong dãy minh họa'},
+     'property_card': {'status': 'Hướng dẫn tính, không phải bảng giá thị trường',
+                       'title': 'Đọc cả số mẫu, đừng chỉ nhìn một mức giá',
+                       'price': 'Trung vị và trung bình có thể bằng nhau',
+                       'metric_a': 'Kiểm trước',
+                       'metric_a_value': 'Kỳ và nhóm tin',
+                       'metric_b': 'Không suy ra',
+                       'metric_b_value': 'Giá giao dịch'},
+     'local_links_title': 'Đọc tiếp theo việc cần kiểm',
+     'local_links': [{'label': 'Cách đọc giá/m² đất nền Bình Dương',
+                      'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
+                      'description': 'Kiểm diện tích làm mẫu số trước khi so đơn giá.'},
+                     {'label': 'Đất nền Thủ Dầu Một dưới 20 triệu/m²: tính tổng tiền trước',
+                      'href': '/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao',
+                      'description': 'Ví dụ giả định phân biệt đơn giá thấp với tổng tiền phù hợp.'},
+                     {'label': 'Giảm giá có đúng cùng một lô?',
+                      'href': '/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia',
+                      'description': 'Kiểm hai lần quan sát trước khi gọi là giảm giá.'},
+                     {'label': 'Báo cáo thị trường theo tháng',
                       'href': '/bao-cao',
-                      'description': 'Xem báo cáo tháng đã chốt dữ liệu.'}],
+                      'description': 'Đọc đúng tháng và phạm vi được ghi ở từng báo cáo, không coi là giá trực '
+                                     'tiếp.'}],
      'faq': [{'q': 'Giá trung vị là gì?',
-              'a': 'Giá trung vị là mức nằm ở giữa một nhóm giá sau khi sắp từ thấp đến cao: một nửa số tin thấp hơn mức '
-                   'này và một nửa cao hơn.'},
-             {'q': 'Giá trung vị khác giá trung bình thế nào?',
-              'a': 'Giá trung bình lấy tổng chia đều nên dễ bị kéo lệch bởi vài tin rao quá cao hoặc quá thấp. Giá trung '
-                   'vị thường ổn hơn khi dữ liệu tin rao có nhiều mức bất thường.'},
-             {'q': 'Giá trung vị trên Radar BDS có phải giá giao dịch thật không?',
-              'a': 'Không. Đây là giá rao trung vị từ tin Radar BDS theo dõi, dùng để tham khảo và lọc ban đầu, không phải '
-                   'giá chốt hay kết quả thẩm định.'},
-             {'q': 'Khi nào không nên tin ngay giá trung vị?',
-              'a': 'Khi mẫu quá ít, phường có ít tin, loại hình bị trộn lẫn hoặc dữ liệu có nhiều tin thiếu diện tích/giá. '
-                   'Khi đó cần mở từng tin để kiểm tra kỹ hơn.'}],
+              'a': 'Sắp các giá từ thấp đến cao. Với số mẫu lẻ, lấy giá chính giữa; với số mẫu chẵn, lấy trung '
+                   'bình cộng hai giá giữa. Có thể có nhiều giá bằng trung vị.'},
+             {'q': 'Trung vị có nhất thiết là một giá xuất hiện trong các tin không?',
+              'a': 'Không. Trong ví dụ giả định 10; 20; 30; 40 triệu đồng/m², trung vị là (20 + 30) / 2 = 25 '
+                   'triệu đồng/m², dù không có tin nào mang mức 25.'},
+             {'q': 'Nếu nhiều tin bằng trung vị thì đọc thế nào?',
+              'a': 'Giữ các giá bằng nhau khi sắp dãy. Trong ví dụ giả định 10; 20; 20; 20; 100, trung vị là 20; '
+                   'có một giá thấp hơn, ba giá bằng và một giá cao hơn trung vị.'},
+             {'q': 'Đủ 15 mẫu có bảo đảm biết giá thị trường của phường không?',
+              'a': 'Không. Ngưỡng 15 mẫu giá hợp lệ độc lập trong tháng là điều kiện công bố số liệu địa phương '
+                   'của Radar, không bảo đảm mẫu đại diện toàn phường. Vẫn cần đúng loại hình, kỳ, vị trí và '
+                   'chất lượng dữ liệu.'},
+             {'q': 'Phường ít mẫu thì có thể dùng giá của khu vực lớn hơn không?',
+              'a': 'Chỉ dùng như tham khảo khi khu vực lớn hơn có mẫu đủ điều kiện, cùng loại hình và kỳ phù '
+                   'hợp. Phải ghi rõ tên khu vực đó; không đổi nhãn thành giá riêng của phường.'},
+             {'q': 'Nút cuối bài có mở tin đang bán không?',
+              'a': 'Không. Nút đưa đến hướng dẫn xử lý mẫu ít ngay trong bài. Hướng dẫn không xác nhận tin còn '
+                   'bán, mức giá hiện tại hoặc tình trạng pháp lý của bất động sản.'}],
      'article': {'published_at': '2026-07-25',
-                 'modified_at': '2026-07-25',
-                 'intro': ['Giá trung vị là mức nằm ở giữa một nhóm giá: một nửa số tin thấp hơn mức này và một nửa cao '
-                           'hơn. Khi xem giá đất Bình Dương, giá trung vị giúp người mua đọc mặt bằng giá rao đỡ bị lệch '
-                           'bởi vài tin quá cao hoặc quá thấp.',
-                           'Radar BDS dùng giá rao trung vị như một bộ lọc ban đầu. Người mua vẫn cần kiểm tra từng tin, '
-                           'pháp lý, quy hoạch, đường/hẻm, diện tích, thổ cư và thực địa trước khi đặt cọc.'],
-                 'summary_cards': [{'label': 'Giá trung vị',
-                                    'value': '50/50',
-                                    'note': 'Một nửa số tin thấp hơn, một nửa cao hơn'},
-                                   {'label': 'Dùng tốt khi', 'value': 'Nhiều tin', 'note': 'Mẫu đủ rộng và cùng loại hình'},
-                                   {'label': 'Cần tách',
-                                    'value': 'Đất nền / Nhà đất',
-                                    'note': 'Không gộp hai loại hình khi so giá'},
-                                   {'label': 'Không phải', 'value': 'Giá chốt', 'note': 'Chỉ là giá rao tham khảo'}],
-                 'data_tables': [{'eyebrow': 'Ví dụ cách đọc',
-                                  'title': 'Giá trung vị khác giá trung bình ở điểm nào?',
-                                  'note': 'Bảng dùng ví dụ minh họa để người mua hiểu cách đọc, không phải dữ liệu một '
-                                          'phường cụ thể.',
-                                  'columns': [{'key': 'khai_niem', 'label': 'Khái niệm'},
-                                              {'key': 'cach_tinh', 'label': 'Cách hiểu bình dân'},
-                                              {'key': 'diem_manh', 'label': 'Điểm mạnh'},
-                                              {'key': 'canh_bao', 'label': 'Cần lưu ý'}],
-                                  'rows': [{'khai_niem': 'Giá trung vị',
-                                            'cach_tinh': 'Sắp giá từ thấp đến cao, lấy mức ở giữa',
-                                            'diem_manh': 'Ít bị vài tin quá cao/quá thấp kéo lệch',
-                                            'canh_bao': 'Mẫu quá ít thì vẫn cần đọc thận trọng'},
-                                           {'khai_niem': 'Giá trung bình',
-                                            'cach_tinh': 'Cộng tất cả giá rồi chia cho số tin',
-                                            'diem_manh': 'Dễ tính, dễ hiểu',
-                                            'canh_bao': 'Dễ bị outlier làm méo mặt bằng'},
-                                           {'khai_niem': 'Giá rao',
-                                            'cach_tinh': 'Mức người bán/môi giới đăng công khai',
-                                            'diem_manh': 'Cho biết kỳ vọng thị trường hiện tại',
-                                            'canh_bao': 'Không phải giá giao dịch đã chốt'}]},
-                                 {'eyebrow': 'Checklist đọc giá',
-                                  'title': 'Muốn so giá đất cho đúng thì cần cùng điều kiện',
-                                  'note': 'Đây là các điều kiện nên giữ giống nhau trước khi kết luận một khu rẻ hay đắt.',
-                                  'columns': [{'key': 'dieu_kien', 'label': 'Điều kiện'},
-                                              {'key': 'vi_sao', 'label': 'Vì sao quan trọng'}],
-                                  'rows': [{'dieu_kien': 'Cùng phường/khu vực',
-                                            'vi_sao': 'Khác phường có thể khác đường, tiện ích, quy hoạch và mặt bằng giá'},
-                                           {'dieu_kien': 'Cùng loại hình',
-                                            'vi_sao': 'Đất nền và nhà đất không nên so chung'},
-                                           {'dieu_kien': 'Cùng cửa sổ thời gian',
-                                            'vi_sao': 'Tin cũ và tin mới có thể phản ánh mặt bằng khác nhau'},
-                                           {'dieu_kien': 'Cùng đơn vị giá/m²',
-                                            'vi_sao': 'Tổng giá thấp chưa chắc rẻ nếu diện tích nhỏ'}]}],
-                 'charts': [{'eyebrow': 'Visual nhanh',
-                             'title': 'Giá trung vị đứng giữa nhóm giá',
-                             'note': 'Minh họa nguyên lý 50/50: số tin thấp hơn và cao hơn chia đều quanh giá trung vị.',
-                             'alt': 'Minh họa giá trung vị khi xem giá đất',
-                             'rows': [{'label': 'Nhóm thấp hơn', 'value_label': '50% tin', 'width': 50, 'color': '#2563eb'},
-                                      {'label': 'Giá trung vị', 'value_label': 'mốc giữa', 'width': 8, 'color': '#f59e0b'},
-                                      {'label': 'Nhóm cao hơn',
-                                       'value_label': '50% tin',
-                                       'width': 50,
-                                       'color': '#16a34a'}]}],
+                 'modified_at': '2026-12-13',
+                 'intro': ['Giá trung vị là mức giữa sau khi sắp các giá từ thấp đến cao. Mẫu lẻ lấy giá chính '
+                           'giữa; mẫu chẵn lấy trung bình hai giá giữa. Nếu nhiều giá trùng nhau, số tin thấp '
+                           'hơn và cao hơn trung vị không nhất thiết chia đều.',
+                           'Khi xem đất ở Thủ Dầu Một, hãy hỏi thêm mức trung vị được tính cho loại tài sản nào, '
+                           'kỳ nào và bao nhiêu mẫu. Bản sửa ngày 13/12/2026 dùng số giả định để giải thích cách '
+                           'tính; không công bố giá phường, nhóm tin đang bán hoặc thống kê thị trường mới.'],
+                 'summary_cards': [{'label': 'Mẫu lẻ',
+                                    'value': 'Lấy giá giữa',
+                                    'note': 'Sau khi sắp từ thấp đến cao'},
+                                   {'label': 'Mẫu chẵn',
+                                    'value': 'Hai giá giữa',
+                                    'note': 'Lấy trung bình cộng của hai mức đó'},
+                                   {'label': 'Giá trùng nhau',
+                                    'value': 'Vẫn giữ lại',
+                                    'note': 'Nhiều giá có thể bằng trung vị'},
+                                   {'label': 'Trước khi so',
+                                    'value': 'Đọc số mẫu',
+                                    'note': 'Kèm kỳ, khu vực và loại tài sản'}],
+                 'data_tables': [{'eyebrow': 'Ví dụ tính toán, không phải dữ liệu phường',
+                                  'title': 'Tự tính trung vị và trung bình qua ba dãy giá',
+                                  'note': 'Tất cả giá trong bảng là giả định, đơn vị triệu đồng/m²; không phải '
+                                          'giá thị trường hoặc tin rao thực. Các dãy nhỏ chỉ để học phép tính, '
+                                          'không dùng làm thống kê địa phương.',
+                                  'columns': [{'key': 'case', 'label': 'Tình huống'},
+                                              {'key': 'values', 'label': 'Dãy giá đã sắp (triệu đồng/m²)'},
+                                              {'key': 'median', 'label': 'Trung vị (triệu đồng/m²)'},
+                                              {'key': 'mean', 'label': 'Trung bình (triệu đồng/m²)'},
+                                              {'key': 'reading', 'label': 'Điều cần nhận ra'}],
+                                  'rows': [{'case': 'Mẫu lẻ',
+                                            'values': '10; 20; 30; 40; 100',
+                                            'median': '30',
+                                            'mean': '40',
+                                            'reading': 'Lấy giá thứ ba. Giá 100 kéo trung bình lên trong ví dụ '
+                                                       'này.'},
+                                           {'case': 'Mẫu chẵn',
+                                            'values': '10; 20; 30; 40',
+                                            'median': '25',
+                                            'mean': '25',
+                                            'reading': 'Lấy (20 + 30) / 2. Hai cách tính có thể cùng kết quả.'},
+                                           {'case': 'Nhiều giá bằng nhau',
+                                            'values': '10; 20; 20; 20; 100',
+                                            'median': '20',
+                                            'mean': '34',
+                                            'reading': 'Một giá thấp hơn, ba giá bằng và một giá cao hơn trung '
+                                                       'vị.'}]},
+                                 {'eyebrow': 'Bảng hướng dẫn, không phải thống kê thị trường',
+                                  'title': 'Ghi đủ thông tin trước khi dùng một mức trung vị',
+                                  'note': 'Đây là các mục tự kiểm khi đọc báo cáo hoặc lập nhóm so giá. Thiếu '
+                                          'thông tin thì ghi chưa rõ, không điền thành 0.',
+                                  'columns': [{'key': 'field', 'label': 'Thông tin cần ghi'},
+                                              {'key': 'question', 'label': 'Câu hỏi thực tế'},
+                                              {'key': 'limit', 'label': 'Chưa rõ thì làm gì?'}],
+                                  'rows': [{'field': 'Khu vực',
+                                            'question': 'Con số thuộc phường, một khu nhỏ hay toàn Thủ Dầu Một?',
+                                            'limit': 'Không đổi tên khu vực lớn thành tên phường.'},
+                                           {'field': 'Loại tài sản',
+                                            'question': 'Đất nền hay nhà đất; có cùng điều kiện diện tích và '
+                                                        'đường vào không?',
+                                            'limit': 'Tách hai loại, không dùng một mức chung.'},
+                                           {'field': 'Kỳ và số mẫu',
+                                            'question': 'Tháng đã đóng hay tháng đang chạy; bao nhiêu mẫu giá đủ '
+                                                        'điều kiện?',
+                                            'limit': 'Không gọi số cũ là giá hiện tại; chưa biết số mẫu thì ghi '
+                                                     'chưa rõ.'},
+                                           {'field': 'Đơn vị',
+                                            'question': 'Tổng giá hay triệu đồng/m²; diện tích toàn thửa hay '
+                                                        'phần khác?',
+                                            'limit': 'Kiểm lại mẫu số trước khi so.'},
+                                           {'field': 'Đăng lại',
+                                            'question': 'Nhiều bài có thể đang nói về cùng một lô không?',
+                                            'limit': 'Số bài đăng không tự bằng số bất động sản độc lập.'}]}],
+                 'charts': [],
                  'sections': [{'id': 'gia-trung-vi-la-gi',
-                               'heading': 'Giá trung vị là gì?',
-                               'paragraphs': ['Giá trung vị là con số nằm ở giữa sau khi sắp tất cả mức giá từ thấp đến '
-                                              'cao. Nếu có 101 tin, giá trung vị là mức của tin thứ 51. Nếu có 100 tin, hệ '
-                                              'thống thường lấy điểm giữa của hai mức ở giữa.',
-                                              'Cách hiểu bình dân: một nửa số tin thấp hơn mức này, một nửa số tin cao hơn '
-                                              'mức này. Vì vậy nó cho cảm giác mặt bằng giá ổn hơn khi thị trường có nhiều '
-                                              'tin rao bất thường.'],
-                               'bullets': ['Một nửa số tin thấp hơn',
-                                           'Một nửa số tin cao hơn',
-                                           'Ít bị vài tin quá cao làm lệch hơn giá trung bình']},
+                               'heading': 'Giá trung vị là gì: tính theo thứ tự, không cộng chia tất cả',
+                               'paragraphs': ['Sắp các giá từ thấp đến cao rồi xác định vị trí giữa. Với số mẫu '
+                                              'lẻ, lấy giá ở vị trí đó. Với số mẫu chẵn, cách tính trong bài là '
+                                              'lấy trung bình cộng hai giá ở giữa. NIST nêu hai công thức này '
+                                              'trong mục Measures of Location.',
+                                              'Bảng giả định có dãy 10; 20; 30; 40; 100. Giá thứ ba là 30 nên '
+                                              'trung vị bằng 30 triệu đồng/m². Trung bình của dãy là (10 + 20 + '
+                                              '30 + 40 + 100) / 5 = 40 triệu đồng/m². Hai số trả lời hai cách '
+                                              'nhìn khác nhau về cùng một dãy.',
+                                              'Với bốn giá 10; 20; 30; 40, hai mức giữa là 20 và 30. Trung vị '
+                                              'bằng 25 triệu đồng/m², cũng bằng trung bình của dãy này. Vì vậy '
+                                              'không nên hiểu trung vị và trung bình lúc nào cũng khác nhau.']},
+                              {'id': 'nhieu-gia-bang-trung-vi',
+                               'heading': 'Nhiều tin cùng giá: có thể có nhiều mức bằng trung vị',
+                               'paragraphs': ['Các giá bằng nhau vẫn có vị trí trong dãy. Với ví dụ giả định 10; '
+                                              '20; 20; 20; 100, trung vị là 20. Chỉ một giá thấp hơn, ba giá '
+                                              'bằng và một giá cao hơn trung vị; không thể chia số tin thành hai '
+                                              'nửa thấp hơn và cao hơn đúng bằng nhau.',
+                                              'Đây là lý do nên giải thích bằng thứ tự sắp xếp thay vì một tỷ lệ '
+                                              'cố định. Việc giá bằng nhau không tự chứng minh là tin đăng lại. '
+                                              'Muốn biết có cùng một lô hay không vẫn phải đối chiếu dữ kiện '
+                                              'nhận diện; ngược lại, hai bài khác giá cũng chưa chắc là hai lô '
+                                              'khác nhau.']},
                               {'id': 'vi-sao-khong-chi-dung-gia-trung-binh',
-                               'heading': 'Vì sao không nên chỉ nhìn giá trung bình?',
-                               'paragraphs': ['Giá trung bình dễ bị kéo lệch nếu có vài tin rao rất cao hoặc rất thấp. Với '
-                                              'bất động sản, chuyện này xảy ra thường xuyên vì mỗi tin khác nhau về diện '
-                                              'tích, đường, thổ cư, vị trí, hiện trạng và kỳ vọng người bán.',
-                                              'Giá trung vị không hoàn hảo, nhưng thường hữu ích hơn để đọc mặt bằng ban '
-                                              'đầu trước khi mở từng tin kiểm tra sâu.'],
-                               'bullets': ['Tin rao có nhiều outlier',
-                                           'BĐS không đồng nhất như hàng hóa phổ thông',
-                                           'Giá trung vị phù hợp hơn cho bước lọc đầu']},
-                              {'id': 'phai-tach-dat-nen-va-nha-dat',
-                               'heading': 'Phải tách đất nền và nhà đất trước khi so',
-                               'paragraphs': ['Một lỗi phổ biến là lấy giá/m² của đất nền đem so với nhà đất, hoặc gộp hai '
-                                              'nhóm thành một mức giá chung. Nhà đất đã gồm công trình, hiện trạng nhà, '
-                                              'công năng sử dụng và nhiều yếu tố khác nên không thể đọc như đất trống.',
-                                              'Radar BDS vì vậy luôn cố gắng tách đất nền và nhà đất khi viết bài giá '
-                                              'phường hoặc báo cáo tháng.'],
-                               'bullets': ['Đất nền so với đất nền',
-                                           'Nhà đất so với nhà đất',
-                                           'Không dùng một giá chung cho cả phường']},
-                              {'id': 'cach-dung-radar-bds',
-                               'heading': 'Cách dùng Radar BDS để đọc giá trung vị an toàn',
-                               'paragraphs': ['Hãy mở dashboard, chọn phường, chọn loại hình rồi mới xem giá/m² của từng '
-                                              'tin. Sau đó dùng giá trung vị như mốc tham khảo để phát hiện tin thấp hơn '
-                                              'hoặc cao hơn mặt bằng.',
-                                              'Nếu một tin thấp hơn nhiều so với giá trung vị, đó là lý do để kiểm tra kỹ '
-                                              'hơn chứ không phải bằng chứng rằng tin đó chắc chắn rẻ.'],
-                               'bullets': ['Chọn phường',
-                                           'Chọn loại hình',
-                                           'So giá/m²',
-                                           'Kiểm tra tổng giá',
-                                           'Xác minh pháp lý và thực địa']}],
-                 'checklist': ['Đã hiểu giá trung vị là mốc 50/50.',
-                               'Đã nhớ đây là giá rao, không phải giá chốt.',
-                               'Đã tách đất nền và nhà đất.',
-                               'Đã kiểm tra số lượng mẫu trước khi tin vào con số.',
-                               'Đã dùng giá trung vị để lọc, không dùng để quyết định mua ngay.']},
-     'final_cta': {'title': 'Mở Radar để xem giá rao theo phường',
-                   'body': 'Dùng giá trung vị như mốc tham khảo, sau đó mở từng tin để kiểm tra vị trí, pháp lý, quy hoạch '
-                           'và tổng ngân sách.',
-                   'button': 'Mở dashboard Radar'}},
+                               'heading': 'Trung vị bớt chịu ảnh hưởng của giá quá xa, nhưng không sửa được mẫu '
+                                          'sai',
+                               'paragraphs': ['Trung vị dựa vào vị trí nên có thể ít bị một giá rất cao kéo lệch '
+                                              'hơn trung bình. Trong dãy lẻ ở bảng, trung vị là 30 còn trung '
+                                              'bình là 40. Đây chỉ là kết quả của ví dụ giả định, không phải mức '
+                                              'chênh giữa hai chỉ số trên thị trường đất.',
+                                              'Một nhóm trộn đất nền với nhà xây sẵn, nhiều khu đường khác nhau '
+                                              'hoặc các kỳ khác nhau vẫn khó so dù dùng trung vị. Trung vị cũng '
+                                              'không xác nhận diện tích, đường vào hay phần đất ở mà người đăng '
+                                              'mô tả. Hãy kiểm nhóm đầu vào trước khi chọn chỉ số.']},
+                              {'id': 'mau-it-doc-the-nao',
+                               'heading': 'Số mẫu ít: chưa vội kết luận giá cả phường',
+                               'paragraphs': ['Nếu phường có ít mẫu, trước hết xem báo cáo ghi kỳ nào, loại hình '
+                                              'nào và mẫu được chọn ra sao. Đừng lấy trung vị của vài tin đang '
+                                              'đọc để gọi là giá đất của cả phường. Với người mua đất ở Thủ Dầu '
+                                              'Một, một mức tham khảo thiếu số mẫu chưa đủ để kết luận một lô rẻ '
+                                              'hay đắt.',
+                                              'Trong quy tắc công bố dữ liệu theo tháng của Radar, dưới 15 mẫu '
+                                              'giá hợp lệ độc lập thì không công bố mức giá hoặc tỷ lệ biến động '
+                                              'riêng của địa phương đó. Có thể xem khu vực cấp trên đủ mẫu, cùng '
+                                              'loại hình và kỳ phù hợp; phải giữ đúng tên khu vực cấp trên, '
+                                              'không ghi thành giá riêng của phường.',
+                                              'Ngưỡng 15 là điều kiện nội bộ, không phải định lý thống kê hay '
+                                              'bảo đảm mẫu đại diện. Đủ số lượng mà toàn tin ở một trục đường, '
+                                              'lệch diện tích hoặc còn đăng lại thì vẫn có giới hạn. Bài không '
+                                              'xác nhận phường nào hiện đủ ngưỡng và không cập nhật kho dữ liệu.',
+                                              'Nếu chưa tìm được nhóm so sánh phù hợp, ghi chưa đủ dữ liệu. Ghi '
+                                              'riêng giá chào, diện tích, vị trí và ngày đọc của tin đang quan '
+                                              'tâm; hỏi những phần còn thiếu thay vì tự gán một mức giá của cả '
+                                              'khu vực.'],
+                               'bullets': ['Kiểm số mẫu đủ điều kiện, không chỉ số bài đăng.',
+                                           'Không ghép tháng đang chạy với tháng đã đóng như hai kỳ ngang nhau.',
+                                           'Chỉ mở rộng khu vực khi có lý do so sánh, ghi rõ giới hạn.',
+                                           'Không thay số thiếu bằng 0 hoặc suy giao dịch từ lượng tin.']},
+                              {'id': 'doc-gia-cung-dieu-kien',
+                               'heading': 'Trước khi so một tin với trung vị, ghi rõ cùng điều kiện nào',
+                               'paragraphs': ['Ghi tên khu vực, đất nền hay nhà đất, kỳ dữ liệu, số mẫu và đơn '
+                                              'vị trước khi đặt đơn giá của một tin cạnh trung vị. Cùng tên '
+                                              'phường chưa đủ: đường vào, khoảng diện tích, hiện trạng xây dựng '
+                                              'và phần đất ở có thể khác. Thông tin người đăng cần được đối '
+                                              'chiếu, không xem là đã xác minh.',
+                                              'Nếu mức tham khảo là giá/m² trên diện tích toàn thửa, tin bạn '
+                                              'đang đọc cũng phải tính theo cùng mẫu số. Tổng giá thấp không tự '
+                                              'có nghĩa đơn giá thấp. Hướng dẫn đọc giá/m² ở liên kết dưới đây '
+                                              'có phép chia giả định để tự kiểm, không phải danh sách đất đang '
+                                              'bán.'],
+                               'links': [{'label': 'Kiểm mẫu số và tính lại giá/m² đất nền',
+                                          'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong'}]},
+                              {'id': 'nguon-va-gioi-han',
+                               'heading': 'Nguồn công thức, ví dụ và giới hạn',
+                               'paragraphs': ['Nguồn công thức: NIST Engineering Statistics Handbook, mục '
+                                              'Measures of Location; tài liệu Python statistics.median dùng để '
+                                              'đối chiếu cách tính lẻ và chẵn. Radar BDS đọc nguồn ngày '
+                                              '13/12/2026. Ngày này là ngày biên tập, không phải ngày giá thị '
+                                              'trường.',
+                                              'Ba dãy số, bảng kiểm và hình minh họa do Radar BDS biên soạn; các '
+                                              'phép tính đã kiểm lại bằng chương trình. Chúng không lấy từ tin '
+                                              'rao, không đại diện cho một phường ở Thủ Dầu Một và không xác '
+                                              'nhận giá giao dịch. Quy tắc ngưỡng mẫu được mô tả riêng là chính '
+                                              'sách công bố của Radar, không gán cho NIST.'],
+                               'links': [{'label': 'NIST: Measures of Location — công thức mean và median',
+                                          'href': 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm'},
+                                         {'label': 'Python: statistics.median — giá giữa và trung bình hai giá '
+                                                   'giữa',
+                                          'href': 'https://docs.python.org/3/library/statistics.html#statistics.median'}]}],
+                 'checklist': ['Đã sắp dãy và phân biệt số mẫu lẻ, chẵn, giá bằng nhau.',
+                               'Đã biết số minh họa trong bài không phải giá thị trường.',
+                               'Đã ghi đúng khu vực, loại hình, kỳ, số mẫu và đơn vị của mức tham khảo.',
+                               'Thông tin thiếu được ghi chưa rõ, không điền thành 0.',
+                               'Đã tách số bài đăng khỏi số bất động sản đủ điều kiện so sánh.',
+                               'Chưa dùng một mức trung vị để kết luận giá chốt, thanh khoản hoặc tình trạng '
+                               'pháp lý.'],
+                 'illustration': {'src': '/static/images/seo/median-examples-20261213.webp',
+                                  'width': 1200,
+                                  'height': 630,
+                                  'alt': 'Ba dãy giá giả định: mẫu lẻ có trung vị 30, mẫu chẵn 25 và dãy nhiều '
+                                         'giá bằng nhau có trung vị 20 triệu đồng/m²',
+                                  'caption': 'Sơ đồ gốc do Radar BDS biên soạn ngày 13/12/2026. Số giả định để '
+                                             'học cách tính, không phải giá thị trường, tin rao hoặc ảnh hiện '
+                                             'trường.'}},
+     'final_cta': {'title': 'Đọc cách xử lý khi phường ít mẫu',
+                   'body': 'Nút mở hướng dẫn kiểm kỳ, loại hình và số mẫu ngay trong bài; không mở danh sách tin '
+                           'hay xác nhận giá hiện tại của một phường. Nếu chưa đủ thông tin, ghi rõ điều còn '
+                           'thiếu trước khi so.',
+                   'button': 'Đọc cách xử lý khi phường ít mẫu',
+                   'button_href': '#mau-it-doc-the-nao'},
+     'next_step_text': 'Nút mở hướng dẫn kiểm kỳ, loại hình và số mẫu ngay trong bài; không mở danh sách tin hay '
+                       'xác nhận giá hiện tại của một phường. Nếu chưa đủ thông tin, ghi rõ điều còn thiếu trước '
+                       'khi so.',
+     'hide_lead_capture': True},
     'phuong-nao-thu-dau-mot-gia-dat-con-de-mua': {'variant': 'knowledge',
      'path': '/tin-tuc/phuong-nao-thu-dau-mot-gia-dat-con-de-mua',
      'title': 'Phường nào Thủ Dầu Một giá đất còn dễ mua? So 13 phường theo dữ liệu 14 ngày | Radar BDS',
