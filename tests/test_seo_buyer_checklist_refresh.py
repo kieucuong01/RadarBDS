@@ -69,3 +69,18 @@ def test_rendered_faq_schema_dates_and_no_stale_price_chart():
     assert a['datePublished']=='2026-09-13' and a['dateModified']=='2026-12-14'
     assert a['image'].endswith(p['article']['illustration']['src'])
     for f in p['faq']:assert f['q'] in html and f['a'] in html
+
+
+def test_illustrative_tables_never_render_a_market_snapshot_notice():
+    p=SEO_ARTICLES[SLUG]
+    with radar_app.app.test_request_context(PATH):html=radar_app.seo_article_page(SLUG)
+    assert p['article'].get('table_context')=='illustrative'
+    assert 'Bảng hướng dẫn và ví dụ giả định' in html
+    assert 'Bảng số liệu trong bài là ảnh chụp tại kỳ' not in html
+    assert 'href="#nguon-va-gioi-han"' in html
+
+
+def test_market_snapshot_notice_remains_the_default(monkeypatch):
+    monkeypatch.delitem(SEO_ARTICLES[SLUG]['article'],'table_context',raising=False)
+    with radar_app.app.test_request_context(PATH):html=radar_app.seo_article_page(SLUG)
+    assert 'Bảng số liệu trong bài là ảnh chụp tại kỳ' in html

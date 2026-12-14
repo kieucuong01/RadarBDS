@@ -62,11 +62,19 @@
         {% endif %}
 
         {% if page.article.data_tables and not page.news %}
+        {% if page.article.table_context == 'illustrative' %}
+        <aside class="seo-trust-panel" aria-label="Phạm vi bảng minh họa">
+          <strong>Bảng hướng dẫn và ví dụ giả định</strong>
+          <p>Các bảng trong bài dùng để tự kiểm cách đọc tin, không phải ảnh chụp dữ liệu thị trường hoặc danh sách tài sản đang bán. Ngày biên tập không phải ngày cập nhật giá.</p>
+          <p><a href="#nguon-va-gioi-han">Đọc nguồn và giới hạn của hướng dẫn</a></p>
+        </aside>
+        {% else %}
         <aside class="seo-trust-panel" aria-label="Kỳ dữ liệu trong bài">
           <strong>Số liệu theo kỳ, không phải bảng giá trực tiếp</strong>
           <p>Bảng số liệu trong bài là ảnh chụp tại kỳ được nêu trong nội dung. Ngày biên tập không mặc định là ngày cập nhật giá. Giá rao và số tin có thể đã thay đổi; số tin không đồng nghĩa số bất động sản duy nhất hay thanh khoản.</p>
           <p><a href="{{ '/gia-dat/thu-dau-mot' if 'Thủ Dầu Một' in page.scope_label else '/binh-duong' }}">Xem dữ liệu và phạm vi cập nhật</a> · <a href="/dinh-gia-bds">Định giá một bất động sản cụ thể</a></p>
         </aside>
+        {% endif %}
         {% endif %}
 
 

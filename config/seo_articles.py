@@ -21310,6 +21310,7 @@ SEO_ARTICLES = {
                                'Hỏi rõ bề mặt, tiến độ và cách đo đường tiếp cận.',
                                'Tách lời người đăng khỏi thông tin đã đối chiếu; thiếu thì ghi chưa rõ.',
                                'Dùng phiếu để chuẩn bị câu hỏi, không thay hồ sơ hoặc kiểm tra thực địa.'],
+                 'table_context': 'illustrative',
                  'illustration': {'src': '/static/images/seo/road-width-check-20261214.webp',
                                   'width': 1200,
                                   'height': 630,
