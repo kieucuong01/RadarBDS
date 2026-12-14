@@ -34,12 +34,15 @@
 
 ## Release
 
-- [ ] Commit/push, require exact-SHA Quality gates, integrate and deploy per the user's persistent release authorization.
+- [x] Commit/push scoped implementation `6e496efd`; exact-SHA Quality gates run `48489550647` succeeded.
+- [ ] Preserve newer main changes, pass exact-SHA Quality gates for the integrated revision, then deploy per persistent release authorization.
 - [ ] Verify live comparisons and cache/privacy checks; preserve unrelated local and VPS edits.
 
 ## Evidence
 
-Baseline: four comparable service tests passed. Public `/api/history/92330` returned nine comparisons including August 2026 observations and different road groups in a single median. The current implementation applies the same ward/type and area range but no age/parent-area gate and uses promotional-title overlap in ranking.
+Baseline: four comparable service tests passed. Public `/api/history/92330` returned nine comparisons including August 2026 observations and different road groups in a single median. The previous implementation applies the same ward/type and area range but no age gate and uses promotional-title overlap in ranking.
+
+Local validation: 97 focused Python tests, all 175 JavaScript tests, syntax/diff checks, desktop and 390x844 carousel interactions passed. Independent review's geography issue was fixed and rechecked. The initial release preparation was interrupted when automatic approval review could not run because its usage limit was exhausted; no production upload or deployment happened at that point.
 
 Ruling: implement the conservative existing-service path rather than a new recommendation model or larger carousel redesign. The user's request authorizes priority 5; routine thresholds above are implementation decisions and are stated here for review.
 

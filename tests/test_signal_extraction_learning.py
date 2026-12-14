@@ -2117,3 +2117,51 @@ def test_nonasset_villas_dec09_full_normalization(listing_id, title, description
 ])
 def test_nonasset_villas_dec09_positive_and_existing_asset_controls(title, description, expected):
     assert classify_property_type(title, description, 377.5, 160) == expected
+
+
+# Reviews 12-13/12/2026: 92998 and 93479 repeat one source pattern,
+# not independent evidence. Only short PII-free cause-bearing excerpts.
+NON_NAME_ROAD_CASES_20261213 = [
+    (93268, "ĐẤT MẶT TIỀN BÌNH MỸ 48! Cách chợ Bình Mỹ chỉ 600m, mặt tiền kinh doanh cực tốt."),
+    (92998, "gần ql13 thuộc lai hưng bầu bàng; Mặt tiền buôn bán kinh doanh đa ngành nghề"),
+    (93479, "gần ql13 thuộc lai hưng bầu bàng; Mặt tiền buôn bán kinh doanh đa ngành nghề"),
+    (93185, "Nhà Trệt Lầu Hoàn Thiện Mặt Tiền Dx tại Định Hoà gần Võ Văn Kiệt , Trường cấp 2"),
+]
+
+
+@pytest.mark.parametrize("listing_id,text", NON_NAME_ROAD_CASES_20261213)
+def test_reviewed_20261213_sales_or_incomplete_dx_are_not_road_names(listing_id, text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("listing_id,text", NON_NAME_ROAD_CASES_20261213)
+def test_reviewed_20261213_non_name_road_through_normalization(listing_id, text):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/non-name-road",
+        "title": text, "description": "",
+    })
+    assert record is not None
+    assert record["road_name"] is None
+
+
+@pytest.mark.parametrize("text", [
+    "Mặt tiền kinh doanh thuận tiện",
+    "Đường kinh doanh cực tốt",
+    "Mặt tiền buôn bán đa ngành nghề",
+    "Mặt tiền DX tại Định Hòa",
+])
+def test_non_name_20261213_description_prefix_variants(text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Mặt tiền DX072 tại Định Hòa", "DX72"),
+    ("Mặt tiền đường Lê Hồng Phong, kinh doanh cực tốt", "Le Hong Phong"),
+    ("Đường Doanh Trại", "Doanh Trai"),
+    ("Mặt tiền kinh doanh cực tốt; mặt tiền đường Hồng Hà", "Hong Ha"),
+    ("Mặt tiền buôn bán đa ngành nghề; đường Nguyễn Chí Thanh", "Nguyen Chi Thanh"),
+    ("Mặt tiền DX tại Định Hòa; đường Võ Văn Kiệt", "Vo Van Kiet"),
+    ("Mặt tiền DX tại Định Hòa; gần đường Võ Văn Kiệt", None),
+])
+def test_non_name_20261213_preserves_real_or_later_road_candidates(text, expected):
+    assert extract_road_name(text) == expected
