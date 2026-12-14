@@ -2217,6 +2217,14 @@ def classify_property_type(
 
     # --- Bước 0b: Nhà trọ → nha_tro (tách khỏi nha_dat — rental yield pricing) ---
     text_for_tro = _ascii_fold(text)
+    # Neighbourhood rentals are not buildings on the offered lot. Consume only
+    # a bounded list of context words, never a sale/layout/income clause.
+    text_for_tro = re.sub(
+        r'\b(?:xung\s+quanh|khu\s+vuc)\s+'
+        r'(?:(?:nhieu|cong\s+ty|cty|va|dan\s+cu|dong|duc|co)\b[\s,]*){0,12}'
+        r'(?:nha|phong|day|khu|can)\s+tro\b',
+        ' ', text_for_tro, flags=re.IGNORECASE,
+    )
     text_for_tro = re.sub(
         r'\b(?:phu\s*hop|thich\s*hop|co\s*the|[dđ]at\s*[dđ]e|[dđ]e\s*xay|xay|lam)'
         r'\b.{0,70}\b(?:nha|phong|day|khu|can)?\s*tro(?:\s*dau\s*tu)?\b',

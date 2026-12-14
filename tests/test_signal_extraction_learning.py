@@ -2165,3 +2165,69 @@ def test_non_name_20261213_description_prefix_variants(text):
 ])
 def test_non_name_20261213_preserves_real_or_later_road_candidates(text, expected):
     assert extract_road_name(text) == expected
+
+
+# 20261214: two neighbouring-rental source patterns across four reviewed IDs.
+# 93352/93340 and 93450/93298 are repost pairs, not independent evidence.
+# The exact-ID offline supplement supplies the neighbourhood phrase omitted
+# from the land cases' condensed future-use excerpt.
+NEIGHBOUR_RENTAL_CASES = [
+    (93352, "Nhà cấp 4 Phường Phú An ngay lô góc",
+     "Nhà cấp 4 sân trước sau, 2p ngủ, 1 bếp, 1 phòng khách. "
+     "Khu vực dân cư đông, nhiều cty và nhà trọ liền kề cách DT744 300m", "nha_dat"),
+    (93340, "Nhà cấp 4 Phường Phú An ngay lô góc",
+     "Nhà cấp 4 sân trước sau, 2p ngủ, 1 bếp, 1 phòng khách. "
+     "Khu vực dân cư đông, nhiều cty và nhà trọ liền kề cách DT744 300m", "nha_dat"),
+    (93450, "Cần bán lô đất đẹp đường nhựa Phú An 024",
+     "Xung quanh nhiều công ty, nhà trọ, khu dân cư đông đúc. "
+     "Thích hợp xây nhà, xây trọ", "dat_nen"),
+    (93298, "LÔ ĐẤT ĐẸP ĐƯỜNG NHỰA THÔNG PHÚ AN",
+     "Xung quanh nhiều công ty, nhà trọ, khu dân cư đông đúc. "
+     "Thích hợp xây nhà, xây trọ", "dat_nen"),
+]
+
+
+@pytest.mark.parametrize("listing_id,title,description,expected", NEIGHBOUR_RENTAL_CASES)
+def test_reviewed_neighbour_rental_is_not_offered_asset(listing_id, title, description, expected):
+    assert classify_property_type(title, description) == expected
+
+
+@pytest.mark.parametrize("listing_id,title,description,expected", NEIGHBOUR_RENTAL_CASES)
+def test_reviewed_neighbour_rental_full_normalization(listing_id, title, description, expected):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/neighbour-rental-control",
+        "title": title, "description": description,
+    })
+    assert record is not None
+    assert record["property_type"] == expected
+
+
+@pytest.mark.parametrize("description", [
+    "Xung quanh nhiều công ty, nhà trọ, khu dân cư đông đúc",
+    "Khu vực dân cư đông, nhiều cty và nhà trọ liền kề",
+    "XUNG QUANH NHIỀU CÔNG TY, NHÀ TRỌ, KHU DÂN CƯ ĐÔNG ĐÚC",
+    "Xung quanh nhiều công ty, phòng trọ, khu dân cư đông đúc",
+    "Xung quanh nhiều công ty, dãy trọ liền kề",
+])
+def test_neighbour_rental_context_keeps_land_offer(description):
+    assert classify_property_type("Bán lô đất", description) == "dat_nen"
+
+
+@pytest.mark.parametrize("title,description", [
+    ("Bán nhà trọ liền kề", "Có 6 phòng đang cho thuê"),
+    ("Bán dãy trọ", "Xung quanh nhiều công ty, nhà trọ, khu dân cư đông đúc"),
+    ("Bán nhà cấp 4 và 6 phòng trọ", "Khu vực dân cư đông, nhiều cty và nhà trọ liền kề"),
+    ("Bán lô đất có nhà trọ", "Xung quanh nhiều công ty"),
+    ("Bán tài sản", "Khu vực dân cư đông, bán dãy trọ 8 phòng đang cho thuê"),
+    ("Bán tài sản", "Xung quanh nhiều công ty. Có 6 phòng trọ đang cho thuê"),
+    ("Bán tài sản", "Xung quanh nhiều công ty, nhà trọ. Tài sản có 8 phòng trọ hiện hữu"),
+    ("Bán nhà trọ", "Thích hợp xây nhà, xây trọ"),
+    ("Bán nhà", "Khu vực dân cư đông, có nhà và 6 phòng trọ cho thuê"),
+    ("Bán tài sản", "Xung quanh nhiều công ty, kinh doanh trọ thu nhập 15 triệu/tháng"),
+])
+def test_neighbour_rental_filter_preserves_existing_rental_assets(title, description):
+    assert classify_property_type(title, description) == "nha_tro"
+
+
+def test_future_rental_use_without_neighbour_phrase_remains_land():
+    assert classify_property_type("Cần bán lô đất đẹp", "Thích hợp xây nhà, xây trọ") == "dat_nen"
