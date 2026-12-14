@@ -21047,386 +21047,283 @@ SEO_ARTICLES = {
         ]
     },
     '5-buoc-kiem-tra-gia-rao-truoc-khi-di-xem-dat-binh-duong': {'variant': 'knowledge',
- 'path': '/tin-tuc/5-buoc-kiem-tra-gia-rao-truoc-khi-di-xem-dat-binh-duong',
- 'title': '5 bước kiểm tra giá rao trước khi đi xem đất Bình Dương | Radar BDS',
- 'description': '5 bước kiểm tra giá rao trước khi đi xem đất Bình Dương: tách đất nền, nhà đất, so giá/m², tổng giá, '
-                'đường vào và thổ cư bằng dữ liệu Radar cập nhật 02/11/2026.',
- 'keywords': 'kiểm tra giá rao trước khi đi xem đất, giá đất Bình Dương, cách đọc giá nhà đất, đất nền Bình Dương, '
-             'Radar BDS',
- 'breadcrumb_label': '5 bước kiểm tra giá rao trước khi đi xem đất Bình Dương',
- 'hero_badge': 'Buyer guide · giá rao Facebook 14 ngày gần nhất',
- 'hero_title': '5 bước kiểm tra giá rao trước khi đi xem đất Bình Dương',
- 'hero_text': 'Trước khi hẹn xem, đừng chỉ nhìn con số thấp nhất. Hãy xác định đúng loại hình, so giá/m² với các tin '
-              'cùng phường, kiểm tra tổng giá, đọc đường vào và đối chiếu diện tích–thổ cư. Cửa sổ 19/10–02/11/2026 '
-              'ghi nhận 611 dòng tin ở 6 phường, nhưng dữ liệu đầy đủ khác nhau giữa từng trường.',
- 'scope_label': '6 phường Thủ Dầu Một',
- 'map_label': '6 phường có nhiều dữ liệu ở Thủ Dầu Một',
- 'hero_checks': ['Tách đất nền và nhà đất trước khi so giá',
-                 'Đọc cùng lúc giá/m² và tổng giá',
-                 'Xem dấu hiệu giảm giá hoặc tin hot như thứ tự ưu tiên, không phải kết luận mua',
-                 'Kiểm tra diện tích, đường vào và thổ cư trước khi hẹn xem'],
- 'hero_metric': {'label': '14 ngày gần nhất · 6 phường',
-                 'value': '611 dòng tin',
-                 'delta': '163 dòng có dấu hiệu',
-                 'note': 'Tin Facebook đang theo dõi, 19/10–02/11/2026; số dòng có thể gồm bài đăng lại'},
- 'primary_cta': 'Mở bộ lọc Radar',
- 'primary_href': '/?tab=signals&date_range=all',
- 'secondary_cta': 'Dùng công cụ định giá',
- 'secondary_href': '/dinh-gia-bds',
- 'property_card': {'status': 'Giá rao Facebook · 19/10–02/11/2026',
-                   'title': 'Đừng lấy giá thấp nhất làm mốc duy nhất',
-                   'price': 'So giá theo đúng loại hình, phường và diện tích trước khi gọi hỏi',
-                   'metric_a': 'Có giá/m²',
-                   'metric_a_value': '316/611 dòng có giá/m² hợp lệ',
-                   'metric_b': 'Có độ rộng đường',
-                   'metric_b_value': '107/611 dòng'},
- 'value_cards': [{'title': 'Tách loại hình trước khi so',
-                  'body': 'Trong 6 phường, giá rao trung vị nhà đất Phú Mỹ là 39,4 tr/m², còn đất nền là 17,3 tr/m². '
-                          'Hai con số này không nên gộp thành một mặt bằng chung.'},
-                 {'title': 'Đọc giá/m² cùng tổng giá',
-                  'body': 'Một tin có giá/m² thấp chưa đủ để kết luận rẻ. Cần đặt cạnh diện tích, tổng giá, đường vào '
-                          'và phần diện tích thổ cư nếu dữ liệu có ghi nhận.'},
-                 {'title': 'Dấu hiệu chỉ giúp xếp thứ tự đọc',
-                  'body': 'Cửa sổ 14 ngày gần nhất có 163 dòng mang cờ tin hot hoặc giảm giá trong 611 dòng. Đây là '
-                          'lớp ưu tiên để mở trước, không phải khuyến nghị giao dịch.'}],
- 'dashboard_preview': {'eyebrow': 'Từ checklist sang feed thực tế',
-                       'title': 'Lọc đúng phường rồi mới gọi hỏi',
-                       'body': 'Mở dashboard, chọn đất nền hoặc nhà đất, đặt trần tổng giá và đọc từng tin theo 5 bước '
-                               'trong bài.',
-                       'image': '/static/images/seo/dashboard-preview.png',
-                       'alt': 'Dashboard Radar BDS lọc tin nhà đất theo phường và loại hình',
-                       'cta': 'Mở dashboard',
-                       'metrics': [{'value': '6 phường', 'label': 'snapshot minh họa'},
-                                   {'value': '2 loại', 'label': 'đất nền / nhà đất'},
-                                   {'value': '5 bước', 'label': 'trước khi đi xem'}]},
- 'market_snapshot': {'eyebrow': 'Giá rao Facebook · 19/10–02/11/2026',
-                     'title': 'Mặt bằng giá rao để học cách so đúng',
-                     'body': 'Dòng tin là số dòng Facebook Radar đang giữ trong cửa sổ 14 ngày theo từng phường; có '
-                             'thể gồm bài đăng lại nên không phải số lô đất duy nhất. Hai cột giá là giá rao trung vị '
-                             'tính riêng cho đất nền và nhà đất, chỉ tính dòng có giá/m² hợp lệ. Hai cột cuối đếm số '
-                             'dòng có tổng giá dưới 3 tỷ và dưới 4 tỷ.',
-                     'columns': ['Phường',
-                                 'Dòng tin',
-                                 'Dấu hiệu',
-                                 'Đất nền (tr/m²)',
-                                 'Nhà đất (tr/m²)',
-                                 'Dưới 3 tỷ',
-                                 'Dưới 4 tỷ'],
-                     'rows': [{'area': 'Phú Mỹ',
-                               'tracked': '183',
-                               'flags': '36',
-                               'land_m2': '17,3',
-                               'house_m2': '39,4',
-                               'under3': '68',
-                               'under4': '129'},
-                              {'area': 'Phú Tân',
-                               'tracked': '112',
-                               'flags': '61',
-                               'land_m2': '23,8',
-                               'house_m2': '—',
-                               'under3': '12',
-                               'under4': '13'},
-                              {'area': 'Phú Hòa',
-                               'tracked': '138',
-                               'flags': '23',
-                               'land_m2': '20,2',
-                               'house_m2': '42,9',
-                               'under3': '19',
-                               'under4': '49'},
-                              {'area': 'Phú Lợi',
-                               'tracked': '98',
-                               'flags': '28',
-                               'land_m2': '21,3',
-                               'house_m2': '40,3',
-                               'under3': '23',
-                               'under4': '44'},
-                              {'area': 'Định Hòa',
-                               'tracked': '62',
-                               'flags': '5',
-                               'land_m2': '18,7',
-                               'house_m2': '22,5',
-                               'under3': '37',
-                               'under4': '39'},
-                              {'area': 'Chánh Mỹ',
-                               'tracked': '18',
-                               'flags': '10',
-                               'land_m2': '22,7',
-                               'house_m2': '32,8',
-                               'under3': '16',
-                               'under4': '17'}],
-                     'cards': [{'title': 'Không gộp hai loại hình',
-                                'value': '17,3 vs 39,4 tr/m²',
-                                'body': 'Phú Mỹ · đất nền vs nhà đất'},
-                               {'title': 'Nhóm dưới 3 tỷ',
-                                'value': '68 dòng',
-                                'body': 'Phú Mỹ · mọi loại hình trong 14 ngày'},
-                               {'title': 'Dữ liệu cần đọc kỹ',
-                                'value': '316/611 dòng',
-                                'body': 'Có giá/m² hợp lệ trong nhóm đất nền và nhà đất'}]},
- 'local_links_title': 'Mở dữ liệu và bài liên quan',
- 'local_links': [{'label': 'Hub BĐS Bình Dương',
-                  'href': '/binh-duong',
-                  'description': 'Chọn khu vực và đi vào các trang phường trước khi lọc tin.'},
-                 {'label': 'Mở dashboard Săn Deal',
-                  'href': '/?tab=signals&date_range=all',
-                  'description': 'Tách loại hình, phường và ngân sách để đọc từng dòng tin.'},
-                 {'label': 'Công cụ định giá BĐS',
-                  'href': '/dinh-gia-bds',
-                  'description': 'Đối chiếu thêm trước khi gọi hỏi hoặc hẹn xem.'},
-                 {'label': 'Báo cáo thị trường Bình Dương',
-                  'href': '/bao-cao',
-                  'description': 'Xem bối cảnh theo tháng khi cần nhìn rộng hơn snapshot 14 ngày.'},
-                 {'label': 'Giá rao khác giá giao dịch thế nào?',
-                  'href': '/tin-tuc/gia-rao-khac-gia-giao-dich-the-nao',
-                  'description': 'Phân biệt mức người bán đang chào với giá chốt thực tế.'},
-                 {'label': 'Cách đọc giá/m² đất nền Bình Dương',
-                  'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
-                  'description': 'Đọc giá/m² theo diện tích, vị trí và điều kiện của từng tin.'}],
- 'process_title': 'Quy trình 5 bước trước khi đi xem',
- 'process': [{'title': '1. Chọn đúng loại hình',
-              'body': 'Xác định bạn đang tìm đất nền hay nhà đất. Không dùng giá/m² của loại này để kết luận cho loại '
-                      'kia.'},
-             {'title': '2. So giá/m² với tin cùng phường',
-              'body': 'Lấy giá rao trung vị của đúng loại hình làm mốc đọc nhanh, rồi xem diện tích và vị trí của từng '
-                      'tin.'},
-             {'title': '3. Đặt cạnh tổng giá',
-              'body': 'Giá/m² chỉ là một phần. Hãy lọc thêm nhóm dưới 3 hoặc 4 tỷ nếu đó là trần ngân sách thực tế.'},
-             {'title': '4. Đọc dấu hiệu như lời nhắc',
-              'body': 'Tin hot hoặc giảm giá giúp bạn biết nên mở trước. Sau đó vẫn phải hỏi lý do, lịch sử giá và '
-                      'điều kiện giao dịch.'},
-             {'title': '5. Kiểm tra dữ liệu trước khi hẹn',
-              'body': 'Đối chiếu diện tích, đường vào, thổ cư, kích thước, vị trí và giấy tờ. Nếu thiếu trường quan '
-                      'trọng, coi đó là việc cần hỏi thêm.'}],
- 'article': {'published_at': '2026-09-13',
-             'modified_at': '2026-11-02',
-             'intro': ['Muốn tránh đi xem một tin chỉ rẻ trên tiêu đề, hãy kiểm tra theo 5 bước: tách đất nền với nhà '
-                       'đất, so giá/m² cùng phường, đối chiếu tổng giá, đọc dấu hiệu và kiểm tra dữ liệu vị trí–diện '
-                       'tích. Cửa sổ 14 ngày gần nhất (19/10–02/11/2026) cho thấy giá rao trung vị nhà đất Phú Mỹ là '
-                       '39,4 tr/m², trong khi đất nền là 17,3 tr/m².',
-                       'Các số liệu dưới đây là giá rao và số dòng tin Facebook đang theo dõi, không phải giá chốt '
-                       'giao dịch hay số lượng lô đất duy nhất.'],
-             'summary_cards': [{'label': '14 ngày gần nhất · 6 phường',
-                                'value': '611 dòng tin',
-                                'note': 'Mọi loại hình · cửa sổ 19/10–02/11/2026'},
-                               {'label': 'Giá/m² có thể so',
-                                'value': '316/611 dòng',
-                                'note': 'Các loại hình có giá/m² hợp lệ'},
-                               {'label': 'Dấu hiệu cần mở trước',
-                                'value': '163 dòng',
-                                'note': 'Cờ tin hot hoặc giảm giá trong 19/10–02/11/2026'},
-                               {'label': 'Trường dữ liệu cần hỏi',
-                                'value': '107/611 dòng',
-                                'note': 'Có ghi nhận độ rộng đường'}],
-             'data_tables': [{'eyebrow': 'Bảng mốc đọc nhanh',
-                              'title': 'Giá rao khác nhau thế nào giữa đất nền và nhà đất?',
-                              'note': "Nguồn: listings Facebook với source='facebook', is_active=1, is_blacklisted=0 "
-                                      'và review_hidden=0; cửa sổ crawled_at 19/10–02/11/2026 (14 ngày gần nhất). Giá '
-                                      'là giá rao trung vị theo loại hình; dòng tin có thể gồm bài đăng lại.',
-                              'columns': [{'key': 'area', 'label': 'Phường'},
-                                          {'key': 'tracked', 'label': 'Dòng tin'},
-                                          {'key': 'flags', 'label': 'Dấu hiệu'},
-                                          {'key': 'land_m2', 'label': 'Đất nền tr/m²'},
-                                          {'key': 'house_m2', 'label': 'Nhà đất tr/m²'},
-                                          {'key': 'under3', 'label': 'Dưới 3 tỷ'},
-                                          {'key': 'under4', 'label': 'Dưới 4 tỷ'}],
-                              'rows': [{'area': 'Phú Mỹ',
-                                        'tracked': '183',
-                                        'flags': '36',
-                                        'land_m2': '17,3',
-                                        'house_m2': '39,4',
-                                        'under3': '68',
-                                        'under4': '129'},
-                                       {'area': 'Phú Tân',
-                                        'tracked': '112',
-                                        'flags': '61',
-                                        'land_m2': '23,8',
-                                        'house_m2': '—',
-                                        'under3': '12',
-                                        'under4': '13'},
-                                       {'area': 'Phú Hòa',
-                                        'tracked': '138',
-                                        'flags': '23',
-                                        'land_m2': '20,2',
-                                        'house_m2': '42,9',
-                                        'under3': '19',
-                                        'under4': '49'},
-                                       {'area': 'Phú Lợi',
-                                        'tracked': '98',
-                                        'flags': '28',
-                                        'land_m2': '21,3',
-                                        'house_m2': '40,3',
-                                        'under3': '23',
-                                        'under4': '44'},
-                                       {'area': 'Định Hòa',
-                                        'tracked': '62',
-                                        'flags': '5',
-                                        'land_m2': '18,7',
-                                        'house_m2': '22,5',
-                                        'under3': '37',
-                                        'under4': '39'},
-                                       {'area': 'Chánh Mỹ',
-                                        'tracked': '18',
-                                        'flags': '10',
-                                        'land_m2': '22,7',
-                                        'house_m2': '32,8',
-                                        'under3': '16',
-                                        'under4': '17'}]},
-                             {'eyebrow': 'Kiểm tra độ đầy đủ của tin',
-                              'title': 'Không phải dòng nào cũng đủ dữ liệu để so ngay',
-                              'note': 'Trong 611 dòng tin ở 6 phường (19/10–02/11/2026), các trường dưới đây được đếm '
-                                      'theo giá trị đã lưu; thiếu trường không đồng nghĩa tin sai, nhưng là điểm cần '
-                                      'hỏi lại.',
-                              'columns': [{'key': 'field', 'label': 'Trường cần kiểm tra'},
-                                          {'key': 'count', 'label': 'Số dòng có dữ liệu'},
-                                          {'key': 'why', 'label': 'Vì sao cần đọc'}],
-                              'rows': [{'field': 'Diện tích đọc được dạng số',
-                                        'count': '527/611',
-                                        'why': 'Tính lại tổng giá và giá/m²'},
-                                       {'field': 'Tổng giá', 'count': '373/611', 'why': 'So với trần ngân sách'},
-                                       {'field': 'Giá/m²', 'count': '316/611', 'why': 'So cùng loại hình và phường'},
-                                       {'field': 'Thổ cư',
-                                        'count': '432/611',
-                                        'why': 'Hỏi rõ phần diện tích được công nhận'},
-                                       {'field': 'Độ rộng đường',
-                                        'count': '107/611',
-                                        'why': 'Không suy đoán chỉ từ tên đường'}]}],
-             'charts': [{'eyebrow': 'Mốc so giá',
-                         'title': 'Giá rao trung vị/m² theo loại hình',
-                         'note': 'Đất nền và nhà đất được tách riêng; giá chỉ dùng để lọc ban đầu.',
-                         'alt': 'Giá rao trung vị theo loại hình ở sáu phường Thủ Dầu Một',
-                         'rows': [{'label': 'Phú Mỹ · đất nền', 'value_label': '17,3', 'width': 73, 'color': '#38bdf8'},
-                                  {'label': 'Phú Tân · đất nền',
-                                   'value_label': '23,8',
-                                   'width': 100,
-                                   'color': '#38bdf8'},
-                                  {'label': 'Phú Hòa · đất nền',
-                                   'value_label': '20,2',
-                                   'width': 85,
-                                   'color': '#38bdf8'},
-                                  {'label': 'Phú Lợi · đất nền',
-                                   'value_label': '21,3',
-                                   'width': 89,
-                                   'color': '#38bdf8'},
-                                  {'label': 'Định Hòa · đất nền',
-                                   'value_label': '18,7',
-                                   'width': 79,
-                                   'color': '#38bdf8'},
-                                  {'label': 'Chánh Mỹ · đất nền',
-                                   'value_label': '22,7',
-                                   'width': 95,
-                                   'color': '#38bdf8'},
-                                  {'label': 'Phú Mỹ · nhà đất', 'value_label': '39,4', 'width': 92, 'color': '#14b8a6'},
-                                  {'label': 'Phú Hòa · nhà đất',
-                                   'value_label': '42,9',
-                                   'width': 100,
-                                   'color': '#14b8a6'},
-                                  {'label': 'Phú Lợi · nhà đất',
-                                   'value_label': '40,3',
-                                   'width': 94,
-                                   'color': '#14b8a6'},
-                                  {'label': 'Định Hòa · nhà đất',
-                                   'value_label': '22,5',
-                                   'width': 52,
-                                   'color': '#14b8a6'},
-                                  {'label': 'Chánh Mỹ · nhà đất',
-                                   'value_label': '32,8',
-                                   'width': 76,
-                                   'color': '#14b8a6'}]}],
-             'sections': [{'id': 'tach-loai-hinh',
-                           'heading': '1. Tách đất nền và nhà đất trước khi nhìn giá',
-                           'paragraphs': ['Bước đầu tiên là chọn đúng loại tài sản. Đất nền và nhà đất có giá/m² khác '
-                                          'nhau vì người mua đang trả cho những thứ khác nhau: hiện trạng xây dựng, '
-                                          'diện tích sử dụng, thổ cư, đường vào và chất lượng căn nhà.',
-                                          'Trong 6 phường, Phú Mỹ có giá rao trung vị đất nền 17,3 tr/m² và nhà đất '
-                                          '39,4 tr/m². Phú Hòa lần lượt là 20,2 và 42,9 tr/m². Nếu gộp hai nhóm, bạn '
-                                          'sẽ có một con số khó dùng để quyết định tin nào đáng mở trước.',
-                                          'Khi mở dashboard, hãy chọn đất nền hoặc nhà đất trước. Nếu đang tìm cả hai, '
-                                          'lập hai danh sách riêng rồi so từng danh sách với đúng mặt bằng giá.'],
-                           'bullets': ['Đất nền: xem diện tích, thổ cư, mặt tiền, chiều sâu và đường vào.',
-                                       'Nhà đất: xem thêm hiện trạng nhà, diện tích sử dụng và tình trạng bàn giao.',
-                                       'Không lấy giá/m² đất nền để kết luận một căn nhà cùng phường là đắt hay rẻ.']},
-                          {'id': 'so-gia-m2-cung-phuong',
-                           'heading': '2. So giá/m² với tin cùng phường, cùng loại hình',
-                           'paragraphs': ['Giá/m² là mốc lọc nhanh, không phải giá chốt. Hãy so những tin gần nhau về '
-                                          'loại hình, diện tích và vị trí. Một tin đất nền ở Định Hòa không nên so '
-                                          'trực tiếp với nhà đất ở Phú Lợi chỉ vì cùng có một con số giá.',
-                                          'Bảng trên cho thấy Định Hòa có giá rao trung vị đất nền 18,7 tr/m² và nhà '
-                                          'đất 22,5 tr/m², trong khi Phú Lợi là 21,3 và 40,3 tr/m². Khoảng cách này '
-                                          'giúp bạn chọn mốc kiểm tra ban đầu, nhưng không thay cho việc đọc đường, '
-                                          'thổ cư và giấy tờ của từng tin.',
-                                          'Nếu giá một tin lệch xa mốc cùng loại hình, đừng vội gọi đó là cơ hội. Hãy '
-                                          'chuyển sang bước 3 và 5 để xem tổng giá và dữ liệu đi kèm.'],
-                           'bullets': ['So theo phường trước, rồi mới mở rộng sang phường liền kề.',
-                                       'Giữ cùng loại hình và khoảng diện tích khi so.',
-                                       'Ghi lại ngày snapshot vì giá rao và nguồn tin có thể thay đổi.']},
-                          {'id': 'dat-canh-tong-gia',
-                           'heading': '3. Đặt giá/m² cạnh tổng giá và trần ngân sách',
-                           'paragraphs': ['Một tin có giá/m² thấp vẫn có thể vượt ngân sách nếu diện tích lớn. Ngược '
-                                          'lại, tổng giá thấp chưa chắc là tin dễ mua nếu diện tích nhỏ, đường vào khó '
-                                          'hoặc phần thổ cư không rõ.',
-                                          'Trong cùng snapshot, Phú Mỹ có 68 dòng dưới 3 tỷ và 129 dòng dưới 4 tỷ khi '
-                                          'đếm mọi loại hình. Định Hòa có 37 dòng dưới 3 tỷ và 39 dòng dưới 4 tỷ. Đây '
-                                          'là số dòng có tổng giá hợp lệ trong cửa sổ dữ liệu, không phải số sản phẩm '
-                                          'chắc chắn còn hàng.',
-                                          'Bạn nên đặt trần tổng giá trước, sau đó xem lại giá/m² và diện tích. Cách '
-                                          'này tránh việc bị thu hút bởi một đơn giá thấp nhưng không phù hợp số tiền '
-                                          'có thể chuẩn bị.'],
-                           'bullets': ['Lọc theo tổng giá trước nếu ngân sách là giới hạn cứng.',
-                                       'Sau khi lọc, kiểm tra giá/m² để phát hiện tin lệch mặt bằng.',
-                                       'Không coi nhóm dưới 3 hoặc 4 tỷ là danh sách giao dịch sẵn có.']},
-                          {'id': 'doc-dau-hieu',
-                           'heading': '4. Đọc dấu hiệu giảm giá hoặc tin hot như lời nhắc',
-                           'paragraphs': ['Radar dùng các cờ dữ liệu như tin hot hoặc giảm giá để giúp bạn mở một số '
-                                          'dòng trước. Trong snapshot 611 dòng của 6 phường, có 163 dòng mang ít nhất '
-                                          'một cờ. Phú Tân có 61 dòng, Phú Mỹ 36 dòng và Phú Lợi 28 dòng.',
-                                          'Con số này không phải tỷ lệ bán được, mức chiết khấu chắc chắn hay lời '
-                                          'khuyên nên mua. Một tin giảm giá có thể cần kiểm tra nguyên nhân; một tin '
-                                          'hot vẫn có thể thiếu diện tích, vị trí hoặc thông tin pháp lý.',
-                                          'Sau khi mở tin có dấu hiệu, hãy hỏi người đăng về lý do thay đổi giá, thời '
-                                          'điểm cập nhật, vị trí chính xác và hồ sơ trước khi sắp lịch xem.'],
-                           'bullets': ['Cờ dữ liệu giúp xếp thứ tự đọc, không thay cho thẩm định.',
-                                       'Ưu tiên hỏi lý do giảm giá và lịch sử giá nếu có.',
-                                       'Không dùng số dấu hiệu để suy ra phường đó chắc chắn có giao dịch tốt.']},
-                          {'id': 'kiem-tra-du-lieu',
-                           'heading': '5. Kiểm tra diện tích, đường vào và thổ cư trước khi hẹn',
-                           'paragraphs': ['Bước cuối cùng là xem tin có đủ dữ liệu để gọi hỏi hay chưa. Trong 611 dòng '
-                                          'đất nền và nhà đất của 6 phường, có 527 dòng có diện tích, 373 dòng có tổng '
-                                          'giá, 316 dòng có giá/m² và 432 dòng có trường thổ cư. Chỉ 107 dòng có ghi '
-                                          'nhận độ rộng đường.',
-                                          'Nếu thiếu độ rộng đường, phần thổ cư hoặc vị trí cụ thể, hãy coi đó là mục '
-                                          'cần xác minh. Chỉ hẹn xem sau khi người đăng trả lời được các câu hỏi cơ '
-                                          'bản và bạn đã đối chiếu thông tin độc lập.'],
-                           'bullets': ['Hỏi lại diện tích thực tế và phần diện tích được công nhận.',
-                                       'Xác minh đường vào bằng vị trí cụ thể, không suy đoán từ tên khu.',
-                                       'Đối chiếu giấy tờ, quy hoạch và hiện trạng trước khi đặt cọc.']}],
-             'checklist': ['Chọn đất nền hoặc nhà đất trước khi so giá.',
-                           'So giá/m² với các tin cùng phường, cùng loại hình và gần nhau về diện tích.',
-                           'Đặt cạnh tổng giá và trần ngân sách 3 tỷ hoặc 4 tỷ nếu phù hợp.',
-                           'Xem tin hot hoặc giảm giá như thứ tự ưu tiên, không phải kết luận nên mua.',
-                           'Hỏi diện tích, thổ cư, đường vào, vị trí, giấy tờ và quy hoạch trước khi hẹn xem.',
-                           'Nhớ rằng Radar BDS là bộ lọc dữ liệu ban đầu, không thay thẩm định pháp lý, quy hoạch hay '
-                           'cam kết lợi nhuận.']},
- 'faq': [{'q': 'Giá rao trong bài có phải giá chốt giao dịch không?',
-          'a': 'Không. Đây là giá người bán đang chào trong các dòng tin Facebook Radar theo dõi trong cửa sổ '
-               '19/10–02/11/2026. Giá chốt có thể khác và cần được xác minh độc lập.'},
-         {'q': 'Vì sao phải tách đất nền và nhà đất khi xem giá?',
-          'a': 'Hai loại hình có hiện trạng, công năng, diện tích sử dụng và mặt bằng giá khác nhau. Gộp chung dễ tạo '
-               'ra một mốc giá khó dùng.'},
-         {'q': 'Một tin thấp hơn giá rao trung vị có nên đi xem ngay không?',
-          'a': 'Chưa nên kết luận. Hãy kiểm tra tổng giá, diện tích, đường vào, thổ cư, vị trí, giấy tờ và lý do mức '
-               'giá thấp trước khi hẹn xem.'},
-         {'q': 'Dấu hiệu tin hot hoặc giảm giá có nghĩa là tài sản tốt không?',
-          'a': 'Không. Dấu hiệu chỉ giúp xếp thứ tự mở tin. Người mua vẫn phải đọc thông tin chi tiết và thẩm định độc '
-               'lập.'}],
- 'final_cta': {'title': 'Lọc nhanh, rồi kiểm tra kỹ',
-               'body': 'Mở Radar để chọn đúng phường và loại hình, sau đó dùng công cụ định giá và checklist này trước '
-                       'khi liên hệ.',
-               'button': 'Mở Radar'},
- 'breadcrumbs': [{'name': 'Trang chủ', 'href': '/', 'url': 'https://radarbds.vn/'},
-                 {'name': 'Tin tức', 'href': '/tin-tuc', 'url': 'https://radarbds.vn/tin-tuc'},
-                 {'name': '5 bước kiểm tra giá rao trước khi đi xem đất Bình Dương',
-                  'href': '/tin-tuc/5-buoc-kiem-tra-gia-rao-truoc-khi-di-xem-dat-binh-duong',
-                  'url': 'https://radarbds.vn/tin-tuc/5-buoc-kiem-tra-gia-rao-truoc-khi-di-xem-dat-binh-duong'}]},
+     'path': '/tin-tuc/5-buoc-kiem-tra-gia-rao-truoc-khi-di-xem-dat-binh-duong',
+     'keywords': 'kiểm tra giá rao trước khi đi xem đất, giá đất Bình Dương, cách đọc giá nhà đất, đất nền Bình '
+                 'Dương, Radar BDS',
+     'breadcrumb_label': '5 bước kiểm tra giá rao trước khi đi xem đất Bình Dương',
+     'hero_title': '5 bước kiểm tra giá rao trước khi đi xem đất Bình Dương',
+     'breadcrumbs': [{'name': 'Trang chủ', 'href': '/', 'url': 'https://radarbds.vn/'},
+                     {'name': 'Tin tức', 'href': '/tin-tuc', 'url': 'https://radarbds.vn/tin-tuc'},
+                     {'name': '5 bước kiểm tra giá rao trước khi đi xem đất Bình Dương',
+                      'href': '/tin-tuc/5-buoc-kiem-tra-gia-rao-truoc-khi-di-xem-dat-binh-duong',
+                      'url': 'https://radarbds.vn/tin-tuc/5-buoc-kiem-tra-gia-rao-truoc-khi-di-xem-dat-binh-duong'}],
+     'title': '5 bước kiểm tra giá rao trước khi đi xem đất | Radar BDS',
+     'description': 'Kiểm tra giá rao trước khi đi xem đất Bình Dương: tự tính đơn giá, đọc đúng đường vào và '
+                    'dùng phiếu câu hỏi. Ví dụ giả định, không phải bảng giá hiện tại.',
+     'hero_badge': 'Hướng dẫn kiểm tra tin rao',
+     'scope_label': 'Bình Dương · Thủ Dầu Một',
+     'map_label': 'Hướng dẫn trước khi đi xem đất',
+     'hero_text': 'Trước khi hẹn xem đất, ghi riêng loại tài sản, tổng giá, diện tích và điều kiện đường vào. '
+                  'Tính lại giá/m² trên cùng mẫu số rồi mới so các tin. Lời rao về đường nhựa, thổ cư hay giảm '
+                  'giá vẫn là thông tin cần hỏi và đối chiếu, chưa phải xác minh.',
+     'hero_checks': ['Tách đất nền khỏi nhà xây sẵn',
+                     'Tính lại tổng giá và giá/m²',
+                     'Phân biệt hiện trạng với lời hẹn hoàn thiện',
+                     'Ghi rõ điều chưa biết trước khi hẹn xem'],
+     'hero_metric': {'label': 'Trước khi hẹn',
+                     'value': 'Ghi đủ dữ kiện',
+                     'delta': 'Đừng lấy giá thấp nhất làm mốc duy nhất',
+                     'note': 'Hướng dẫn thực hành, không thống kê tin đang bán'},
+     'property_card': {'status': 'Ví dụ và bảng hỏi do Radar biên soạn',
+                       'title': 'Giá giống nhau chưa chắc điều kiện giống nhau',
+                       'price': 'Đặt tổng giá, diện tích và đường tiếp cận cạnh nhau',
+                       'metric_a': 'Thông tin nguồn',
+                       'metric_a_value': 'Lời người đăng',
+                       'metric_b': 'Phần còn thiếu',
+                       'metric_b_value': 'Ghi chưa rõ'},
+     'primary_cta': 'Mở phiếu hỏi đường vào trước khi hẹn',
+     'primary_href': '#phieu-hoi-duong-vao',
+     'secondary_cta': 'Kiểm cách tính giá/m²',
+     'secondary_href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
+     'next_step_text': 'Nút mở phiếu câu hỏi ngay trong bài, không mở danh sách tin hay xác nhận lô đất còn bán. '
+                       'Ghi câu trả lời, ngày nhận thông tin và phần chưa đối chiếu trước khi sắp lịch xem.',
+     'hide_lead_capture': True,
+     'local_links_title': 'Đọc tiếp theo việc cần kiểm',
+     'local_links': [{'label': 'Cách đọc giá/m² đất nền Bình Dương',
+                      'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
+                      'description': 'Kiểm đúng diện tích làm mẫu số trước khi so đơn giá.'},
+                     {'label': 'Đơn giá dưới 20 triệu/m²: tính tổng tiền trước',
+                      'href': '/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao',
+                      'description': 'Ví dụ giả định về đơn giá, diện tích và tổng ngân sách.'},
+                     {'label': 'Giảm giá có đúng cùng một lô?',
+                      'href': '/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia',
+                      'description': 'Đối chiếu cùng tài sản và hai mốc quan sát trước khi kết luận.'},
+                     {'label': 'Giá trung vị và cách đọc khi ít mẫu',
+                      'href': '/tin-tuc/gia-trung-vi-la-gi-khi-xem-gia-dat',
+                      'description': 'Biết giới hạn của một mức tham khảo trước khi dùng so giá.'}],
+     'faq': [{'q': 'Tin ghi đang làm nhựa có được hiểu là đường nhựa đã xong không?',
+              'a': 'Không. Cụm đang làm nhựa mô tả công việc chưa hoàn thành theo lời người đăng. Cần hỏi ảnh '
+                   'hoặc video có ngày, đoạn nào đang làm và tình trạng đường tiếp cận hiện tại; lời hẹn hoàn '
+                   'thiện không thay cho kiểm tra thực địa.'},
+             {'q': 'Đường rộng 16 m cả vỉa hè có phải phần xe chạy rộng 16 m không?',
+              'a': 'Không thể suy như vậy. Phải hỏi 16 m được đo từ đâu đến đâu và phần xe chạy rộng bao nhiêu. '
+                   'Sơ đồ giả định trong bài có 4 m + 8 m + 4 m = 16 m, nhưng phần xe chạy chỉ là 8 m; không '
+                   'phải mặt cắt của tuyến thực tế hay lộ giới.'},
+             {'q': 'Không có số đo đường thì ghi bằng 0 được không?',
+              'a': 'Không. Ghi chưa rõ và hỏi lại căn cứ đo, ảnh hoặc vị trí đoạn đường. Số 0 là một giá trị đo, '
+                   'không phải cách thay cho thông tin thiếu.'},
+             {'q': 'Hai tin cùng một phường có so giá/m² ngay được không?',
+              'a': 'Chưa đủ. Cần cùng loại tài sản, mẫu số diện tích và gần nhau về vị trí, đường tiếp cận, hiện '
+                   'trạng xây dựng cùng các điều kiện được mô tả. Thông tin chưa đối chiếu phải được giữ riêng, '
+                   'không tự điền.'},
+             {'q': 'Ví dụ giá và kích thước đường trong bài có phải dữ liệu Thủ Dầu Một mới nhất không?',
+              'a': 'Không. Các con số đều được ghi rõ là giả định để học cách tính và cách hỏi. Bản biên tập '
+                   'ngày 14/12/2026 không công bố giá phường, số tin theo ngân sách hoặc hiện trạng đường của '
+                   'một lô có thật.'},
+             {'q': 'Phiếu câu hỏi có thay cho kiểm tra hồ sơ và hiện trạng không?',
+              'a': 'Không. Phiếu giúp ghi lại điều người đăng nói và điều còn thiếu trước khi hẹn. Thông tin về '
+                   'hồ sơ, quy hoạch, quyền tiếp cận và ranh đất của tài sản cụ thể vẫn cần đối chiếu độc lập '
+                   'với người có chuyên môn hoặc cơ quan có thẩm quyền.'}],
+     'article': {'published_at': '2026-09-13',
+                 'modified_at': '2026-12-14',
+                 'intro': ['Trước khi hẹn xem đất, ghi riêng loại tài sản, tổng giá, diện tích và điều kiện '
+                           'đường vào. Tính lại giá/m² trên cùng mẫu số rồi mới so các tin. Lời rao về đường '
+                           'nhựa, thổ cư hay giảm giá vẫn là thông tin cần hỏi và đối chiếu, chưa phải xác minh.',
+                           'Bản sửa ngày 14/12/2026 dành cho người đang đọc tin ở Bình Dương, ưu tiên người mua '
+                           'đất Thủ Dầu Một. Bài dùng tình huống giả định, không cập nhật giá thị trường, lượng '
+                           'tin còn bán hay xếp hạng phường. Bạn có thể dùng bảng hỏi cho tin tự tìm được, nhưng '
+                           'không coi câu trả lời của người đăng là kết quả thẩm định.'],
+                 'summary_cards': [{'label': 'Loại tài sản',
+                                    'value': 'Tách riêng',
+                                    'note': 'Đất nền không gộp nhà xây sẵn'},
+                                   {'label': 'Giá/m²',
+                                    'value': 'Tính lại',
+                                    'note': 'Ghi rõ tổng giá và mẫu số diện tích'},
+                                   {'label': 'Đường vào',
+                                    'value': 'Hỏi cách đo',
+                                    'note': 'Tách phần xe chạy khỏi phần hè'},
+                                   {'label': 'Thông tin thiếu',
+                                    'value': 'Chưa rõ',
+                                    'note': 'Không tự điền hoặc thay bằng 0'}],
+                 'charts': [],
+                 'data_tables': [{'eyebrow': 'Ví dụ tính toán, không phải thống kê địa phương',
+                                  'title': 'Tự tính lại tổng giá và đơn giá trước khi so',
+                                  'note': 'Hai tình huống đều là giả định, không phải tin rao thực hoặc giá của '
+                                          'một phường. Tổng giá tính bằng triệu đồng, diện tích bằng m²; chỉ '
+                                          'minh họa phép chia, chưa so điều kiện tài sản.',
+                                  'columns': [{'key': 'case', 'label': 'Tình huống giả định'},
+                                              {'key': 'total_million', 'label': 'Tổng giá (triệu đồng)'},
+                                              {'key': 'area', 'label': 'Diện tích toàn thửa (m²)'},
+                                              {'key': 'unit_price', 'label': 'Giá/m² (triệu đồng)'},
+                                              {'key': 'reading', 'label': 'Cách đọc'}],
+                                  'rows': [{'case': 'A',
+                                            'total_million': '2400',
+                                            'area': '100',
+                                            'unit_price': '24',
+                                            'reading': 'Tổng giá cao hơn B, nhưng đơn giá thấp hơn.'},
+                                           {'case': 'B',
+                                            'total_million': '2100',
+                                            'area': '70',
+                                            'unit_price': '30',
+                                            'reading': 'Tổng giá thấp hơn A, nhưng đơn giá cao hơn.'}]},
+                                 {'eyebrow': 'Bảng hỏi biên tập, không xác nhận hiện trạng',
+                                  'title': 'Đọc lời rao về đường vào mà không tự suy thêm',
+                                  'note': 'Các cụm dưới đây là tình huống giả định, không trích từ một tin hoặc '
+                                          'tuyến đường cụ thể. Cột cần hỏi giúp tách lời mô tả khỏi dữ kiện đã '
+                                          'đối chiếu.',
+                                  'columns': [{'key': 'wording', 'label': 'Nếu gặp cách ghi'},
+                                              {'key': 'unknown', 'label': 'Điều chưa biết'},
+                                              {'key': 'ask', 'label': 'Hỏi cụ thể'}],
+                                  'rows': [{'wording': 'Đường nhựa',
+                                            'unknown': 'Bề mặt thực tế, tình trạng và đoạn được mô tả.',
+                                            'ask': 'Ảnh mới chụp đoạn nào? Từ đường chính vào lô có đoạn hẹp '
+                                                   'hoặc chưa trải nhựa không?'},
+                                           {'wording': 'Đang làm nhựa',
+                                            'unknown': 'Công việc chưa hoàn thành; chưa rõ phần đã làm và thời '
+                                                       'điểm xong.',
+                                            'ask': 'Đoạn nào đang thi công? Hiện đi vào lô bằng đường nào? Ảnh '
+                                                   'hoặc video ghi ngày nào?'},
+                                           {'wording': 'Đường 16 m cả vỉa hè',
+                                            'unknown': 'Phần xe chạy, phần hè và cách lấy tổng bề rộng.',
+                                            'ask': 'Đo từ đâu đến đâu? Phần xe chạy riêng rộng bao nhiêu? Đây là '
+                                                   'hiện trạng hay số trên hồ sơ?'},
+                                           {'wording': 'Ô tô vào được',
+                                            'unknown': 'Loại xe, đoạn hẹp, góc rẽ và chỗ quay đầu.',
+                                            'ask': 'Xe nào đã đi vào, đến đâu? Có thể xem video cả lối vào thay '
+                                                   'vì một ảnh trước lô không?'},
+                                           {'wording': 'Gần đường lớn',
+                                            'unknown': 'Khoảng cách, lối đi thực tế và vị trí thửa.',
+                                            'ask': 'Gửi vị trí và chỉ đúng đường tiếp cận; không lấy khoảng cách '
+                                                   'đường thẳng làm quãng đường đi.'}]}],
+                 'sections': [{'id': 'tach-loai-hinh',
+                               'heading': '1. Tách đất nền khỏi nhà đất trước khi so',
+                               'paragraphs': ['Trước hết xác định giá chào dành cho đất trống hay tài sản có nhà '
+                                              'xây sẵn. Hai tin cùng tên phường vẫn có thể khác hiện trạng và '
+                                              'phần tài sản người mua được nhận. Đừng dùng một mức giá/m² chung '
+                                              'để kết luận cả hai rẻ hay đắt.',
+                                              'Với đất nền, ghi diện tích toàn thửa và phần đất ở mà người đăng '
+                                              'nêu, nếu có. Với nhà đất, ghi thêm hiện trạng nhà, diện tích sử '
+                                              'dụng được mô tả và nội dung bàn giao. Chưa có hồ sơ đối chiếu thì '
+                                              'giữ các thông tin này dưới nhãn người đăng cung cấp.']},
+                              {'id': 'so-gia-m2-cung-dieu-kien',
+                               'heading': '2. Tính lại giá/m² và chỉ so khi điều kiện gần nhau',
+                               'paragraphs': ['Giá/m² cần cùng mẫu số: tổng giá tính bằng triệu đồng chia diện '
+                                              'tích tính bằng m² sẽ ra triệu đồng/m². Hỏi con số diện tích là '
+                                              'toàn thửa, phần đất ở hay diện tích sử dụng; không đổi mẫu số '
+                                              'giữa hai tin rồi coi chênh lệch là giá rẻ.',
+                                              'Hai tin cùng phường chỉ là điểm bắt đầu để tìm nhóm so sánh. Cần '
+                                              'xem vị trí cụ thể, đường tiếp cận, khoảng diện tích, hiện trạng '
+                                              'và thời điểm đọc tin. Thiếu một mục quan trọng thì ghi chưa rõ; '
+                                              'không suy đường nhựa hoặc phần đất ở từ tên khu.'],
+                               'links': [{'label': 'Xem ví dụ đổi mẫu số khi đọc giá/m²',
+                                          'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong'}]},
+                              {'id': 'dat-canh-tong-gia',
+                               'heading': '3. Đặt đơn giá cạnh tổng tiền có thể chuẩn bị',
+                               'paragraphs': ['Nếu ngân sách có giới hạn, xem tổng giá trước rồi mới so đơn giá. '
+                                              'Bảng giả định có A giá 2.400 triệu đồng, diện tích 100 m², đơn '
+                                              'giá 24 triệu đồng/m²; B giá 2.100 triệu đồng, diện tích 70 m², '
+                                              'đơn giá 30 triệu đồng/m². Tổng giá và đơn giá đang trả lời hai '
+                                              'câu hỏi khác nhau.',
+                                              'B có tổng tiền thấp hơn nhưng không rẻ hơn theo đơn giá; A có đơn '
+                                              'giá thấp hơn nhưng cần số tiền lớn hơn. Các phép chia chưa nói '
+                                              'tài sản nào phù hợp hơn vì vị trí, hồ sơ và điều kiện đường chưa '
+                                              'được so. Ví dụ này không chứng minh Thủ Dầu Một hiện có hàng '
+                                              'trong một tầm ngân sách cụ thể.']},
+                              {'id': 'doc-giam-gia',
+                               'heading': '4. Tin báo giảm giá: kiểm cùng lô và hai mốc quan sát',
+                               'paragraphs': ['Muốn nói một lô giảm giá, cần biết hai mức giá thuộc cùng tài sản '
+                                              'và được ghi nhận vào lúc nào. Một dòng cũ và một dòng mới có diện '
+                                              'tích hoặc vị trí khác nhau chưa đủ; một nhãn giảm giá cũng không '
+                                              'tự xác nhận lịch sử.',
+                                              'Ghi giá cũ, giá mới, ngày đọc mỗi thông tin và dữ kiện nhận đúng '
+                                              'lô. Nếu người đăng chỉ nói cần bán gấp hoặc đã giảm, hãy hỏi căn '
+                                              'cứ thay vì biến lời đó thành mức chiết khấu đã xác minh. Không '
+                                              'suy số giao dịch hay khả năng bán từ lượng bài đăng.'],
+                               'links': [{'label': 'Đối chiếu hai mốc giá của cùng một lô',
+                                          'href': '/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia'}]},
+                              {'id': 'kiem-tra-duong-va-dien-tich',
+                               'heading': '5. Đọc riêng hiện trạng đường, cách đo và diện tích đất ở',
+                               'paragraphs': ['Với đường vào, tách ba câu hỏi: bề mặt hiện tại là gì, công việc '
+                                              'đã xong hay còn đang làm, và bề rộng được đo giữa những điểm nào. '
+                                              'Cụm đang làm nhựa không có cùng nghĩa với đã hoàn thành trải '
+                                              'nhựa. Ảnh một đoạn đẹp cũng chưa mô tả toàn bộ lối đi đến lô.',
+                                              'Nếu gặp cách ghi 16 m cả vỉa hè, đừng lấy 16 m làm bề rộng phần '
+                                              'xe chạy. Sơ đồ giả định minh họa phép cộng 4 + 8 + 4 = 16: hai '
+                                              'phần hè mỗi bên 4 m, phần xe chạy 8 m. Đây không phải lộ giới, '
+                                              'mặt cắt tuyến có thật hoặc kích thước áp cho một lô ở Thủ Dầu '
+                                              'Một.',
+                                              'Trong tài liệu kỹ thuật QCVN 07-4:2023/BXD được dẫn ở cuối bài, '
+                                              'phần xe chạy và hè phố được trình bày riêng. Bài chỉ dùng sự phân '
+                                              'biệt đó để đặt câu hỏi về cách đo, không áp các thông số thiết kế '
+                                              'để kết luận về một tuyến hoặc hồ sơ tài sản cụ thể.',
+                                              'Ghi phần đất ở mà người đăng nói riêng với diện tích toàn thửa; '
+                                              'cách ghi có thổ cư chưa cho biết bao nhiêu mét vuông. Không tự '
+                                              'suy loại đất của phần còn lại, quyền xây dựng hoặc tình trạng hồ '
+                                              'sơ. Các điểm này cần được đối chiếu bằng tài liệu đúng thửa và '
+                                              'người có chuyên môn trước khi quyết định giao dịch.']},
+                              {'id': 'phieu-hoi-duong-vao',
+                               'heading': 'Phiếu hỏi đường vào trước khi hẹn xem',
+                               'paragraphs': ['Có thể chép các câu hỏi dưới đây vào ghi chú cho từng tin. Sau '
+                                              'mỗi câu, ghi lời trả lời, ngày nhận, ảnh hoặc video đi kèm và mục '
+                                              'chưa đối chiếu. Phiếu là bước chuẩn bị cuộc hẹn, không phải chứng '
+                                              'nhận hiện trạng, đường công cộng hay quyền đi qua.',
+                                              'Nếu câu trả lời thay đổi giữa hai lần hỏi, giữ cả hai mốc thay vì '
+                                              'ghi đè. Khi chưa rõ lối tiếp cận hoặc vị trí, chưa nên so tin đó '
+                                              'ngang với một tin đã mô tả cụ thể; có thể hỏi bổ sung trước khi '
+                                              'quyết định có đi xem hay không.'],
+                               'bullets': ['Vị trí lô nằm ở đâu, và đường thực tế đi từ trục chính vào lô là '
+                                           'đường nào?',
+                                           'Mặt đường hiện tại ra sao? Đoạn nào đang thi công, đoạn nào đã xong?',
+                                           'Bề rộng được đo từ đâu đến đâu, phần xe chạy riêng bao nhiêu, có '
+                                           'tính cả vỉa hè không?',
+                                           'Có đoạn hẹp, khúc cua hoặc chỗ quay đầu cần xem kỹ không? Xe trong '
+                                           'mô tả là loại xe nào?',
+                                           'Ảnh hoặc video được ghi khi nào, có cho thấy toàn lối vào và đoạn '
+                                           'trước lô không?',
+                                           'Số đo nêu trong tin là quan sát hiện trạng, lời người bán hay thông '
+                                           'tin từ hồ sơ nào?',
+                                           'Diện tích toàn thửa và phần đất ở được ghi thế nào? Mục nào chưa có '
+                                           'tài liệu đối chiếu?']},
+                              {'id': 'nguon-va-gioi-han',
+                               'heading': 'Nguồn, ngày biên tập và giới hạn của hướng dẫn',
+                               'paragraphs': ['Radar BDS biên soạn bảng hỏi, hai ví dụ giá và sơ đồ ngày '
+                                              '14/12/2026. Tất cả con số minh họa là giả định; không lấy từ tin '
+                                              'đang bán, không đại diện giá của phường và không mô tả một con '
+                                              'đường cụ thể. Ngày biên tập không phải ngày cập nhật thị trường.',
+                                              'Tài liệu thuật ngữ tham khảo: QCVN 07-4:2023/BXD trong Công Báo '
+                                              'số 187 + 188 ngày 30/01/2024, phần yêu cầu về phần xe chạy và hè '
+                                              'phố. Liên kết dưới đây là bản tài liệu nguồn, không phải xác nhận '
+                                              'hiệu lực mới nhất hoặc tư vấn áp dụng quy hoạch, lộ giới cho một '
+                                              'thửa đất.',
+                                              'Hướng dẫn này không công bố lại các thống kê giá và lượng tin của '
+                                              'kỳ cũ. Nếu cần một mức tham khảo theo tháng, phải đọc đúng kỳ, '
+                                              'phạm vi, loại tài sản và số mẫu đủ điều kiện; dữ liệu chưa có '
+                                              'không thay bằng 0. Radar hỗ trợ sàng lọc ban đầu, không thay thẩm '
+                                              'định hồ sơ, quy hoạch, giá giao dịch hoặc kiểm tra thực địa.'],
+                               'links': [{'label': 'Bản Công Báo: QCVN 07-4:2023/BXD — phần xe chạy và hè phố',
+                                          'href': 'https://congbaocdn.chinhphu.vn/CongBaoCP/CongBao/2024/1/41109/48528-1-187-188.pdf#page=78'},
+                                         {'label': 'Cách đọc trung vị khi địa phương ít mẫu',
+                                          'href': '/tin-tuc/gia-trung-vi-la-gi-khi-xem-gia-dat'}]}],
+                 'checklist': ['Tách đất nền và nhà đất; ghi đúng phần tài sản đang được chào.',
+                               'Ghi tổng giá, diện tích làm mẫu số và tự tính lại giá/m².',
+                               'Kiểm cùng lô và ngày quan sát nếu đọc một lời báo giảm giá.',
+                               'Hỏi rõ bề mặt, tiến độ và cách đo đường tiếp cận.',
+                               'Tách lời người đăng khỏi thông tin đã đối chiếu; thiếu thì ghi chưa rõ.',
+                               'Dùng phiếu để chuẩn bị câu hỏi, không thay hồ sơ hoặc kiểm tra thực địa.'],
+                 'illustration': {'src': '/static/images/seo/road-width-check-20261214.webp',
+                                  'width': 1200,
+                                  'height': 630,
+                                  'alt': 'Sơ đồ giả định: hè 4 m, phần xe chạy 8 m, hè 4 m; tổng bề rộng 16 m '
+                                         'không đồng nghĩa phần xe chạy rộng 16 m',
+                                  'caption': 'Sơ đồ gốc do Radar BDS biên soạn ngày 14/12/2026. Kích thước giả '
+                                             'định để giải thích cách hỏi số đo; không phải hiện trường, lộ giới '
+                                             'hay mặt cắt tuyến đường cụ thể.'}},
+     'final_cta': {'title': 'Mở phiếu hỏi đường vào trước khi hẹn',
+                   'body': 'Nút mở phiếu câu hỏi ngay trong bài, không mở danh sách tin hay xác nhận lô đất còn '
+                           'bán. Ghi câu trả lời, ngày nhận thông tin và phần chưa đối chiếu trước khi sắp lịch '
+                           'xem.',
+                   'button': 'Mở phiếu hỏi đường vào trước khi hẹn',
+                   'button_href': '#phieu-hoi-duong-vao'}},
     "gia-dat-phu-an-ben-cat-hien-bao-nhieu": {'variant': 'knowledge',
  'path': '/tin-tuc/gia-dat-phu-an-ben-cat-hien-bao-nhieu',
  'category': {'key': 'du-lieu-gia-dat', 'label': 'Giá đất theo phường'},
