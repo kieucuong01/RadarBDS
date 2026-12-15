@@ -1211,11 +1211,19 @@ SEO_ARTICLES = {
              {'q': 'Phường ít mẫu thì có thể dùng giá của khu vực lớn hơn không?',
               'a': 'Chỉ dùng như tham khảo khi khu vực lớn hơn có mẫu đủ điều kiện, cùng loại hình và kỳ phù '
                    'hợp. Phải ghi rõ tên khu vực đó; không đổi nhãn thành giá riêng của phường.'},
+             {'q': 'Các mức giá trong bảng ví dụ lấy từ đâu?',
+              'a': 'Radar BDS tự đặt các dãy giá giả định để minh họa phép tính. NIST và tài liệu Python là nguồn '
+                   'công thức, không phải nguồn giá đất. Các mức trong bảng không phải tin rao, giá giao dịch '
+                   'hay dữ liệu của một phường ở Thủ Dầu Một.'},
              {'q': 'Nút cuối bài có mở tin đang bán không?',
               'a': 'Không. Nút đưa đến hướng dẫn xử lý mẫu ít ngay trong bài. Hướng dẫn không xác nhận tin còn '
                    'bán, mức giá hiện tại hoặc tình trạng pháp lý của bất động sản.'}],
+     'source_note': 'Nguồn công thức: NIST Engineering Statistics Handbook và tài liệu Python statistics.median. '
+                    'Dãy giá, bảng kiểm và sơ đồ do Radar BDS tự biên soạn để minh họa; không phải dữ liệu giá của NIST '
+                    'hay tin rao thực. Ngày 15/12/2026 sửa nhãn nguồn của bảng và đối chiếu lại công thức; không cập nhật giá thị trường.',
      'article': {'published_at': '2026-07-25',
-                 'modified_at': '2026-12-13',
+                 'modified_at': '2026-12-15',
+                 'table_context': 'illustrative',
                  'intro': ['Giá trung vị là mức giữa sau khi sắp các giá từ thấp đến cao. Mẫu lẻ lấy giá chính '
                            'giữa; mẫu chẵn lấy trung bình hai giá giữa. Nếu nhiều giá trùng nhau, số tin thấp '
                            'hơn và cao hơn trung vị không nhất thiết chia đều.',

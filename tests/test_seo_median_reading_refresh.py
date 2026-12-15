@@ -9,7 +9,7 @@ PATH='/tin-tuc/'+SLUG
 def test_original_owner_dates_and_no_universal_strict_half_claim():
     p=SEO_ARTICLES[SLUG]
     assert p['path']==PATH and p['article']['published_at']=='2026-07-25'
-    assert p['article']['modified_at']=='2026-12-13'
+    assert p['article']['modified_at']=='2026-12-15'
     text=json.dumps(p,ensure_ascii=False).lower()
     for misleading in ['50/50','50% tin','một nửa số tin thấp hơn','một nửa số tin cao hơn']:
         assert misleading not in text
@@ -67,6 +67,28 @@ def test_rendered_schema_faq_dates_source_and_no_false_chart():
     assert [x['name'] for x in faq['mainEntity']]==[x['q'] for x in p['faq']]
     assert [x['acceptedAnswer']['text'] for x in faq['mainEntity']]==[x['a'] for x in p['faq']]
     a=next(n for n in nodes if n.get('@type')=='BlogPosting')
-    assert a['datePublished']=='2026-07-25' and a['dateModified']=='2026-12-13'
+    assert a['datePublished']=='2026-07-25' and a['dateModified']=='2026-12-15'
     assert a['image'].endswith(p['article']['illustration']['src'])
     for f in p['faq']: assert f['q'] in html and f['a'] in html
+
+
+def test_hypothetical_tables_have_explicit_non_market_provenance():
+    p=SEO_ARTICLES[SLUG]
+    with radar_app.app.test_request_context(PATH): html=radar_app.seo_article_page(SLUG)
+    assert 'Bảng số liệu trong bài là ảnh chụp tại kỳ' not in html
+    assert 'Bảng hướng dẫn và ví dụ giả định' in html
+    assert 'không phải ảnh chụp dữ liệu thị trường' in html
+    assert p['article']['table_context']=='illustrative'
+    assert 'href="#nguon-va-gioi-han"' in html
+    assert any(s['id']=='nguon-va-gioi-han' for s in p['article']['sections'])
+
+
+def test_source_disclosure_separates_formula_from_invented_prices():
+    p=SEO_ARTICLES[SLUG]
+    assert 'Nguồn công thức: NIST' in p['source_note']
+    assert 'không phải dữ liệu giá của NIST' in p['source_note']
+    f=next(f for f in p['faq'] if f['q']=='Các mức giá trong bảng ví dụ lấy từ đâu?')
+    assert 'giả định' in f['a'] and 'không phải' in f['a']
+    with radar_app.app.test_request_context(PATH): html=radar_app.seo_article_page(SLUG)
+    assert p['source_note'] in html
+    assert f['q'] in html and f['a'] in html
