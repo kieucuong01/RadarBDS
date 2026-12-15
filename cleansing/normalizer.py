@@ -105,6 +105,20 @@ def extract_road_name(text: str) -> str | None:
             continue
         return f"An Tay {m.group(1)}"
 
+    # Reviewed named streets carry numeric suffixes (and padded local codes).
+    # Require a road label, not a locality/lot/measurement or nearby route.
+    for m in re.finditer(
+        r"\b(?:duong|mat\s*tien|mt|nhanh)\s+(?:duong\s+)?"
+        r"(?:(?:nhua|be\s+tong)\s+)?"
+        r"(hung\s+vuong|phu\s+an|vinh\s+tan)\s+(\d{1,4}[a-d]?)"
+        r"(?!\w|[.,]\d|\s*(?:m|km)(?:2|²)?\b)",
+        folded,
+    ):
+        if _has_road_proximity_prefix(folded, m.start()):
+            continue
+        name = " ".join(m.group(1).split()).title()
+        return f"{name} {m.group(2).upper()}"
+
     # These local streets combine a locality/code with a numeric suffix.
     # Require a road label: bare localities, lot labels, and measurements
     # must not manufacture a named street or override nearby-road guards.

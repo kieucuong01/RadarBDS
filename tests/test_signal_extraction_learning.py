@@ -2231,3 +2231,65 @@ def test_neighbour_rental_filter_preserves_existing_rental_assets(title, descrip
 
 def test_future_rental_use_without_neighbour_phrase_remains_land():
     assert classify_property_type("Cần bán lô đất đẹp", "Thích hợp xây nhà, xây trọ") == "dat_nen"
+
+
+# 15/12: named streets with numeric suffixes. 93723/93515 repeat the same
+# Hùng Vương source pattern; four IDs are three independent source patterns.
+NUMBERED_NAMED_ROAD_CASES_20261215 = [
+    (93723, "Bán đất mặt tiền đường Hùng Vương 7A đối diện chợ An Điền. DT: 5x33m, 100 m2 thổ cư.", "Hung Vuong 7A"),
+    (93515, "Bán đất mặt tiền đường Hùng Vương 7A đối diện chợ An Điền.", "Hung Vuong 7A"),
+    (93450, "Cần bán lô đất đẹp đường nhựa Phú An 024, đường thông; Thông từ DT744 qua DH609, gần ngã tư phú thứ", "Phu An 024"),
+    (93842, "Bán đất đường Vĩnh Tân 11. dt 15x50 có 180 thổ cư. Giá: 4ty5", "Vinh Tan 11"),
+]
+
+
+@pytest.mark.parametrize("listing_id,text,expected", NUMBERED_NAMED_ROAD_CASES_20261215)
+def test_reviewed_numbered_named_roads_20261215(listing_id, text, expected):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("listing_id,text,expected", NUMBERED_NAMED_ROAD_CASES_20261215)
+def test_normalized_numbered_named_roads_20261215(listing_id, text, expected):
+    result = normalize_record({"source": "facebook", "title": text, "description": "",
+                               "url": "https://example.invalid/numbered-named-road-control"})
+    assert result is not None
+    assert result["road_name"] == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("MẶT TIỀN ĐƯỜNG HÙNG VƯƠNG 7a", "Hung Vuong 7A"),
+    ("Đường Phú An 024", "Phu An 024"),
+    ("Nhánh đường Vĩnh Tân 11", "Vinh Tan 11"),
+    ("Đường bê tông Phú An 024", "Phu An 024"),
+    ("Đường Vĩnh Tân 11; cách ĐT742 500m", "Vinh Tan 11"),
+    ("Đường nhựa Phú An 024; thông từ DT744 qua DH609", "Phu An 024"),
+    ("Gần đường Hùng Vương 7A", None),
+    ("Cách đường Vĩnh Tân 11 500m", None),
+    ("Thông ra đường Phú An 024", None),
+    ("Hùng Vương 7A đối diện chợ An Điền", None),
+    ("Phú An 024", None),
+    ("Vĩnh Tân 11", None),
+    ("Lô Phú An 024", None),
+    ("Đất Vĩnh Tân 11m ngang", None),
+    ("Đường Phú An 024m", None),
+    ("Đường Vĩnh Tân 11 m2", None),
+    ("Đường Hùng Vương 7ABC", None),
+    ("Đường Hùng Vương 7,5m", None),
+    ("Đường Lái Thiêu 14", "Lai Thieu 14"),
+    ("Đường Bình Nhâm 01", "Binh Nham 1"),
+    ("Đường An Tây 024", "An Tay 024"),
+    ("Mặt tiền ĐT744; gần đường Phú An 024", "DT744"),
+    ("Đường Hùng Vương", "Hung Vuong"),
+    ("Đường Vĩnh Tân", "Vinh Tan"),
+])
+def test_numbered_named_road_controls_20261215(text, expected):
+    assert extract_road_name(text) == expected
+
+
+def test_replay_93595_branch_name_beats_connection_landmark():
+    # Exact-ID offline fragment; additional replay change, not a READY label.
+    text = "nhánh đường Phú An 012 thông qua đường cafe TiTi. Khu dân cư đông đúc."
+    assert extract_road_name(text) == "Phu An 012"
+    result = normalize_record({"source": "facebook", "title": text, "description": "",
+                               "url": "https://example.invalid/branch-connection-control"})
+    assert result is not None and result["road_name"] == "Phu An 012"
