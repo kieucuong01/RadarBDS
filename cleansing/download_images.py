@@ -7,7 +7,9 @@ import logging
 import os
 import socket
 import time
+import errno
 import urllib.error
+from urllib.parse import urlsplit, urlunsplit
 import urllib.request
 from pathlib import Path
 
@@ -119,6 +121,15 @@ def _fetch_validated_image(img_url: str) -> tuple[bytes, str]:
             if exc.code not in TRANSIENT_HTTP_STATUS or attempt >= MAX_ATTEMPTS:
                 raise
         except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError) as exc:
+            parts = urlsplit(img_url)
+            if (
+                isinstance(exc, urllib.error.URLError)
+                and getattr(exc.reason, "errno", None) == errno.ENETUNREACH
+                and (parts.hostname or "").endswith(".fna.fbcdn.net")
+            ):
+                # Facebook regional caches can be IPv6-only. Keep the signed path/query.
+                fallback = urlunsplit((parts.scheme, "scontent.xx.fbcdn.net", parts.path, parts.query, ""))
+                return _fetch_validated_image(fallback)
             last_error = exc
             if attempt >= MAX_ATTEMPTS:
                 raise
@@ -194,7 +205,7 @@ def _candidate_query(listing_id: int | None = None, listing_ids: list[int] | Non
           JOIN listings l ON l.id = li.listing_id
          WHERE {' AND '.join(where)}
          ORDER BY CASE WHEN li.local_path IS NULL THEN 0 ELSE 1 END,
-                  li.img_order ASC, li.id DESC
+                  li.img_order ASC, l.crawled_at DESC, li.id DESC
          LIMIT ?
     """
     return sql, params
