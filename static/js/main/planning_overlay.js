@@ -756,7 +756,7 @@
           if (options.onThemeEnabled) options.onThemeEnabled(next.id);
         }
       }
-      if (selectedProvince && (provinceChanged || activeTheme.quick.hidden) && !themes.some(function(theme){return theme.toggle.checked;})) {
+      if (followAreaDefault && selectedProvince && (provinceChanged || activeTheme.quick.hidden) && !themes.some(function(theme){return theme.toggle.checked;})) {
         var fallback = themes.find(function(theme){return theme.id==='administrative_legacy'&&!theme.toggle.disabled;});
         if (fallback) {fallback.toggle.checked=true;activeTheme=fallback;}
       }

@@ -79,7 +79,7 @@ dashboard; không có route công khai `/maps` ở baseline này.
 
 ## 4. Hành vi hiện hành phải giữ
 
-- Mở Maps thường: fullscreen/focus, nền **đường phố**, theme **QH sử dụng đất 2030 60%**, ranh thửa tắt mặc định.
+- Mở Maps thường: fullscreen/focus, nền **đường phố**, **không bật lớp quy hoạch**, ranh thửa tắt mặc định.
   Entry chọn theme cụ thể giữ theme đó; liên kết chia sẻ giữ nền/zoom cụ thể.
   Entry quy hoạch ẩn tin đăng mở gần hơn quanh cùng tâm; chế độ hiện tin giữ khung địa bàn.
   Bố cục mobile theo [mốc safe-area dùng chung](maps-mobile-safe-layout-2026-11-03.md).

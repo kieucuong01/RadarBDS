@@ -3574,12 +3574,12 @@
     state.locateOnOpen = options.locateArea === true && !state.sharedView && (options.planningTheme === "auto" || VALID_PLANNING_THEMES.indexOf(options.planningTheme)>=0);
     if (state.sharedView && VALID_PLANNING_THEMES.indexOf(state.sharedView.theme)>=0) options.planningTheme=state.sharedView.theme;
     var explicitPlanning = VALID_PLANNING_THEMES.indexOf(options.planningTheme) >= 0;
-    state.planningTheme = explicitPlanning ? options.planningTheme : "land_use_2030";
+    state.planningTheme = explicitPlanning ? options.planningTheme : null;
     if (state.sharedView && state.sharedView.theme==='none') state.planningTheme=null;
     var filterProvince=(root.RADAR_LANDUSE_AREAS||[]).find(function(p){return p.id===new URLSearchParams(safe.query).get('province');});
     if(!options.planningRegion&&!state.sharedView&&filterProvince&&filterProvince.id!=='binh-duong')options.planningRegion=filterProvince.region_id;
     var regions = Array.isArray(root.RADAR_PLANNING_REGIONS) ? root.RADAR_PLANNING_REGIONS : [];
-    state.initialRegion = state.planningTheme && regions.find(function (r) { return r.id === options.planningRegion; }) || null;
+    state.initialRegion = regions.find(function (r) { return r.id === options.planningRegion; }) || null;
     state.initialPlanningArea = root.RadarPlanningArea && root.RadarPlanningArea.initial(root.RADAR_LANDUSE_AREAS, options.planningRegion);
     if (state.sharedView) {
       var province=(root.RADAR_LANDUSE_AREAS || []).find(function(p){return p.id===state.sharedView.province;});
@@ -3589,7 +3589,7 @@
           bounds:district?district.bounds:(province.focus_bounds||province.bounds),max_zoom:13};
       }
     }
-    state.autoPlanningTheme = !explicitPlanning && !(state.sharedView && state.sharedView.theme === 'none');
+    state.autoPlanningTheme = options.planningTheme === 'auto' && !(state.sharedView && state.sharedView.theme === 'none');
     if (state.autoPlanningTheme && state.initialPlanningArea) {
       state.planningTheme = root.RadarPlanningArea.defaultTheme(state.initialPlanningArea.province);
     }

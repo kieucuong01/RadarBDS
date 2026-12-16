@@ -70,7 +70,7 @@ test('Dong Nai defaults to land use 2030 while explicit planning entries retain 
   assert.equal(ctx.state.locateOnOpen,false,'Listing/deal Maps never request location automatically');
   const planning=ctx.VALID_PLANNING_THEMES.includes(theme);
   assert.equal(ctx.state.listingsVisible,!planning);assert.equal(focus,true);
-  assert.equal(ctx.state.planningTheme,planning?theme:'land_use_2030');
+  assert.equal(ctx.state.planningTheme,planning?theme:null);
   assert.equal(ctx.state.initialRegion?.id,'dong-nai-expanded');
  }
 });
@@ -139,13 +139,13 @@ test('ordinary Maps opens Thu Dau Mot while retaining the frozen listing filters
    RADAR_LANDUSE_AREAS:require('../../config/planning_landuse_areas.json').provinces,RADAR_PLANNING_REGIONS:[],history:{pushState(){}},location:{href:'https://radarbds.vn/'}},
   DIRECTORY_BATCH_SIZE:100,startMapLoad:async()=>{}};
  ctx.URLSearchParams=URLSearchParams;vm.createContext(ctx);vm.runInContext(functions('open'),ctx);await ctx.open(snapshot,{});
- assert.equal(ctx.state.planningTheme,'urban_vision_100');
+ assert.equal(ctx.state.planningTheme,null);
  assert.equal(ctx.state.initialPlanningArea.province,'binh-duong');assert.equal(ctx.state.initialPlanningArea.district,'718');
  assert.equal(ctx.state.initialRegion.id,'binh-duong-legacy');assert.equal(ctx.state.snapshot.query,snapshot.query);
  ctx.state.open=false;await ctx.open({...snapshot,query:snapshot.query+'&ward=Tân An'},{});
  assert.equal(ctx.state.initialRegion,null,'A selected ward must not use the default city/province frame');
  ctx.state.open=false;await ctx.open({...snapshot,query:'province=ha-noi&ward_mode=none&price_max=3'},{});
- assert.equal(ctx.state.planningTheme,'land_use_2030');
+ assert.equal(ctx.state.planningTheme,null);
  assert.equal(ctx.state.initialPlanningArea.province,'ha-noi');assert.equal(ctx.state.initialRegion.id,'ha-noi-legacy');
  assert.equal(ctx.state.listingsVisible,false);assert.equal(ctx.state.locateOnOpen,false);
 });
