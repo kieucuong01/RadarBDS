@@ -23,7 +23,7 @@ def test_ipv6_only_facebook_cache_uses_shared_cdn_with_signed_query():
 
 def test_image_queue_prioritizes_recent_listing_before_old_image_id():
     sql, _ = _candidate_query()
-    assert "li.img_order ASC, l.crawled_at DESC, li.id DESC" in sql
+    assert "l.crawled_at DESC, li.img_order ASC, li.id DESC" in sql
 
 
 def test_backfill_zero_downloads_after_attempts_alerts_and_fails():

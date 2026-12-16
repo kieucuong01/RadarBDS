@@ -205,7 +205,7 @@ def _candidate_query(listing_id: int | None = None, listing_ids: list[int] | Non
           JOIN listings l ON l.id = li.listing_id
          WHERE {' AND '.join(where)}
          ORDER BY CASE WHEN li.local_path IS NULL THEN 0 ELSE 1 END,
-                  li.img_order ASC, l.crawled_at DESC, li.id DESC
+                  l.crawled_at DESC, li.img_order ASC, li.id DESC
          LIMIT ?
     """
     return sql, params
