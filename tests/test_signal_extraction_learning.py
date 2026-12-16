@@ -2293,3 +2293,51 @@ def test_replay_93595_branch_name_beats_connection_landmark():
     result = normalize_record({"source": "facebook", "title": text, "description": "",
                                "url": "https://example.invalid/branch-connection-control"})
     assert result is not None and result["road_name"] == "Phu An 012"
+
+
+# Two independent reviewed source patterns, not duplicate repost evidence.
+MATERIAL_NON_NAME_CASES_20261216 = [
+    (93972, "Chánh Nghĩa, Hàng Mới Nhà Trệt Lầu Sân Oto . Chỉ 2,9Tỷ\n"
+            "DT 4,5x20 thổ cư 60, Nhà 3PN, 2WC\n-Đường betong thông, sân oto"),
+    (93754, "An Điền - Bình Dương cũ ( Phường Long Nguyên - TP.HCM ). "
+            "cách ĐT748 chỉ 500m, đường đất thông, sát KCN VIỆT HƯƠNG 2."),
+]
+
+
+@pytest.mark.parametrize("listing_id,text", MATERIAL_NON_NAME_CASES_20261216)
+def test_reviewed_material_non_names_20261216(listing_id, text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("listing_id,text", MATERIAL_NON_NAME_CASES_20261216)
+def test_normalized_material_non_names_20261216(listing_id, text):
+    result = normalize_record({"source": "facebook", "title": text,
+                               "url": "https://example.invalid/material-non-name-control"})
+    assert result is not None and result["road_name"] is None
+
+
+@pytest.mark.parametrize("text", [
+    "Đường betong thông", "Đường BETONG THÔNG, xe hơi vào",
+    "Hẻm betong thông", "Đường đất thông", "Hẻm đất thông",
+    "Đường đất thông thoáng", "Đường bê tông thông", "Đường be tong thông",
+    "Đường nhựa thông", "Đường đất thông ra ĐT748",
+])
+def test_material_access_descriptions_20261216_are_not_names(text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Đường Đất Cuốc", "Dat Cuoc"),
+    ("Đường Đất Mới", "Dat Moi"),
+    ("Đường Bến Thông", "Ben Thong"),
+    ("Đường Bê Tông Hóa", None),
+    ("Đường Nguyễn Thông", "Nguyen Thong"),
+    ("Đường Hùng Vương 7A", "Hung Vuong 7A"),
+    ("Nhánh đường Phú An 012", "Phu An 012"),
+    ("Đường đất thông; đường Hồng Hà", "Hong Ha"),
+    ("Đường betong thông; đường Bùi Quốc Khánh", "Bui Quoc Khanh"),
+    ("Đường đất thông; gần đường Hồng Hà", None),
+    ("Mặt tiền ĐT744; đường betong thông", "DT744"),
+])
+def test_material_non_names_20261216_preserve_named_roads(text, expected):
+    assert extract_road_name(text) == expected

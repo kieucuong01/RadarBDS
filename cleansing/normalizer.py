@@ -290,7 +290,9 @@ def _clean_named_road(value: str) -> str | None:
         return None
     if re.match(r"^dx\s+(?:nhua|be\s*tong|thong|rong|duong|tai)\b", folded):
         return None
-    if re.match(r"^(?:duong\s+)?(?:nhua|be tong|o to|oto|xe hoi|xe\s+(?:oto|o\s+to)|thong|rong|lon|nho|so)\b", name):
+    # Material/access descriptions are not names; keep Dat Cuoc/Dat Moi intact.
+    if re.match(r"^(?:duong\s+)?(?:nhua|be\s*tong|dat\s+thong|o to|oto|xe hoi|"
+                r"xe\s+(?:oto|o\s+to)|thong|rong|lon|nho|so)\b", name):
         return None
     if len(name.split()) < 2 and not re.search(r"\d", name):
         return None
