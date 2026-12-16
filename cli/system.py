@@ -1,4 +1,5 @@
 import sys
+import logging
 import subprocess
 import platform
 import json
@@ -470,7 +471,24 @@ def _cmd_download_images(args):
     from cleansing.download_images import download_images
     from cli.crawlers import _clean_broker_images_after_download
     limit = getattr(args, "limit", 1000)
-    download_images(limit=limit, max_seconds=getattr(args, "max_seconds", None))
+    attempted = 0
+
+    def record_progress(done, total, succeeded):
+        nonlocal attempted
+        attempted = done
+
+    downloaded = download_images(
+        limit=limit, max_seconds=getattr(args, "max_seconds", None),
+        progress_callback=record_progress,
+    )
+    if attempted and downloaded == 0:
+        from alerts.ops import send_ops_alert
+        message = f"Tải bù ảnh thất bại toàn bộ {attempted} ảnh. Kiểm tra kết nối CDN và URL ảnh hết hạn."
+        try:
+            send_ops_alert(message)
+        except Exception:
+            logging.getLogger(__name__).exception("Image backfill OPS alert failed")
+        raise RuntimeError(message)
     _clean_broker_images_after_download(limit=limit)
 
 def cmd_classify_legal_images(args):
