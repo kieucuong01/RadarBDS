@@ -2341,3 +2341,55 @@ def test_material_access_descriptions_20261216_are_not_names(text):
 ])
 def test_material_non_names_20261216_preserve_named_roads(text, expected):
     assert extract_road_name(text) == expected
+
+
+# Two independent access-road descriptions: a connection is not frontage.
+ACCESS_ENDPOINT_CASES_20261217 = [
+    (93992, "nằm trên trục đường bê tông 4m, nhánh đường ĐT744, "
+            "cách mặt tiền đường ĐT744 chỉ 300m"),
+    (93725, "Phú An Bến Cát gần ngã tư Phú Thứ. DT: 7.527 m2, "
+            "có 100 m2 thổ cư. Đường đất 5m thông DH609"),
+]
+
+
+@pytest.mark.parametrize("listing_id,text", ACCESS_ENDPOINT_CASES_20261217)
+def test_reviewed_access_endpoints_20261217(listing_id, text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("listing_id,text", ACCESS_ENDPOINT_CASES_20261217)
+def test_normalized_access_endpoints_20261217(listing_id, text):
+    result = normalize_record({"source": "facebook", "title": text,
+                               "url": "https://example.invalid/access-endpoint-control"})
+    assert result is not None and result["road_name"] is None
+
+
+@pytest.mark.parametrize("text", [
+    "Đường đất 5m thông DH609",
+    "Đường đất 5m thông đường DH609",
+    "Đường bê tông 4m, nhánh đường ĐT744",
+    "Đường nhựa 6m thông DT7A",
+    "Đường nhựa 6m, nhánh DT7A",
+    "Đường bê tông 4,5m, nhánh đường ĐT744",
+    "Đường đất thông DH609",
+])
+def test_material_road_connections_20261217_are_not_frontage(text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Mặt tiền ĐT744; đường đất 5m thông DH609", "DT744"),
+    ("Mặt tiền DH609; đường nhựa 6m thông DT7A", "DH609"),
+    ("Nhánh DT7A, đường bê tông", "DT7A"),
+    ("Nhánh đường Phú An 012", "Phu An 012"),
+    ("Đường bê tông 4m, nhánh đường Phú An 012", "Phu An 012"),
+    ("Đường bê tông 4m; mặt tiền ĐT744", "DT744"),
+    ("Đường bê tông 4m, đường DH609", "DH609"),
+    ("Đường Bến Thông; mặt tiền DH609", "DH609"),
+    ("Đường bê tông 4m thông DH609; mặt tiền ĐT744", "DT744"),
+    ("Đường đất 5m thông DH609; đường Hồng Hà", "Hong Ha"),
+    ("Đường đất 5m thông DH609; gần đường Hồng Hà", None),
+    ("Đường đất 5m thông DH609; đường DH610", "DH610"),
+])
+def test_access_endpoints_20261217_preserve_direct_roads(text, expected):
+    assert extract_road_name(text) == expected

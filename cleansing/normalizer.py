@@ -215,6 +215,15 @@ def extract_road_name(text: str) -> str | None:
 
 def _has_road_proximity_prefix(folded: str, start: int) -> bool:
     context = folded[max(0, start - 34):start]
+    # A route code connected to a described access road is not its name.
+    # Keep named local branches (e.g. Phu An 012) and independent frontage.
+    if re.match(r"[a-z]{1,2}\s*[-–]?\s*\d", folded[start:]) and re.search(
+        r"\bduong\s+(?:dat|nhua|be\s*tong)\s*"
+        r"(?:\d+(?:[.,]\d+)?\s*m\b\s*)?,?\s*"
+        r"(?:thong|nhanh)\s+(?:duong\s+)?$",
+        folded[max(0, start - 80):start],
+    ):
+        return True
     # Broker distance lists can put the distance AFTER the road: QL13: 400m.
     if re.match(
         r"(?:quoc\s*lo\s*\d+|[a-z]+\s*\d+)\s*:\s*\d+(?:[.,]\d+)?\s*(?:km|m)\b",
