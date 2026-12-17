@@ -233,7 +233,7 @@ def test_article_and_report_detail_pages_render_article_open_graph_metadata():
 
     assert '<meta property="og:type" content="article">' in article_html
     assert '<meta property="article:published_time" content="2026-07-25">' in article_html
-    assert '<meta property="article:modified_time" content="2026-07-25">' in article_html
+    assert '<meta property="article:modified_time" content="2026-12-17">' in article_html
     assert '<meta property="og:type" content="article">' in report_html
     assert '<meta property="article:published_time" content="2026-07-09">' in report_html
     assert '<meta property="article:modified_time" content="2026-07-09">' in report_html

@@ -545,25 +545,25 @@ SEO_ARTICLES = {
      'path': '/tin-tuc/gia-rao-khac-gia-giao-dich-the-nao',
      'category': {'key': 'kiem-tra-tin-rao', 'label': 'Kiểm tra tin rao'},
      'title': 'Giá rao khác giá giao dịch thế nào? Cách đọc để không bị hớ khi xem nhà đất | Radar BDS',
-     'description': 'Giá rao là mức người bán đăng công khai, còn giá giao dịch là mức hai bên thật sự chốt. Hiểu khác '
-                    'biệt này giúp người mua nhà đất Bình Dương so giá tỉnh táo hơn.',
-     'keywords': 'giá rao khác giá giao dịch, giá rao nhà đất, giá giao dịch bất động sản, cách xem giá đất Bình Dương, '
-                 'Radar BDS',
+     'description': 'Giá rao là mức người bán đăng công khai, còn giá giao dịch là mức hai bên thật sự chốt. '
+                    'Hiểu khác biệt này giúp người mua nhà đất Bình Dương so giá tỉnh táo hơn.',
+     'keywords': 'giá rao khác giá giao dịch, giá rao nhà đất, giá giao dịch bất động sản, cách xem giá đất Bình '
+                 'Dương, Radar BDS',
      'breadcrumb_label': 'Giá rao khác giá giao dịch thế nào',
      'hero_badge': 'Giải thích cho người mua',
      'hero_title': 'Giá rao khác giá giao dịch thế nào? Đọc sao để không bị hớ khi xem nhà đất',
-     'hero_text': 'Giá rao là mức người bán hoặc môi giới đăng công khai. Giá giao dịch là mức hai bên thật sự chốt sau '
-                  'thương lượng và kiểm tra. Vì vậy khi xem nhà đất, bạn nên dùng giá rao để lọc ban đầu, không xem đó là '
-                  'giá mua chắc chắn.',
+     'hero_text': 'Giá rao là mức người bán hoặc môi giới đăng công khai. Giá giao dịch là mức hai bên thật sự '
+                  'chốt sau thương lượng và kiểm tra. Vì vậy khi xem nhà đất, bạn nên dùng giá rao để lọc ban '
+                  'đầu, không xem đó là giá mua chắc chắn.',
      'scope_label': 'Bình Dương · Kiểm tra giá rao',
      'hero_checks': ['Giá rao phản ánh kỳ vọng người bán, không phải giá chốt',
                      'Tin rao có thể còn thương lượng hoặc đã hết',
                      'Cần so cùng phường, cùng loại hình và cùng thời điểm',
                      'Radar BDS dùng giá rao để lọc ban đầu, không thay thẩm định'],
-     'primary_cta': 'Mở dashboard để kiểm tra từng tin',
-     'primary_href': '/?tab=signals',
-     'secondary_cta': 'Đọc thêm hướng dẫn dữ liệu',
-     'secondary_href': '/tin-tuc',
+     'primary_cta': 'Ghi rõ loại giá trước khi so',
+     'primary_href': '#ghi-ro-loai-gia',
+     'secondary_cta': 'Đọc cách so giá/m² đất nền',
+     'secondary_href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
      'map_label': 'Tin tức / Kiểm tra tin rao',
      'hero_metric': {'label': 'Cách hiểu ngắn',
                      'value': 'Rao ≠ chốt',
@@ -579,40 +579,46 @@ SEO_ARTICLES = {
      'local_links_title': 'Đọc tiếp để so đúng hơn',
      'local_links': [{'label': 'Giá trung vị là gì khi xem giá đất',
                       'href': '/tin-tuc/gia-trung-vi-la-gi-khi-xem-gia-dat',
-                      'description': 'Nền tảng để hiểu giá rao trung vị.'},
-                     {'label': 'Phường nào Thủ Dầu Một giá đất còn dễ mua?',
-                      'href': '/tin-tuc/phuong-nao-thu-dau-mot-gia-dat-con-de-mua',
-                      'description': 'Ứng dụng vào so 13 phường Thủ Dầu Một.'},
-                     {'label': 'Báo cáo thị trường BĐS Bình Dương',
-                      'href': '/bao-cao',
-                      'description': 'Xem báo cáo tháng đã chốt dữ liệu.'},
-                     {'label': 'Hub nhà đất Bình Dương',
-                      'href': '/binh-duong',
-                      'description': 'Đi từ hub về từng phường và báo cáo.'}],
+                      'description': 'Phân biệt con số thống kê của giá rao với giá chốt từng tài sản.'},
+                     {'label': 'Cách đọc giá/m² đất nền Bình Dương',
+                      'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
+                      'description': 'Ghi rõ mẫu số diện tích và điều kiện tài sản trước khi so hai tin.'},
+                     {'label': 'Đất nền Thủ Dầu Một giảm giá: có đúng cùng một lô?',
+                      'href': '/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia',
+                      'description': 'Đối chiếu hai mốc giá rao; giá rao giảm không có nghĩa đã bán.'}],
      'faq': [{'q': 'Giá rao là gì?',
-              'a': 'Giá rao là mức giá người bán hoặc môi giới đăng công khai trên tin nhà đất. Đây là mức kỳ vọng ban '
-                   'đầu, không chắc là mức giao dịch cuối cùng.'},
+              'a': 'Giá rao là mức giá người bán hoặc môi giới đăng công khai trên tin nhà đất. Đây là mức kỳ '
+                   'vọng ban đầu, không chắc là mức giao dịch cuối cùng.'},
              {'q': 'Giá giao dịch là gì?',
-              'a': 'Giá giao dịch là mức hai bên thật sự chốt sau khi thương lượng và kiểm tra điều kiện tài sản. Mức này '
-                   'có thể thấp hơn hoặc khác giá rao.'},
+              'a': 'Giá giao dịch là mức hai bên thật sự chốt sau khi thương lượng và kiểm tra điều kiện tài '
+                   'sản. Mức này có thể thấp hơn hoặc khác giá rao.'},
              {'q': 'Có nên dùng giá rao để quyết định mua không?',
-              'a': 'Không nên. Giá rao chỉ nên dùng để lọc và so mặt bằng ban đầu; trước khi quyết định cần kiểm tra pháp '
-                   'lý, quy hoạch, hiện trạng, tổng giá và thương lượng.'},
+              'a': 'Không nên. Giá rao chỉ nên dùng để lọc và so mặt bằng ban đầu; trước khi quyết định cần kiểm '
+                   'tra pháp lý, quy hoạch, hiện trạng, tổng giá và thương lượng.'},
              {'q': 'Radar BDS đang dùng giá rao hay giá giao dịch?',
-              'a': 'Radar BDS dùng dữ liệu giá rao từ tin đang theo dõi để giúp người mua lọc ban đầu. Đây không phải dữ '
-                   'liệu giao dịch đã chốt.'}],
+              'a': 'Radar BDS dùng dữ liệu giá rao từ tin đang theo dõi để giúp người mua lọc ban đầu. Đây không '
+                   'phải dữ liệu giao dịch đã chốt.'},
+             {'q': 'Các bảng trong bài có phải dữ liệu giao dịch ở Thủ Dầu Một không?',
+              'a': 'Không. Đây là bảng giải thích và checklist do Radar BDS biên tập, không phải bảng giá của '
+                   'phường hay thống kê giao dịch. Ngày sửa bài cũng không phải ngày cập nhật giá thị trường.'},
+             {'q': 'Tin rao hạ giá hoặc biến mất có chứng minh đã bán không?',
+              'a': 'Không. Hạ giá chỉ thể hiện một mức rao mới; tin biến mất không cho biết lý do. Nếu chưa có '
+                   'bằng chứng về giao dịch và điều kiện đi kèm, hãy ghi chưa xác minh thay vì suy ra giá '
+                   'chốt.'}],
      'article': {'published_at': '2026-07-25',
-                 'modified_at': '2026-07-25',
-                 'intro': ['Giá rao là mức người bán hoặc môi giới đăng công khai; giá giao dịch là mức hai bên thật sự '
-                           'chốt sau thương lượng. Khi xem nhà đất Bình Dương, bạn nên dùng giá rao để lọc nhanh mặt bằng, '
-                           'nhưng không nên xem đó là giá mua chắc chắn.',
-                           'Radar BDS theo dõi tin rao để giúp bạn biết khu nào có nhiều tin, mức giá/m² tham khảo và dấu '
-                           'hiệu đáng kiểm tra. Các con số này cần được xác minh lại bằng pháp lý, quy hoạch, vị trí và '
-                           'thực địa.'],
+                 'modified_at': '2026-12-17',
+                 'intro': ['Giá rao là mức người bán hoặc môi giới đăng công khai; giá giao dịch là mức hai bên '
+                           'thật sự chốt sau thương lượng. Khi xem nhà đất Bình Dương, bạn nên dùng giá rao để '
+                           'lọc nhanh mặt bằng, nhưng không nên xem đó là giá mua chắc chắn.',
+                           'Radar BDS theo dõi tin rao để giúp bạn biết khu nào có nhiều tin, mức giá/m² tham '
+                           'khảo và dấu hiệu đáng kiểm tra. Các con số này cần được xác minh lại bằng pháp lý, '
+                           'quy hoạch, vị trí và thực địa.'],
                  'summary_cards': [{'label': 'Giá rao',
                                     'value': 'Mức đăng',
                                     'note': 'Người bán/môi giới công khai trên tin'},
-                                   {'label': 'Giá giao dịch', 'value': 'Mức chốt', 'note': 'Sau thương lượng và kiểm tra'},
+                                   {'label': 'Giá giao dịch',
+                                    'value': 'Mức chốt',
+                                    'note': 'Sau thương lượng và kiểm tra'},
                                    {'label': 'Radar dùng',
                                     'value': 'Giá rao',
                                     'note': 'Để lọc ban đầu theo phường/loại hình'},
@@ -640,89 +646,127 @@ SEO_ARTICLES = {
                                             'canh_bao': 'Phụ thuộc phương pháp và hồ sơ tài sản'}]},
                                  {'eyebrow': 'Checklist xác minh',
                                   'title': 'Một tin rao thấp hơn mặt bằng cần kiểm tra gì?',
-                                  'note': 'Tin thấp không tự động là tin tốt. Đó chỉ là lý do để mở ra xem kỹ hơn.',
+                                  'note': 'Tin thấp không tự động là tin tốt. Đó chỉ là lý do để mở ra xem kỹ '
+                                          'hơn.',
                                   'columns': [{'key': 'buoc', 'label': 'Bước'},
                                               {'key': 'viec_can_lam', 'label': 'Việc cần làm'}],
-                                  'rows': [{'buoc': '1', 'viec_can_lam': 'So giá/m² với cùng phường và cùng loại hình'},
-                                           {'buoc': '2', 'viec_can_lam': 'Kiểm tra diện tích, thổ cư, đường/hẻm và vị trí'},
+                                  'rows': [{'buoc': '1',
+                                            'viec_can_lam': 'So giá/m² với cùng phường và cùng loại hình'},
+                                           {'buoc': '2',
+                                            'viec_can_lam': 'Kiểm tra diện tích, thổ cư, đường/hẻm và vị trí'},
                                            {'buoc': '3',
                                             'viec_can_lam': 'Hỏi tình trạng pháp lý, quy hoạch, sổ và chủ quyền'},
                                            {'buoc': '4',
-                                            'viec_can_lam': 'Xác minh tin còn thật, người đăng là ai, có phí/điều kiện ẩn '
-                                                            'không'}]}],
-                 'charts': [{'eyebrow': 'Luồng đọc an toàn',
-                             'title': 'Từ giá rao đến quyết định mua là nhiều bước',
-                             'note': 'Đừng nhảy thẳng từ giá rao sang đặt cọc.',
-                             'alt': 'Luồng kiểm tra giá rao trước khi mua nhà đất',
-                             'rows': [{'label': 'Giá rao', 'value_label': 'lọc đầu', 'width': 32, 'color': '#2563eb'},
-                                      {'label': 'So mặt bằng',
-                                       'value_label': 'cùng loại hình',
-                                       'width': 52,
-                                       'color': '#16a34a'},
-                                      {'label': 'Xác minh',
-                                       'value_label': 'pháp lý/thực địa',
-                                       'width': 72,
-                                       'color': '#f59e0b'},
-                                      {'label': 'Thương lượng',
-                                       'value_label': 'giá chốt',
-                                       'width': 92,
-                                       'color': '#0f766e'}]}],
+                                            'viec_can_lam': 'Xác minh tin còn thật, người đăng là ai, có '
+                                                            'phí/điều kiện ẩn không'}]}],
+                 'charts': [],
                  'sections': [{'id': 'gia-rao-khong-phai-gia-chot',
                                'heading': 'Giá rao không phải giá chốt',
-                               'paragraphs': ['Giá rao là lời chào bán ban đầu. Người bán có thể để cao để còn thương '
-                                              'lượng, hoặc để thấp để thu hút liên hệ. Vì vậy một mức giá rao nhìn hấp dẫn '
-                                              'chưa đủ để kết luận là rẻ.',
-                                              'Giá giao dịch chỉ xuất hiện khi hai bên đã thống nhất điều kiện, kiểm tra '
-                                              'tài sản và chốt bằng giao dịch thực tế. Người mua cá nhân thường khó có dữ '
-                                              'liệu giá chốt đầy đủ, nên cần đọc giá rao theo cách thận trọng.'],
+                               'paragraphs': ['Giá rao là lời chào bán ban đầu. Người bán có thể để cao để còn '
+                                              'thương lượng, hoặc để thấp để thu hút liên hệ. Vì vậy một mức giá '
+                                              'rao nhìn hấp dẫn chưa đủ để kết luận là rẻ.',
+                                              'Giá giao dịch chỉ xuất hiện khi hai bên đã thống nhất điều kiện, '
+                                              'kiểm tra tài sản và chốt bằng giao dịch thực tế. Người mua cá '
+                                              'nhân thường khó có dữ liệu giá chốt đầy đủ, nên cần đọc giá rao '
+                                              'theo cách thận trọng.'],
                                'bullets': ['Đọc giá rao như mốc tham khảo',
                                            'Không xem giá rao là cam kết bán',
                                            'Luôn hỏi lại tình trạng tin và điều kiện giao dịch']},
                               {'id': 'cach-radar-dung-gia-rao',
                                'heading': 'Radar BDS dùng giá rao để giúp lọc nhanh, không thay thẩm định',
-                               'paragraphs': ['Radar BDS tổng hợp dữ liệu tin rao để bạn nhìn mặt bằng theo phường, loại '
-                                              'hình và giá/m². Cách này hữu ích ở bước đầu vì tiết kiệm thời gian đọc từng '
-                                              'tin thủ công.',
-                                              'Nhưng dữ liệu giá rao vẫn cần được kiểm tra lại. Radar giúp bạn biết tin '
-                                              'nào đáng mở ra xem kỹ, không nói rằng tin đó chắc chắn mua được hoặc pháp '
-                                              'lý an toàn.'],
+                               'paragraphs': ['Radar BDS tổng hợp dữ liệu tin rao để bạn nhìn mặt bằng theo '
+                                              'phường, loại hình và giá/m². Cách này hữu ích ở bước đầu vì tiết '
+                                              'kiệm thời gian đọc từng tin thủ công.',
+                                              'Nhưng dữ liệu giá rao vẫn cần được kiểm tra lại. Radar giúp bạn '
+                                              'biết tin nào đáng mở ra xem kỹ, không nói rằng tin đó chắc chắn '
+                                              'mua được hoặc pháp lý an toàn.'],
                                'bullets': ['Lọc theo phường',
                                            'Tách đất nền và nhà đất',
                                            'Xem giá/m² và tổng giá',
                                            'Mở tin có dấu hiệu đáng kiểm tra']},
                               {'id': 'khi-nao-gia-rao-dang-nghi',
                                'heading': 'Khi nào một giá rao đáng nghi?',
-                               'paragraphs': ['Một giá rao đáng nghi khi thấp hơn mặt bằng cùng khu nhưng mô tả thiếu '
-                                              'thông tin, diện tích không rõ, ảnh không khớp, vị trí mơ hồ hoặc người đăng '
-                                              'né tránh giấy tờ. Ngược lại, giá cao cũng chưa chắc vô lý nếu tài sản có '
-                                              'đường lớn, thổ cư tốt hoặc vị trí hiếm.',
-                                              'Điểm quan trọng là so đúng điều kiện. Tổng giá thấp chưa chắc rẻ nếu diện '
-                                              'tích nhỏ; giá/m² thấp chưa chắc tốt nếu pháp lý hoặc quy hoạch có rủi ro.'],
+                               'paragraphs': ['Một giá rao đáng nghi khi thấp hơn mặt bằng cùng khu nhưng mô tả '
+                                              'thiếu thông tin, diện tích không rõ, ảnh không khớp, vị trí mơ hồ '
+                                              'hoặc người đăng né tránh giấy tờ. Ngược lại, giá cao cũng chưa '
+                                              'chắc vô lý nếu tài sản có đường lớn, thổ cư tốt hoặc vị trí hiếm.',
+                                              'Điểm quan trọng là so đúng điều kiện. Tổng giá thấp chưa chắc rẻ '
+                                              'nếu diện tích nhỏ; giá/m² thấp chưa chắc tốt nếu pháp lý hoặc quy '
+                                              'hoạch có rủi ro.'],
                                'bullets': ['Mô tả thiếu diện tích hoặc vị trí',
                                            'Không rõ thổ cư/sổ/quy hoạch',
                                            'Giá/m² lệch mạnh so với mặt bằng',
                                            'Người đăng thúc đặt cọc quá nhanh']},
                               {'id': 'cach-hanh-dong',
                                'heading': 'Cách hành động sau khi thấy một tin giá tốt',
-                               'paragraphs': ['Hãy lưu tin, đối chiếu với mặt bằng giá rao trung vị cùng phường, hỏi rõ '
-                                              'thông tin pháp lý và chỉ đi xem khi điều kiện cơ bản hợp lý. Nếu tin có dấu '
-                                              'hiệu bất thường, hãy xem đó là lý do để kiểm tra kỹ hơn, không phải cơ hội '
-                                              'chắc chắn.',
-                                              'Với người mới mua, tốt nhất nên giữ một checklist cố định để không bị cuốn '
-                                              'theo cảm giác “rẻ”.'],
+                               'paragraphs': ['Hãy lưu tin, đối chiếu với mặt bằng giá rao trung vị cùng phường, '
+                                              'hỏi rõ thông tin pháp lý và chỉ đi xem khi điều kiện cơ bản hợp '
+                                              'lý. Nếu tin có dấu hiệu bất thường, hãy xem đó là lý do để kiểm '
+                                              'tra kỹ hơn, không phải cơ hội chắc chắn.',
+                                              'Với người mới mua, tốt nhất nên giữ một checklist cố định để '
+                                              'không bị cuốn theo cảm giác “rẻ”.'],
                                'bullets': ['So giá/m²',
                                            'Hỏi giấy tờ và quy hoạch',
                                            'Xem vị trí thực tế',
-                                           'Không đặt cọc khi chưa xác minh']}],
+                                           'Không đặt cọc khi chưa xác minh']},
+                              {'id': 'ghi-ro-loai-gia',
+                               'heading': 'Ghi rõ loại giá, nguồn và ngày trước khi so',
+                               'paragraphs': ['Khi xem một tin đất ở Thủ Dầu Một, hãy ghi riêng mức đang rao, '
+                                              'lời kể về giá đã bán và kết quả ước tính nếu có. Mỗi dòng cần có '
+                                              'nguồn, ngày và điều kiện đi kèm. Chưa kiểm chứng được giá đã bán '
+                                              'thì ghi “chưa xác minh”, không lấy giá rao điền thay.',
+                                              'Ví dụ cách ghi, không phải một giao dịch thực: người đăng nói “lô '
+                                              'bên cạnh vừa bán”. Nếu chưa biết đúng lô nào, thời điểm và mức '
+                                              'tiền đi kèm điều kiện nào, dòng giá giao dịch vẫn để chưa xác '
+                                              'minh. Tin đang xem có đổi giá hoặc ngừng xuất hiện cũng chưa đủ '
+                                              'để điền vào dòng đó.'],
+                               'bullets': ['Giá rao: lưu mức được đăng và ngày nhìn thấy; hỏi lại tin còn bán và '
+                                           'điều kiện chào bán.',
+                                           'Giá giao dịch: ghi nguồn bằng chứng, đúng tài sản, thời điểm và điều '
+                                           'kiện; tách lời kể chưa xác minh.',
+                                           'Giá ước tính hoặc thẩm định: ghi người lập, mục đích, thời điểm và '
+                                           'dữ liệu dùng để tính; không đổi nhãn thành giá đã bán.']},
+                              {'id': 'nguon-va-gioi-han',
+                               'heading': 'Nguồn và giới hạn của hướng dẫn',
+                               'paragraphs': ['RICS, Comparable evidence in real estate valuation, bản 2019, mục '
+                                              '4.1.4, lưu ý phải thận trọng với giá rao vì có thể khác đáng kể '
+                                              'giá giao dịch cuối cùng. Tài liệu cũng nêu giá rao có thể hỗ trợ '
+                                              'tham khảo khi được người định giá có kinh nghiệm diễn giải cẩn '
+                                              'thận. Đây là tài liệu chuyên môn quốc tế, không phải quy định '
+                                              'pháp luật Việt Nam hay nguồn giá đất Thủ Dầu Một.',
+                                              'Các bảng trong bài giải thích loại giá và việc cần hỏi, không có '
+                                              'kỳ thống kê hay mẫu giao dịch. Sơ đồ chỉ phân loại thông tin, '
+                                              'không đo tỷ lệ hoặc tiến độ mua bán. Radar BDS rà soát nội dung '
+                                              'ngày 17/12/2026; không cập nhật giá thị trường, không xác nhận '
+                                              'một lô còn bán hoặc đã bán.'],
+                               'links': [{'label': 'RICS: Comparable evidence in real estate valuation — mục '
+                                                   '4.1.4, Asking prices (bản 2019)',
+                                          'href': 'https://www.rics.org/content/dam/ricsglobal/documents/standards/comparable_evidence_in_real_estate_valuation.pdf'}]}],
                  'checklist': ['Đã hiểu giá rao không phải giá chốt.',
                                'Đã so cùng phường và cùng loại hình.',
                                'Đã kiểm tra giá/m² lẫn tổng giá.',
                                'Đã hỏi pháp lý, quy hoạch, thổ cư.',
-                               'Đã xác minh thực địa trước khi đặt cọc.']},
-     'final_cta': {'title': 'Mở Radar để kiểm tra tin thực tế',
-                   'body': 'Dùng Radar để lọc mặt bằng giá rao, sau đó mở từng tin để kiểm tra điều kiện pháp lý, vị trí '
-                           'và tổng ngân sách trước khi liên hệ.',
-                   'button': 'Mở dashboard Radar'}},
+                               'Đã xác minh thực địa trước khi đặt cọc.'],
+                 'table_context': 'illustrative',
+                 'illustration': {'src': '/static/images/seo/asking-price-evidence-20261217.webp',
+                                  'alt': 'Ba loại thông tin cần tách riêng: giá rao, giá giao dịch và giá ước '
+                                         'tính, mỗi loại kèm nguồn và ngày',
+                                  'caption': 'Sơ đồ gốc do Radar BDS biên soạn ngày 17/12/2026 để phân biệt loại '
+                                             'thông tin; không biểu thị tỷ lệ, mức giá, giao dịch thực hay dữ '
+                                             'liệu của một phường.',
+                                  'width': 1200,
+                                  'height': 680}},
+     'final_cta': {'title': 'Ghi rõ loại giá trước khi so',
+                   'body': 'Nút đưa đến phần ghi loại giá, nguồn và ngày ngay trong bài; không mở danh sách tin '
+                           'đang bán hay xác nhận giá giao dịch.',
+                   'button': 'Ghi rõ loại giá trước khi so',
+                   'button_href': '#ghi-ro-loai-gia'},
+     'next_step_text': 'Nút đưa đến phần ghi loại giá, nguồn và ngày ngay trong bài; không mở danh sách tin đang '
+                       'bán hay xác nhận giá giao dịch.',
+     'source_note': 'Nguồn phân biệt giá rao và giá chốt: RICS, Comparable evidence in real estate valuation, '
+                    'bản 2019, mục 4.1.4. Bảng so sánh, checklist và sơ đồ do Radar BDS biên tập; không phải '
+                    'thống kê giao dịch Thủ Dầu Một. Rà soát ngày 17/12/2026 để sửa nhãn nguồn và cách trình '
+                    'bày; không công bố giá mới.'},
     'cach-doc-gia-m2-dat-nen-binh-duong': {'variant': 'knowledge',
      'path': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
      'category': {'key': 'huong-dan-doc-du-lieu', 'label': 'Hướng dẫn đọc dữ liệu'},
