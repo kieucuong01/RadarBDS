@@ -1024,174 +1024,236 @@ SEO_ARTICLES = {
                        'tự áp dụng bộ lọc. Nếu chưa rõ diện tích dùng để tính đơn giá, ghi câu hỏi còn thiếu '
                        'trước khi so.'},
     'vi-sao-khong-nen-so-nha-dat-chung-voi-dat-nen': {'variant': 'knowledge',
-     'path': '/tin-tuc/vi-sao-khong-nen-so-nha-dat-chung-voi-dat-nen',
-     'category': {'key': 'huong-dan-doc-du-lieu', 'label': 'Hướng dẫn đọc dữ liệu'},
-     'title': 'Vì sao không nên so nhà đất chung với đất nền khi xem giá Bình Dương | Radar BDS',
-     'description': 'Nhà đất và đất nền có cấu trúc giá khác nhau. Bài viết giải thích vì sao phải tách hai loại hình khi '
-                    'đọc giá/m² và báo cáo thị trường Bình Dương.',
-     'keywords': 'so nhà đất với đất nền, giá nhà đất, giá đất nền, cách đọc giá bất động sản Bình Dương, Radar BDS',
-     'breadcrumb_label': 'Không nên so nhà đất chung với đất nền',
-     'hero_badge': 'Tránh so sai loại hình',
-     'hero_title': 'Vì sao không nên so nhà đất chung với đất nền khi xem giá Bình Dương',
-     'hero_text': 'Nhà đất và đất nền không nên so chung vì nhà đất đã gồm giá trị công trình, hiện trạng sử dụng, vị trí '
-                  'và chi phí sửa chữa; còn đất nền chủ yếu phản ánh giá đất. Gộp hai nhóm sẽ làm mặt bằng giá/m² bị lệch.',
-     'scope_label': 'Bình Dương · So đúng loại hình',
-     'hero_checks': ['Nhà đất đã gồm công trình và hiện trạng nhà',
-                     'Đất nền phản ánh mặt bằng đất rõ hơn',
-                     'Gộp chung làm giá/m² dễ bị méo',
-                     'Báo cáo Radar BDS luôn cố tách theo loại hình'],
-     'primary_cta': 'Mở dashboard để tách loại hình',
-     'primary_href': '/?tab=signals',
-     'secondary_cta': 'Đọc cách đọc giá/m²',
-     'secondary_href': '/tin-tuc',
-     'map_label': 'Tin tức / Hướng dẫn đọc dữ liệu',
-     'hero_metric': {'label': 'Nguyên tắc',
-                     'value': 'Tách trước',
-                     'delta': 'rồi mới so',
-                     'note': 'Đất nền và nhà đất có cấu trúc giá khác nhau'},
-     'property_card': {'status': 'Cách đọc loại hình',
-                       'title': 'Một mức giá chung cho cả phường thường gây hiểu nhầm',
-                       'price': 'Đất nền so đất nền · Nhà đất so nhà đất',
-                       'metric_a': 'Đất nền',
-                       'metric_a_value': 'giá đất',
-                       'metric_b': 'Nhà đất',
-                       'metric_b_value': 'nhà + đất'},
-     'local_links_title': 'Đọc tiếp để so đúng hơn',
-     'local_links': [{'label': 'Cách đọc giá/m² đất nền Bình Dương',
-                      'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
-                      'description': 'Checklist đọc riêng nhóm đất nền.'},
-                     {'label': 'Giá trung vị là gì khi xem giá đất',
-                      'href': '/tin-tuc/gia-trung-vi-la-gi-khi-xem-gia-dat',
-                      'description': 'Nền tảng để hiểu giá rao trung vị.'},
-                     {'label': 'Phường nào Thủ Dầu Một giá đất còn dễ mua?',
-                      'href': '/tin-tuc/phuong-nao-thu-dau-mot-gia-dat-con-de-mua',
-                      'description': 'Ứng dụng vào so 13 phường Thủ Dầu Một.'},
-                     {'label': 'Báo cáo thị trường BĐS Bình Dương',
-                      'href': '/bao-cao',
-                      'description': 'Xem báo cáo tháng đã chốt dữ liệu.'}],
-     'faq': [{'q': 'Vì sao không nên so nhà đất với đất nền?',
-              'a': 'Vì nhà đất đã gồm giá trị công trình, hiện trạng nhà, công năng sử dụng và chi phí sửa chữa; còn đất '
-                   'nền chủ yếu phản ánh giá đất. So chung dễ làm sai mặt bằng.'},
-             {'q': 'Khi nào nên xem nhà đất?',
-              'a': 'Khi mục tiêu là mua để ở hoặc khai thác căn nhà sẵn có, hãy so nhà đất với nhà đất cùng khu vực và '
-                   'điều kiện tương tự.'},
-             {'q': 'Khi nào nên xem đất nền?',
-              'a': 'Khi mục tiêu là mua đất trống, xây mới hoặc giữ đất, hãy so đất nền với đất nền cùng phường, cùng '
-                   'đường/hẻm và cùng pháp lý.'},
-             {'q': 'Radar BDS có tách loại hình không?',
-              'a': 'Có. Các bài giá phường và báo cáo của Radar BDS cố gắng đọc riêng đất nền và nhà đất để giảm rủi ro so '
-                   'sai.'}],
-     'article': {'published_at': '2026-07-25',
-                 'modified_at': '2026-07-25',
-                 'intro': ['Nhà đất và đất nền không nên so chung vì nhà đất đã gồm công trình, hiện trạng sử dụng và '
-                           'nhiều chi phí ẩn; còn đất nền chủ yếu phản ánh giá đất. Nếu gộp hai nhóm, giá/m² của một '
-                           'phường có thể bị méo.',
-                           'Khi đọc dữ liệu Radar BDS, bạn nên tách loại hình trước: đất nền so với đất nền, nhà đất so '
-                           'với nhà đất. Đây là nguyên tắc quan trọng trước khi kết luận một khu rẻ hay đắt.'],
-                 'summary_cards': [{'label': 'Đất nền', 'value': 'Giá đất', 'note': 'Phù hợp so mặt bằng đất/m²'},
-                                   {'label': 'Nhà đất',
-                                    'value': 'Nhà + đất',
-                                    'note': 'Gồm công trình và hiện trạng sử dụng'},
-                                   {'label': 'Lỗi phổ biến', 'value': 'Gộp chung', 'note': 'Làm sai cảm nhận rẻ/đắt'},
-                                   {'label': 'Cách đúng',
-                                    'value': 'Tách trước',
-                                    'note': 'Rồi mới so cùng khu và cùng thời điểm'}],
-                 'data_tables': [{'eyebrow': 'So đúng loại hình',
-                                  'title': 'Đất nền và nhà đất khác nhau ở những điểm nào?',
-                                  'note': 'Hai nhóm có cấu trúc giá khác nhau nên không nên lấy một mức giá chung.',
-                                  'columns': [{'key': 'tieu_chi', 'label': 'Tiêu chí'},
-                                              {'key': 'dat_nen', 'label': 'Đất nền'},
-                                              {'key': 'nha_dat', 'label': 'Nhà đất'}],
-                                  'rows': [{'tieu_chi': 'Thành phần giá',
-                                            'dat_nen': 'Chủ yếu là quyền sử dụng đất',
-                                            'nha_dat': 'Đất + nhà/công trình + hiện trạng'},
-                                           {'tieu_chi': 'Yếu tố ảnh hưởng',
-                                            'dat_nen': 'Diện tích, thổ cư, đường, vị trí, quy hoạch',
-                                            'nha_dat': 'Thêm tuổi nhà, kết cấu, sửa chữa, công năng'},
-                                           {'tieu_chi': 'Cách so',
-                                            'dat_nen': 'Giá/m² đất cùng phường',
-                                            'nha_dat': 'Nhà cùng khu, diện tích, công năng tương tự'},
-                                           {'tieu_chi': 'Rủi ro khi gộp',
-                                            'dat_nen': 'Bị kéo bởi nhà xây sẵn',
-                                            'nha_dat': 'Bị hiểu nhầm là giá đất thuần'}]},
-                                 {'eyebrow': 'Quy tắc đọc nhanh',
-                                  'title': 'Nên chọn loại hình nào trước?',
-                                  'note': 'Tùy mục tiêu mua mà chọn nhóm dữ liệu phù hợp.',
-                                  'columns': [{'key': 'muc_tieu', 'label': 'Mục tiêu'},
-                                              {'key': 'nen_xem', 'label': 'Nên xem nhóm'},
-                                              {'key': 'ly_do', 'label': 'Lý do'}],
-                                  'rows': [{'muc_tieu': 'Mua đất xây nhà',
-                                            'nen_xem': 'Đất nền',
-                                            'ly_do': 'Cần biết giá đất và điều kiện xây dựng'},
-                                           {'muc_tieu': 'Mua để ở ngay',
-                                            'nen_xem': 'Nhà đất',
-                                            'ly_do': 'Cần tính giá trị căn nhà và chi phí sửa'},
-                                           {'muc_tieu': 'So ngân sách thấp/cao',
-                                            'nen_xem': 'Tách cả hai nhóm',
-                                            'ly_do': 'Mỗi nhóm trả lời một câu hỏi khác nhau'}]}],
-                 'charts': [{'eyebrow': 'Cấu trúc giá',
-                             'title': 'Nhà đất có thêm phần công trình nên không nên gộp chung',
-                             'note': 'Minh họa cách đọc, không phải tỷ lệ cố định cho mọi tin.',
-                             'alt': 'So cấu trúc giá đất nền và nhà đất',
-                             'rows': [{'label': 'Đất nền: đất',
-                                       'value_label': 'mặt bằng đất',
-                                       'width': 58,
-                                       'color': '#2563eb'},
-                                      {'label': 'Nhà đất: đất', 'value_label': 'một phần', 'width': 48, 'color': '#16a34a'},
-                                      {'label': 'Nhà đất: công trình',
-                                       'value_label': 'phần thêm',
-                                       'width': 34,
-                                       'color': '#f59e0b'},
-                                      {'label': 'Nhà đất: hiện trạng/rủi ro',
-                                       'value_label': 'cần kiểm tra',
-                                       'width': 24,
-                                       'color': '#dc2626'}]}],
-                 'sections': [{'id': 'nha-dat-co-gia-tri-cong-trinh',
-                               'heading': 'Nhà đất có giá trị công trình, đất nền thì không',
-                               'paragraphs': ['Một căn nhà có thể làm giá/m² cao hoặc thấp tùy chất lượng xây dựng, tuổi '
-                                              'nhà, thiết kế, khả năng ở ngay và chi phí sửa chữa. Những yếu tố này không '
-                                              'xuất hiện trong đất nền.',
-                                              'Vì vậy nếu lấy giá nhà đất đem so với đất nền, bạn đang so hai sản phẩm '
-                                              'khác bản chất.'],
-                               'bullets': ['Nhà đất có công trình', 'Đất nền chủ yếu là đất', 'Cần đọc theo mục tiêu mua']},
-                              {'id': 'mot-gia-chung-de-gay-nham',
-                               'heading': 'Một giá chung cho cả phường dễ gây nhầm',
-                               'paragraphs': ['Nếu một phường có nhiều nhà phố mặt tiền, giá nhà đất có thể kéo mặt bằng '
-                                              'chung lên cao. Nếu chỉ nhìn con số chung, người mua đất nền có thể tưởng '
-                                              'khu đó quá đắt so với thực tế đất nền.',
-                                              'Ngược lại, nếu nhiều tin đất nền nhỏ hoặc xa trung tâm kéo giá xuống, người '
-                                              'mua nhà ở có thể đánh giá sai ngân sách cần chuẩn bị.'],
-                               'bullets': ['Gộp chung làm méo mặt bằng',
-                                           'Cần tách đất nền/nhà đất',
-                                           'Nên đọc cả số lượng mẫu']},
-                              {'id': 'cach-radar-tach-du-lieu',
-                               'heading': 'Radar BDS tách dữ liệu để người mua đọc đúng hơn',
-                               'paragraphs': ['Trong các bài giá phường và báo cáo tháng, Radar BDS ưu tiên hiển thị đất '
-                                              'nền và nhà đất riêng. Cách này không hoàn hảo, nhưng giúp giảm lỗi so sai '
-                                              'thường gặp.',
-                                              'Người mua nên dùng con số này để chọn nhóm tin cần mở ra xem, rồi kiểm tra '
-                                              'từng tin bằng thông tin thực tế.'],
-                               'bullets': ['Chọn phường', 'Chọn loại hình', 'So giá/m²', 'Mở từng tin để xác minh']},
-                              {'id': 'nen-lam-gi-truoc-khi-goi',
-                               'heading': 'Nên làm gì trước khi gọi môi giới?',
-                               'paragraphs': ['Trước khi gọi, hãy xác định mình đang mua đất nền hay nhà đất, ngân sách '
-                                              'tổng là bao nhiêu và điều kiện pháp lý tối thiểu là gì. Sau đó lọc đúng '
-                                              'loại hình trên dashboard.',
-                                              'Cách làm này giúp cuộc gọi ngắn hơn, hỏi đúng hơn và tránh bị dẫn qua những '
-                                              'tin không phù hợp.'],
-                               'bullets': ['Xác định mục tiêu mua',
-                                           'Lọc đúng loại hình',
-                                           'So giá/m² cùng phường',
-                                           'Chuẩn bị câu hỏi pháp lý']}],
-                 'checklist': ['Đã xác định mua đất nền hay nhà đất.',
-                               'Đã không gộp hai loại hình khi so giá.',
-                               'Đã xem giá/m² cùng phường.',
-                               'Đã đọc số lượng mẫu và dấu hiệu.',
-                               'Đã kiểm tra từng tin trước khi liên hệ.']},
-     'final_cta': {'title': 'Mở Radar để kiểm tra tin thực tế',
-                   'body': 'Mở Radar, chọn phường và tách loại hình trước khi so giá để tránh lấy sai mặt bằng đất nền '
-                           'hoặc nhà đất.',
-                   'button': 'Mở dashboard Radar'}},
+ 'path': '/tin-tuc/vi-sao-khong-nen-so-nha-dat-chung-voi-dat-nen',
+ 'category': {'key': 'huong-dan-doc-du-lieu', 'label': 'Hướng dẫn đọc dữ liệu'},
+ 'title': 'So nhà đất với đất nền: tránh nhầm giá/m² | Radar BDS',
+ 'description': 'So nhà đất với đất nền cần tách loại hình và mẫu số diện tích. Xem ví dụ giá/m² đất khác '
+                'giá/m² sàn, cách hỏi hiện trạng và lập phiếu trước khi so giá.',
+ 'keywords': 'so nhà đất với đất nền, giá nhà đất, giá đất nền, cách đọc giá bất động sản Bình Dương, Radar '
+             'BDS',
+ 'breadcrumb_label': 'Không nên so nhà đất chung với đất nền',
+ 'hero_badge': 'Tránh so sai loại hình',
+ 'hero_title': 'Vì sao không nên so nhà đất chung với đất nền khi xem giá Bình Dương',
+ 'hero_text': 'Không nên gộp giá nhà đất với đất nền: một bên có công trình, một bên là đất trống. Ngay cả '
+              'khi cùng ghi giá/m², mẫu số có thể là diện tích đất hoặc diện tích sàn. Cần tách loại hình, '
+              'ghi rõ diện tích rồi mới chọn tin để so.',
+ 'scope_label': 'Bình Dương · Hướng dẫn so loại hình',
+ 'hero_checks': ['Tách đất nền và nhà có sẵn',
+                 'Ghi rõ m² đất hay m² sàn',
+                 'Không tự tách giá công trình bằng phép trừ',
+                 'Thông tin chưa kiểm: ghi chưa xác minh'],
+ 'primary_cta': 'Lập phiếu so sánh đúng loại hình',
+ 'primary_href': '#lap-phieu-so-sanh',
+ 'secondary_cta': 'Đọc cách đọc giá/m²',
+ 'secondary_href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
+ 'map_label': 'Tin tức / Hướng dẫn đọc dữ liệu',
+ 'hero_metric': {'label': 'So giá/m²',
+                 'value': 'Cùng mẫu số',
+                 'delta': 'rồi mới so',
+                 'note': 'm² đất không phải m² sàn'},
+ 'property_card': {'status': 'Hướng dẫn đọc tin',
+                   'title': 'Chia đúng diện tích vẫn chưa tách được giá đất',
+                   'price': 'Tách loại hình · Giữ rõ đơn vị',
+                   'metric_a': 'Đất nền',
+                   'metric_a_value': 'm² đất',
+                   'metric_b': 'Nhà có sẵn',
+                   'metric_b_value': 'đất và công trình'},
+ 'local_links_title': 'Đọc tiếp để so đúng hơn',
+ 'local_links': [{'label': 'Cách đọc giá/m² đất nền Bình Dương',
+                  'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
+                  'description': 'Đọc diện tích toàn lô và chọn nhóm tin tương đồng.'},
+                 {'label': 'Giá rao khác giá giao dịch thế nào?',
+                  'href': '/tin-tuc/gia-rao-khac-gia-giao-dich-the-nao',
+                  'description': 'Ghi riêng giá đang chào và giá chốt đã kiểm chứng.'},
+                 {'label': '5 bước kiểm tra giá rao trước khi đi xem đất',
+                  'href': '/tin-tuc/5-buoc-kiem-tra-gia-rao-truoc-khi-di-xem-dat-binh-duong',
+                  'description': 'Chuẩn bị câu hỏi về đường vào, vị trí và thông tin còn thiếu.'}],
+ 'faq': [{'q': 'Giá nhà chia diện tích đất có phải giá đất trống không?',
+          'a': 'Không. Đó vẫn là tổng giá tài sản được chào, quy về diện tích đất. Phép chia không tách '
+               'riêng giá trị đất khỏi công trình.'},
+         {'q': 'Tin chỉ ghi diện tích 100 m² thì tính đơn giá được chưa?',
+          'a': 'Chưa nên so ngay. Cần hỏi đó là diện tích đất, diện tích xây dựng hay tổng diện tích sàn và '
+               'đối chiếu nguồn. Nếu chưa rõ, ghi mẫu số chưa xác minh.'},
+         {'q': 'Lấy giá nhà trừ giá đất nền để ra giá xây nhà được không?',
+          'a': 'Không thể suy như vậy từ hai tài sản hoặc hai nhóm tin khác nhau. Vị trí, diện tích, thời '
+               'điểm và hiện trạng có thể khác; chênh lệch trung vị không phải đơn giá xây dựng.'},
+         {'q': 'Tin ghi bán đất nhưng có nhà cũ thì xếp nhóm nào?',
+          'a': 'Hỏi lại tài sản được chào và hiện trạng công trình. Chưa rõ thì giữ riêng, không tự gộp với '
+               'đất trống hoặc mặc định căn nhà còn giá trị sử dụng.'},
+         {'q': 'Hai nhà cùng phường và diện tích đất đã đủ để so chưa?',
+          'a': 'Chưa. Còn phải xem vị trí, đường vào, thông tin giấy tờ, thời điểm, diện tích sàn, công năng '
+               'và hiện trạng. Cùng tên phường không chứng minh hai nhà tương đương.'},
+         {'q': 'Các số 3 tỷ, 100 m² và 200 m² có phải tin ở Thủ Dầu Một không?',
+          'a': 'Không. Đây là ví dụ giả định để phân biệt mẫu số diện tích, không phải tin rao, giá giao '
+               'dịch hay bảng giá hiện hành. Ngày biên tập không phải ngày cập nhật giá.'}],
+ 'article': {'published_at': '2026-07-25',
+             'modified_at': '2026-12-18',
+             'intro': ['Không nên gộp giá nhà đất với đất nền: một bên có công trình, một bên là đất trống. '
+                       'Ngay cả khi cùng ghi giá/m², mẫu số có thể là diện tích đất hoặc diện tích sàn. Cần '
+                       'tách loại hình, ghi rõ diện tích rồi mới chọn tin để so.',
+                       'Với người mua ở Thủ Dầu Một, cùng tên phường chưa đủ để ghép hai tin vào một nhóm. '
+                       'Còn cần xem vị trí cụ thể, đường vào, diện tích, thông tin giấy tờ và thời điểm ghi '
+                       'nhận. Bài này hướng dẫn đọc tin, không đưa ra bảng giá thị trường mới.'],
+             'summary_cards': [{'label': 'Loại tài sản',
+                                'value': 'Tách riêng',
+                                'note': 'Đất nền không gộp với nhà có sẵn'},
+                               {'label': 'Mẫu số',
+                                'value': 'Ghi rõ',
+                                'note': 'Diện tích đất hay tổng diện tích sàn?'},
+                               {'label': 'Công trình',
+                                'value': 'Kiểm hiện trạng',
+                                'note': 'Không suy giá trị từ tiền đã xây'},
+                               {'label': 'Ví dụ tính',
+                                'value': 'Giả định',
+                                'note': 'Không phải tin rao ở một địa phương'}],
+             'data_tables': [{'eyebrow': 'Bảng hướng dẫn',
+                              'title': 'Đất nền và nhà có sẵn: cần ghi khác nhau ở đâu?',
+                              'note': 'Các ô là thông tin cần hỏi, không phải tiêu chuẩn xác nhận pháp lý '
+                                      'hay thống kê thị trường.',
+                              'columns': [{'key': 'muc', 'label': 'Thông tin'},
+                                          {'key': 'dat', 'label': 'Đất nền'},
+                                          {'key': 'nha', 'label': 'Nhà có sẵn'}],
+                              'rows': [{'muc': 'Tài sản đang chào',
+                                        'dat': 'Đất trống theo mô tả; phải kiểm thực tế',
+                                        'nha': 'Đất kèm công trình; phải hỏi hiện trạng và phạm vi giá chào'},
+                                       {'muc': 'Diện tích',
+                                        'dat': 'Diện tích toàn lô; phần đất ở ghi riêng nếu có',
+                                        'nha': 'Diện tích đất, diện tích xây dựng và tổng diện tích sàn ghi '
+                                               'riêng'},
+                                       {'muc': 'Đơn giá',
+                                        'dat': 'Tổng giá rao chia diện tích đất đã xác định',
+                                        'nha': 'Ghi rõ đang chia diện tích đất hay sàn; giá vẫn gồm tài sản '
+                                               'được chào'},
+                                       {'muc': 'Điểm phải kiểm thêm',
+                                        'dat': 'Đường vào, vị trí, mục đích sử dụng và thông tin giấy tờ',
+                                        'nha': 'Thêm tuổi nhà, kết cấu, công năng, tình trạng và hạng mục '
+                                               'cần sửa'}]},
+                             {'eyebrow': 'Ví dụ hoàn toàn giả định',
+                              'title': 'Một giá rao, hai mẫu số: kết quả không cùng nghĩa',
+                              'note': 'Giả sử một nhà được chào 3 tỷ, đất 100 m² và tổng diện tích sàn 200 '
+                                      'm². Đây không phải tin rao thật, giá khu vực hoặc đơn giá xây dựng.',
+                              'columns': [{'key': 'phep_tinh', 'label': 'Phép tính'},
+                                          {'key': 'gia_m2', 'label': 'Kết quả'},
+                                          {'key': 'nghia', 'label': 'Đang nói về gì?'}],
+                              'rows': [{'phep_tinh': '3 tỷ ÷ 100 m² đất',
+                                        'gia_m2': '30 triệu/m² đất',
+                                        'nghia': 'Tổng giá nhà kèm đất quy về diện tích đất; không phải giá '
+                                                 'đất trống'},
+                                       {'phep_tinh': '3 tỷ ÷ 200 m² sàn',
+                                        'gia_m2': '15 triệu/m² sàn',
+                                        'nghia': 'Cùng tổng giá nhưng chia diện tích sàn; không so trực tiếp '
+                                                 'với đơn giá đất nền'}]}],
+             'charts': [],
+             'sections': [{'id': 'tach-loai-hinh',
+                           'heading': 'Tách loại hình trước, nhưng đừng tin nhãn tin một cách máy móc',
+                           'paragraphs': ['Hãy lập hai nhóm: đất trống và nhà có sẵn. Tên loại hình là điểm '
+                                          'bắt đầu; mô tả, ảnh và hồ sơ mới giúp biết người đăng thực sự '
+                                          'đang chào tài sản nào. Một tin ghi bán đất nhưng có nhà cũ cần '
+                                          'được hỏi lại.',
+                                          'Với nhà cũ, hỏi người bán đang chào cả nhà và đất hay coi công '
+                                          'trình không còn phù hợp sử dụng. Không tự đổi nhãn thành đất nền, '
+                                          'cũng không mặc định căn nhà làm tài sản đắt hơn. Đây là thông tin '
+                                          'phải kiểm tra cho từng trường hợp.'],
+                           'bullets': ['Có công trình trên đất không, hiện còn sử dụng được không?',
+                                       'Giá chào bao gồm những gì và còn khoản nào chưa nói rõ?',
+                                       'Diện tích và hiện trạng là lời đăng tin hay đã có hồ sơ đối chiếu?']},
+                          {'id': 'ghi-ro-mau-so',
+                           'heading': 'Giá/m² đất khác giá/m² sàn như thế nào?',
+                           'paragraphs': ['Đơn giá chỉ có nghĩa khi biết đang chia cho diện tích nào. Diện '
+                                          'tích đất, diện tích xây dựng và tổng diện tích sàn không thể tự '
+                                          'thay thế nhau. Nếu tin chỉ ghi “100 m²” mà chưa rõ loại diện '
+                                          'tích, hãy để đơn giá ở trạng thái chưa xác minh.',
+                                          'Bảng giả định phía trên dùng cùng tổng giá 3 tỷ. Chia 100 m² đất '
+                                          'được 30 triệu/m² đất; chia 200 m² sàn được 15 triệu/m² sàn. Kết '
+                                          'quả giảm một nửa chỉ vì đổi mẫu số, không phải tài sản giảm giá.',
+                                          'Ngay cả phép chia theo diện tích đất cũng không tách được giá đất '
+                                          'khỏi tổng giá căn nhà. Muốn so nhà với nhà, cần dùng cùng cách '
+                                          'ghi diện tích và tiếp tục kiểm điều kiện công trình.']},
+                          {'id': 'khong-tu-tru-gia-nha',
+                           'heading': 'Không lấy chênh lệch đơn giá để suy ra giá trị căn nhà',
+                           'paragraphs': ['Không thể coi phần chênh giữa giá nhà đất và giá đất nền là giá '
+                                          'công trình khi hai tài sản khác vị trí, diện tích, giấy tờ hoặc '
+                                          'ngày ghi nhận. Đây không phải hai phần của cùng một tài sản được '
+                                          'định giá riêng.',
+                                          'Tương tự, không được lấy chênh lệch trung vị của hai nhóm tin làm '
+                                          'đơn giá xây dựng. Hai trung vị được tính từ các tập tài sản khác '
+                                          'nhau; phép trừ không loại bỏ những khác biệt đó.',
+                                          'Chi phí từng bỏ ra xây nhà cũng không tự trở thành phần giá người '
+                                          'mua sẽ trả thêm. Nhà cần sửa có thể phát sinh chi phí và thời '
+                                          'gian chờ. Hãy hỏi hạng mục cần làm, khảo sát thực tế và lấy báo '
+                                          'giá riêng thay vì tự gán một tỷ lệ khấu hao.']},
+                          {'id': 'chon-tin-de-so',
+                           'heading': 'Cùng loại hình rồi, chọn tin nào để so tiếp?',
+                           'paragraphs': ['Chọn các tin có điều kiện tương đồng về vị trí, đường vào, diện '
+                                          'tích, thông tin giấy tờ và thời điểm. Với nhà có sẵn, thêm công '
+                                          'năng và hiện trạng. Cùng phường ở Thủ Dầu Một chỉ là phạm vi tìm '
+                                          'kiếm ban đầu, không chứng minh hai tài sản tương đương.',
+                                          'Nếu một tin thiếu thông tin đường vào hoặc diện tích, ghi rõ '
+                                          'khoảng trống đó. Đừng dùng một đơn giá thấp để kết luận rẻ hơn '
+                                          'trước khi biết hai con số có cùng nghĩa. Giá đang chào vẫn khác '
+                                          'giá giao dịch đã kiểm chứng.'],
+                           'links': [{'label': 'Đọc cách phân nhóm và tính giá/m² đất nền',
+                                      'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong'},
+                                     {'label': 'Phân biệt giá rao với giá giao dịch',
+                                      'href': '/tin-tuc/gia-rao-khac-gia-giao-dich-the-nao'}]},
+                          {'id': 'lap-phieu-so-sanh',
+                           'heading': 'Lập phiếu so sánh đúng loại hình trước khi gọi',
+                           'paragraphs': ['Mở ghi chú và dành một dòng cho mỗi tài sản. Chép đúng giá rao và '
+                                          'diện tích được nêu; ghi rõ mẫu số trước khi tính đơn giá. Chỗ '
+                                          'chưa kiểm tra ghi “chưa xác minh”, không thay bằng số 0.',
+                                          'Chỉ đặt hai dòng cạnh nhau để so đơn giá sau khi loại tài sản và '
+                                          'mẫu số thống nhất. Nếu còn khác biệt lớn về đường vào, vị trí '
+                                          'hoặc hiện trạng, giữ thành nhóm riêng và ghi câu hỏi cần làm rõ.'],
+                           'bullets': ['Loại tài sản: đất trống, nhà có sẵn hay mô tả còn mâu thuẫn.',
+                                       'Giá rao, ngày ghi nhận và nguồn thông tin; không ghi giá rao thành '
+                                       'giá đã bán.',
+                                       'Diện tích đất, phần đất ở được nêu, diện tích sàn nếu có; đánh dấu '
+                                       'phần chưa xác minh.',
+                                       'Mẫu số dùng để tính giá/m²; không tự lấy diện tích sàn thay diện '
+                                       'tích đất.',
+                                       'Vị trí, đường vào và thông tin giấy tờ còn cần đối chiếu.',
+                                       'Với nhà: hiện trạng, công năng và hạng mục cần khảo sát hoặc báo giá '
+                                       'sửa chữa.']},
+                          {'id': 'nguon-va-gioi-han',
+                           'heading': 'Nguồn và giới hạn của hướng dẫn',
+                           'paragraphs': ['Nguồn phương pháp: RICS, Comparable evidence in real estate '
+                                          'valuation, ấn bản 2019. Mục 5 hướng dẫn ghi bằng chứng, mục 6.1 '
+                                          'yêu cầu thống nhất cách đo để so sánh, mục 6.2 và Phụ lục A bàn '
+                                          'về khác biệt vị trí, diện tích, hiện trạng và công trình. Đây là '
+                                          'tài liệu nghề nghiệp tham khảo, không phải quy định pháp luật '
+                                          'Việt Nam.',
+                                          'Các bảng, phép tính và sơ đồ do Radar BDS biên tập, rà ngày '
+                                          '18/12/2026. Ví dụ dùng số giả định, không gắn với tài sản hoặc '
+                                          'người bán ở Thủ Dầu Một. Bài không xác nhận hiện trạng, quyền sử '
+                                          'dụng đất, khả năng xây dựng hay giá trị của một bất động sản cụ '
+                                          'thể.'],
+                           'links': [{'label': 'RICS 2019: Comparable evidence in real estate valuation '
+                                               '(PDF, mục 5, 6.1, 6.2 và Phụ lục A)',
+                                      'href': 'https://www.rics.org/content/dam/ricsglobal/documents/standards/comparable_evidence_in_real_estate_valuation.pdf'}]}],
+             'checklist': ['Đã tách đất trống và nhà có sẵn, hỏi lại tin có mô tả mâu thuẫn.',
+                           'Đã ghi rõ diện tích đất và diện tích sàn, không đổi mẫu số giữa hai tin.',
+                           'Đã giữ giá rao tách khỏi giá giao dịch.',
+                           'Đã ghi phần chưa xác minh, không suy giá trị công trình bằng phép trừ.',
+                           'Đã chọn nhóm tương đồng hoặc giữ riêng những trường hợp chưa đủ thông tin.'],
+             'table_context': 'illustrative',
+             'illustration': {'src': '/static/images/seo/property-type-basis-20261218.webp',
+                              'width': 1200,
+                              'height': 680,
+                              'alt': 'Sơ đồ tách đất nền và nhà có sẵn, ghi rõ diện tích đất hoặc diện tích '
+                                     'sàn trước khi so đơn giá',
+                              'caption': 'Sơ đồ gốc Radar BDS: kiểm loại tài sản và mẫu số diện tích. Hình '
+                                         'không biểu thị tỷ lệ giá đất/công trình, không phải ảnh hiện '
+                                         'trường hay số liệu thị trường.'}},
+ 'final_cta': {'title': 'Lập phiếu so sánh đúng loại hình',
+               'body': 'Ghi loại tài sản và mẫu số trước khi đối chiếu đơn giá.',
+               'button': 'Lập phiếu so sánh đúng loại hình',
+               'button_href': '#lap-phieu-so-sanh'},
+ 'next_step_text': 'Mở bước ghi loại tài sản, mẫu số diện tích, nguồn và ngày ngay trong bài; không mở danh '
+                   'sách tin và không xác nhận một tài sản đang bán.',
+ 'source_note': 'Hướng dẫn biên tập Radar BDS, rà ngày 18/12/2026; tham khảo RICS 2019, mục 5, 6.1, 6.2 và '
+                'Phụ lục A. Bảng tính là ví dụ giả định, không công bố giá mới hoặc số liệu giao dịch ở Thủ '
+                'Dầu Một.',
+ 'hide_lead_capture': True},
     'gia-trung-vi-la-gi-khi-xem-gia-dat': {'variant': 'knowledge',
      'path': '/tin-tuc/gia-trung-vi-la-gi-khi-xem-gia-dat',
      'title': 'Giá trung vị là gì? Cách đọc khi ít mẫu giá đất | Radar BDS',
