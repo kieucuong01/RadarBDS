@@ -2393,3 +2393,50 @@ def test_material_road_connections_20261217_are_not_frontage(text):
 ])
 def test_access_endpoints_20261217_preserve_direct_roads(text, expected):
     assert extract_road_name(text) == expected
+
+
+# Two independent reviewed source patterns; short contact-free fragments only.
+# 94236 needs the title/description split: a simplified land-intent title masks
+# the surviving villa keyword with an unrelated land-title fallback.
+CONTEXT_ASSET_CASES_20261218 = [
+    (94223, "RẺ 💥Bán lô đất KDC châu thới dt 150m2 ngang 7,5m khu tái định cư Châu Thới.",
+     "Cam kết giá rẻ nhất block 150m2."),
+    (94236, "♦️ CHỦ CẦN BÁN ĐẤT MẶT TIỀN ĐƯỜNG SỐ 11B – HÒA PHÚ",
+     "Hiện trạng: Đất trống, vuông vức. thông thoáng, thích hợp xây nhà ở, biệt thự hoặc đầu tư lâu dài."),
+]
+
+
+@pytest.mark.parametrize("listing_id,title,description", CONTEXT_ASSET_CASES_20261218)
+def test_reviewed_context_is_not_existing_asset_20261218(listing_id, title, description):
+    assert classify_property_type(title, description) == "dat_nen"
+
+
+@pytest.mark.parametrize("listing_id,title,description", CONTEXT_ASSET_CASES_20261218)
+def test_normalized_context_is_not_existing_asset_20261218(listing_id, title, description):
+    result = normalize_record({"source": "facebook", "title": title,
+                               "description": description,
+                               "url": "https://example.invalid/context-asset-control"})
+    assert result is not None and result["property_type"] == "dat_nen"
+
+
+@pytest.mark.parametrize("title,description,expected", [
+    ("Bán lô đất KDC", "Giá rẻ nhất block 150m2.", "dat_nen"),
+    ("Bán lô đất KDC", "Giá rẻ nhất block 150m².", "dat_nen"),
+    ("Bán lô đất KDC", "Giá rẻ nhất block 150 m2.", "dat_nen"),
+    ("Bán lô đất KDC", "Giá rẻ nhất block 150,5m2.", "dat_nen"),
+    ("Bán căn hộ block A", "Diện tích 150m2, 3 phòng ngủ.", "chung_cu"),
+    ("Bán căn hộ", "Rẻ nhất block 150m2, 3 phòng ngủ.", "chung_cu"),
+    ("Bán căn hộ block 150", "Diện tích 80m2.", "chung_cu"),
+    ("Bán căn hộ block A, diện tích 80m2", "Giá rẻ nhất block 150m2.", "chung_cu"),
+    ("♦️ Đất trống", "Thích hợp xây nhà ở, biệt thự hoặc đầu tư lâu dài.", "dat_nen"),
+    ("♦️ Đất trống", "Thích hợp xây nhà ở, villa hoặc đầu tư lâu dài.", "dat_nen"),
+    ("♦️ Đất trống", "Thích hợp xây nhà ở, biệt thự; có nhà cấp 4, 2 phòng ngủ.", "nha_dat"),
+    ("Bán biệt thự", "Thích hợp xây nhà ở; biệt thự hiện hữu 3 phòng ngủ.", "nha_dat"),
+    ("Bán biệt thự", "Thích hợp xây nhà ở. Biệt thự hiện hữu.", "nha_dat"),
+    ("♦️ Đất trống", "Thích hợp xây nhà ở, biệt thự hiện hữu.", "nha_dat"),
+    ("Bán nhà", "Thích hợp xây nhà ở, biệt thự hoặc đầu tư lâu dài.", "nha_dat"),
+    ("Bán dãy trọ", "Thích hợp xây nhà ở, biệt thự. Có 5 phòng trọ đang thuê.", "nha_tro"),
+    ("Bán đất", "Thích hợp xây nhà ở, biệt thự.", "dat_nen"),
+])
+def test_context_asset_20261218_controls(title, description, expected):
+    assert classify_property_type(title, description) == expected

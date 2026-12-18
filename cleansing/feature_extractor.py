@@ -1845,6 +1845,13 @@ def _strip_nearby_chung_cu_context(text: str) -> str:
     """Remove apartment keywords when they describe a nearby landmark, not the asset."""
     folded = _ascii_fold(text).replace("Ä‘", "d").replace("Ä", "d")
     folded = _strip_potential_use_building_context(text)
+    # An area-sized land block ("block 150m2") is not an apartment unit ID.
+    # Keep other apartment/unit evidence intact, even in the same listing.
+    if re.search(r'\b(?:lo\s+dat|dat\s+(?:nen|trong|kdc))\b', folded):
+        folded = re.sub(
+            r'\bblock\s*\d+(?:[,.]\d+)?\s*m(?:2|²)\b',
+            ' ', folded, flags=re.IGNORECASE,
+        )
     # Comparison targets ("thấp hơn cả chung cư") are not the offered asset.
     # Strip only that target phrase; retain other actual apartment/unit evidence.
     folded = re.sub(
@@ -2134,7 +2141,9 @@ def classify_property_type(
     text_for_nha = re.sub(
         r'(?:có\s*thể|có\s*thẻ|sẽ|được|phù\s*hợp|thích\s*hợp|tha\s*hồ|đất\s*để|đất\s*dùng\s*để)'
         r'\s*(?:dùng\s*để\s*)?(?:xây|cất|làm)(?:\s*dựng)?\s*'
-        r'(?:\d+\s*)?(?:căn\s*|ngôi\s*)?(?:nhà|biệt\s*thự|villa|nhà\s*xưởng)',
+        r'(?:\d+\s*)?(?:căn\s*|ngôi\s*)?(?:nhà|biệt\s*thự|villa|nhà\s*xưởng)'
+        r'(?:\s*ở)?(?:\s*,\s*(?:biệt\s*thự|villa)'
+        r'(?=\s*(?:[,.;]|hoặc\s+đầu\s+tư|$)))*',
         ' ', text, flags=re.IGNORECASE,
     )
     # Pattern "xây đc/được N căn nhà" / "xây 2 căn nhà" — chủ động phía trước
