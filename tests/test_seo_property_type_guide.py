@@ -48,13 +48,13 @@ def test_land_and_floor_area_are_not_interchangeable_denominators():
 
 def test_cta_opens_the_comparison_note_not_the_blocked_signals_flow():
     page = SEO_ARTICLES[SLUG]
-    assert page['primary_href'] == '#lap-phieu-so-sanh'
+    assert page['primary_href'] == '#nen-lam-gi-truoc-khi-goi'
     assert page['final_cta']['button_href'] == page['primary_href']
     assert 'không mở danh sách tin' in page['next_step_text']
     assert 'tab=signals' not in json.dumps(page)
     assert page['secondary_href'] == '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong'
     assert not any('phuong-nao-thu-dau-mot-gia-dat-con-de-mua' in x['href'] for x in page['local_links'])
-    section = next(s for s in page['article']['sections'] if s['id'] == 'lap-phieu-so-sanh')
+    section = next(s for s in page['article']['sections'] if s['id'] == 'nen-lam-gi-truoc-khi-goi')
     for marker in ['mẫu số', 'chưa xác minh', 'ngày']:
         assert marker in json.dumps(section, ensure_ascii=False)
 
@@ -88,3 +88,9 @@ def test_owner_original_date_and_visible_faq_match_schema():
     assert [(x['name'], x['acceptedAnswer']['text']) for x in faq['mainEntity']] == [(x['q'], x['a']) for x in page['faq']]
     assert len(page['faq']) == 6
     assert page['source_note'] in html
+
+
+def test_refresh_preserves_the_four_existing_section_anchors():
+    ids = {section['id'] for section in SEO_ARTICLES[SLUG]['article']['sections']}
+    assert {'nha-dat-co-gia-tri-cong-trinh', 'mot-gia-chung-de-gay-nham',
+            'cach-radar-tach-du-lieu', 'nen-lam-gi-truoc-khi-goi'}.issubset(ids)

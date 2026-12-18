@@ -1043,7 +1043,7 @@ SEO_ARTICLES = {
                  'Không tự tách giá công trình bằng phép trừ',
                  'Thông tin chưa kiểm: ghi chưa xác minh'],
  'primary_cta': 'Lập phiếu so sánh đúng loại hình',
- 'primary_href': '#lap-phieu-so-sanh',
+ 'primary_href': '#nen-lam-gi-truoc-khi-goi',
  'secondary_cta': 'Đọc cách đọc giá/m²',
  'secondary_href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
  'map_label': 'Tin tức / Hướng dẫn đọc dữ liệu',
@@ -1144,7 +1144,7 @@ SEO_ARTICLES = {
                                         'nghia': 'Cùng tổng giá nhưng chia diện tích sàn; không so trực tiếp '
                                                  'với đơn giá đất nền'}]}],
              'charts': [],
-             'sections': [{'id': 'tach-loai-hinh',
+             'sections': [{'id': 'nha-dat-co-gia-tri-cong-trinh',
                            'heading': 'Tách loại hình trước, nhưng đừng tin nhãn tin một cách máy móc',
                            'paragraphs': ['Hãy lập hai nhóm: đất trống và nhà có sẵn. Tên loại hình là điểm '
                                           'bắt đầu; mô tả, ảnh và hồ sơ mới giúp biết người đăng thực sự '
@@ -1169,7 +1169,7 @@ SEO_ARTICLES = {
                                           'Ngay cả phép chia theo diện tích đất cũng không tách được giá đất '
                                           'khỏi tổng giá căn nhà. Muốn so nhà với nhà, cần dùng cùng cách '
                                           'ghi diện tích và tiếp tục kiểm điều kiện công trình.']},
-                          {'id': 'khong-tu-tru-gia-nha',
+                          {'id': 'mot-gia-chung-de-gay-nham',
                            'heading': 'Không lấy chênh lệch đơn giá để suy ra giá trị căn nhà',
                            'paragraphs': ['Không thể coi phần chênh giữa giá nhà đất và giá đất nền là giá '
                                           'công trình khi hai tài sản khác vị trí, diện tích, giấy tờ hoặc '
@@ -1182,7 +1182,7 @@ SEO_ARTICLES = {
                                           'mua sẽ trả thêm. Nhà cần sửa có thể phát sinh chi phí và thời '
                                           'gian chờ. Hãy hỏi hạng mục cần làm, khảo sát thực tế và lấy báo '
                                           'giá riêng thay vì tự gán một tỷ lệ khấu hao.']},
-                          {'id': 'chon-tin-de-so',
+                          {'id': 'cach-radar-tach-du-lieu',
                            'heading': 'Cùng loại hình rồi, chọn tin nào để so tiếp?',
                            'paragraphs': ['Chọn các tin có điều kiện tương đồng về vị trí, đường vào, diện '
                                           'tích, thông tin giấy tờ và thời điểm. Với nhà có sẵn, thêm công '
@@ -1196,7 +1196,7 @@ SEO_ARTICLES = {
                                       'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong'},
                                      {'label': 'Phân biệt giá rao với giá giao dịch',
                                       'href': '/tin-tuc/gia-rao-khac-gia-giao-dich-the-nao'}]},
-                          {'id': 'lap-phieu-so-sanh',
+                          {'id': 'nen-lam-gi-truoc-khi-goi',
                            'heading': 'Lập phiếu so sánh đúng loại hình trước khi gọi',
                            'paragraphs': ['Mở ghi chú và dành một dòng cho mỗi tài sản. Chép đúng giá rao và '
                                           'diện tích được nêu; ghi rõ mẫu số trước khi tính đơn giá. Chỗ '
@@ -1247,7 +1247,7 @@ SEO_ARTICLES = {
  'final_cta': {'title': 'Lập phiếu so sánh đúng loại hình',
                'body': 'Ghi loại tài sản và mẫu số trước khi đối chiếu đơn giá.',
                'button': 'Lập phiếu so sánh đúng loại hình',
-               'button_href': '#lap-phieu-so-sanh'},
+               'button_href': '#nen-lam-gi-truoc-khi-goi'},
  'next_step_text': 'Mở bước ghi loại tài sản, mẫu số diện tích, nguồn và ngày ngay trong bài; không mở danh '
                    'sách tin và không xác nhận một tài sản đang bán.',
  'source_note': 'Hướng dẫn biên tập Radar BDS, rà ngày 18/12/2026; tham khảo RICS 2019, mục 5, 6.1, 6.2 và '
