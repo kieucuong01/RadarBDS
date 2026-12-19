@@ -7210,241 +7210,300 @@ SEO_ARTICLES = {
         }
     },
     'tin-re-bat-thuong-binh-duong-can-kiem-tra-gi': {'variant': 'knowledge',
-     'path': '/tin-tuc/tin-re-bat-thuong-binh-duong-can-kiem-tra-gi',
-     'title': 'Tin rẻ bất thường ở Bình Dương: 5 điểm cần kiểm tra trước khi gọi môi giới | Radar BDS',
-     'description': 'Tin rẻ bất thường cần kiểm tra giá/m², diện tích, đường/hẻm, pháp lý và lý do '
-                    'giảm giá. Radar BDS dùng dữ liệu để lọc tín hiệu ban đầu.',
-     'keywords': 'tin rẻ bất thường ở bình dương: 5 điểm cần kiểm tra trước khi gọi môi giới, Radar '
-                 'BDS, nhà đất Bình Dương, giá đất Thủ Dầu Một',
-     'breadcrumb_label': 'Tin rẻ bất thường ở Bình Dương: 5 điểm cần kiểm tra trước khi gọi môi ',
-     'hero_badge': 'Tin tức BĐS Bình Dương',
-     'scope_label': 'Thủ Dầu Một · dữ liệu 14 ngày',
-     'primary_cta': 'Mở dashboard lọc tin',
-     'primary_href': '/san-deal-bds?utm_source=seo&utm_medium=article&utm_campaign=cheap_checklist',
-     'secondary_cta': 'Xem hub Bình Dương',
-     'secondary_href': '/tin-tuc/gia-rao-khac-gia-giao-dich-the-nao',
-     'map_label': 'Tin tức / Thủ Dầu Một',
-     'final_cta': {'title': 'Mở Radar để lọc tin đáng kiểm tra',
-                   'body': 'Chọn phường, tách đất nền và nhà đất, rồi xem từng tin trước khi liên hệ.',
-                   'button': 'Mở dashboard',
-                   'button_href': '/san-deal-bds?utm_source=seo&utm_medium=article&utm_campaign=cheap_checklist'},
-     'breadcrumbs': [{'name': 'Trang chủ', 'href': '/', 'url': 'https://radarbds.vn/'},
-                     {'name': 'Tin tức', 'href': '/tin-tuc', 'url': 'https://radarbds.vn/tin-tuc'},
-                     {'name': 'Tin rẻ bất thường ở Bình Dương: 5 điểm cần kiểm tra trước khi gọi môi ',
-                      'href': '/tin-tuc/tin-re-bat-thuong-binh-duong-can-kiem-tra-gi',
-                      'url': 'https://radarbds.vn/tin-tuc/tin-re-bat-thuong-binh-duong-can-kiem-tra-gi'}],
-     'hero_title': 'Tin rẻ bất thường ở Bình Dương: 5 điểm cần kiểm tra trước khi gọi môi giới',
-     'hero_text': 'Tin rẻ bất thường không nên gọi ngay chỉ vì giá thấp. Hãy kiểm tra 5 điểm: giá/m² '
-                  'cùng loại hình, diện tích thật, đường/hẻm, pháp lý/quy hoạch và lý do giảm giá. '
-                  'Radar BDS chỉ giúp lọc tín hiệu ban đầu để bạn hỏi đúng hơn.',
-     'hero_checks': ['Phú Tân có 95 dấu hiệu đáng kiểm tra trong 14 ngày',
-                     'Phú Mỹ và Phú Lợi cùng có 24 dấu hiệu',
-                     'Không coi tín hiệu là khuyến nghị mua',
-                     'Cần xác minh độc lập trước khi đặt cọc'],
-     'hero_metric': {'label': 'Dấu hiệu cao nhất',
-                     'value': '95',
-                     'delta': 'Phú Tân',
-                     'note': 'Facebook public listings Radar BDS đang theo dõi trong 14 ngày gần nhất, '
-                             'cập nhật 27/07/2026'},
-     'property_card': {'status': 'Checklist kiểm tra tin rẻ',
-                       'title': 'Rẻ bất thường phải hỏi thêm',
-                       'price': 'Phú Tân: 95 dấu hiệu · 250 tin',
-                       'metric_a': 'Điểm kiểm tra',
-                       'metric_a_value': '5',
-                       'metric_b': 'Nguồn dữ liệu',
-                       'metric_b_value': '14 ngày'},
-     'local_links_title': 'Đọc tiếp để tránh so sai tin rao',
-     'local_links': [{'label': 'Săn deal BĐS bằng dữ liệu',
-                      'href': '/san-deal-bds',
-                      'description': 'Cách Radar BDS lọc nhóm tin đáng kiểm tra.'},
-                     {'label': 'Giá rao khác giá giao dịch thế nào?',
-                      'href': '/tin-tuc/gia-rao-khac-gia-giao-dich-the-nao',
-                      'description': 'Hiểu vì sao giá rao thấp chưa chắc là giá mua được.'},
-                     {'label': 'Cách đọc giá/m² đất nền Bình Dương',
-                      'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
-                      'description': 'Dùng giá/m² đúng cách trước khi gọi môi giới.'},
-                     {'label': 'Phường nào Thủ Dầu Một giá đất còn dễ mua?',
-                      'href': '/tin-tuc/phuong-nao-thu-dau-mot-gia-dat-con-de-mua',
-                      'description': 'Bảng so 13 phường bằng dữ liệu 14 ngày.'}],
-     'faq': [{'q': 'Tin rẻ bất thường có nên gọi ngay không?',
-              'a': 'Có thể gọi để hỏi thêm, nhưng không nên vội đi xem hoặc đặt cọc. Trước tiên cần '
-                   'kiểm giá/m², diện tích, đường/hẻm, pháp lý, quy hoạch và lý do giảm giá.'},
-             {'q': 'Dấu hiệu trên Radar BDS có nghĩa là tin rẻ thật không?',
-              'a': 'Không. Dấu hiệu chỉ là bộ lọc ban đầu để ưu tiên kiểm tra. Một tin có thể bị đánh '
-                   'dấu vì giá thấp, giảm giá hoặc được quan tâm, nhưng vẫn cần thẩm định độc lập.'},
-             {'q': 'Nên hỏi môi giới câu gì trước?',
-              'a': 'Hỏi diện tích công nhận trên sổ, thổ cư, đường trước đất, quy hoạch, tình trạng '
-                   'tranh chấp, giá thương lượng và lý do bán/giảm giá.'}],
-     'article': {'published_at': '2026-07-27',
-                 'modified_at': '2026-07-27',
-                 'intro': ['Tin rẻ bất thường ở Bình Dương cần được xem như tín hiệu để kiểm tra, '
-                           'không phải lời mời mua ngay. Trong 14 ngày, Phú Tân có 95 dấu hiệu đáng '
-                           'kiểm tra, Phú Mỹ 24, Phú Lợi 24 và Định Hòa 24.',
-                           'Nguồn: Facebook public listings Radar BDS đang theo dõi trong 14 ngày gần '
-                           'nhất, cập nhật 27/07/2026. Dữ liệu là giá rao công khai; Radar BDS không '
-                           'thay thẩm định pháp lý, quy hoạch hoặc định giá chính thức.'],
-                 'summary_cards': [{'label': 'Phú Tân dấu hiệu',
-                                    'value': '95',
-                                    'note': 'Trên 250 tin 14 ngày'},
-                                   {'label': 'Phú Mỹ dấu hiệu',
-                                    'value': '24',
-                                    'note': 'Trên 244 tin 14 ngày'},
-                                   {'label': 'Định Hòa dấu hiệu',
-                                    'value': '24',
-                                    'note': 'Trên 161 tin 14 ngày'},
-                                   {'label': 'Điểm cần hỏi',
-                                    'value': '5',
-                                    'note': 'Giá/m², diện tích, đường, pháp lý, lý do giảm'}],
-                 'data_tables': [{'eyebrow': 'Dữ liệu Radar BDS · Facebook · 14 ngày',
-                                  'title': 'Phường có nhiều dấu hiệu đáng kiểm tra',
-                                  'note': 'Dấu hiệu không đồng nghĩa nên mua; đây chỉ là hàng chờ để '
-                                          'đọc kỹ hơn.',
-                                  'columns': [{'key': 'ward', 'label': 'Phường'},
-                                              {'key': 'total', 'label': 'Tin đang theo dõi'},
-                                              {'key': 'signals', 'label': 'Dấu hiệu'},
-                                              {'key': 'under3', 'label': 'Tin ≤3 tỷ'},
-                                              {'key': 'dn_m2', 'label': 'Đất nền trung vị'},
-                                              {'key': 'nd_m2', 'label': 'Nhà đất trung vị'}],
-                                  'rows': [{'ward': 'Phú Tân',
-                                            'total': '250',
-                                            'signals': '95',
-                                            'under3': '97',
-                                            'dn_m2': '22,8 tr/m²',
-                                            'nd_m2': '35,0 tr/m²'},
-                                           {'ward': 'Định Hòa',
-                                            'total': '161',
-                                            'signals': '24',
-                                            'under3': '90',
-                                            'dn_m2': '18,8 tr/m²',
-                                            'nd_m2': '22,0 tr/m²'},
-                                           {'ward': 'Phú Mỹ',
-                                            'total': '244',
-                                            'signals': '24',
-                                            'under3': '71',
-                                            'dn_m2': '21,5 tr/m²',
-                                            'nd_m2': '40,0 tr/m²'},
-                                           {'ward': 'Phú Lợi',
-                                            'total': '171',
-                                            'signals': '24',
-                                            'under3': '61',
-                                            'dn_m2': '25,5 tr/m²',
-                                            'nd_m2': '37,6 tr/m²'},
-                                           {'ward': 'Tân An',
-                                            'total': '152',
-                                            'signals': '23',
-                                            'under3': '139',
-                                            'dn_m2': '19,3 tr/m²',
-                                            'nd_m2': '19,8 tr/m²'},
-                                           {'ward': 'Hiệp Thành',
-                                            'total': '122',
-                                            'signals': '20',
-                                            'under3': '38',
-                                            'dn_m2': '23,7 tr/m²',
-                                            'nd_m2': '42,8 tr/m²'},
-                                           {'ward': 'Hiệp An',
-                                            'total': '229',
-                                            'signals': '15',
-                                            'under3': '197',
-                                            'dn_m2': '15,7 tr/m²',
-                                            'nd_m2': '27,5 tr/m²'},
-                                           {'ward': 'Phú Hòa',
-                                            'total': '262',
-                                            'signals': '15',
-                                            'under3': '50',
-                                            'dn_m2': '29,5 tr/m²',
-                                            'nd_m2': '42,4 tr/m²'}]}],
-                 'charts': [{'eyebrow': 'So nhanh',
-                             'title': 'Dấu hiệu đáng kiểm tra theo phường',
-                             'note': 'Thanh càng dài nghĩa là nhiều tin cần đọc kỹ hơn trong 14 ngày.',
-                             'alt': 'Biểu đồ số dấu hiệu đáng kiểm tra theo phường',
-                             'rows': [{'label': 'Phú Tân',
-                                       'value_label': '95',
-                                       'width': 100,
-                                       'color': '#f97316'},
-                                      {'label': 'Định Hòa',
-                                       'value_label': '24',
-                                       'width': 25,
-                                       'color': '#f97316'},
-                                      {'label': 'Phú Mỹ',
-                                       'value_label': '24',
-                                       'width': 25,
-                                       'color': '#f97316'},
-                                      {'label': 'Phú Lợi',
-                                       'value_label': '24',
-                                       'width': 25,
-                                       'color': '#f97316'},
-                                      {'label': 'Tân An',
-                                       'value_label': '23',
-                                       'width': 24,
-                                       'color': '#f97316'},
-                                      {'label': 'Hiệp Thành',
-                                       'value_label': '20',
-                                       'width': 21,
-                                       'color': '#f97316'}]}],
-                 'sections': [{'id': 'gia-m2',
-                               'heading': '1. So giá/m² với đúng loại hình',
-                               'paragraphs': ['Tin rẻ phải được so với cùng phường và cùng loại hình. '
-                                              'Đất nền so với đất nền, nhà đất so với nhà đất. Nếu gộp '
-                                              'chung, một căn nhà cũ hoặc lô đất nhỏ có thể làm bạn '
-                                              'hiểu sai mặt bằng.',
-                                              'Giá/m² thấp hơn trung vị là điểm để hỏi thêm, không '
-                                              'phải kết luận rẻ thật. Hãy xem diện tích, ngang dài, '
-                                              'đường/hẻm và mô tả chi tiết.'],
-                               'bullets': ['Không so nhà đất với đất nền',
-                                           'Không so toàn Bình Dương nếu tin nằm trong một phường cụ '
-                                           'thể',
-                                           'Dùng giá trung vị làm mốc tham khảo']},
-                              {'id': 'dien-tich',
-                               'heading': '2. Kiểm diện tích thật và diện tích công nhận',
-                               'paragraphs': ['Nhiều tin nhìn rẻ vì diện tích trong mô tả không rõ '
-                                              'hoặc không khớp với sổ. Cần hỏi diện tích công nhận, '
-                                              'ngang dài, thổ cư và phần sử dụng thực tế.',
-                                              'Nếu tin ghi nhiều con số diện tích khác nhau, hãy coi '
-                                              'đó là tín hiệu mơ hồ và yêu cầu ảnh sổ trước khi đi '
-                                              'xem.'],
-                               'bullets': ['Hỏi diện tích trên sổ',
-                                           'Hỏi phần thổ cư',
-                                           'Hỏi ngang dài và lộ giới',
-                                           'Cẩn thận khi mô tả diện tích mâu thuẫn']},
-                              {'id': 'duong-phap-ly',
-                               'heading': '3. Kiểm đường, hẻm, pháp lý và quy hoạch',
-                               'paragraphs': ['Giá rẻ có thể đến từ hẻm nhỏ, đường chưa hoàn thiện, '
-                                              'vướng quy hoạch hoặc pháp lý chưa rõ. Đây là nhóm rủi '
-                                              'ro làm mất tiền nhiều hơn chênh lệch vài triệu/m².',
-                                              'Trước khi đặt lịch xem, nên hỏi video đường vào, ảnh '
-                                              'sổ, tình trạng quy hoạch và tranh chấp.'],
-                               'bullets': ['Xem đường/hẻm thực tế',
-                                           'Kiểm quy hoạch trước khi đặt cọc',
-                                           'Hỏi pháp lý và tranh chấp',
-                                           'Không tin câu “bao quy hoạch” nếu chưa có nguồn kiểm '
-                                           'chứng']},
-                              {'id': 'ly-do-giam',
-                               'heading': '4. Hỏi lý do giảm giá và giá thương lượng',
-                               'paragraphs': ['Tin giảm giá có thể là cơ hội, nhưng cũng có thể là tin '
-                                              'rao lâu, sai vị trí hoặc cần bán gấp vì vấn đề riêng. '
-                                              'Hãy hỏi lý do giảm, lịch sử giá và mức chủ có thể '
-                                              'thương lượng.',
-                                              'Nếu câu trả lời vòng vo hoặc né giấy tờ, hãy lưu lại '
-                                              'nhưng chưa nên ưu tiên đi xem.'],
-                               'bullets': ['Hỏi giá trước và giá hiện tại',
-                                           'Hỏi lý do giảm',
-                                           'Hỏi chủ hay môi giới đăng',
-                                           'Không chuyển cọc giữ chỗ khi chưa xác minh']},
-                              {'id': 'dung-radar',
-                               'heading': '5. Dùng Radar để rút ngắn danh sách, không thay thẩm định',
-                               'paragraphs': ['Radar BDS giúp bạn gom tin rao, đọc giá/m² và xếp nhóm '
-                                              'dấu hiệu đáng kiểm tra. Việc này tiết kiệm thời gian so '
-                                              'với lướt từng bài Facebook thủ công.',
-                                              'Nhưng quyết định cuối vẫn phải dựa trên kiểm tra thực '
-                                              'địa, pháp lý, quy hoạch và khả năng thương lượng thật.'],
-                               'bullets': ['Dùng Radar để lọc ban đầu',
-                                           'Lưu tin cần hỏi thêm',
-                                           'Xác minh độc lập trước khi giao dịch']}],
-                 'checklist': ['Đã so giá/m² đúng phường và đúng loại hình.',
-                               'Đã hỏi diện tích công nhận, ngang dài và thổ cư.',
-                               'Đã kiểm đường/hẻm, quy hoạch và pháp lý.',
-                               'Đã hỏi lý do giảm giá hoặc giá thấp.',
-                               'Chưa đặt cọc khi chưa xác minh độc lập.']}},
+      'path': '/tin-tuc/tin-re-bat-thuong-binh-duong-can-kiem-tra-gi',
+      'title': 'Tin rẻ bất thường ở Bình Dương: 5 điểm cần kiểm tra trước khi gọi môi giới | Radar BDS',
+      'description': 'Tin rẻ bất thường ở Bình Dương: kiểm tổng giá cả lô, diện tích, đường vào và hai mốc '
+                     'giảm giá. Có ví dụ giả định và phiếu ghi câu hỏi trước khi hẹn xem.',
+      'keywords': 'tin rẻ bất thường ở Bình Dương, kiểm tra tin rao đất Thủ Dầu Một, giá cả lô và trả '
+                  'trước, giá rao đất nền',
+      'breadcrumb_label': 'Tin rẻ bất thường: kiểm tra trước khi gọi',
+      'hero_badge': 'Hướng dẫn đọc tin rao',
+      'scope_label': 'Người mua đất Thủ Dầu Một · hướng dẫn kiểm tra',
+      'primary_cta': 'Mở phiếu kiểm tra tin rẻ trước khi gọi',
+      'primary_href': '#phieu-kiem-tra-tin-re',
+      'secondary_cta': 'Phân biệt giá rao và giá giao dịch',
+      'secondary_href': '/tin-tuc/gia-rao-khac-gia-giao-dich-the-nao',
+      'map_label': 'Tin tức / Hướng dẫn người mua',
+      'next_step_text': 'Nút này đưa đến phiếu ghi thông tin ngay trong bài, không mở danh sách tin. Điền '
+                        'tổng giá, diện tích, nguồn và ngày; để rõ phần chưa xác minh trước khi hỏi người '
+                        'đăng.',
+      'source_note': 'Biên tập Radar BDS, rà ngày 19/12/2026. Hướng dẫn evergreen và ví dụ giả định, không '
+                     'công bố giá mới hay xếp hạng phường. Tham khảo RICS, Comparable evidence in real '
+                     'estate valuation, hiệu lực 09/10/2019, mục 4.1.4, 4.4 và 5; xem nguồn và giới hạn '
+                     'cuối bài.',
+      'hero_title': 'Tin rẻ bất thường ở Bình Dương: 5 điểm cần kiểm tra trước khi gọi môi giới',
+      'hero_text': 'Tin rẻ bất thường cần được đọc lại từ tổng giá cả lô, không chỉ con số nổi bật trong '
+                   'tiêu đề. Kiểm diện tích dùng để chia, vị trí và đường vào, giấy tờ cần đối chiếu, rồi '
+                   'mới hỏi lịch sử giảm giá. Thông tin còn thiếu phải ghi là chưa xác minh.',
+      'hero_checks': ['Phân biệt giá cả lô với khoản trả trước',
+                      'So đất nền riêng với nhà có sẵn',
+                      'Lời người đăng chưa phải bằng chứng độc lập',
+                      'Không kết luận rẻ thật chỉ từ một đơn giá'],
+      'hero_metric': {'label': 'Bắt đầu từ',
+                      'value': 'Giá cả lô',
+                      'delta': 'Không phải khoản trả trước',
+                      'note': 'Hướng dẫn kiểm tra một tin, không phải thống kê giá thị trường'},
+      'property_card': {'status': 'Phiếu kiểm tra tin rẻ',
+                        'title': 'Con số thấp đã đủ thông tin chưa?',
+                        'price': 'Tổng giá + diện tích + nguồn/ngày',
+                        'metric_a': 'Đã biết',
+                        'metric_a_value': 'Ghi bằng chứng',
+                        'metric_b': 'Còn thiếu',
+                        'metric_b_value': 'Chưa xác minh'},
+      'local_links_title': 'Đọc tiếp theo điều còn thiếu trong tin',
+      'local_links': [{'label': 'Giá rao khác giá giao dịch thế nào?',
+                       'href': '/tin-tuc/gia-rao-khac-gia-giao-dich-the-nao',
+                       'description': 'Ghi đúng loại giá và nguồn trước khi so sánh.'},
+                      {'label': 'Cách đọc giá/m² đất nền Bình Dương',
+                       'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
+                       'description': 'Kiểm mẫu số diện tích và điều kiện của nhóm so sánh.'},
+                      {'label': 'Hỏi rõ đường vào trước khi đi xem',
+                       'href': '/tin-tuc/5-buoc-kiem-tra-gia-rao-truoc-khi-di-xem-dat-binh-duong',
+                       'description': 'Tách mô tả đường hiện có khỏi đường dự kiến.'},
+                      {'label': 'Tin giảm giá có đúng cùng một lô?',
+                       'href': '/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia',
+                       'description': 'Đối chiếu hai mốc quan sát thay vì chỉ tin lời báo giảm.'}],
+      'faq': [{'q': 'Tin ghi trả trước 180 triệu có nghĩa là mua cả lô giá đó không?',
+               'a': 'Không thể kết luận như vậy. Khoản trả trước không tự cho biết tổng giá cả lô hay các '
+                    'khoản còn phải trả. Khi chưa rõ tổng giá, chưa tính được giá/m² đất để so với một tin '
+                    'bán trọn lô.'},
+              {'q': 'Giá rao thấp hơn các tin khác có đủ để kết luận tin giả không?',
+               'a': 'Không. Cần kiểm lại đơn vị tiền, tổng giá, diện tích, đúng lô và các điều kiện khác '
+                    'nhau. Thiếu thông tin thì ghi chưa xác minh; không kết luận tin giả chỉ vì một con số '
+                    'thấp.'},
+              {'q': 'Người đăng gửi ảnh giấy chứng nhận thì đã xác minh xong chưa?',
+               'a': 'Chưa. Ảnh chỉ là tài liệu được cung cấp để đối chiếu ban đầu, không tự chứng minh ảnh '
+                    'thuộc đúng lô đang rao, người bán có quyền giao dịch hay thông tin còn đầy đủ, hiện '
+                    'hành. Không đăng lại giấy tờ chứa thông tin cá nhân.'},
+              {'q': 'Nhiều phường có nhiều dấu hiệu trên Radar thì tin ở đó rẻ hơn không?',
+               'a': 'Không suy ra được. Số tin hoặc số dấu hiệu ở một khu vực không chứng minh giá trị của '
+                    'một lô cụ thể, cũng không chứng minh có giao dịch hay thanh khoản. Bài này không công '
+                    'bố xếp hạng phường hoặc thống kê giá mới.'},
+              {'q': 'Sau khi ghi phiếu, có nên đi xem ngay không?',
+               'a': 'Dùng phiếu để hỏi lại những chỗ chưa rõ trước. Nếu chưa xác định được đúng lô, tổng '
+                    'giá hoặc diện tích đang rao, hãy giữ tin ở trạng thái chờ làm rõ. Việc đi xem không '
+                    'thay kiểm tra hồ sơ và thẩm định độc lập trước giao dịch.'}],
+      'article': {'published_at': '2026-07-27',
+                  'modified_at': '2026-12-19',
+                  'table_context': 'illustrative',
+                  'intro': ['Tin rẻ bất thường cần được đọc lại từ tổng giá cả lô, không chỉ con số nổi bật '
+                            'trong tiêu đề. Kiểm diện tích dùng để chia, vị trí và đường vào, giấy tờ cần '
+                            'đối chiếu, rồi mới hỏi lịch sử giảm giá. Thông tin còn thiếu phải ghi là chưa '
+                            'xác minh.',
+                            'Với người mua đất Thủ Dầu Một, bước hữu ích là biến một lời rao thành các câu '
+                            'hỏi kiểm được: đang bán đúng lô nào, toàn bộ giá bao nhiêu, diện tích nào được '
+                            'dùng và thông tin do ai cung cấp. Giá thấp là lý do tìm hiểu thêm, không phải '
+                            'bằng chứng nên mua; cũng không phải căn cứ tự kết luận quảng cáo gian dối.'],
+                  'summary_cards': [{'label': 'Giá cần hỏi',
+                                     'value': 'Cả lô',
+                                     'note': 'Không lấy khoản trả trước làm tổng giá'},
+                                    {'label': 'Diện tích',
+                                     'value': 'Ghi rõ',
+                                     'note': 'Toàn lô, đất ở hay diện tích sàn'},
+                                    {'label': 'Thông tin thiếu',
+                                     'value': 'Để trống',
+                                     'note': 'Ghi chưa xác minh, không tự điền'},
+                                    {'label': 'Lời báo giảm',
+                                     'value': 'Đối chiếu',
+                                     'note': 'Hai mốc giá phải thuộc cùng một lô'}],
+                  'illustration': {'src': '/static/images/seo/cheap-listing-check-20261219.webp',
+                                   'width': 1200,
+                                   'height': 680,
+                                   'alt': 'Ba ô kiểm tra một tin rẻ: tổng giá cả lô, diện tích dùng để chia '
+                                          'và thông tin còn thiếu; chưa đủ dữ kiện thì chưa tính đơn giá',
+                                   'caption': 'Sơ đồ gốc do Radar BDS biên tập: kiểm đủ dữ kiện trước khi '
+                                              'so một tin rẻ. Không phải ảnh hiện trường, tin rao thật hay '
+                                              'biểu đồ giá thị trường.'},
+                  'data_tables': [{'eyebrow': 'Bảng hướng dẫn · không phải dữ liệu thị trường',
+                                   'title': 'Từ con số thấp đến câu hỏi kiểm tra được',
+                                   'note': 'Đây là các tình huống đọc tin, không xác nhận có lô nào đang '
+                                           'bán hoặc có mức giá nào là rẻ.',
+                                   'columns': [{'key': 'gap', 'label': 'Điều thấy trong tin'},
+                                               {'key': 'hoi', 'label': 'Hỏi lại điều gì?'},
+                                               {'key': 'chua_du', 'label': 'Chưa đủ để kết luận'}],
+                                   'rows': [{'gap': 'Con số giá nổi bật',
+                                             'hoi': 'Giá cả lô, đơn giá hay khoản trả trước?',
+                                             'chua_du': 'Một con số không kèm đơn vị và phạm vi'},
+                                            {'gap': 'Nhiều số diện tích',
+                                             'hoi': 'Diện tích toàn lô và phần đất ở ghi ở đâu?',
+                                             'chua_du': 'Lấy số lớn hơn để làm giá/m² trông thấp'},
+                                            {'gap': 'Đường rộng, đường nhựa',
+                                             'hoi': 'Đoạn nào, hiện có hay dự kiến, phần xe chạy hay cả vỉa '
+                                                    'hè?',
+                                             'chua_du': 'Lời mô tả thay cho việc xem đúng đường vào'},
+                                            {'gap': 'Giấy tờ đầy đủ',
+                                             'hoi': 'Tài liệu nào, có khớp đúng lô đang rao không?',
+                                             'chua_du': 'Ảnh được gửi thay cho kiểm tra độc lập'},
+                                            {'gap': 'Giảm sâu, cần bán gấp',
+                                             'hoi': 'Hai mốc giá nào, ngày nào, có cùng một lô?',
+                                             'chua_du': 'Một câu quảng cáo thay cho lịch sử giá'}]},
+                                  {'eyebrow': 'Ví dụ hoàn toàn giả định · không phải giá Thủ Dầu Một',
+                                   'title': 'Ví dụ giả định: 180 triệu có phải giá cả lô?',
+                                   'note': 'Các số do biên tập đặt để kiểm phép tính. Không đại diện một '
+                                           'tin rao, mức vay hay điều kiện bán thực tế.',
+                                   'columns': [{'key': 'loi_rao', 'label': 'Thông tin giả định'},
+                                               {'key': 'du_kien', 'label': 'Có thể dùng gì?'},
+                                               {'key': 'ket_qua', 'label': 'Kết quả đọc tin'}],
+                                   'rows': [{'loi_rao': 'Giá cả lô 1,8 tỷ; diện tích đất 90 m²',
+                                             'du_kien': '1.800.000.000 đồng ÷ 90 m² đất',
+                                             'ket_qua': '20 triệu/m² đất'},
+                                            {'loi_rao': 'Trả trước 180 triệu; đất 90 m²; chưa rõ tổng giá',
+                                             'du_kien': 'Chưa có tử số là tổng giá cả lô',
+                                             'ket_qua': 'Chưa tính được giá/m² đất'}]}],
+                  'charts': [],
+                  'sections': [{'id': 'gia-m2',
+                                'heading': '1. Hỏi giá cả lô trước khi so giá/m²',
+                                'paragraphs': ['Một dòng ghi khoản trả trước chưa phải giá bán toàn bộ tài '
+                                               'sản. Trước khi chia giá cho diện tích, hãy xác định con số '
+                                               'đang nói đến cả lô, mỗi mét vuông hay một phần thanh toán. '
+                                               'Hỏi riêng những khoản chưa nằm trong con số được nêu; không '
+                                               'tự giả định là đã bao gồm.',
+                                               'Trong ví dụ giả định ở bảng, 1,8 tỷ chia 90 m² đất cho kết '
+                                               'quả 20 triệu/m² đất. Còn 180 triệu chỉ được ghi là khoản '
+                                               'trả trước thì phép chia cho 90 m² không trả lời câu hỏi giá '
+                                               'cả lô trên mỗi mét vuông. Nếu người đăng chỉ nói giá từ, '
+                                               'cần hỏi mức đó ứng với đúng lô nào và điều kiện nào.',
+                                               'Khi đã có tổng giá và diện tích rõ, vẫn phải chọn các tin '
+                                               'cùng loại hình và điều kiện tương đồng. Đất trống không gộp '
+                                               'với nhà xây sẵn; giá trên m² đất không so trực tiếp với giá '
+                                               'trên m² sàn. RICS mục 4.1.4 lưu ý giá chào cần được đọc '
+                                               'thận trọng, không coi như giá giao dịch đã đạt được.'],
+                                'bullets': ['Ghi nguyên đơn vị tiền và phạm vi giá.',
+                                            'Thiếu tổng giá thì để trống đơn giá so sánh.',
+                                            'Một đơn giá thấp chưa cho biết đường vào, vị trí hoặc hiện '
+                                            'trạng có tương đồng.']},
+                               {'id': 'dien-tich',
+                                'heading': '2. Tách diện tích toàn lô, phần đất ở và phần chưa rõ',
+                                'paragraphs': ['Ghi riêng các loại diện tích được nêu, không chọn con số có '
+                                               'lợi nhất cho phép chia. Một tin có thể nhắc diện tích đất, '
+                                               'phần đất ở hoặc diện tích sàn của căn nhà. Khi hai chỗ ghi '
+                                               'khác nhau, cần hỏi mỗi số đang chỉ phần nào trước khi đem '
+                                               'tin vào nhóm so sánh.',
+                                               'Câu có thổ cư nhưng không ghi diện tích chưa cho phép tự '
+                                               'điền toàn bộ lô là đất ở. Cũng không suy loại đất của phần '
+                                               'còn lại từ một câu rao. Nếu được cung cấp tài liệu, dùng '
+                                               'thông tin cần thiết để đối chiếu đúng lô và ghi rõ tài liệu '
+                                               'do người đăng gửi; chưa coi đó là kết quả kiểm tra pháp lý.',
+                                               'Ở bước hỏi ban đầu, chỉ cần đánh dấu chỗ chưa rõ và yêu cầu '
+                                               'giải thích số liệu. Không đăng lại ảnh giấy tờ hoặc thông '
+                                               'tin cá nhân vào nhóm công khai để nhờ mọi người đoán hộ. '
+                                               'Việc xác minh hồ sơ và quyền giao dịch cần được thực hiện '
+                                               'độc lập, không thay bằng lời cam kết trong tin.'],
+                                'bullets': ['Diện tích nào là mẫu số của giá/m²?',
+                                            'Các con số có thuộc cùng một lô không?',
+                                            'Thông tin nào mới là lời người đăng, thông tin nào đã đối '
+                                            'chiếu được?']},
+                               {'id': 'duong-phap-ly',
+                                'heading': '3. Kiểm đúng đường vào, vị trí và hồ sơ của lô',
+                                'paragraphs': ['Cùng tên phường chưa đủ để xếp hai lô vào một mặt bằng giá. '
+                                               'Ghi vị trí có thể nhận diện được và đường đi đến chính lô '
+                                               'đó; hỏi ảnh hoặc video là đoạn đường nào, chụp lúc nào. Mô '
+                                               'tả đường đang làm không được ghi thành đường đã hoàn thiện.',
+                                               'Với bề rộng đường, hỏi đang nói phần xe chạy, toàn bộ mặt '
+                                               'cắt hay gồm cả vỉa hè. Đừng lấy một thông số được kể lại '
+                                               'làm số đo hiện trạng. Nếu hai lô khác điều kiện tiếp cận, '
+                                               'giữ riêng để kiểm thêm thay vì kết luận lô có đơn giá thấp '
+                                               'hơn là rẻ hơn.',
+                                               'Ảnh giấy chứng nhận hoặc ảnh bản đồ chỉ là tài liệu để hỏi '
+                                               'tiếp. Chúng không tự chứng minh đang nói đúng thửa, tình '
+                                               'trạng hiện hành hay khả năng giao dịch. Bài này không kết '
+                                               'luận tình trạng quy hoạch hoặc pháp lý của bất kỳ lô nào; '
+                                               'người mua cần kiểm tra bằng nguồn có thẩm quyền và hỗ trợ '
+                                               'chuyên môn phù hợp trước khi giao dịch.'],
+                                'links': [{'label': 'Mẫu hỏi rõ đường vào và bề rộng đường',
+                                           'href': '/tin-tuc/5-buoc-kiem-tra-gia-rao-truoc-khi-di-xem-dat-binh-duong#phieu-hoi-duong-vao'}]},
+                               {'id': 'ly-do-giam',
+                                'heading': '4. Tách lời báo giảm khỏi hai mốc giá đã quan sát',
+                                'paragraphs': ['Lời báo giảm là điều người đăng nói; lịch sử giá cần hai '
+                                               'mốc thuộc cùng một lô. Ghi cả ngày quan sát, mức giá và '
+                                               'thông tin nhận diện ở mỗi mốc. Chỉ giống diện tích hoặc '
+                                               'cùng phường chưa đủ để ghép hai quảng cáo thành một lịch '
+                                               'sử.',
+                                               'Hỏi thêm giá cũ có phải giá của cùng phạm vi bán và điều '
+                                               'kiện thanh toán không. Nếu một mốc là giá cả lô, còn mốc '
+                                               'kia là khoản trả trước, không tính phần trăm giảm. Nếu '
+                                               'người bán sửa diện tích hoặc đổi sang lô khác, cũng chưa '
+                                               'thể dùng hai con số như cùng một tài sản.',
+                                               'Lý do bán gấp có thể được ghi nguyên như lời người đăng, '
+                                               'không biến thành xác minh hoàn cảnh của họ. Một lần hạ giá '
+                                               'rao không chứng minh đã bán, dễ bán hay người mua sẽ có '
+                                               'lãi. Khi chưa đủ bằng chứng, ghi chưa xác minh lịch sử giảm '
+                                               'giá thay vì tự tạo một mức giảm.'],
+                                'links': [{'label': 'Cách đối chiếu tin giảm giá có đúng cùng một lô',
+                                           'href': '/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia#doi-chieu-cung-lo'}]},
+                               {'id': 'dung-radar',
+                                'heading': '5. Dùng thông tin để hỏi tiếp, không lấy dấu hiệu làm chứng '
+                                           'nhận',
+                                'paragraphs': ['Số tin hoặc số dấu hiệu của một khu vực không trả lời được '
+                                               'một lô đang rao có rẻ thật không. Ngay cả khi có giá tham '
+                                               'khảo, điều cần kiểm vẫn là tổng giá, diện tích, vị trí, '
+                                               'đường vào, hồ sơ và thời điểm của chính tin đó. Không dùng '
+                                               'số đếm để thay cho các dữ kiện còn thiếu.',
+                                               'RICS mục 4.4 nhấn mạnh việc kiểm tra bằng chứng thay vì '
+                                               'nhận nguyên con số được báo; mục 5 nói về ghi chép nguồn '
+                                               'thông tin. Phiếu dưới đây là cách biên tập áp dụng nguyên '
+                                               'tắc đó cho người đọc tin, không phải mẫu thẩm định chuyên '
+                                               'nghiệp hay một bảo đảm an toàn giao dịch.',
+                                               'Bài này không kết luận tin giả từ giá thấp, không công bố '
+                                               'thống kê giá mới và không xác nhận bất kỳ tài sản nào đã '
+                                               'được thẩm định. Mục đích là giúp cuộc gọi đầu có câu hỏi cụ '
+                                               'thể và biết lúc nào còn phải chờ làm rõ.']},
+                               {'id': 'phieu-kiem-tra-tin-re',
+                                'heading': 'Phiếu kiểm tra tin rẻ trước khi gọi',
+                                'paragraphs': ['Chép các dòng dưới đây vào ghi chú riêng, điền bằng thông '
+                                               'tin của tin đang đọc. Mỗi câu trả lời cần kèm nguồn và '
+                                               'ngày. Nếu chưa có câu trả lời, ghi chưa xác minh; không '
+                                               'điền bằng dữ liệu của một phường khác hoặc một lô tương tự.',
+                                               'Sau cuộc gọi, tách phần người đăng mới giải thích khỏi phần '
+                                               'đã đối chiếu độc lập. Nếu vẫn chưa rõ đúng lô, tổng giá '
+                                               'hoặc diện tích, giữ tin ở trạng thái chờ làm rõ. Chưa có đủ '
+                                               'dữ kiện không đồng nghĩa tài sản có vấn đề, nhưng chưa đủ '
+                                               'để so giá như hai tin đã biết rõ.'],
+                                'bullets': ['Đúng lô: vị trí nhận diện, loại hình, thông tin còn thiếu.',
+                                            'Tổng giá cả lô: đơn vị tiền, phạm vi bán, khoản trả trước nếu '
+                                            'có, phần chưa được giải thích.',
+                                            'Diện tích: toàn lô, phần đất ở được nêu, m² đất hay m² sàn '
+                                            'dùng để chia.',
+                                            'Đường vào và hồ sơ: lời người đăng, tài liệu đã nhận, phần '
+                                            'chưa đối chiếu.',
+                                            'Nếu báo giảm: hai mốc giá/ngày của cùng lô hoặc ghi chưa xác '
+                                            'minh.',
+                                            'Nguồn và ngày: ghi cho từng câu trả lời, không đưa thông tin '
+                                            'cá nhân lên nơi công khai.',
+                                            'Bước tiếp theo: câu hỏi còn thiếu nào cần được làm rõ trước '
+                                            'khi hẹn xem?']},
+                               {'id': 'nguon-va-gioi-han',
+                                'heading': 'Nguồn và giới hạn của hướng dẫn',
+                                'paragraphs': ['Nguồn phương pháp: RICS, Comparable evidence in real estate '
+                                               'valuation, hiệu lực 09/10/2019. Mục 4.1.4 bàn về giới hạn '
+                                               'của giá chào; mục 4.4 về kiểm tra bằng chứng; mục 5 về ghi '
+                                               'chép. Đây là tài liệu nghề nghiệp quốc tế, không phải quy '
+                                               'định pháp luật Việt Nam và không xác nhận giá hay hồ sơ của '
+                                               'một lô ở Thủ Dầu Một.',
+                                               'Ví dụ 1,8 tỷ, 90 m² và 180 triệu là giả định do Radar BDS '
+                                               'biên tập để minh họa cách đọc tử số của phép chia. Không có '
+                                               'mẫu tin thị trường trong hai bảng này; không dùng chúng làm '
+                                               'báo giá, tỷ lệ trả trước thông dụng hay chứng cứ về điều '
+                                               'kiện vay.',
+                                               'Ngày 19/12/2026, bài được sửa để bỏ các số đếm, giá và xếp '
+                                               'hạng cũ khỏi phần mở đầu, thẻ tóm tắt, bảng, biểu đồ và '
+                                               'phần giải đáp; giữ URL cùng ngày xuất bản ban đầu '
+                                               '27/07/2026. Đây là sửa hướng dẫn đọc tin, không phải cập '
+                                               'nhật giá thị trường.'],
+                                'links': [{'label': 'RICS: Comparable evidence in real estate valuation '
+                                                    '(PDF, 2019)',
+                                           'href': 'https://www.rics.org/content/dam/ricsglobal/documents/standards/comparable_evidence_in_real_estate_valuation.pdf'}]}],
+                  'checklist': ['Đã biết tổng giá cả lô, không nhầm với khoản trả trước.',
+                                'Đã ghi đúng diện tích và đơn vị giá/m².',
+                                'Đã tách lời người đăng khỏi điều có bằng chứng đối chiếu.',
+                                'Đã ghi nguồn, ngày và những chỗ chưa xác minh.',
+                                'Chưa dùng một con số thấp hay dấu hiệu tự động thay cho thẩm định độc '
+                                'lập.']},
+      'final_cta': {'title': 'Ghi phiếu trước khi hỏi tin rẻ',
+                    'body': 'Chốt những dữ kiện đã biết và ghi rõ câu hỏi còn thiếu, thay vì hỏi ngay giá '
+                            'này rẻ chưa.',
+                    'button': 'Mở phiếu kiểm tra tin rẻ trước khi gọi',
+                    'button_href': '#phieu-kiem-tra-tin-re'}},
 
     'phu-tan-nhieu-dau-hieu-dang-kiem-tra-nen-loc-the-nao': {'variant': 'knowledge',
  'path': '/tin-tuc/phu-tan-nhieu-dau-hieu-dang-kiem-tra-nen-loc-the-nao',
