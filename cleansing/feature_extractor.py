@@ -1547,6 +1547,19 @@ def extract_road_tier(title: str, description: str = '') -> int:
             return 3
         return 2
 
+    # Explicit numbered local streets are tier 2, not unnamed asphalt.
+    # A nearby route, alley, or unit-bearing measurement must not promote it.
+    if not has_hem and not _has_hem_road_in_desc:
+        for local_road in re.finditer(
+            r'\b(?:duong|mat\s*tien|mt)\s+(?:duong\s+)?'
+            r'(?:(?:nhua|be\s+tong)\s+)?'
+            r'(?:an\s+tay\s+0\d{2}|khanh\s+binh\s+\d{1,4}[a-d]?)'
+            r'(?!\w|[.,]\d|\s*(?:m|km)(?:2|²)?\b)', text_fold,
+        ):
+            before = re.split(r'[.,;\n\r]', text_fold[max(0, local_road.start() - 80):local_road.start()])[-1]
+            if not re.search(r'\b(?:gan|cach|sat|ke|canh|doi\s*dien|thong\s*ra|noi\s*ra|thong\s*tu|xuong|ra)\b', before):
+                return 2
+
     # --- Unnamed asphalt road / business frontage ---
     # Block bằng has_hem_title + _has_hem_road_in_desc:
     #   has_hem_title: hẻm trong TITLE → không phải mặt tiền đường lớn

@@ -110,7 +110,7 @@ def extract_road_name(text: str) -> str | None:
     for m in re.finditer(
         r"\b(?:duong|mat\s*tien|mt|nhanh)\s+(?:duong\s+)?"
         r"(?:(?:nhua|be\s+tong)\s+)?"
-        r"(hung\s+vuong|phu\s+an|vinh\s+tan)\s+(\d{1,4}[a-d]?)"
+        r"(hung\s+vuong|phu\s+an|vinh\s+tan|khanh\s+binh)\s+(\d{1,4}[a-d]?)"
         r"(?!\w|[.,]\d|\s*(?:m|km)(?:2|²)?\b)",
         folded,
     ):

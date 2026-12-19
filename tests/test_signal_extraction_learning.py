@@ -2440,3 +2440,87 @@ def test_normalized_context_is_not_existing_asset_20261218(listing_id, title, de
 ])
 def test_context_asset_20261218_controls(title, description, expected):
     assert classify_property_type(title, description) == expected
+
+
+# 19/12: two independent numbered-street patterns. 94324/94527 are
+# identical repost copy, not independent supporting evidence.
+NUMBERED_LOCAL_STREET_CASES_20261219 = [
+    (94324, "Vị trí đất nằm đường An Tây 020 cách ĐT744 chỉ 100m, cách Ngã ba Rạch Bắp hơn 300.", "An Tay 020"),
+    (94527, "Vị trí đất nằm đường An Tây 020 cách ĐT744 chỉ 100m, cách Ngã ba Rạch Bắp hơn 300.", "An Tay 020"),
+    (94341, "Mặt tiền nhựa khánh bình 11, gần khu dân cư thanh duy; Dt ;5,3x54 tổng 283m thổ cư 70m , dg thông tứ hướng", "Khanh Binh 11"),
+]
+
+
+@pytest.mark.parametrize("listing_id,text,name", NUMBERED_LOCAL_STREET_CASES_20261219)
+def test_reviewed_numbered_local_street_20261219(listing_id, text, name):
+    record = normalize_record({"source": "facebook", "title": text,
+                               "url": "https://example.invalid/numbered-local-street"})
+    assert record is not None
+    assert record["road_name"] == name
+    assert record["road_tier"] == 2
+    if listing_id == 94341:
+        assert record["area_m2"] == 283
+        assert record["tho_cu_m2"] == 70
+
+
+@pytest.mark.parametrize("text,name", [
+    ("MẶT TIỀN NHỰA KHÁNH BÌNH 11", "Khanh Binh 11"),
+    ("Đường Khánh Bình 11", "Khanh Binh 11"),
+    ("Duong Khanh Binh 11", "Khanh Binh 11"),
+    ("Đường bê tông Khánh Bình 11", "Khanh Binh 11"),
+    ("Đường Khánh Bình 11; cách ĐT742 500m", "Khanh Binh 11"),
+    ("Đường An Tây 020", "An Tay 020"),
+    ("Mặt tiền đường An Tây 046", "An Tay 046"),
+    ("Đường nhựa An Tây 048", "An Tay 048"),
+    ("Gần chợ; đường An Tây 020", "An Tay 020"),
+])
+def test_positive_numbered_local_street_20261219(text, name):
+    from cleansing.feature_extractor import extract_road_tier
+    assert extract_road_name(text) == name
+    assert extract_road_tier(text) == 2
+
+
+@pytest.mark.parametrize("text", [
+    "Gần đường An Tây 020", "Cách đường An Tây 020 100m",
+    "Thông ra đường An Tây 020", "Gần đường Khánh Bình 11",
+    "Cách đường Khánh Bình 11 100m", "Thông ra đường Khánh Bình 11",
+    "Đất An Tây 020 m²", "Đường An Tây 020m",
+    "Đường An Tây 020,5m", "Đường An Tây 020A",
+    "Khánh Bình 11", "Lô Khánh Bình 11",
+    "Đường Khánh Bình 11m", "Đường Khánh Bình 11 m2",
+    "Đường Khánh Bình 11,5m", "Đường Khánh Bình 11ABC",
+    "Nhánh đường An Tây 020", "Nhánh đường Khánh Bình 11",
+    "Hẻm đường An Tây 020", "Hẻm Khánh Bình 11",
+    "Mặt tiền nhựa; gần đường Khánh Bình 11",
+    "Mặt tiền nhựa; gần đường An Tây 020",
+])
+def test_near_miss_numbered_local_street_20261219(text):
+    from cleansing.feature_extractor import extract_road_tier
+    assert extract_road_tier(text) != 2
+
+
+@pytest.mark.parametrize("text", [
+    "Gần đường Khánh Bình 11", "Cách đường Khánh Bình 11 100m",
+    "Thông ra đường Khánh Bình 11", "Khánh Bình 11", "Lô Khánh Bình 11",
+    "Đường Khánh Bình 11m", "Đường Khánh Bình 11 m2",
+    "Đường Khánh Bình 11,5m", "Đường Khánh Bình 11ABC",
+])
+def test_non_name_numbered_local_street_20261219(text):
+    assert extract_road_name(text) is None
+
+
+# Differential-only records, reviewed against exact-ID offline fragments.
+# 93721/93910 repeat the selected An Tay 020 copy; the three 047 records
+# repeat one other direct-address pattern. These are not new READY receipts.
+@pytest.mark.parametrize("listing_id,text,name", [
+    (93721, "Vị trí đất nằm đường An Tây 020 cách ĐT744 chỉ 100m", "An Tay 020"),
+    (93910, "Vị trí đất nằm đường An Tây 020 cách ĐT744 chỉ 100m", "An Tay 020"),
+    (93728, "Vị trí đường An Tây 047 thông thẳng chợ An Tây, tới KCN Việt Hương 2 chỉ 3 phút", "An Tay 047"),
+    (94321, "Vị trí đường An Tây 047 thông thẳng chợ An Tây, tới KCN Việt Hương 2 chỉ 3 phút", "An Tay 047"),
+    (94524, "Vị trí đường An Tây 047 thông thẳng chợ An Tây, tới KCN Việt Hương 2 chỉ 3 phút", "An Tay 047"),
+])
+def test_replay_numbered_local_street_20261219(listing_id, text, name):
+    record = normalize_record({"source": "facebook", "title": text,
+                               "url": "https://example.invalid/numbered-local-replay"})
+    assert record is not None and record["road_name"] == name
+    assert record["road_tier"] == 2
