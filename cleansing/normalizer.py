@@ -202,6 +202,16 @@ def extract_road_name(text: str) -> str | None:
     for m in _NAMED_ROAD_PAT.finditer(named_text):
         if _has_road_proximity_prefix(folded, m.start()):
             continue
+        # An unnamed surfaced access road branching from a named main road
+        # does not inherit that main road's name. Numbered local branch names
+        # were handled above and remain useful actual street identities.
+        if (re.match(r"nhanh\s+", folded[m.start():m.start(1)]) and re.search(
+            r"\bduong\s+(?:nhua|be\s*tong)\s*"
+            r"(?:\d+(?:[.,]\d+)?\s*m\b\s*)?"
+            r"(?:thong(?:\s+thoang)?\s*)?,?\s*$",
+            folded[max(0, m.start() - 80):m.start()],
+        )):
+            continue
         name = _clean_named_road(m.group(1))
         if name:
             before = folded[max(0, m.start() - 12):m.start()]
@@ -215,6 +225,14 @@ def extract_road_name(text: str) -> str | None:
 
 def _has_road_proximity_prefix(folded: str, start: int) -> bool:
     context = folded[max(0, start - 34):start]
+    # Explicitly locating the offered property on a branch of a highway is
+    # not direct frontage on that highway. Keep bare/numbered local branch
+    # labels and later independent frontage candidates unchanged.
+    if re.match(r"(?:duong\s+)?(?:dh|dt)\s*[-–]?\s*\d", folded[start:]) and re.search(
+        r"\b(?:lo\s+dat|nha|nam\s+tren)\s+nhanh\s+(?:duong\s+)?$",
+        folded[max(0, start - 80):start],
+    ):
+        return True
     # A route code connected to a described access road is not its name.
     # Keep named local branches (e.g. Phu An 012) and independent frontage.
     if re.match(r"[a-z]{1,2}\s*[-–]?\s*\d", folded[start:]) and re.search(

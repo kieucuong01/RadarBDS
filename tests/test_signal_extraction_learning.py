@@ -2524,3 +2524,76 @@ def test_replay_numbered_local_street_20261219(listing_id, text, name):
                                "url": "https://example.invalid/numbered-local-replay"})
     assert record is not None and record["road_name"] == name
     assert record["road_tier"] == 2
+
+
+# Two independent reviewed patterns, not repost copies. Parent-road names
+# do not identify the unnamed access branch; legacy named local branches stay.
+PARENT_BRANCH_CASES_20261220 = [
+    (94559, "NHÀ PHÚ LỢI", "Vị trí: Đường nhựa thông thoáng, nhánh ng thị minh khai"),
+    (94360, "GIÁ CHỈ 1TỶ2 CÓ NGAY LÔ ĐẤT NHÁNH ĐƯỜNG DH608 GẦN TRƯỜNG, CHỢ",
+     "Cần bán lô đất nằm trên nhánh đường DH608. Nằm sát mặt đường DH608."),
+]
+
+
+@pytest.mark.parametrize("listing_id,title,description", PARENT_BRANCH_CASES_20261220)
+def test_reviewed_parent_branch_20261220_names_only_actual_access(listing_id, title, description):
+    assert extract_road_name(title + "\n" + description) is None
+
+
+@pytest.mark.parametrize("listing_id,title,description", PARENT_BRANCH_CASES_20261220)
+def test_normalized_parent_branch_20261220_names_only_actual_access(listing_id, title, description):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/parent-branch-control",
+        "title": title, "description": description,
+    })
+    assert record is not None and record["road_name"] is None
+
+
+@pytest.mark.parametrize("text", [
+    "Lô đất nhánh đường DH608",
+    "LO DAT NHANH DUONG DH608",
+    "Nhà nhánh ĐT744",
+    "Lô đất nằm trên nhánh đường DH609",
+    "Nằm trên nhánh DT7A",
+    "Đường nhựa thông thoáng, nhánh Nguyễn Thị Minh Khai",
+    "DUONG NHUA THONG THOANG, NHANH NG THI MINH KHAI",
+    "Đường bê tông 4m, nhánh đường Nguyễn Thị Minh Khai",
+    "Đường nhựa thông, nhánh Lê Hồng Phong",
+])
+def test_parent_branch_20261220_does_not_assign_parent_as_branch_name(text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Mặt tiền DH608", "DH608"),
+    ("Đường DH608", "DH608"),
+    ("Nhánh DT7A, đường bê tông", "DT7A"),
+    ("Nhánh đường Phú An 012", "Phu An 012"),
+    ("Đường bê tông 4m, nhánh đường Phú An 012", "Phu An 012"),
+    ("Đường nhựa thông thoáng, đường Nguyễn Thị Minh Khai", "Nguyen Thi Minh Khai"),
+    ("Đường nhựa thông thoáng; mặt tiền Nguyễn Thị Minh Khai", "Nguyen Thi Minh Khai"),
+    ("Lô đất gần nhánh đường DH608", None),
+    ("Bán nhanh lô đất mặt tiền DH608", "DH608"),
+    ("Lô đất nhánh đường DH608; đường Hồng Hà", "Hong Ha"),
+    ("Đường nhựa thông, nhánh Lê Hồng Phong; đường Bùi Quốc Khánh", "Bui Quoc Khanh"),
+    ("Lô đất nhánh đường DH608; gần đường Hồng Hà", None),
+    ("Mặt tiền ĐT744; lô đất nhánh đường DH608", "DT744"),
+    ("Đường nhựa thông thoáng, nhánh ng thị minh khai; mặt tiền DH609", "DH609"),
+    ("Đường nhựa thông thoáng. Nhánh đường Phú An 012", "Phu An 012"),
+    ("Đường nhựa thông thoáng, nhánh đường Hùng Vương 7A", "Hung Vuong 7A"),
+])
+def test_parent_branch_20261220_preserves_direct_and_named_local_roads(text, expected):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("listing_id", [94758])
+def test_replay_parent_branch_20261220_reposted_dh608(listing_id):
+    # Exact-ID source text hashes match 94360. This is a differential control,
+    # not a third independent source pattern or a READY receipt.
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/reposted-parent-branch",
+        "title": "GIÁ CHỈ 1TỶ2 CÓ NGAY LÔ ĐẤT NHÁNH ĐƯỜNG DH608 GẦN TRƯỜNG, CHỢ",
+        "description": "Cần bán lô đất nằm trên nhánh đường DH608. Nằm sát mặt đường DH608.",
+        "default_area": "Bến Cát",
+    })
+    assert record is not None and record["road_name"] is None
