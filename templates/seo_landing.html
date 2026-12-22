@@ -215,6 +215,10 @@
           </div>
           <h1>{{ page.hero_title }}</h1>
           <p class="seo-lead">{{ page.hero_text }}</p>
+          {% if page.brand_summary %}
+          <p>{{ page.brand_summary }}</p>
+          <p><a href="/ban-do-binh-duong">Tra bản đồ Bình Dương</a> · <a href="/gia-dat/thu-dau-mot">Xem giá rao theo phường Thủ Dầu Một</a> · <a href="/dinh-gia-bds">Mở công cụ định giá</a></p>
+          {% endif %}
           <div class="hero-checks" aria-label="Cam kết dữ liệu">
             {% for check in page.hero_checks %}
             <span>{{ check }}</span>

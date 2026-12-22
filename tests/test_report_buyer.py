@@ -190,3 +190,32 @@ def test_new_ward_generation_uses_qualified_counts_even_with_canonical_flags(mon
             assert 'chọn theo nhóm ngân sách' in prepared['report']['under_value']['body'][0]
         if n < 15:
             assert prepared['report']['trend_rows'][-1]['dat_nen_price'] == 'Chưa đủ mẫu'
+
+
+def test_price_citation_keeps_segment_sample_and_period_together():
+    from services.report_buyer import agent_report_summary, prepare_buyer_report
+
+    raw = deepcopy(SEO_PAGES['bao-cao/tan-an-thang-09-2026'])
+    raw['path'] = '/bao-cao/hiep-thanh-thang-11-2026'
+    raw['scope_label'] = 'Hiệp Thành'
+    raw['report'].update(
+        period='Tháng 11/2026',
+        basis_count=79,
+        buyer_snapshot=None,
+        area_rows=[
+            dict(area='Đất nền', new_listings='19', median_price='19,27'),
+            dict(area='Nhà đất', new_listings='22', median_price='40,98'),
+        ],
+    )
+    original = deepcopy(raw)
+    prepared = prepare_buyer_report(raw)
+    expected = ('Trung vị giá rao đất nền tại Hiệp Thành trong tháng 11/2026 '
+                'là 19,27 tr/m², tính từ 19 mẫu đất nền đủ giá/m².')
+    assert prepared['buyer']['segments'][0]['summary'] == expected
+    assert expected in prepared['buyer']['summary']
+    assert expected in prepared['report']['type_analysis']
+    assert expected in agent_report_summary(raw)
+    assert '79 mẫu' not in prepared['buyer']['segments'][0]['summary']
+    assert 'Tổng 79 mẫu' in prepared['hero_text']
+    assert 'các loại tài sản' in prepared['hero_text']
+    assert raw == original

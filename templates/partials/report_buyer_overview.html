@@ -41,7 +41,7 @@
   <p>P25–P75 là khoảng chứa 50% mẫu quan sát ở giữa. Đây không phải giá chốt, khoảng tin cậy hay mức giá mua an toàn.</p>
   {% if buyer.segments %}<div class="buyer-segment-grid">
     {% for segment in buyer.segments %}<article class="buyer-price-card">
-      <h3>{{ segment.label }}</h3><span class="buyer-n">{{ segment.n }} mẫu đủ giá/m²</span>
+      <h3>{{ segment.label }}</h3><p>{{ segment.summary }}</p>
       <dl><div><dt>Giá rao/m² trung vị</dt><dd>{{ segment.median_display }}</dd></div>
       <div><dt>Khoảng giá/m² P25–P75</dt><dd>{{ segment.range_display }}</dd></div>
       <div><dt>Tổng giá rao trung vị</dt><dd>{{ segment.total_display }}</dd></div>
@@ -59,6 +59,7 @@
   <div class="buyer-comparison-grid">
     {% for row in buyer.comparisons %}<article class="buyer-comparison-card">
       <h3><a href="{{ row.href }}">{{ row.scope }}</a></h3>
+      <p>Giá rao {{ row.scope }} trong {{ page.report.period|lower }} · mẫu đủ giá/m² theo từng loại tài sản.</p>
       <dl><div><dt>Đất nền · n={{ row.land_n }}</dt><dd>{{ row.land_price }}</dd></div><div><dt>Nhà đất · n={{ row.house_n }}</dt><dd>{{ row.house_price }}</dd></div></dl>
       <a class="buyer-current-link" href="{{ row.current_href }}" data-track-cta="report_area_current">Mở tin hiện tại →</a>
     </article>{% endfor %}

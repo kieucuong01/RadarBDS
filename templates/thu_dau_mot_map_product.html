@@ -67,6 +67,11 @@
           <div class="tdm-product-hero-copy">
             <p class="tdm-product-hero-kicker">Bản đồ hành chính + dữ liệu nhà đất</p>
             <h1>{{ page.hero_title }}</h1>
+            {% if page.locality_answer %}
+            <p class="tdm-product-answer-block">{{ page.locality_answer }}</p>
+            <p>Hướng dẫn đối chiếu cập nhật <time datetime="{{ page.content_updated_at }}">{{ page.content_updated_label }}</time>.</p>
+            <p><a href="#danh-sach-phuong-moi">Đối chiếu tên phường cũ và mới</a> · <a href="https://congbao.chinhphu.vn/van-ban/nghi-quyet-so-1685-nq-ubtvqh15-45141/56880.htm" data-product-source-link>Nghị quyết 1685/NQ-UBTVQH15 về sắp xếp năm 2025</a></p>
+            {% endif %}
             {% if ward_lookup %}
             <div class="tdm-product-directory-tools ward-lookup" role="search">
               <label for="ward-query">Tìm phường cũ hoặc mới</label>

@@ -21,6 +21,11 @@ DEFAULT_CAVEAT = (
     "quy hoạch, pháp lý hoặc định giá chính thức."
 )
 PUBLIC_LANGUAGE = "vi-VN"
+PUBLIC_BRAND_DESCRIPTION = (
+    "Radar BDS (Radar BĐS) là website dữ liệu nhà đất Bình Dương cũ, "
+    "giúp tra bản đồ địa giới, xem quy hoạch theo lớp dữ liệu đang có, "
+    "so giá rao theo phường và lọc tin đáng kiểm tra trước khi đi xem."
+)
 PUBLIC_CONTACT = {
     "phone": "0343216024",
     "telephone": "+84343216024",
@@ -81,6 +86,8 @@ def build_public_entities(base_url: str) -> dict[str, dict[str, object]]:
             "@type": "Organization",
             "@id": organization_id,
             "name": "Radar BDS",
+            "alternateName": "Radar BĐS",
+            "description": PUBLIC_BRAND_DESCRIPTION,
             "url": root,
             "logo": {"@type": "ImageObject", "url": f"{root}static/images/app-icon-512.png"},
             "telephone": PUBLIC_CONTACT["telephone"],

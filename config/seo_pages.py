@@ -1,5 +1,7 @@
 """SEO landing page content for public Radar BDS pages."""
 
+from services.public_marketing import PUBLIC_BRAND_DESCRIPTION
+
 SEO_PAGES = {
     "bao-cao": {
         "final_cta": {
@@ -340,6 +342,7 @@ SEO_PAGES = {
         ),
         "hero_badge": "Phương pháp lọc deal - Giảm nhiễu trước khi đi xem",
         "hero_title": "Cách Radar BDS lọc tin rẻ thật",
+        "brand_summary": PUBLIC_BRAND_DESCRIPTION,
         "hero_text": (
             "Một tin rao giá thấp chưa chắc là deal tốt. Radar BDS kết hợp định giá, biên an toàn, "
             "lịch sử giá và bộ lọc chất lượng nguồn để giảm nhiễu trước khi bạn đi kiểm tra thực tế."

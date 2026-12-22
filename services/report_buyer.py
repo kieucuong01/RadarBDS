@@ -87,15 +87,19 @@ def _saved_segments(page):
     return facts['segments'] if facts else _legacy_segments(page.get('report') or {})
 
 
-def _segment_summary(segment):
-    price = (f'Giá rao trung vị {segment["median_display"]}.' if segment['median_value'] is not None else
-             'Chưa đủ mẫu để kết luận mặt bằng giá hoặc mức thay đổi toàn phân khúc.')
-    return f'{segment["label"]}: {segment["n"]} mẫu đủ giá/m². {price}'
+def _segment_summary(segment, scope, period):
+    context = f'{segment["label"].lower()} tại {scope} trong {period.lower()}'
+    if segment['median_value'] is None:
+        return (f'{context[0].upper() + context[1:]} có {segment["n"]} mẫu đủ giá/m². '
+                'Chưa đủ mẫu để kết luận mặt bằng giá hoặc mức thay đổi toàn phân khúc.')
+    return (f'Trung vị giá rao {context} là {segment["median_display"]}, '
+            f'tính từ {segment["n"]} mẫu {segment["label"].lower()} đủ giá/m².')
 
 
 def agent_report_summary(page):
     parts = [f'{_scope(page)} · {page["report"]["period"]}.']
-    parts.extend(_segment_summary(_segment_view(segment)) for segment in _saved_segments(page))
+    parts.extend(_segment_summary(_segment_view(segment), _scope(page), page["report"]["period"])
+                 for segment in _saved_segments(page))
     return ' '.join(parts)
 
 
@@ -172,6 +176,8 @@ def prepare_buyer_report(raw_page, *, pages=None):
     pages = pages or {}
     snapshot = _snapshot(page)
     segments = [_segment_view(s) for s in (snapshot.get('segments') if snapshot else _legacy_segments(report))]
+    for segment in segments:
+        segment['summary'] = _segment_summary(segment, scope, report['period'])
     raw_count = int(report.get('raw_listing_count') or 0)
     basis = int(report.get('basis_count') or 0)
     signals = int(report.get('actionable_signal_count') or 0)
@@ -209,9 +215,9 @@ def prepare_buyer_report(raw_page, *, pages=None):
                                  type=item.get('type'), price=item.get('price'), area=item.get('area'),
                                  ppm2=item.get('price_per_m2'),
                                  reason=item.get('selection_note') or note))
-    summary = [f'{raw_count:,} tin thu thập, {basis:,} mẫu sau điều kiện lọc của bản báo cáo. Tin thu thập có thể gồm đăng lại.',
+    summary = [f'{raw_count:,} tin thu thập, {basis:,} mẫu sau điều kiện lọc thuộc các loại tài sản trong bản báo cáo. Cỡ mẫu tính giá được ghi riêng theo loại tài sản. Tin thu thập có thể gồm đăng lại.',
                f'{signals} tín hiệu đã lưu để kiểm tra thêm; số lượng này không phải giao dịch đã chốt.']
-    summary.extend(_segment_summary(s) for s in segments)
+    summary.extend(s['summary'] for s in segments)
     if not segments:
         summary.append(f'So sánh {len(comparisons)} phường theo đúng loại hình và cỡ mẫu; không gộp các trung vị thành giá đại diện toàn khu.')
     buyer = dict(scope=scope, summary=summary, warnings=warnings, segments=segments,
@@ -229,8 +235,8 @@ def prepare_buyer_report(raw_page, *, pages=None):
     if scope not in {'Thủ Dầu Một', 'Bến Cát'}:
         page['hero_title'] = f'Báo cáo nhà đất {scope} {period}: ngân sách và mẫu so sánh'
         page['title'] = page['hero_title'] + ' | Radar BDS'
-    page['hero_text'] = (f'{scope} · {period}. {basis} mẫu theo điều kiện lọc đã lưu. '
-                         'Đọc theo ngân sách, loại hình và cỡ mẫu để chọn thông tin cần kiểm chứng trước khi đi xem.')
+    page['hero_text'] = (f'{scope} · {period}. Tổng {basis} mẫu theo điều kiện lọc thuộc các loại tài sản. '
+                         'Giá rao dùng cỡ mẫu riêng của từng loại tài sản để đối chiếu trước khi đi xem.')
     page['description'] = page['hero_text']
     report['metrics'] = [dict(label='Tin thu thập', value=f'{raw_count:,}'.replace(',', '.'), note='Có thể gồm đăng lại'),
                          dict(label='Mẫu hợp lệ', value=str(basis), note='Theo hợp đồng và điều kiện lọc của bản đã lưu'),
@@ -240,7 +246,7 @@ def prepare_buyer_report(raw_page, *, pages=None):
     report['indicators'] = []
     report['trend_intro'] = ['Giá trên đồ thị là trung vị của mẫu quan sát từng kỳ. Thay đổi cơ cấu diện tích, vị trí và loại đường có thể làm giá trung vị thay đổi.',
                             'Kỳ hoặc phân khúc dưới 15 mẫu được để trống; không nội suy hoặc thay dữ liệu thiếu bằng số 0.'] if report.get('trend_rows') else []
-    report['type_analysis'] = [f'{s["label"]}: {s["n"]} mẫu đủ giá/m²; {s["median_display"]}.' for s in segments]
+    report['type_analysis'] = [s['summary'] for s in segments]
     report['source_note'] = f'Nguồn Facebook · {raw_count} tin thu thập / {basis} mẫu theo điều kiện lọc đã lưu. Giá rao dùng để đối chiếu; không thay thế giá giao dịch.'
     report['insights'] = [dict(title=f'{scope}: đọc đúng phạm vi mẫu', body=summary[0]),
                           dict(title=f'{signals} tín hiệu cần xác minh', body=summary[1]),

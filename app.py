@@ -2330,7 +2330,7 @@ def city_map_product_schema(
                 "name": page["hero_title"],
                 "description": page["description"],
                 "inLanguage": "vi-VN",
-                "dateModified": page["updated_at"],
+                "dateModified": page.get("content_updated_at", page["updated_at"]),
                 "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": PUBLIC_BASE_URL},
                 "mainEntity": {
                     "@type": "Map",

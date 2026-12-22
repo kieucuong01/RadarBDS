@@ -287,6 +287,15 @@ _THU_DAU_MOT = _page(
     ),
 )
 _THU_DAU_MOT.update(
+    content_updated_at="2026-12-22",
+    content_updated_label="22/12/2026",
+    locality_answer=(
+        "Địa bàn Thủ Dầu Một, Bình Dương cũ được đối chiếu với 5 phường "
+        "sau sắp xếp 2025 là Thủ Dầu Một, Phú Lợi, Chánh Hiệp, Bình Dương "
+        "và Phú An, thuộc TP.HCM. Hiệp Thành cũ chia sang Thủ Dầu Một và "
+        "Phú Lợi. Với địa chỉ tại Hiệp Thành, cần thêm tên đường hoặc vị trí "
+        "để chọn đúng phường hiện tại."
+    ),
     title="Bản đồ Thủ Dầu Một trước và sau sáp nhập 2025 | Radar BDS",
     description=(
         "Xem bản đồ 14 phường cũ và 5 phường hiện tại của Thủ Dầu Một. "
@@ -404,6 +413,15 @@ _BEN_CAT = _page(
     ),
 )
 _BEN_CAT.update(
+    content_updated_at="2026-12-22",
+    content_updated_label="22/12/2026",
+    locality_answer=(
+        "Bản đồ Bến Cát, Bình Dương cũ hiển thị 8 xã, phường trước sắp xếp "
+        "và 6 phường sau sắp xếp 2025 là Hòa Lợi, Tây Nam, Long Nguyên, "
+        "Bến Cát, Chánh Phú Hòa và Thới Hòa, thuộc TP.HCM. Mỹ Phước cũ "
+        "chia sang Long Nguyên và Bến Cát. Với địa chỉ ghi Mỹ Phước, "
+        "cần đối chiếu vị trí trên hai lớp ranh."
+    ),
     updated_at="2026-11-14",
     updated_label="14/11/2026",
     title="Bản đồ Bến Cát trước và sau sáp nhập 2025 | Radar BDS",
