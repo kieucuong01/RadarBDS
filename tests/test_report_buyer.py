@@ -219,3 +219,13 @@ def test_price_citation_keeps_segment_sample_and_period_together():
     assert 'Tổng 79 mẫu' in prepared['hero_text']
     assert 'các loại tài sản' in prepared['hero_text']
     assert raw == original
+
+
+def test_legacy_report_without_period_keeps_segment_summary():
+    from services.report_buyer import prepare_buyer_report
+
+    raw = deepcopy(SEO_PAGES['bao-cao/tan-an-thang-09-2026'])
+    raw['report'].pop('period', None)
+    prepared = prepare_buyer_report(raw)
+    assert prepared['buyer']['segments']
+    assert 'kỳ đã lưu' in prepared['buyer']['segments'][0]['summary']

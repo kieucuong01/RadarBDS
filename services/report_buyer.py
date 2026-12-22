@@ -88,7 +88,7 @@ def _saved_segments(page):
 
 
 def _segment_summary(segment, scope, period):
-    context = f'{segment["label"].lower()} tại {scope} trong {period.lower()}'
+    context = f'{segment["label"].lower()} tại {scope} trong {(period or "kỳ đã lưu").lower()}'
     if segment['median_value'] is None:
         return (f'{context[0].upper() + context[1:]} có {segment["n"]} mẫu đủ giá/m². '
                 'Chưa đủ mẫu để kết luận mặt bằng giá hoặc mức thay đổi toàn phân khúc.')
@@ -177,7 +177,7 @@ def prepare_buyer_report(raw_page, *, pages=None):
     snapshot = _snapshot(page)
     segments = [_segment_view(s) for s in (snapshot.get('segments') if snapshot else _legacy_segments(report))]
     for segment in segments:
-        segment['summary'] = _segment_summary(segment, scope, report['period'])
+        segment['summary'] = _segment_summary(segment, scope, report.get('period'))
     raw_count = int(report.get('raw_listing_count') or 0)
     basis = int(report.get('basis_count') or 0)
     signals = int(report.get('actionable_signal_count') or 0)
