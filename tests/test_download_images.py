@@ -108,6 +108,58 @@ class DownloadImagesRetryTest(unittest.TestCase):
             ).fetchone()
         return row["local_path"]
 
+    def test_expired_urls_do_not_consume_batch_limit_and_refreshed_url_reenters(self):
+        import cleansing.download_images as downloader
+        from db.connection import get_conn
+        from db.listings import sync_listing_images
+
+        expired_id, expired_image = self._create_image(
+            img_url="https://scontent.ord5-1.xx.fbcdn.net/photo.jpg?oe=00000001",
+            local_path="NOT_FOUND",
+        )
+        fresh_id, _ = self._create_image(
+            img_url="https://scontent.ord5-1.xx.fbcdn.net/new.jpg?oe=FFFFFFFF",
+        )
+        image_dir = self.tmpdir / "images"
+        summary = {}
+        with mock.patch.object(downloader, "DATA_DIR", image_dir), \
+             mock.patch.object(downloader, "ensure_thumbnail", return_value=None), \
+             mock.patch.object(downloader.urllib.request, "urlopen", return_value=FakeResponse()) as fetch:
+            downloaded = downloader.download_images(
+                limit=1, listing_ids=[expired_id, fresh_id], summary_callback=summary.update,
+            )
+        self.assertEqual(downloaded, 1)
+        self.assertEqual(summary, {"expired": 1, "eligible": 1})
+        self.assertEqual(fetch.call_count, 1)
+        self.assertIn("/new.jpg", fetch.call_args.args[0].full_url)
+        self.assertEqual(self._local_path(expired_image), "NOT_FOUND")
+
+        sync_listing_images(
+            expired_id,
+            ["https://scontent.ord5-1.xx.fbcdn.net/photo.jpg?oe=FFFFFFFF"],
+            source="facebook",
+        )
+        sql, params = downloader._candidate_query(listing_id=expired_id)
+        with get_conn() as conn:
+            rows = conn.execute(sql, params + [1]).fetchall()
+        self.assertEqual([r["id"] for r in rows], [expired_image])
+
+    def test_unsigned_malformed_or_nonfacebook_urls_remain_eligible(self):
+        import cleansing.download_images as downloader
+        from db.connection import get_conn
+
+        for source, url in [
+            ("facebook", "https://scontent.xx.fbcdn.net/photo.jpg"),
+            ("facebook", "https://scontent.xx.fbcdn.net/photo.jpg?oe=not-hex"),
+            ("facebook", "https://images.example/photo.jpg?oe=00000001"),
+            ("guland", "https://scontent.xx.fbcdn.net/photo.jpg?oe=00000001"),
+        ]:
+            listing_id, image_id = self._create_image(source=source, img_url=url)
+            sql, params = downloader._candidate_query(listing_id=listing_id)
+            with get_conn() as conn:
+                rows = conn.execute(sql, params + [1]).fetchall()
+            self.assertEqual([r["id"] for r in rows], [image_id])
+
     def test_object_path_is_unique_for_two_rows_in_the_same_slot(self):
         from cleansing.download_images import image_object_path
 

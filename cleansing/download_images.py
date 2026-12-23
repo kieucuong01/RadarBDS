@@ -42,6 +42,19 @@ FORMAT_EXTENSIONS = {
     "WEBP": ".webp",
 }
 
+# Expired signed URLs need a fresh URL from the source. Invalid or absent oe
+# values remain retryable, including unsigned image URLs from other sources.
+FACEBOOK_EXPIRED_SQL = r"""
+    CASE
+      WHEN l.source = 'facebook'
+       AND li.img_url ~* '^https?://[^/?#]*[.]fbcdn[.]net/'
+       AND substring(li.img_url from '[?&]oe=([0-9A-Fa-f]{8})(?:[&#]|$)') IS NOT NULL
+      THEN ('x' || substring(li.img_url from '[?&]oe=([0-9A-Fa-f]{8})(?:[&#]|$)'))::bit(32)::bigint
+           <= EXTRACT(EPOCH FROM CURRENT_TIMESTAMP)
+      ELSE FALSE
+    END
+"""
+
 
 class InvalidImageResponse(ValueError):
     pass
@@ -163,6 +176,7 @@ def download_images(
     listing_ids: list[int] | None = None,
     progress_callback=None,
     max_seconds: float | None = None,
+    summary_callback=None,
 ):
     with advisory_lock("download-images"):
         return _download_images(
@@ -171,10 +185,16 @@ def download_images(
             listing_ids=listing_ids,
             progress_callback=progress_callback,
             max_seconds=max_seconds,
+            summary_callback=summary_callback,
         )
 
 
-def _candidate_query(listing_id: int | None = None, listing_ids: list[int] | None = None) -> tuple[str, list]:
+def _candidate_query(
+    listing_id: int | None = None,
+    listing_ids: list[int] | None = None,
+    *,
+    expired_only: bool = False,
+) -> tuple[str, list]:
     where = [
         """
         (
@@ -199,11 +219,17 @@ def _candidate_query(listing_id: int | None = None, listing_ids: list[int] | Non
             where.append(f"li.listing_id IN ({placeholders})")
             params.extend(clean_ids)
 
+    where.append(f"({FACEBOOK_EXPIRED_SQL})" if expired_only else f"NOT ({FACEBOOK_EXPIRED_SQL})")
+    projection = "COUNT(*) AS n, MIN(li.listing_id) AS first_listing_id" if expired_only else "li.id, li.listing_id, li.img_url, li.img_order"
     sql = f"""
-        SELECT li.id, li.listing_id, li.img_url, li.img_order
+        SELECT {projection}
           FROM listing_images li
           JOIN listings l ON l.id = li.listing_id
          WHERE {' AND '.join(where)}
+    """
+    if expired_only:
+        return sql, params
+    sql += """
          ORDER BY CASE WHEN li.local_path IS NULL THEN 0 ELSE 1 END,
                   l.crawled_at DESC, li.img_order ASC, li.id DESC
          LIMIT ?
@@ -217,6 +243,7 @@ def _download_images(
     listing_ids: list[int] | None = None,
     progress_callback=None,
     max_seconds: float | None = None,
+    summary_callback=None,
 ):
     """Download missing images, plus recent Facebook CDN images marked NOT_FOUND."""
     if max_seconds is not None and max_seconds <= 0:
@@ -229,8 +256,20 @@ def _download_images(
 
     sql, params = _candidate_query(listing_id=listing_id, listing_ids=listing_ids)
     params.append(limit)
+    expired_sql, expired_params = _candidate_query(
+        listing_id=listing_id, listing_ids=listing_ids, expired_only=True,
+    )
     with get_conn() as conn:
+        expired = conn.execute(expired_sql, expired_params).fetchone()
         rows = conn.execute(sql, params).fetchall()
+    expired_count = int(expired["n"] or 0)
+    if expired_count:
+        logger.warning(
+            "Deferred %s expired Facebook image URLs; source refresh required, first listing_id=%s",
+            expired_count, expired["first_listing_id"],
+        )
+    if summary_callback:
+        summary_callback({"expired": expired_count, "eligible": len(rows)})
 
     if not rows:
         logger.info("No new images to download.")

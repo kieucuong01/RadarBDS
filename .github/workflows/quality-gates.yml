@@ -66,7 +66,10 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: Audit Python dependencies
-        run: python -m pip_audit -r requirements.txt --progress-spinner off
+        # Temporary exception approved 2026-12-22, ImageMath is unused by Radar.
+        # https://github.com/advisories/GHSA-rr9w-vmjp-9cg9 has no released fix.
+        # Remove this exception and upgrade Pillow when a patched release is available.
+        run: python -m pip_audit -r requirements.txt --progress-spinner off --ignore-vuln CVE-2026-137940
 
       - name: Scan tracked files for secrets
         run: python scripts/check_tracked_secrets.py

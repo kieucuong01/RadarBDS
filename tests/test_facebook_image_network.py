@@ -39,3 +39,20 @@ def test_backfill_zero_downloads_after_attempts_alerts_and_fails():
         with pytest.raises(RuntimeError, match="5 ảnh"):
             _cmd_download_images(SimpleNamespace(limit=5))
     alert.assert_called_once()
+
+
+def test_expired_only_backfill_warns_without_network_outage_alert(caplog):
+    from cli.system import _cmd_download_images
+
+    def expired_batch(**kwargs):
+        kwargs["summary_callback"]({"expired": 500, "eligible": 0})
+        return 0
+
+    with patch("cli.system.init_schema"), patch(
+        "cleansing.download_images.download_images", side_effect=expired_batch,
+    ), patch("alerts.ops.send_ops_alert") as alert, patch(
+        "cli.crawlers._clean_broker_images_after_download",
+    ):
+        _cmd_download_images(SimpleNamespace(limit=500))
+    alert.assert_not_called()
+    assert "URL mới: 500" in caplog.text

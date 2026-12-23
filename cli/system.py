@@ -472,6 +472,7 @@ def _cmd_download_images(args):
     from cli.crawlers import _clean_broker_images_after_download
     limit = getattr(args, "limit", 1000)
     attempted = 0
+    summary = {}
 
     def record_progress(done, total, succeeded):
         nonlocal attempted
@@ -480,7 +481,13 @@ def _cmd_download_images(args):
     downloaded = download_images(
         limit=limit, max_seconds=getattr(args, "max_seconds", None),
         progress_callback=record_progress,
+        summary_callback=summary.update,
     )
+    if summary.get("expired"):
+        logging.getLogger(__name__).warning(
+            "Ảnh Facebook chờ nguồn cấp URL mới: %s; ảnh còn hạn trong lượt này: %s",
+            summary["expired"], summary["eligible"],
+        )
     if attempted and downloaded == 0:
         from alerts.ops import send_ops_alert
         message = f"Tải bù ảnh thất bại toàn bộ {attempted} ảnh. Kiểm tra kết nối CDN và URL ảnh hết hạn."
