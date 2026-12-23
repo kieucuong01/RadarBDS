@@ -190,7 +190,7 @@ class BrokerImageCleanupCliTest(unittest.TestCase):
              mock.patch("cleansing.image_cleanup.clean_broker_images", return_value={"deleted": 2}) as clean:
             system.cmd_download_images(args)
 
-        download.assert_called_once_with(limit=25, max_seconds=None, progress_callback=mock.ANY)
+        download.assert_called_once_with(limit=25, max_seconds=None, progress_callback=mock.ANY, summary_callback=mock.ANY)
         classify.assert_not_called()
         clean.assert_called_once_with(source=None, apply=True, limit=25, strong=True)
 

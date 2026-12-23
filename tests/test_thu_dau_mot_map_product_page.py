@@ -762,7 +762,7 @@ def test_product_schema_includes_webpage_datasets_and_ward_item_lists():
 
     webpage = next(node for node in graph if node["@type"] == "WebPage")
     assert webpage["name"] == "Bản đồ TP Thủ Dầu Một trước và sau sáp nhập"
-    assert webpage["dateModified"] == "2026-07-29"
+    assert webpage["dateModified"] == "2026-12-22"
     assert webpage["mainEntity"]["@id"] == f"{PRODUCT_URL}#interactive-map"
 
     datasets = [node for node in graph if node["@type"] == "Dataset"]

@@ -105,7 +105,7 @@ def test_image_budget_defers_without_marking_images_missing(monkeypatch):
     monkeypatch.setattr(images, "_fetch_validated_image", fetch)
     assert images._download_images(limit=5, max_seconds=180) == 0
     fetch.assert_not_called()
-    assert conn.__enter__.return_value.execute.call_count == 1
+    assert conn.__enter__.return_value.execute.call_count == 2
 
 
 def test_public_publication_failure_cannot_finish_workflow_successfully(monkeypatch):

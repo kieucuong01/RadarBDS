@@ -211,8 +211,8 @@ def test_agent_sources_match_public_pages_and_report_segment_counts(monkeypatch)
     body = client.get("/llms.txt").get_data(as_text=True)
     for item in client.get("/agent/site.json").json["public_sources"]:
         assert item["question"] in body and item["url"] in body
-    for key, fact in zip(keys, ("Đất nền: 64 mẫu đủ giá/m². Giá rao trung vị 22,2 tr/m².",
-                               "Đất nền: 6 mẫu đủ giá/m². Chưa đủ mẫu")):
+    for key, fact in zip(keys, ("Trung vị giá rao đất nền tại Phú Mỹ trong tháng 06/2026 là 22,2 tr/m², tính từ 64 mẫu đất nền đủ giá/m².",
+                               "Đất nền tại Phú Cường trong tháng 06/2026 có 6 mẫu đủ giá/m². Chưa đủ mẫu")):
         line = next(line for line in body.splitlines() if line.endswith("/" + key))
         assert fact in line
         assert fact in client.get("/" + key).get_data(as_text=True)
@@ -318,3 +318,4 @@ def test_live_snapshot_uses_same_projection_count_as_public_feed(monkeypatch):
     html = radar_app.app.test_client().get("/binh-duong/phuong-hiep-thanh").get_data(as_text=True)
     assert "204 tin" in html
     assert "counts" not in calls
+
