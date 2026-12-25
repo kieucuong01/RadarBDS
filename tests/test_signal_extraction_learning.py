@@ -2597,3 +2597,55 @@ def test_replay_parent_branch_20261220_reposted_dh608(listing_id):
         "default_area": "Bến Cát",
     })
     assert record is not None and record["road_name"] is None
+
+
+# Two independent source-backed road-name patterns from the 25/12 review.
+ROAD_IDENTITY_CASES_20261225 = [
+    (95489, "Đường Dx.92. Dt. 6 x70.(410). Thổ cư 70m.\n"
+     "Giá ngop. 2ty7. Đường Phan Đăng Lưu. Vào 500m.", "DX92"),
+    (95492, "- Đường kia morning. Dân cư đông đúc. Tiện ích đầy đủ", None),
+]
+
+
+@pytest.mark.parametrize("listing_id,text,expected", ROAD_IDENTITY_CASES_20261225)
+def test_reviewed_road_identity_20261225(listing_id, text, expected):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("listing_id,text,expected", ROAD_IDENTITY_CASES_20261225)
+def test_normalized_road_identity_20261225(listing_id, text, expected):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/road-identity-control",
+        "title": text, "default_area": "Thủ Dầu Một",
+    })
+    assert record is not None and record["road_name"] == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Đường DX.92", "DX92"),
+    ("DUONG DX.092", "DX92"),
+    ("Mặt tiền đường DX.92; gần đường Phan Đăng Lưu", "DX92"),
+    ("Nhánh DX.92, đường bê tông", "DX92"),
+    ("Gần đường DX.92", None),
+    ("Cách DX.92 100m", None),
+    ("Đất DX.92", None),
+    ("Đường DX.92abc", None),
+    ("Đường DX.92.5", None),
+    ("DT. 92m2", None),
+    ("Đường DX.9", None),
+    ("Gần đường DX.92; đường Hồng Hà", "Hong Ha"),
+    ("Đường DX92", "DX92"),
+    ("Mặt tiền DX092", "DX92"),
+    ("Đường Phan Đăng Lưu", "Phan Dang Luu"),
+    ("Đường kia morning", None),
+    ("DUONG KIA MORNING VAO TAN NOI", None),
+    ("Hẻm kia morning", None),
+    ("Đường kia morning; đường Hồng Hà", "Hong Ha"),
+    ("Đường kia morning; gần đường Hồng Hà", None),
+    ("Đường kia morning; mặt tiền DX92", "DX92"),
+    ("Đường Kia Morning Star", "Kia Morning Star"),
+    ("Đường Kỳ Đồng", "Ky Dong"),
+    ("Đường Đất Cuốc", "Dat Cuoc"),
+])
+def test_road_identity_20261225_controls(text, expected):
+    assert extract_road_name(text) == expected

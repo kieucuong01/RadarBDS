@@ -84,6 +84,14 @@ def extract_road_name(text: str) -> str | None:
             prefix = re.match(r"[a-z]+", code.group(0), re.IGNORECASE).group(0).upper()
             suffix = code.group(2).upper() if code.re is _PROVINCIAL_ROAD_PAT else ""
             return f"{prefix}{int(code.group(1))}{suffix}"
+    # Broker spelling "đường Dx.92" still names a DX street. Require a
+    # road label and an integer code; keep nearby roads/decimal near misses out.
+    for m in re.finditer(
+        r"\b(?:duong|mat\s*tien|mt|nhanh)\s+(?:duong\s+)?"
+        r"dx[ \t]*\.[ \t]*0*(\d{2,3})(?!\w|[.,]\d)", folded,
+    ):
+        if not _has_road_proximity_prefix(folded, m.start()):
+            return f"DX{int(m.group(1))}"
     # Letter-bearing local codes require a road label, not a lot/block label.
     for m in re.finditer(
         r"\b(?:duong|mat\s*tien|mt|nhanh)\s+(?:duong\s+)?"
@@ -290,6 +298,10 @@ def _clean_named_road(value: str) -> str | None:
     if name != "binh duong":
         name = re.sub(r"\b(?:p|tp|tphcm|bd|binh duong)$", "", name).strip()
     if not name:
+        return None
+    # A car model describes access, not a street; do not reject longer names
+    # merely sharing those two words or stop scanning later real candidates.
+    if re.match(r"^kia\s+morning(?:$|\s+(?:vao|di|ra)\b)", name):
         return None
     folded = _ascii_fold(name)
     # Descriptions/CTAs are not street names. ASCII folding also turns nhanh
