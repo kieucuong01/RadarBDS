@@ -1189,6 +1189,19 @@ def extract_road_type(text: str) -> str:
     normalized = unicodedata.normalize("NFKC", text or "")
     t = normalized.lower()
     folded = _ascii_fold(normalized)
+    # Observed concrete typos need a road label and explicit width. Normalize
+    # only existing direct surfacing, not nearby/planned roads or house material.
+    for material in reversed(list(re.finditer(
+        r'\bduong\s+(bettong|be\s+tog|petong)\b'
+        r'\s+\d+(?:[.,]\d+)?\s*m\b(?![²2])', folded,
+    ))):
+        before = re.split(r'[,.;\n\r]', folded[:material.start()])[-1]
+        after = re.split(r'[,.;\n\r]', folded[material.end():])[0]
+        if re.search(r'\b(?:gan|cach|sat|ke|ra|du\s+kien|quy\s+hoach|sap|se)\b', before):
+            continue
+        if re.search(r'\b(?:du\s+kien|quy\s+hoach|sap|se)\b', after):
+            continue
+        folded = folded[:material.start(1)] + 'be tong' + folded[material.end(1):]
     # Existing asphalt frontage can override only weak slash/car-access guesses.
     # Keep concrete/earth, explicit alleys and nearby/planned main roads intact.
     explicit_asphalt = not re.search(

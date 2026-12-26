@@ -2649,3 +2649,105 @@ def test_normalized_road_identity_20261225(listing_id, text, expected):
 ])
 def test_road_identity_20261225_controls(text, expected):
     assert extract_road_name(text) == expected
+
+
+# Three independent 20261226 concrete-surface misspellings, PII-free fragments.
+DEC26_CONCRETE_CASES = [
+    (95585, "Đường Bettong 4m ,xe hơi vào tận nhà", "be_tong"),
+    (95547, "Tổng 150m2- đường bê tôg 4m thông. Gần DH604", "be_tong"),
+    (95555, "1 Xẹt Phan Đăng Lưu , Gần Chợ Bưng Cầu , dân đông , Đường petong 5m rộng", "be_tong"),
+]
+
+
+@pytest.mark.parametrize("listing_id,text,expected", DEC26_CONCRETE_CASES)
+def test_dec26_reviewed_concrete_material_typos(listing_id, text, expected):
+    from cleansing.feature_extractor import extract_road_type
+
+    assert extract_road_type(text) == expected
+
+
+@pytest.mark.parametrize("listing_id,text,expected", DEC26_CONCRETE_CASES)
+@pytest.mark.parametrize("text_field", ["title", "description"])
+def test_dec26_concrete_typos_full_normalization(listing_id, text, expected, text_field):
+    raw = {"source": "facebook", "url": "https://example.invalid/dec26-concrete",
+           "title": "Bán nhà", "description": "", "area_m2": 150.0, "price_ty": 2.0}
+    raw[text_field] = text
+    record = normalize_record(raw)
+    assert record is not None and record["road_type"] == expected
+
+
+@pytest.mark.parametrize("text", [
+    "đường bê tôg 4m thông", "đường BETTONG 4m", "Đường petong 5m rộng",
+])
+def test_dec26_material_typos_are_not_street_names(text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Đường bê tông 4m, xe hơi vào tận nhà", "be_tong"),
+    ("Đường betong 4m, xe hơi vào tận nhà", "be_tong"),
+    ("Đường nhựa 6m, xe hơi vào tận nhà", "duong_nhua"),
+    ("Đường đất 4m", "duong_dat"),
+    ("Nhà khung bettong 4m; đường xe hơi", "hem_xe_hoi"),
+    ("Đường xe hơi, gần đường bettong 4m", "hem_xe_hoi"),
+    ("Đường xe hơi, cách đường bê tôg 4m 100m", "hem_xe_hoi"),
+    ("Đường xe hơi; đường petong 5m dự kiến", "hem_xe_hoi"),
+    ("Đường xe hơi; dự kiến đường petong 5m", "hem_xe_hoi"),
+    ("Hẻm xe hơi, đường bettong 4m", "hem_xe_hoi"),
+    ("Đường petongland 5m", "unknown"),
+    ("Đường petong 5m2", "unknown"),
+])
+def test_dec26_concrete_typo_scope_controls(text, expected):
+    from cleansing.feature_extractor import extract_road_type
+
+    assert extract_road_type(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("đường bê tôg 4m thông; đường Hồng Hà", "Hong Ha"),
+    ("đường bê tôg 4m thông; gần đường Hồng Hà", None),
+    ("Đường Bế Văn Đàn", "Be Van Dan"),
+    ("Đường Bê Tôg Sơn", "Be Tog Son"),
+    ("Đường Petong Sơn", "Petong Son"),
+    ("Đường DX92", "DX92"),
+])
+def test_dec26_material_name_guard_preserves_other_candidates(text, expected):
+    assert extract_road_name(text) == expected
+
+
+# Exact title tail is truncated before the description's width; this is the
+# cause-bearing source fragment for 20261226-150023:95547:road_name.
+def test_dec26_truncated_material_title_is_not_named_street():
+    assert extract_road_name("Tổng 150m2- đường bê tôg") is None
+
+
+def test_dec26_truncated_material_title_full_normalization():
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/dec26-truncated-material",
+        "title": "Tổng 150m2- đường bê tôg",
+        "description": "Tổng 150m2- đường bê tôg 4m thông. Gần DH604",
+        "area_m2": 150.0, "price_ty": 2.0,
+    })
+    assert record is not None and record["road_name"] is None
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Đường bê tôg; đường Hồng Hà", "Hong Ha"),
+    ("Đường bê tôg; gần đường Hồng Hà", None),
+])
+def test_dec26_truncated_material_candidate_does_not_hide_real_names(text, expected):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Đường petong 4,5m dự kiến; đường xe hơi", "hem_xe_hoi"),
+    ("Đường petong 4.5m quy hoạch; đường xe hơi", "hem_xe_hoi"),
+    ("Đường bettong 4,5m, xe hơi vào tận nhà", "be_tong"),
+    ("Đường bê tôg 4.5m thông", "be_tong"),
+    ("Đường petong 5m²", "unknown"),
+    ("Đường petong 5 m2", "unknown"),
+])
+def test_dec26_decimal_width_keeps_planned_surface_guard(text, expected):
+    from cleansing.feature_extractor import extract_road_type
+
+    assert extract_road_type(text) == expected

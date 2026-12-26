@@ -329,6 +329,10 @@ def _clean_named_road(value: str) -> str | None:
         return None
     if re.match(r"^dx\s+(?:nhua|be\s*tong|thong|rong|duong|tai)\b", folded):
         return None
+    # A truncated material typo can end a title before the width in the body.
+    # Reject the exact descriptor, not longer unrelated street-name candidates.
+    if re.fullmatch(r"(?:be\s+tog|bettong|petong)", name):
+        return None
     # Material/access descriptions are not names; keep Dat Cuoc/Dat Moi intact.
     if re.match(r"^(?:duong\s+)?(?:nhua|be\s*tong|dat\s+thong|o to|oto|xe hoi|"
                 r"xe\s+(?:oto|o\s+to)|thong|rong|lon|nho|so)\b", name):
