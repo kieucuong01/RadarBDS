@@ -1335,7 +1335,7 @@ _AUTO_ROAD_RE = re.compile(
 )
 
 # DX road pattern
-_DX_RE = re.compile(r'\b(?:d|đ)x\s*\d{2,3}\b', re.IGNORECASE)
+_DX_RE = re.compile(r'\b(?:d|đ)x\s*\.?\s*\d{2,3}\b', re.IGNORECASE)
 
 # Chỉ dấu "không phải mặt tiền chính" — áp cho cả DX và đường nhựa.
 # (User feedback: "nhánh DX là tier 3", "gần DX65 chứ k phải thuộc DX65",
@@ -1450,6 +1450,15 @@ def extract_road_tier(title: str, description: str = '') -> int:
         9. Không có tín hiệu → 0 (neutral)
     """
     text = unicodedata.normalize("NFKC", title + ' ' + (description or '')).lower()
+    # Nearby district routes also match the broad My Phuoc DH grid pattern.
+    # Exclude only those qualified code mentions from tier evidence; retain
+    # other direct-road mentions and leave location/width extraction untouched.
+    text, nearby_dh_count = re.subn(
+        r'(\b(?:gần|gan|cách|cach|sát|sat)\s+'
+        r'(?:(?:đường|duong)\s+)?(?:(?:lớn|lon)\s+)?)'
+        r'[dđ]h\s*\d{3}\b',
+        ' ', text,
+    )
     title_lower = unicodedata.normalize("NFKC", title or "").lower()
     text_fold = _ascii_fold(text)
     title_fold = _ascii_fold(title_lower)
@@ -1696,6 +1705,18 @@ def extract_road_tier(title: str, description: str = '') -> int:
     # --- Xe máy / hẻm nhỏ → Tier 4 ---
     if _SMALL_ACCESS_RE.search(text):
         return 4
+
+    # A removed nearby DH landmark must not hide a recognized direct concrete
+    # typo road. Reuse the surface guard and keep the existing width threshold.
+    if nearby_dh_count and extract_road_type(text) == 'be_tong':
+        concrete_width = re.search(
+            r'\bduong\s+(?:bettong|be\s+tog|petong)\s+'
+            r'(\d+(?:[.,]\d+)?)\s*m\b(?![²2])', text_fold,
+        )
+        if concrete_width:
+            width = float(concrete_width.group(1).replace(',', '.'))
+            if 1 <= width <= 60:
+                return 3 if width >= 3 else 4
 
     return 0   # không rõ → neutral (treat như Tier 2, không điều chỉnh fair value)
 

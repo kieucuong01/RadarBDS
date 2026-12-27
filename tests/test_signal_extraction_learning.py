@@ -2751,3 +2751,101 @@ def test_dec26_decimal_width_keeps_planned_surface_guard(text, expected):
     from cleansing.feature_extractor import extract_road_type
 
     assert extract_road_type(text) == expected
+
+
+# 27/12: tier attribution uses the direct road, not nearby DH landmarks.
+# Exact reduced, PII-free source fragments; 95489/95705 are one repost pattern.
+CODED_TIER_REVIEW_CASES = [
+    (95519, "Đường nhựa 6m rộng rãi, xe hơi thoải mái.",
+     "Cách DH609 chỉ hơn 200m", 3),
+    (95518, "An Tây, Bến Cát sát đường DH609",
+     "Đường xe hơi khu vực vị trí trung tâm", 3),
+    (95547, "Tổng 150m2- đường bê tôg 4m thông",
+     "vị trí đẹp - gần đường lớn DH604", 3),
+    (95705, "Hiệp An, tdm. Đường Dx.92. Dt. 6 x70.(410).", "", 2),
+    (95489, "Hiệp An, tdm. Đường Dx.92. Dt. 6 x70.(410).", "", 2),
+]
+
+
+@pytest.mark.parametrize("listing_id,title,description,expected", CODED_TIER_REVIEW_CASES)
+def test_coded_tier_reviewed_source_fragments(listing_id, title, description, expected):
+    from cleansing.feature_extractor import extract_road_tier
+    assert extract_road_tier(title, description) == expected
+
+
+@pytest.mark.parametrize("listing_id,title,description,expected", CODED_TIER_REVIEW_CASES)
+def test_coded_tier_reviewed_fragments_full_normalization(listing_id, title, description, expected):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/coded-tier-control",
+        "title": title, "description": description,
+    })
+    assert record is not None and record["road_tier"] == expected
+
+
+@pytest.mark.parametrize("title,description,expected", [
+    ("Đường DH609", "", 2),
+    ("Mặt tiền DH604", "", 2),
+    ("Đường nhựa 6m DH609", "", 2),
+    ("Mặt tiền NE3", "", 1),
+    ("Đường DG3", "", 2),
+    ("Gần chợ; đường DH609", "", 2),
+    ("Cách chợ 200m; mặt tiền DH604", "", 2),
+    ("Cách DH609 200m; mặt tiền DH604", "", 2),
+    ("Mặt tiền DH604", "Gần đường DH609", 2),
+    ("Đường nhựa 6m", "Cách DH609 hơn 200m", 3),
+    ("Đường xe hơi", "sát đường DH609", 3),
+    ("Đường bê tông 4m", "gần đường lớn DH604", 3),
+    ("Đường nhựa 6m", "CACH DUONG LON DH609 200m", 3),
+    ("Đường xe hơi", "GAN DH604", 3),
+    ("Đường xe hơi", "SAT DUONG DH609", 3),
+    ("Đường nhựa 6m", "Cách DH609 200m, gần đường DH604", 3),
+    ("Đường DX92", "", 2),
+    ("Đường ĐX.92", "", 2),
+    ("Đường dx . 092", "", 2),
+    ("Đường DX 092", "", 2),
+    ("Đường xe hơi", "gần đường DX.92", 3),
+    ("Đường xe hơi", "cách DX.92 200m", 3),
+    ("Nhánh đường DX.92", "", 3),
+    ("Hẻm đường DX.92", "", 3),
+    ("Đường DX.9.2", "", 0),
+    ("Đường DX..92", "", 0),
+    ("Đường DX.9200", "", 0),
+    ("Đường DX.92m", "", 0),
+    ("Đường xe hơi", "DT 92 m2", 3),
+])
+def test_coded_tier_direct_nearby_dotted_and_near_miss_controls(title, description, expected):
+    from cleansing.feature_extractor import extract_road_tier
+    assert extract_road_tier(title, description) == expected
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/coded-tier-control",
+        "title": title, "description": description,
+    })
+    assert record is not None and record["road_tier"] == expected
+
+
+@pytest.mark.parametrize("title,description,expected", [
+    ("Đường bê tôg 4m thông", "gần đường lớn DH604", 3),
+    ("Đường bê tôg 2m thông", "gần đường lớn DH604", 4),
+    ("Đường bê tôg 2,5m thông", "gần đường lớn DH604", 4),
+    ("Đường bê tôg 3m thông", "gần đường lớn DH604", 3),
+    ("Đường bê tôg 61m thông", "gần đường lớn DH604", 0),
+    ("Đường xe hơi", "sát đường lớn DH609", 3),
+    ("Đường xe hơi", "SAT DUONG LON DH609", 3),
+    ("Đường nhựa 6m", "gần đường bê tôg 2m. Cách DH609 200m", 3),
+    ("Đường xe hơi", "nhà đổ bê tôg 4m. Cách DH609 200m", 3),
+    ("Đường xe hơi", "đường bê tôg 4m dự kiến. Cách DH609 200m", 3),
+    ("Đường petong 2m xe máy", "gần đường lớn DH604", 4),
+    ("Đường nhựa 5m", "Vị trí đẹp sát DH601", 3),
+])
+def test_coded_tier_masked_landmark_keeps_real_access_constraints(title, description, expected):
+    from cleansing.feature_extractor import extract_road_tier
+    assert extract_road_tier(title, description) == expected
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/coded-tier-constraint",
+        "title": title, "description": description,
+    })
+    # Invalid width leaves the extractor unknown; the existing normalizer's
+    # independent configured-road fallback is out of this repair's scope.
+    # Do not mistake that pre-existing fallback for a newly specified change.
+    normalized_expected = 2 if "61m" in title else expected
+    assert record is not None and record["road_tier"] == normalized_expected
