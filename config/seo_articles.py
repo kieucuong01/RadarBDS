@@ -19973,324 +19973,343 @@ SEO_ARTICLES = {
             {"name": "Mỹ Phước 1, 2, 3 khác nhau thế nào khi xem giá đất", "href": "/tin-tuc/my-phuoc-1-2-3-khac-nhau-the-nao-khi-xem-gia-dat", "url": "https://radarbds.vn/tin-tuc/my-phuoc-1-2-3-khac-nhau-the-nao-khi-xem-gia-dat"}
         ]
     },
-    "ty-le-cat-mau-nha-dat-thu-dau-mot-phuong-nao-can-kiem-tra": {
-        "variant": "knowledge",
-        "path": "/tin-tuc/ty-le-cat-mau-nha-dat-thu-dau-mot-phuong-nao-can-kiem-tra",
-        "title": "Tỷ lệ cắt máu nhà đất Thủ Dầu Một: phường nào cần kiểm tra kỹ? | Radar BDS",
-        "description": "Tỷ lệ tin giảm giá tại 13 phường Thủ Dầu Một là bao nhiêu? Xem riêng đất nền, nhà đất và checklist đọc cờ cắt máu từ dữ liệu giá rao Facebook trước khi liên hệ.",
-        "keywords": "tỷ lệ cắt máu Thủ Dầu Một, tin giảm giá nhà đất, giá đất Thủ Dầu Một, đất nền, nhà đất, Radar BDS",
-        "breadcrumb_label": "Tỷ lệ cắt máu nhà đất Thủ Dầu Một",
-        "hero_badge": "Dữ liệu giá rao · 14 ngày",
-        "hero_title": "Tỷ lệ cắt máu nhà đất Thủ Dầu Một: phường nào cần kiểm tra kỹ?",
-        "hero_text": "Trong 14 ngày từ 28/08 đến 10/09/2026, Radar BDS ghi nhận 40/1.062 tin Facebook ở 13 phường Thủ Dầu Một có cờ giảm giá, tương đương 3,8%. Nhà đất là 4,3%, đất nền 3,2%. Đây là giá rao và dấu hiệu để ưu tiên kiểm tra, không phải giá chốt hay bằng chứng người bán đang kẹt vốn.",
-        "scope_label": "Thủ Dầu Một · 13 phường · dữ liệu Facebook",
-        "map_label": "Tỷ lệ tin giảm giá theo phường",
-        "hero_checks": [
-            "40/1.062 tin có cờ giảm giá trong cửa sổ 14 ngày",
-            "Nhà đất: 26/610 tin, tương đương 4,3%",
-            "Đất nền: 14/432 tin, tương đương 3,2%",
-            "Phú Lợi, Định Hòa và Phú Hòa đáng đặt thứ tự kiểm tra cao hơn khi mẫu đủ lớn"
-        ],
-        "hero_metric": {
-            "label": "Tỷ lệ tin có cờ giảm giá",
-            "value": "3,8%",
-            "delta": "40/1.062 tin",
-            "note": "Giá rao Facebook đang được Radar BDS theo dõi trong 14 ngày"
-        },
-        "primary_cta": "Mở nhóm tin đáng kiểm tra",
-        "primary_href": "/?tab=signals&utm_source=seo&utm_medium=article&utm_campaign=ty_le_cat_mau_tdm_20260910",
-        "secondary_cta": "Đọc báo cáo tháng",
-        "secondary_href": "/bao-cao/bds-binh-duong-thang-07-2026",
-        "property_card": {
-            "status": "Cờ giảm giá — cần kiểm tra thêm",
-            "title": "40 tin trong 14 ngày có cập nhật giảm giá",
-            "price": "3,8% trên tổng 1.062 tin đang theo dõi",
-            "metric_a": "Nhà đất",
-            "metric_a_value": "4,3%",
-            "metric_b": "Đất nền",
-            "metric_b_value": "3,2%"
-        },
-        "value_cards": [
-            {
-                "title": "Đọc tỷ lệ cùng quy mô mẫu",
-                "body": "Hòa Phú có tỷ lệ 10,0% nhưng chỉ có 10 tin. Phú Lợi và Định Hòa có mẫu lớn hơn nên đáng ưu tiên đọc kỹ hơn."
-            },
-            {
-                "title": "Tách đất nền với nhà đất",
-                "body": "Trong snapshot này, cờ giảm giá xuất hiện ở 4,3% tin nhà đất và 3,2% tin đất nền. Gộp hai nhóm sẽ làm sai cách so."
-            },
-            {
-                "title": "Cờ giảm giá không phải kết luận mua",
-                "body": "Giá có thể đổi vì nhiều lý do. Hãy kiểm tra lại diện tích, giá/m², vị trí, pháp lý và giá chốt bằng nguồn độc lập."
-            }
-        ],
-        "dashboard_preview": {
-            "eyebrow": "Từ dữ liệu sang bước kiểm tra",
-            "title": "Mở nhóm tin đáng kiểm tra trên Radar",
-            "body": "Sau khi đọc tỷ lệ theo phường, hãy lọc từng tin theo loại hình và ngân sách thay vì gọi theo một con số chung.",
-            "image": "/static/images/seo/dashboard-preview.png",
-            "alt": "Dashboard Radar BDS lọc tin nhà đất Bình Dương",
-            "cta": "Mở dashboard",
-            "metrics": [
-                {"value": "13 phường", "label": "so sánh trong snapshot"},
-                {"value": "2 nhóm", "label": "đất nền và nhà đất"},
-                {"value": "14 ngày", "label": "cửa sổ dữ liệu"}
-            ]
-        },
-        "market_snapshot": {
-            "eyebrow": "Snapshot 28/08–10/09/2026",
-            "title": "Tỷ lệ tin giảm giá theo phường",
-            "body": "Bảng này dùng tổng số tin Facebook đang theo dõi làm mẫu số. Các con số là số tin/listing rows, có thể gồm bài đăng lại của cùng một bất động sản.",
-            "columns": ["Phường", "Tin theo dõi", "Tin giảm giá", "Tỷ lệ", "Dấu hiệu"],
-            "rows": [
-                {"area": "Phú Lợi", "price": "74", "tracked": "5", "signal": "6,8%", "area_m2": "12"},
-                {"area": "Định Hòa", "price": "106", "tracked": "6", "signal": "5,7%", "area_m2": "40"},
-                {"area": "Phú Hòa", "price": "144", "tracked": "8", "signal": "5,6%", "area_m2": "23"},
-                {"area": "Phú Mỹ", "price": "200", "tracked": "8", "signal": "4,0%", "area_m2": "48"},
-                {"area": "Hiệp An", "price": "90", "tracked": "3", "signal": "3,3%", "area_m2": "8"}
-            ],
-            "cards": [
-                {"title": "Toàn vùng", "value": "40/1.062 tin", "body": "Tỷ lệ chung 3,8%"},
-                {"title": "Nhóm cần đọc kỹ", "value": "Phú Lợi 6,8%", "body": "74 tin, mẫu đủ lớn hơn Hòa Phú"},
-                {"title": "Không gộp loại hình", "value": "4,3% / 3,2%", "body": "Nhà đất / đất nền"}
-            ]
-        },
-        "local_links_title": "Mở dữ liệu liên quan",
-        "local_links": [
-            {
-                "label": "Mở dashboard Săn Deal",
-                "href": "/?tab=signals&utm_source=seo&utm_medium=article&utm_campaign=ty_le_cat_mau_tdm_20260910",
-                "description": "Lọc tin đáng kiểm tra theo phường, loại hình và ngân sách."
-            },
-            {
-                "label": "Tổng quan nhà đất Bình Dương",
-                "href": "/binh-duong",
-                "description": "Xem các khu vực và dữ liệu BĐS Bình Dương trước khi đi sâu."
-            },
-            {
-                "label": "Cách định giá nhà đất bằng giá rao",
-                "href": "/tin-tuc/cach-dinh-gia-nha-dat-binh-duong-bang-gia-rao-theo-phuong",
-                "description": "Đọc giá rao theo phường, loại hình và mốc so sánh phù hợp."
-            },
-            {
-                "label": "MOS là gì trên Radar BDS?",
-                "href": "/tin-tuc/mos-la-gi-loc-tin-duoi-gia-co-so",
-                "description": "Hiểu thêm một lớp lọc khác trước khi mở từng tin."
-            },
-            {
-                "label": "Báo cáo thị trường Thủ Dầu Một",
-                "href": "/bao-cao/bds-binh-duong-thang-07-2026",
-                "description": "So sánh nguồn cung, giá rao và dấu hiệu theo kỳ báo cáo."
-            },
-            {
-                "label": "Công cụ định giá BĐS",
-                "href": "/dinh-gia-bds",
-                "description": "Dùng thêm một mốc tham khảo, không thay thẩm định chính thức."
-            }
-        ],
-        "process_title": "Cách đọc một tin có cờ giảm giá",
-        "process": [
-            {"title": "1. Xác định loại hình", "body": "Chọn đất nền hoặc nhà đất trước khi so giá và tỷ lệ giảm."},
-            {"title": "2. Kiểm tra giá/m²", "body": "Đối chiếu giá/m², tổng giá và diện tích với các tin cùng phường."},
-            {"title": "3. Xác minh lý do", "body": "Hỏi lại thời điểm giảm, vị trí, giấy tờ, đường vào và giá có còn hiệu lực không."}
-        ],
-        "faq": [
-            {
-                "q": "Cắt máu trong bài này có nghĩa là gì?",
-                "a": "Trong bài, cắt máu là cách gọi dễ hiểu cho tin có cờ price_dropped=1 trong dữ liệu Radar BDS. Cờ này cho biết tin có ghi nhận giảm giá so với lần theo dõi trước; nó không chứng minh người bán đang kẹt vốn hay giá đã rẻ hơn giá thị trường."
-            },
-            {
-                "q": "Phường nào có tỷ lệ tin giảm giá cao nhất?",
-                "a": "Hòa Phú đứng đầu với 1/10 tin, tương đương 10,0%, nhưng mẫu chỉ có 10 tin nên chưa nên kết luận. Nếu xét cả tỷ lệ và quy mô mẫu, Phú Lợi là 5/74 tin, Định Hòa 6/106 tin và Phú Hòa 8/144 tin đáng đặt thứ tự kiểm tra cao hơn."
-            },
-            {
-                "q": "Vì sao phải tách đất nền và nhà đất?",
-                "a": "Hai nhóm có giá/m², tổng giá và nhu cầu khác nhau. Trong cùng snapshot, đất nền có 14/432 tin giảm giá, còn nhà đất có 26/610 tin. So riêng giúp bạn tránh lấy nhịp giá của nhà đất để đánh giá đất nền hoặc ngược lại."
-            },
-            {
-                "q": "Tin giảm giá có phải là tin nên mua không?",
-                "a": "Không. Đây chỉ là dấu hiệu để ưu tiên kiểm tra. Bạn vẫn cần đối chiếu giá rao cùng loại hình, kiểm tra pháp lý và quy hoạch, xem hiện trạng, rồi xác minh giá chốt trước khi giao dịch."
-            },
-            {
-                "q": "Dữ liệu trong bài được cập nhật khi nào?",
-                "a": "Snapshot được truy vấn từ listings nguồn Facebook, chỉ lấy tin đang theo dõi với is_active=1, không bị loại bởi is_blacklisted hoặc review_hidden, trong cửa sổ từ 28/08 đến hết 10/09/2026. Đây là giá rao, không phải giá giao dịch."
-            }
-        ],
-        "article": {
-            "published_at": "2026-09-10",
-            "modified_at": "2026-09-10",
-            "intro": [
-                "Trong 14 ngày từ 28/08 đến 10/09/2026, Radar BDS ghi nhận 40/1.062 tin Facebook ở 13 phường Thủ Dầu Một có cờ giảm giá, tương đương 3,8%. Nhà đất là 4,3%, đất nền 3,2%. Đây là giá rao và dấu hiệu để ưu tiên kiểm tra, không phải giá chốt hay bằng chứng người bán đang kẹt vốn."
-            ],
-            "summary_cards": [
-                {"label": "Tin Facebook theo dõi", "value": "1.062", "note": "13 phường, cửa sổ 14 ngày"},
-                {"label": "Có cờ giảm giá", "value": "40 tin · 3,8%", "note": "Tính trên tổng tin trong snapshot"},
-                {"label": "Đất nền", "value": "14/432 · 3,2%", "note": "Chỉ tính property_type = dat_nen"},
-                {"label": "Nhà đất", "value": "26/610 · 4,3%", "note": "Chỉ tính property_type = nha_dat"}
-            ],
-            "charts": [
-                {
-                    "eyebrow": "Nhìn nhanh theo tỷ lệ",
-                    "title": "Nhóm phường có tỷ lệ giảm giá cao và mẫu đủ đọc",
-                    "note": "Không xếp Hòa Phú vào nhóm chính vì chỉ có 10 tin; tỷ lệ cao nhưng mẫu nhỏ.",
-                    "alt": "Biểu đồ thanh tỷ lệ tin giảm giá tại Phú Lợi, Tân An, Định Hòa, Phú Hòa, Tương Bình Hiệp và Phú Mỹ",
-                    "rows": [
-                        {"label": "Phú Lợi", "value_label": "6,8% · 5/74", "width": 100, "color": "#0f766e"},
-                        {"label": "Tân An", "value_label": "6,1% · 2/33", "width": 90, "color": "#0f766e"},
-                        {"label": "Định Hòa", "value_label": "5,7% · 6/106", "width": 84, "color": "#0f766e"},
-                        {"label": "Phú Hòa", "value_label": "5,6% · 8/144", "width": 82, "color": "#0f766e"},
-                        {"label": "Tương Bình Hiệp", "value_label": "5,5% · 3/55", "width": 81, "color": "#0f766e"},
-                        {"label": "Phú Mỹ", "value_label": "4,0% · 8/200", "width": 59, "color": "#0f766e"}
-                    ]
-                }
-            ],
-            "data_tables": [
-                {
-                    "eyebrow": "Bảng 1 · Toàn vùng",
-                    "title": "Tỷ lệ tin giảm giá theo 13 phường",
-                    "note": "Tỷ lệ = tin có cờ price_dropped=1 chia cho tổng tin trong cùng snapshot. Số liệu là listing rows, có thể gồm bài đăng lại của cùng một bất động sản.",
-                    "columns": [
-                        {"key": "ward", "label": "Phường"},
-                        {"key": "tracked", "label": "Tin theo dõi"},
-                        {"key": "dropped", "label": "Tin giảm giá"},
-                        {"key": "rate", "label": "Tỷ lệ"},
-                        {"key": "notable", "label": "Dấu hiệu"}
-                    ],
-                    "rows": [
-                        {"ward": "Toàn 13 phường", "tracked": "1.062", "dropped": "40", "rate": "3,8%", "notable": "253"},
-                        {"ward": "Phú Mỹ", "tracked": "200", "dropped": "8", "rate": "4,0%", "notable": "48"},
-                        {"ward": "Phú Hòa", "tracked": "144", "dropped": "8", "rate": "5,6%", "notable": "23"},
-                        {"ward": "Định Hòa", "tracked": "106", "dropped": "6", "rate": "5,7%", "notable": "40"},
-                        {"ward": "Phú Lợi", "tracked": "74", "dropped": "5", "rate": "6,8%", "notable": "12"},
-                        {"ward": "Hiệp An", "tracked": "90", "dropped": "3", "rate": "3,3%", "notable": "8"},
-                        {"ward": "Tương Bình Hiệp", "tracked": "55", "dropped": "3", "rate": "5,5%", "notable": "4"},
-                        {"ward": "Chánh Mỹ", "tracked": "53", "dropped": "2", "rate": "3,8%", "notable": "17"},
-                        {"ward": "Tân An", "tracked": "33", "dropped": "2", "rate": "6,1%", "notable": "3"},
-                        {"ward": "Phú Tân", "tracked": "132", "dropped": "1", "rate": "0,8%", "notable": "77"},
-                        {"ward": "Hiệp Thành", "tracked": "123", "dropped": "1", "rate": "0,8%", "notable": "11"},
-                        {"ward": "Hòa Phú", "tracked": "10", "dropped": "1", "rate": "10,0%", "notable": "4"},
-                        {"ward": "Chánh Nghĩa", "tracked": "29", "dropped": "0", "rate": "0,0%", "notable": "4"},
-                        {"ward": "Phú Cường", "tracked": "13", "dropped": "0", "rate": "0,0%", "notable": "2"}
-                    ]
-                },
-                {
-                    "eyebrow": "Bảng 2 · Tách loại hình",
-                    "title": "Giá rao trung vị và cờ giảm giá ở nhóm có nhiều tin",
-                    "note": "Giá luôn đi cùng loại hình. Trung vị nghĩa là một nửa số tin thấp hơn mức này và một nửa cao hơn; đây vẫn là giá rao, không phải giá chốt.",
-                    "columns": [
-                        {"key": "ward", "label": "Phường"},
-                        {"key": "type", "label": "Loại hình"},
-                        {"key": "tracked", "label": "Tin"},
-                        {"key": "dropped", "label": "Giảm giá"},
-                        {"key": "rate", "label": "Tỷ lệ"},
-                        {"key": "median_m2", "label": "Giá trung vị/m²"},
-                        {"key": "median_total", "label": "Tổng giá trung vị"}
-                    ],
-                    "rows": [
-                        {"ward": "Phú Hòa", "type": "Đất nền", "tracked": "36", "dropped": "1", "rate": "2,8%", "median_m2": "28,6 tr/m²", "median_total": "3,09 tỷ"},
-                        {"ward": "Phú Hòa", "type": "Nhà đất", "tracked": "105", "dropped": "7", "rate": "6,7%", "median_m2": "44,0 tr/m²", "median_total": "3,89 tỷ"},
-                        {"ward": "Định Hòa", "type": "Đất nền", "tracked": "51", "dropped": "2", "rate": "3,9%", "median_m2": "15,0 tr/m²", "median_total": "1,95 tỷ"},
-                        {"ward": "Định Hòa", "type": "Nhà đất", "tracked": "50", "dropped": "4", "rate": "8,0%", "median_m2": "26,5 tr/m²", "median_total": "2,65 tỷ"},
-                        {"ward": "Phú Lợi", "type": "Đất nền", "tracked": "38", "dropped": "2", "rate": "5,3%", "median_m2": "27,7 tr/m²", "median_total": "3,38 tỷ"},
-                        {"ward": "Phú Lợi", "type": "Nhà đất", "tracked": "32", "dropped": "3", "rate": "9,4%", "median_m2": "48,2 tr/m²", "median_total": "4,15 tỷ"},
-                        {"ward": "Phú Mỹ", "type": "Đất nền", "tracked": "72", "dropped": "4", "rate": "5,6%", "median_m2": "20,9 tr/m²", "median_total": "2,29 tỷ"},
-                        {"ward": "Phú Mỹ", "type": "Nhà đất", "tracked": "124", "dropped": "4", "rate": "3,2%", "median_m2": "39,0 tr/m²", "median_total": "3,40 tỷ"},
-                        {"ward": "Hiệp An", "type": "Đất nền", "tracked": "20", "dropped": "0", "rate": "0,0%", "median_m2": "11,4 tr/m²", "median_total": "1,85 tỷ"},
-                        {"ward": "Hiệp An", "type": "Nhà đất", "tracked": "70", "dropped": "3", "rate": "4,3%", "median_m2": "24,9 tr/m²", "median_total": "2,39 tỷ"},
-                        {"ward": "Phú Tân", "type": "Đất nền", "tracked": "90", "dropped": "1", "rate": "1,1%", "median_m2": "20,0 tr/m²", "median_total": "2,50 tỷ"},
-                        {"ward": "Phú Tân", "type": "Nhà đất", "tracked": "40", "dropped": "0", "rate": "0,0%", "median_m2": "34,4 tr/m²", "median_total": "3,10 tỷ"}
-                    ]
-                }
-            ],
-            "sections": [
-                {
-                    "id": "ty-le-toan-vung",
-                    "heading": "Tỷ lệ giảm giá toàn vùng là 3,8%, nhưng không nên nhìn mỗi tỷ lệ",
-                    "paragraphs": [
-                        "Trong 1.062 tin Facebook đang được theo dõi ở 13 phường Thủ Dầu Một, có 40 tin được gắn cờ giảm giá trong cửa sổ 14 ngày. Con số này tương đương 3,8%. Có 253 tin thuộc nhóm dấu hiệu đáng chú ý khi tính cả cờ is_hot và price_dropped; hai khái niệm này không đồng nghĩa với việc tin chắc chắn rẻ.",
-                        "Tỷ lệ giúp bạn quyết định mở khu nào trước, không giúp bạn kết luận nên mua khu nào. Một phường có 1 tin giảm trên 10 tin sẽ ra 10,0%, nhưng độ chắc của tỷ lệ thấp hơn phường có 8 tin giảm trên 144 tin. Vì vậy, luôn đọc cả tỷ lệ và số tin làm mẫu."
-                    ],
-                    "bullets": [
-                        "Mẫu số là tin/listing rows đang theo dõi, không phải số lô duy nhất.",
-                        "Cờ giảm giá phản ánh thay đổi trong dữ liệu theo dõi, không phải xác nhận giá chốt.",
-                        "Tỷ lệ thấp không có nghĩa là khu đó không có tin cần kiểm tra."
-                    ]
-                },
-                {
-                    "id": "phuong-can-uu-tien",
-                    "heading": "Phú Lợi, Định Hòa và Phú Hòa đáng đặt thứ tự kiểm tra cao hơn",
-                    "paragraphs": [
-                        "Phú Lợi có 5/74 tin giảm giá, tương đương 6,8%; Định Hòa có 6/106 tin, tương đương 5,7%; Phú Hòa có 8/144 tin, tương đương 5,6%. Đây là các nhóm có tỷ lệ cao hơn mức chung 3,8% và mẫu đủ lớn để mở dashboard kiểm tra tiếp.",
-                        "Hòa Phú đứng ở mức 10,0% nhưng chỉ có 10 tin trong snapshot. Tân An là 2/33 tin, tương đương 6,1%, còn Tương Bình Hiệp là 3/55 tin, tương đương 5,5%. Các tỷ lệ này nên được dùng để sắp thứ tự đọc tin, không dùng để xếp hạng cơ hội đầu tư."
-                    ],
-                    "bullets": [
-                        "Ưu tiên nơi có tỷ lệ cao và số tin không quá nhỏ.",
-                        "Mở từng tin để xem giá tổng, diện tích và giá/m² sau khi giảm.",
-                        "So với tin cùng loại hình trong cùng phường, không so với một tin bất kỳ.",
-                        "Nếu tỷ lệ cao nhưng mẫu nhỏ, giữ ở nhóm cần theo dõi thêm."
-                    ]
-                },
-                {
-                    "id": "tach-loai-hinh",
-                    "heading": "Nhà đất có tỷ lệ giảm giá cao hơn đất nền trong snapshot",
-                    "paragraphs": [
-                        "Trong nhóm được phân loại rõ, đất nền có 14/432 tin giảm giá, tương đương 3,2%. Nhà đất có 26/610 tin, tương đương 4,3%. Chênh lệch này không đủ để nói nhà đất luôn dễ thương lượng hơn; nó chỉ cho biết hai nhóm đang có nhịp thay đổi khác nhau trong cửa sổ dữ liệu này.",
-                        "Ở Phú Lợi, nhà đất có 3/32 tin giảm giá, tương đương 9,4%, trong khi đất nền là 2/38 tin, tương đương 5,3%. Ở Định Hòa, nhà đất là 4/50 tin, tương đương 8,0%, còn đất nền là 2/51 tin, tương đương 3,9%. Khi xem giá, nhà đất Phú Lợi có giá trung vị khoảng 48,2 tr/m² và 4,15 tỷ; đất nền Phú Lợi khoảng 27,7 tr/m² và 3,38 tỷ."
-                    ],
-                    "bullets": [
-                        "Đất nền và nhà đất có tổng giá, diện tích và cách định giá khác nhau.",
-                        "Giá trung vị nhà đất Phú Hòa trong snapshot là 44,0 tr/m²; đất nền là 28,6 tr/m².",
-                        "Không lấy tỷ lệ giảm của nhà đất để suy ra giá đất nền cùng phường."
-                    ]
-                },
-                {
-                    "id": "doc-co-giam-gia",
-                    "heading": "Một tin giảm giá cần kiểm tra những gì?",
-                    "paragraphs": [
-                        "Cờ giảm giá chỉ trả lời câu hỏi “tin có thay đổi giá hay không”. Nó chưa trả lời vì sao giảm, mức giá mới có còn hiệu lực không, tài sản có đúng vị trí mô tả không, hay pháp lý đã đủ để giao dịch chưa. Đây là lý do bài viết không gọi các tin này là cơ hội mua.",
-                        "Với một tin đất nền, hãy đối chiếu diện tích, giá/m², thổ cư, đường vào và các tin đất nền lân cận. Với một tin nhà đất, thêm hiện trạng nhà, diện tích sử dụng, tình trạng giấy tờ và chi phí sửa chữa. Giá rao mới chỉ là điểm bắt đầu của cuộc kiểm tra."
-                    ],
-                    "bullets": [
-                        "Xác nhận thời điểm và mức giá sau khi giảm.",
-                        "Tách đất nền hay nhà đất trước khi so sánh.",
-                        "Kiểm tra vị trí, diện tích, đường vào và thông tin pháp lý.",
-                        "Hỏi giá chốt tham khảo và xác minh độc lập trước khi đặt cọc."
-                    ]
-                },
-                {
-                    "id": "dung-radar",
-                    "heading": "Dùng Radar để lọc thứ tự, không thay việc thẩm định",
-                    "paragraphs": [
-                        "Bạn có thể mở nhóm tin đáng kiểm tra trên Radar, chọn đúng phường rồi tách đất nền và nhà đất. Nếu đang so mức giá, hãy đọc thêm bài hướng dẫn định giá bằng giá rao và dùng công cụ định giá như một mốc tham khảo; đừng xem một cờ giảm giá là kết luận cuối cùng.",
-                        "Nguồn của snapshot là listings Facebook với source='facebook', is_active=1, is_blacklisted=0 và review_hidden=0, truy vấn từ 28/08 đến hết 10/09/2026. Radar BDS là bộ lọc dữ liệu ban đầu, không thay thẩm định pháp lý, quy hoạch hay cam kết lợi nhuận."
-                    ],
-                    "bullets": [
-                        "Mở dashboard để lọc tin theo phường và loại hình.",
-                        "Đọc giá trung vị cùng loại hình trước khi gọi môi giới.",
-                        "Xác minh thực địa, pháp lý, quy hoạch và giá chốt bằng nguồn độc lập."
-                    ]
-                }
-            ],
-            "checklist": [
-                "Đã hiểu 3,8% là tỷ lệ tin có cờ giảm giá trong cửa sổ 14 ngày, không phải tỷ lệ bất động sản chắc chắn đang bán tháo.",
-                "Đã đọc cả số tin làm mẫu, không chỉ nhìn phường có tỷ lệ cao nhất.",
-                "Đã tách đất nền và nhà đất trước khi so giá và tỷ lệ.",
-                "Đã kiểm tra giá tổng, giá/m², diện tích, vị trí và thông tin pháp lý của từng tin.",
-                "Đã nhớ rằng giá rao không phải giá chốt giao dịch."
-            ]
-        },
-        "final_cta": {
-            "title": "Mở Radar để kiểm tra từng tin giảm giá",
-            "body": "Bắt đầu với Phú Lợi, Định Hòa hoặc Phú Hòa, sau đó tách đất nền và nhà đất để đọc đúng mức giá.",
-            "button": "Mở nhóm tin đáng kiểm tra",
-            "button_href": "/?tab=signals&utm_source=seo&utm_medium=article&utm_campaign=ty_le_cat_mau_tdm_20260910"
-        },
-        "breadcrumbs": [
-            {"name": "Trang chủ", "href": "/", "url": "https://radarbds.vn/"},
-            {"name": "Tin tức", "href": "/tin-tuc", "url": "https://radarbds.vn/tin-tuc"},
-            {"name": "Tỷ lệ cắt máu nhà đất Thủ Dầu Một", "href": "/tin-tuc/ty-le-cat-mau-nha-dat-thu-dau-mot-phuong-nao-can-kiem-tra", "url": "https://radarbds.vn/tin-tuc/ty-le-cat-mau-nha-dat-thu-dau-mot-phuong-nao-can-kiem-tra"}
-        ]
-    },
+    "ty-le-cat-mau-nha-dat-thu-dau-mot-phuong-nao-can-kiem-tra": {'variant': 'knowledge',
+         'path': '/tin-tuc/ty-le-cat-mau-nha-dat-thu-dau-mot-phuong-nao-can-kiem-tra',
+         'title': 'Tỷ lệ tin giảm giá Thủ Dầu Một: đọc đúng | Radar BDS',
+         'description': 'Tỷ lệ tin giảm giá Thủ Dầu Một khác mức giảm của một lô thế nào? Xem ví dụ giả định, '
+                        'cách kiểm mẫu số, kỳ và loại tài sản trước khi chọn tin để hỏi lại.',
+         'keywords': 'tỷ lệ tin giảm giá Thủ Dầu Một, tỷ lệ cắt máu Thủ Dầu Một, phần trăm giảm giá nhà đất, '
+                     'điểm phần trăm, đọc dữ liệu giá rao',
+         'breadcrumb_label': 'Đọc tỷ lệ tin giảm giá Thủ Dầu Một',
+         'hero_badge': 'Hướng dẫn đọc tỷ lệ',
+         'hero_title': 'Tỷ lệ tin giảm giá Thủ Dầu Một: khác mức giảm thế nào?',
+         'hero_text': 'Tỷ lệ tin giảm giá cho biết bao nhiêu tin trong một nhóm được ghi nhận giảm, không cho '
+                      'biết mỗi tài sản giảm bao nhiêu tiền. Khi đọc nhà đất Thủ Dầu Một, hãy kiểm mẫu số, kỳ '
+                      'và loại tài sản. Một tỷ lệ cao chưa chứng minh người bán lỗ hoặc đất đang rẻ.',
+         'scope_label': 'Thủ Dầu Một · Hướng dẫn đọc tin giảm giá',
+         'hero_checks': ['Tỷ lệ tin khác mức giảm giá',
+                         'Ghi rõ mẫu số và kỳ',
+                         'Chưa có lịch sử thì chưa kết luận'],
+         'map_label': 'Tin tức / Đọc tỷ lệ tin giảm giá',
+         'hero_metric': {'label': 'Trước khi đọc phần trăm',
+                         'value': 'Hỏi mẫu số',
+                         'delta': 'Đếm tin hay tính giá?',
+                         'note': 'Hướng dẫn, không phải thống kê địa bàn mới.'},
+         'primary_cta': 'Xem phiếu đọc tỷ lệ',
+         'primary_href': '#phieu-doc-ty-le',
+         'secondary_cta': 'Kiểm tra hai mốc giá của cùng lô',
+         'secondary_href': '/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia',
+         'next_step_text': 'Nút dưới mở phiếu đọc tỷ lệ ngay trong bài, không mở danh sách tin giảm giá hoặc '
+                           'kết quả định giá. Ghi phần đã biết và câu hỏi còn thiếu trước khi dùng một con số '
+                           'để chọn nơi đi xem.',
+         'property_card': {'status': 'Hướng dẫn rà ngày 28/12/2026',
+                           'title': 'Biết phần trăm đang đo điều gì',
+                           'price': 'Số tin giảm không phải số tiền giảm, giá giao dịch hay bằng chứng bán '
+                                    'tháo.',
+                           'metric_a': 'Tỷ lệ tin',
+                           'metric_a_value': 'Đếm trong một nhóm',
+                           'metric_b': 'Mức giảm',
+                           'metric_b_value': 'So hai giá cùng lô'},
+         'value_cards': [],
+         'source_note': 'Radar BDS rà nội dung ngày 28/12/2026. Đây là hướng dẫn đọc tỷ lệ, không công bố giá '
+                        'mới hoặc số tin hiện hành. Các số trong bảng và hình là giả định; nguồn phương pháp '
+                        'và giới hạn ở cuối bài.',
+         'hide_lead_capture': True,
+         'local_links_title': 'Đọc tiếp theo câu hỏi còn thiếu',
+         'local_links': [{'label': 'Tin giảm giá: có đúng cùng một lô?',
+                          'href': '/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia',
+                          'description': 'Đối chiếu vị trí, diện tích, điều kiện và hai mốc quan sát trước khi '
+                                         'nối lịch sử giá.'},
+                         {'label': 'Giá rao khác giá giao dịch thế nào?',
+                          'href': '/tin-tuc/gia-rao-khac-gia-giao-dich-the-nao',
+                          'description': 'Phân biệt mức đang chào với giá giao dịch đã được xác minh.'},
+                         {'label': 'Đọc giá/m² đất nền',
+                          'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
+                          'description': 'Giữ đúng diện tích dùng làm mẫu số khi tính đơn giá.'},
+                         {'label': 'Kiểm hai nguồn trước khi so giá',
+                          'href': '/tin-tuc/cach-xem-gia-dat-binh-duong-khong-bi-so-sai',
+                          'description': 'Đối chiếu phạm vi, kỳ và nhóm tài sản, không lấy bảng rộng thay giá '
+                                         'một lô.'}],
+         'faq': [{'q': 'Tỷ lệ tin giảm giá có phải là phần trăm giá đất đã giảm không?',
+                  'a': 'Không. Trong ví dụ giả định, 4 hồ sơ giảm trong nhóm 80 hồ sơ đủ điều kiện cho tỷ lệ '
+                       '5%. Con số này đếm hồ sơ, không nói mỗi lô giảm 5% và không phải mức giảm giá đất Thủ '
+                       'Dầu Một.'},
+                 {'q': 'Tin ghi cắt máu có chứng minh người bán đang lỗ không?',
+                  'a': 'Không. Đây là lời người đăng. Chưa biết giá mua, chi phí và giao dịch thực tế thì chưa '
+                       'xác nhận lỗ; hai mốc giá rao của cùng lô chỉ cho thấy mức chào đã thay đổi nếu dữ kiện '
+                       'được đối chiếu đầy đủ.'},
+                 {'q': 'Chưa có giá cũ thì có được ghi tin không giảm giá không?',
+                  'a': 'Không. Chưa có giá cũ là chưa đủ dữ liệu để kết luận, không phải không giảm. Cần ghi '
+                       'riêng phần thiếu lịch sử, không tự điền giá cũ hay gán tỷ lệ bằng 0.'},
+                 {'q': 'Từ 5% lên 8% là tăng 3% hay 3 điểm phần trăm?',
+                  'a': 'Trong ví dụ giả định, chênh lệch là 3 điểm phần trăm. Đó là hiệu hai tỷ lệ, không phải '
+                       'mức tăng giá hoặc mức giảm giá của một lô. Muốn so hai kỳ còn cần cùng cách chọn mẫu '
+                       'và phạm vi.'},
+                 {'q': 'Hiện phường nào ở Thủ Dầu Một có tỷ lệ tin giảm giá cao hơn?',
+                  'a': 'Bài chưa có nhóm dữ liệu mới đã đối soát để trả lời. Không dùng xếp hạng cũ để chọn '
+                       'phường hôm nay. Nút cuối bài mở phiếu đọc tỷ lệ, không mở danh sách tin giảm giá đã '
+                       'được xác nhận.'}],
+         'article': {'published_at': '2026-09-10',
+                     'modified_at': '2026-12-28',
+                     'table_context': 'illustrative',
+                     'intro': ['Tỷ lệ tin giảm giá cho biết bao nhiêu tin trong một nhóm được ghi nhận giảm, '
+                               'không cho biết mỗi tài sản giảm bao nhiêu tiền. Khi đọc nhà đất Thủ Dầu Một, '
+                               'hãy kiểm mẫu số, kỳ và loại tài sản. Một tỷ lệ cao chưa chứng minh người bán '
+                               'lỗ hoặc đất đang rẻ.',
+                               'Bài gỡ các tổng số, giá và xếp hạng phường từ bản tháng 9 vì chưa đủ bằng '
+                               'chứng để giữ làm mốc cho người mua. Phần dưới giải thích cách đọc một tỷ lệ và '
+                               'chỉ ra thông tin cần hỏi lại; không xác nhận nơi nào đang giảm nhiều hoặc có '
+                               'danh sách đất còn bán.'],
+                     'summary_cards': [{'label': 'Tỷ lệ tin',
+                                        'value': 'Đếm hồ sơ',
+                                        'note': 'Tử số và mẫu số phải thuộc cùng nhóm theo dõi.'},
+                                       {'label': 'Mức giảm giá',
+                                        'value': 'So giá cũ, mới',
+                                        'note': 'Cần đúng cùng lô, cùng phạm vi bán và điều kiện.'},
+                                       {'label': 'Chưa có lịch sử',
+                                        'value': 'Chưa biết',
+                                        'note': 'Không tự coi là không giảm hoặc thay bằng 0.'}],
+                     'illustration': {'src': '/static/images/seo/drop-rate-20261228.webp',
+                                      'width': 1200,
+                                      'height': 680,
+                                      'alt': 'Ba ví dụ giả định: 4 trên 80 hồ sơ bằng 5%; giá từ 2.500 xuống '
+                                             '2.250 triệu giảm 10%; tỷ lệ 5% lên 8% chênh 3 điểm phần trăm.',
+                                      'caption': 'Sơ đồ gốc do Radar BDS thiết kế ngày 28/12/2026. Các số đều '
+                                                 'giả định để phân biệt đại lượng, không phải ảnh chụp dữ liệu '
+                                                 'thị trường, tin rao hoặc giá đất Thủ Dầu Một. Các khối là '
+                                                 'thẻ giải thích, không phải biểu đồ theo tỷ lệ.'},
+                     'data_tables': [{'eyebrow': 'Ví dụ giả định · không phải số liệu địa bàn',
+                                      'title': 'Ba con số phần trăm, ba ý nghĩa khác nhau',
+                                      'note': 'Toàn bộ số là giả định. Nhóm đầu có 80 hồ sơ đã đối chiếu, mỗi '
+                                              'hồ sơ ứng với một lô và đều có hai mốc giá so được; 4 hồ sơ ghi '
+                                              'nhận giá giảm. Ví dụ giá và ví dụ chênh tỷ lệ ở hai dòng sau là '
+                                              'độc lập.',
+                                      'columns': [{'key': 'measure', 'label': 'Đại lượng'},
+                                                  {'key': 'formula', 'label': 'Phép tính giả định'},
+                                                  {'key': 'meaning', 'label': 'Đọc đúng'}],
+                                      'rows': [{'measure': 'Tỷ lệ hồ sơ ghi nhận giảm giá',
+                                                'formula': '4 / 80 × 100 = 5%',
+                                                'meaning': '5% hồ sơ trong nhóm quan sát; không phải mỗi lô '
+                                                           'giảm 5%.'},
+                                               {'measure': 'Mức giảm giá rao một lô',
+                                                'formula': '(2.500 − 2.250) / 2.500 × 100 = 10%',
+                                                'meaning': 'Giảm 250 triệu đồng, bằng 10% giá cũ, nếu đúng '
+                                                           'cùng tài sản và điều kiện.'},
+                                               {'measure': 'Chênh lệch hai tỷ lệ',
+                                                'formula': '8% − 5% = 3 điểm phần trăm',
+                                                'meaning': 'Hiệu hai tỷ lệ; không phải giá đất tăng hoặc giảm '
+                                                           '3%.'}]},
+                                     {'eyebrow': 'Ví dụ giả định · tách loại tài sản',
+                                      'title': 'Không lấy tỷ lệ chung thay cho tỷ lệ đất nền',
+                                      'note': 'Nhóm giả định cùng kỳ, cùng cách quan sát, mỗi hồ sơ là một lô '
+                                              'đã đối chiếu và có đủ hai mốc. Không phải tin đang bán, giá đất '
+                                              'Thủ Dầu Một hoặc thống kê của Radar.',
+                                      'columns': [{'key': 'type', 'label': 'Nhóm minh họa'},
+                                                  {'key': 'reduced', 'label': 'Hồ sơ ghi nhận giảm'},
+                                                  {'key': 'eligible', 'label': 'Hồ sơ đủ điều kiện'},
+                                                  {'key': 'rate', 'label': 'Tỷ lệ'}],
+                                      'rows': [{'type': 'Đất nền (giả định)',
+                                                'reduced': '4',
+                                                'eligible': '80',
+                                                'rate': '5%'},
+                                               {'type': 'Nhà đất (giả định)',
+                                                'reduced': '3',
+                                                'eligible': '20',
+                                                'rate': '15%'},
+                                               {'type': 'Gộp hai nhóm (giả định)',
+                                                'reduced': '7',
+                                                'eligible': '100',
+                                                'rate': '7%'}]},
+                                     {'eyebrow': 'Bảng hướng dẫn · không phải kết quả thị trường',
+                                      'title': 'Trước khi dùng một tỷ lệ để chọn phường',
+                                      'note': 'Đây là những câu hỏi kiểm nguồn và cách đếm, không phải xác '
+                                              'nhận một nhóm tin đã vượt kiểm tra.',
+                                      'columns': [{'key': 'check', 'label': 'Cần biết'},
+                                                  {'key': 'question', 'label': 'Câu hỏi cụ thể'},
+                                                  {'key': 'unknown', 'label': 'Nếu chưa rõ'}],
+                                      'rows': [{'check': 'Tử số',
+                                                'question': 'Đếm lời rao giảm, nhãn tự động hay các thay đổi '
+                                                            'giá đã đối chiếu?',
+                                                'unknown': 'Chưa gọi là số lô thực sự giảm giá.'},
+                                               {'check': 'Mẫu số',
+                                                'question': 'Tất cả tin hiện có hay nhóm đủ lịch sử để nhận ra '
+                                                            'thay đổi?',
+                                                'unknown': 'Ghi chưa rõ nhóm tính, không tự ghép hai tập khác '
+                                                           'nhau.'},
+                                               {'check': 'Kỳ và loại tài sản',
+                                                'question': 'Cùng khoảng quan sát, địa bàn và riêng đất nền '
+                                                            'hoặc nhà đất chưa?',
+                                                'unknown': 'Chưa so chênh lệch hoặc xếp thứ tự phường.'},
+                                               {'check': 'Đăng lại và mẫu ít',
+                                                'question': 'Đã loại trùng lô được nhận diện và công bố giới '
+                                                            'hạn mẫu chưa?',
+                                                'unknown': 'Không coi số bài đăng là số tài sản độc lập.'}]}],
+                     'charts': [],
+                     'sections': [{'id': 'ty-le-toan-vung',
+                                   'heading': 'Tỷ lệ tin giảm giá đo số tin, không đo mức giảm của từng lô',
+                                   'paragraphs': ['Tỷ lệ bằng số hồ sơ được ghi nhận giảm giá chia cho số hồ '
+                                                  'sơ trong nhóm tính, rồi nhân 100. Hai số phải cùng đơn vị '
+                                                  'đếm. Nếu đếm bài đăng thì kết quả là tỷ lệ bài đăng; chưa '
+                                                  'được đổi tên thành tỷ lệ lô đất độc lập.',
+                                                  'Ví dụ giả định đầu bảng cho 4 hồ sơ giảm trên 80 hồ sơ đủ '
+                                                  'hai mốc, tương đương 5%. Trong khi đó, một lô giả định có '
+                                                  'giá rao từ 2.500 xuống 2.250 triệu đồng giảm 250 triệu, '
+                                                  'bằng 10% giá cũ. Đây là hai câu hỏi khác nhau; các số không '
+                                                  'phải giá đất Thủ Dầu Một.',
+                                                  'Một thống kê đếm nhãn giảm giá có thể mô tả các nhãn quan '
+                                                  'sát được, nếu nói rõ cách tính. Nó không tự xác minh thay '
+                                                  'đổi giá. Muốn nói về tỷ lệ tài sản đã giảm giá, cần đối '
+                                                  'chiếu đúng lô và bằng chứng trước sau, không chỉ đổi tên '
+                                                  'cột trong bảng.']},
+                                  {'id': 'phuong-can-uu-tien',
+                                   'heading': 'Vì sao chưa thể chọn phường chỉ từ một tỷ lệ cao?',
+                                   'paragraphs': ['Tỷ lệ cao có thể đi cùng mẫu ít, nhiều bài đăng lại hoặc '
+                                                  'cách theo dõi khác nhau. Trước khi xếp thứ tự phường, cần '
+                                                  'biết nguồn, khoảng quan sát, loại tài sản và điều kiện đưa '
+                                                  'một hồ sơ vào nhóm. Khác các điều đó thì hai tỷ lệ có thể '
+                                                  'không so trực tiếp được.',
+                                                  'Riêng một thống kê thay đổi giá đã đối chiếu phải nêu nhóm '
+                                                  'có đủ lịch sử. Tin mới chỉ có giá hiện tại chưa cho biết '
+                                                  'trước đó có giảm hay không. Nếu phần thiếu lịch sử bị trộn '
+                                                  'vào nhóm không giảm, tỷ lệ sẽ mang ý nghĩa khác mà người '
+                                                  'đọc không nhận ra.',
+                                                  'Bài chưa có nhóm mới đủ bằng chứng để công bố tỷ lệ hoặc '
+                                                  'xếp hạng phường Thủ Dầu Một. Theo chính sách dữ liệu của '
+                                                  'Radar, mẫu tháng dưới 15 không được dùng công bố giá hoặc '
+                                                  'tỷ lệ riêng của phường; dùng vùng cha đủ mẫu và ghi đúng '
+                                                  'tên vùng. Đây là ngưỡng biên tập, không bảo đảm nhóm từ '
+                                                  'ngưỡng đó đã đại diện cho thị trường.']},
+                                  {'id': 'tach-loai-hinh',
+                                   'heading': 'Đất nền và nhà đất phải có tử số, mẫu số riêng',
+                                   'paragraphs': ['Nếu đang tìm đất nền, đọc tỷ lệ của nhóm đất nền đủ điều '
+                                                  'kiện, không lấy số gộp cả nhà đất làm tỷ lệ cho đất nền. '
+                                                  'Công trình, hiện trạng và điều kiện bán khác nhau cũng '
+                                                  'khiến việc chuyển một kết quả giữa hai nhóm dễ sai.',
+                                                  'Trong bảng giả định, đất nền có 4 trên 80 hồ sơ giảm, nhà '
+                                                  'đất có 3 trên 20. Tỷ lệ riêng là 5% và 15%; gộp đúng các số '
+                                                  'đếm sẽ là 7 trên 100, bằng 7%. Vì mẫu khác nhau, không lấy '
+                                                  'trung bình cộng 5% và 15% thành 10% rồi gọi đó là tỷ lệ '
+                                                  'chung.',
+                                                  'Ngay cả khi phép cộng đúng, 7% của nhóm gộp vẫn không thay '
+                                                  'cho 5% của đất nền. Các con số chỉ minh họa phép tính, '
+                                                  'không xác nhận loại tài sản nào ở Thủ Dầu Một đang dễ '
+                                                  'thương lượng hơn.']},
+                                  {'id': 'doc-co-giam-gia',
+                                   'heading': 'Cờ giảm giá và lời rao cắt máu cần được kiểm lại',
+                                   'paragraphs': ['Một nhãn giảm giá là đầu mối để đọc kỹ hơn, không phải hồ '
+                                                  'sơ đã được xác minh. Hỏi giá cũ, giá mới và ngày quan sát; '
+                                                  'kiểm cùng lô, diện tích và phạm vi bán trước khi tính. Nếu '
+                                                  'chưa có giá cũ thì ghi chưa đủ dữ liệu, không phải không '
+                                                  'giảm.',
+                                                  'Khi mẫu số bằng 0, phép chia không có kết quả tỷ lệ; khi '
+                                                  'không biết mẫu số, chưa tính. Không biến trường hợp thiếu '
+                                                  'thành 0% hoặc mượn tổng số tin toàn địa bàn làm mẫu thay '
+                                                  'thế. Hai lần có giá nhưng khác phần diện tích hoặc điều '
+                                                  'kiện bán cũng chưa đủ để nói cùng lô đã giảm.',
+                                                  'Lời rao cắt máu chưa cho biết người bán lỗ vì chưa biết giá '
+                                                  'mua và chi phí. Một tin biến mất chưa chứng minh đã bán. Số '
+                                                  'tin giảm giá không đo thanh khoản và không xác định mức '
+                                                  'chiết khấu nên đề nghị.'],
+                                   'links': [{'label': 'Kiểm đúng cùng lô và hai mốc giá trước khi tính mức '
+                                                       'giảm',
+                                              'href': '/tin-tuc/dat-nen-thu-dau-mot-phuong-nao-nhieu-tin-giam-gia'}]},
+                                  {'id': 'diem-phan-tram',
+                                   'heading': 'Chênh lệch tỷ lệ dùng điểm phần trăm, không phải mức giảm giá',
+                                   'paragraphs': ['Khi lấy một tỷ lệ trừ tỷ lệ khác, kết quả diễn đạt bằng '
+                                                  'điểm phần trăm. Ví dụ giả định 8% trừ 5% bằng 3 điểm phần '
+                                                  'trăm. Đây không phải câu nói giá đất giảm 3%, cũng không '
+                                                  'phải lời khuyên thương lượng bớt 3%.',
+                                                  'Cách gọi điểm phần trăm theo định nghĩa thống kê trong tài '
+                                                  'liệu Justice Data Lab của Ministry of Justice, mục What are '
+                                                  'percentage points?, trang 9. Bài chỉ dùng định nghĩa toán '
+                                                  'học, không dùng dữ liệu của tài liệu đó để nhận định thị '
+                                                  'trường nhà đất.',
+                                                  'Trước khi diễn giải chênh lệch qua thời gian, vẫn phải kiểm '
+                                                  'cùng kỳ, cách quan sát và thành phần nhóm. Việc mẫu mới '
+                                                  'khác mẫu cũ có thể làm tỷ lệ thay đổi; riêng chênh lệch đó '
+                                                  'chưa chứng minh thị trường đang bán tháo.']},
+                                  {'id': 'dung-radar',
+                                   'heading': 'Dùng hướng dẫn để đặt câu hỏi, chưa chọn khu theo bảng cũ',
+                                   'paragraphs': ['Với người mua đất Thủ Dầu Một, bước tiếp theo là ghi con số '
+                                                  'mình đang đọc thuộc loại nào, ai công bố và còn thiếu gì. '
+                                                  'Bài không đưa một danh sách đất nền đã được xác nhận giảm '
+                                                  'giá. Phiếu dưới đây giúp kiểm cách diễn giải trước khi dùng '
+                                                  'tỷ lệ để chọn nơi đi xem.',
+                                                  'Nếu đã tìm được hai mốc giá của một lô cụ thể, mở hướng dẫn '
+                                                  'nhận đúng lô ở phần đọc tiếp. Nếu bạn chỉ có một tỷ lệ '
+                                                  'chung, đừng tự suy ra giá mới của tài sản hoặc áp một mức '
+                                                  'trừ vào giá rao.']},
+                                  {'id': 'phieu-doc-ty-le',
+                                   'heading': 'Phiếu đọc tỷ lệ trước khi chọn tin để hỏi lại',
+                                   'paragraphs': ['Chép vào ghi chú riêng các dòng dưới đây. Phần chưa biết '
+                                                  'ghi chưa rõ, giữ tách lời người đăng với thông tin đã đối '
+                                                  'chiếu. Phiếu này không tính tỷ lệ thị trường hoặc tạo kết '
+                                                  'quả định giá.'],
+                                   'bullets': ['Đại lượng: đang đếm tin có nhãn giảm, hồ sơ đổi giá đã đối '
+                                               'chiếu hay tính phần trăm giảm của một lô?',
+                                               'Tử số: bao nhiêu hồ sơ được tính và dựa vào bằng chứng nào?',
+                                               'Mẫu số: gồm những hồ sơ nào, có đủ lịch sử không và đã xử lý '
+                                               'bài đăng lại ra sao?',
+                                               'Phạm vi: địa bàn, đất nền hay nhà đất, kỳ theo dõi và ngày '
+                                               'quan sát.',
+                                               'Chưa rõ: thiếu giá cũ, chưa nhận đúng lô, khác diện tích hoặc '
+                                               'không rõ cách chọn mẫu.',
+                                               'Kết luận tạm: chỉ mô tả nhóm quan sát, cần hỏi thêm hay đủ dữ '
+                                               'kiện để tính thay đổi của một lô; chưa suy giá giao dịch.']},
+                                  {'id': 'nguon-va-gioi-han',
+                                   'heading': 'Nguồn, ngày rà và giới hạn của hướng dẫn',
+                                   'paragraphs': ['Radar BDS rà nội dung ngày 28/12/2026, giữ ngày xuất bản '
+                                                  'ban đầu. Các tổng số, giá và xếp hạng cũ không còn được '
+                                                  'dùng trong bài. Bảng, phiếu và hình là hướng dẫn gốc với số '
+                                                  'giả định; bài không công bố thống kê mới hoặc xác nhận dữ '
+                                                  'liệu của một công cụ đã được sửa.',
+                                                  'Tham khảo RICS, Comparable evidence in real estate '
+                                                  'valuation, bản tháng 10/2019, hiệu lực 09/10/2019: mục '
+                                                  '4.1.4 lưu ý giới hạn của giá chào; mục 4.4 yêu cầu kiểm tra '
+                                                  'bằng chứng. Đây là tài liệu phương pháp, không phải quy '
+                                                  'định pháp luật Việt Nam hay chứng nhận cho Radar BDS.',
+                                                  'Định nghĩa điểm phần trăm tham khảo Ministry of Justice, '
+                                                  'Justice Data Lab: General annex, trang 9, bản PDF được kiểm '
+                                                  'ngày 28/12/2026; bài không khẳng định ngày phát hành riêng '
+                                                  'của bản PDF. Ngày rà hướng dẫn không phải ngày cập nhật '
+                                                  'giá. Thông tin giấy tờ, đường vào và mục đích sử dụng đất '
+                                                  'của tài sản cụ thể vẫn cần kiểm tra độc lập.'],
+                                   'links': [{'label': 'RICS: bằng chứng so sánh và giá chào, bản tháng '
+                                                       '10/2019',
+                                              'href': 'https://www.rics.org/content/dam/ricsglobal/documents/standards/comparable_evidence_in_real_estate_valuation.pdf'},
+                                             {'label': 'Ministry of Justice: định nghĩa điểm phần trăm, trang '
+                                                       '9',
+                                              'href': 'https://assets.publishing.service.gov.uk/media/5bbc9fe240f0b664d3d5b259/general_annex_10.0.pdf#page=9'}]}],
+                     'checklist': ['Đã xác định phần trăm đang đếm tin hay đo mức giảm của một lô.',
+                                   'Đã ghi tử số, mẫu số, địa bàn, loại tài sản và kỳ.',
+                                   'Đã giữ phần thiếu lịch sử ở trạng thái chưa biết, không gán bằng 0.',
+                                   'Đã kiểm bài đăng lại và không coi mỗi bài là một lô độc lập.',
+                                   'Đã tách giá rao với giá giao dịch, mức giảm với lỗ và số tin với thanh '
+                                   'khoản.'],
+                     'faq': [{'q': 'Tỷ lệ tin giảm giá có phải là phần trăm giá đất đã giảm không?',
+                              'a': 'Không. Trong ví dụ giả định, 4 hồ sơ giảm trong nhóm 80 hồ sơ đủ điều kiện '
+                                   'cho tỷ lệ 5%. Con số này đếm hồ sơ, không nói mỗi lô giảm 5% và không phải '
+                                   'mức giảm giá đất Thủ Dầu Một.'},
+                             {'q': 'Tin ghi cắt máu có chứng minh người bán đang lỗ không?',
+                              'a': 'Không. Đây là lời người đăng. Chưa biết giá mua, chi phí và giao dịch thực '
+                                   'tế thì chưa xác nhận lỗ; hai mốc giá rao của cùng lô chỉ cho thấy mức chào '
+                                   'đã thay đổi nếu dữ kiện được đối chiếu đầy đủ.'},
+                             {'q': 'Chưa có giá cũ thì có được ghi tin không giảm giá không?',
+                              'a': 'Không. Chưa có giá cũ là chưa đủ dữ liệu để kết luận, không phải không '
+                                   'giảm. Cần ghi riêng phần thiếu lịch sử, không tự điền giá cũ hay gán tỷ lệ '
+                                   'bằng 0.'},
+                             {'q': 'Từ 5% lên 8% là tăng 3% hay 3 điểm phần trăm?',
+                              'a': 'Trong ví dụ giả định, chênh lệch là 3 điểm phần trăm. Đó là hiệu hai tỷ '
+                                   'lệ, không phải mức tăng giá hoặc mức giảm giá của một lô. Muốn so hai kỳ '
+                                   'còn cần cùng cách chọn mẫu và phạm vi.'},
+                             {'q': 'Hiện phường nào ở Thủ Dầu Một có tỷ lệ tin giảm giá cao hơn?',
+                              'a': 'Bài chưa có nhóm dữ liệu mới đã đối soát để trả lời. Không dùng xếp hạng '
+                                   'cũ để chọn phường hôm nay. Nút cuối bài mở phiếu đọc tỷ lệ, không mở danh '
+                                   'sách tin giảm giá đã được xác nhận.'}]},
+         'final_cta': {'title': 'Ghi rõ tỷ lệ trước khi chọn tin',
+                       'body': 'Dùng phiếu ngay trong bài để ghi phần đã biết và câu hỏi còn thiếu.',
+                       'button': 'Xem phiếu đọc tỷ lệ',
+                       'button_href': '#phieu-doc-ty-le'}},
     "phu-loi-hay-hiep-an-nen-xem-khu-nao-truoc": {
         "variant": "knowledge",
         "path": "/tin-tuc/phu-loi-hay-hiep-an-nen-xem-khu-nao-truoc",
