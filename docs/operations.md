@@ -1077,7 +1077,14 @@ Admin crawl health should surface the latest timer/service failure and point to 
 - `OPS_ALERT_CHAT_ID` routes infrastructure alerts separately from VIP listing
   notifications. A missing recipient now logs an error. Set it in the canonical
   production `/etc/radar-bds/radar.env`; ignored checkout `.env` is only a fallback.
-- Facebook checks the local worst-case Apify budget before calling the provider.
+- Scheduled Facebook crawls check Apify usage cycles before the local preflight.
+  Verified FREE accounts use the provider's cycle boundary, even when it crosses
+  a calendar month. A quota-disabled entry can resume only after its last use
+  predates the new cycle and at least USD 0.05 of included credit is available.
+  Manually disabled and authentication-rejected entries stay disabled.
+  A duplicate APIFY_TOKEN fallback cannot bypass the pool. Independent env-only
+  configurations still work. The cycle check does not run a scraping actor.
+- Facebook checks the local worst-case Apify budget before calling the actor.
   This is advisory: actual usage and provider credits may differ. Unattempted
   profiles are recorded in `crawl_run_progress`; partial jobs exit with code 2.
 - `logs/crawl-workflow-facebook.json` and `logs/crawl-workflow-guland.json`

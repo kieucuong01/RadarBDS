@@ -1,7 +1,110 @@
+from datetime import datetime, timedelta, timezone
+from unittest.mock import Mock
+
 import pytest
 
 from crawler import apify_token_pool as pool
 from crawler.facebook_apify import FacebookApifyCrawler
+
+
+@pytest.fixture
+def free_pool(tmp_path, monkeypatch):
+    monkeypatch.setattr(pool, "TOKEN_PATH", tmp_path / "tokens.json")
+    monkeypatch.delenv("APIFY_TOKEN", raising=False)
+    key = pool.upsert_token({"label": "A", "token": "fake_token_A", "monthly_quota": 20})[0]["id"]
+    client = Mock()
+    monkeypatch.setattr("apify_client.ApifyClient", client)
+    me = client.return_value.user.return_value
+    me.get.return_value = {"plan": {"id": "FREE", "monthlyBasePriceUsd": 0,
+                                     "monthlyUsageCreditsUsd": 5}, "isPaying": False}
+    now = datetime.now(timezone.utc)
+    me.limits.return_value = {
+        "monthlyUsageCycle": {"startAt": now - timedelta(days=1), "endAt": now + timedelta(days=29)},
+        "limits": {"maxMonthlyUsageUsd": 5}, "current": {"monthlyUsageUsd": 0.01},
+    }
+    return key, me
+
+
+def test_free_provider_renewal_survives_calendar_rollover(free_pool, monkeypatch):
+    key, me = free_pool
+    pool.mark_limit_exhausted(key, "Your remaining usage of $0.0001 this billing cycle")
+    data = pool._read_raw()
+    data["tokens"][0]["last_used_at"] = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat()
+    pool._write_raw(data)
+    assert pool.refresh_free_cycles() == 1
+    assert pool.acquire_token(20)["id"] == key
+    pool.record_usage(key, 7)
+    monkeypatch.setattr(pool, "_month_key", lambda: "2099-01")
+    assert pool.refresh_free_cycles() == 0
+    assert pool.list_tokens_public()[0]["remaining"] == 13
+    me.limits.assert_called_once()
+
+
+@pytest.mark.parametrize("reason", ["manual", "401", "same_cycle", "paid", "stale", "timeout", "no_credit"])
+def test_disabled_accounts_require_verified_new_free_cycle(free_pool, reason):
+    key, me = free_pool
+    pool.mark_limit_exhausted(key, "Monthly usage hard limit exceeded")
+    if reason == "manual":
+        pool.upsert_token({"id": key, "active": False})
+    elif reason == "401":
+        pool.mark_error(key, "Apify HTTP 401: authentication token rejected")
+    if reason != "same_cycle":
+        data = pool._read_raw()
+        data["tokens"][0]["last_used_at"] = (datetime.now(timezone.utc) - timedelta(days=5)).isoformat()
+        pool._write_raw(data)
+    if reason == "paid":
+        me.get.return_value["isPaying"] = True
+    elif reason == "stale":
+        me.limits.return_value["monthlyUsageCycle"]["endAt"] = "2020-01-01T00:00:00Z"
+    elif reason == "timeout":
+        me.limits.side_effect = TimeoutError()
+    elif reason == "no_credit":
+        me.limits.return_value["current"]["monthlyUsageUsd"] = 5
+    assert pool.refresh_free_cycles() == 0
+    assert pool.list_tokens_public()[0]["active"] is False
+    if reason in ("manual", "401"):
+        me.get.assert_not_called()
+
+
+def test_env_duplicate_cannot_reuse_exhausted_pool_key(free_pool, monkeypatch):
+    key, _ = free_pool
+    monkeypatch.setenv("APIFY_TOKEN", "fake_token_A")
+    pool.record_usage(key, 20)
+    crawler = FacebookApifyCrawler()
+    assert crawler.crawl_all([{"url": "https://facebook.test/a", "tier": 5}]) == []
+    assert crawler.last_run_report["unattempted_profiles"] == 1
+    monkeypatch.setenv("APIFY_TOKEN", "different_env_token")
+    assert pool.acquire_token()["id"] == "env"
+
+
+def test_refresh_keeps_admin_edits_during_provider_request(free_pool):
+    key, me = free_pool
+    limits = me.limits.return_value
+    limits["current"]["monthlyUsageUsd"] = 5
+
+    def admin_edit():
+        pool.upsert_token({"id": key, "label": "Replacement", "token": "changed"})
+        return limits
+
+    me.limits.side_effect = admin_edit
+    pool.refresh_free_cycles()
+    assert pool.acquire_token()["token"] == "changed"
+
+
+def test_cycle_check_disables_active_key_only_at_confirmed_exhaustion(free_pool):
+    _, me = free_pool
+    me.limits.return_value["current"]["monthlyUsageUsd"] = 5
+    pool.refresh_free_cycles()
+    row = pool.list_tokens_public()[0]
+    assert row["remaining"] == 0 and row["active"] is False
+
+
+def test_provider_lookup_failure_does_not_disable_active_account(free_pool):
+    key, me = free_pool
+    pool.record_usage(key, 4)
+    me.get.side_effect = TimeoutError()
+    pool.refresh_free_cycles()
+    assert pool.acquire_token(16)["used_this_month"] == 4
 
 
 def test_token_pool_masks_secret_and_rotates_by_remaining_quota(tmp_path, monkeypatch):

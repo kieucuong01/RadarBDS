@@ -166,6 +166,11 @@ def _facebook_crawl_to_raw(
                 "scheduled_skipped": True,
             }
 
+    if scheduled_only:
+        from crawler.apify_token_pool import refresh_free_cycles
+        renewed = refresh_free_cycles()
+        if renewed:
+            print(f"[facebook] Renewed {renewed} free Apify account(s) after provider cycle rollover.")
     run_id = start_crawl_run("facebook", area_filter or "all")
 
     try:

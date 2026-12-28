@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import threading
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 from typing import Optional
 from uuid import uuid4
@@ -58,7 +60,7 @@ def _normalize_token(raw: dict, reset_month: bool = True) -> dict:
     current_month = _month_key()
     month = raw.get("month") or current_month
     used = int(raw.get("used_this_month") or 0)
-    if reset_month and month != current_month:
+    if reset_month and month != current_month and not raw.get("cycle_end"):
         month = current_month
         used = 0
     quota = max(1, int(raw.get("monthly_quota") or DEFAULT_MONTHLY_QUOTA))
@@ -74,7 +76,100 @@ def _normalize_token(raw: dict, reset_month: bool = True) -> dict:
         "created_at": raw.get("created_at") or _now_iso(),
         "last_used_at": raw.get("last_used_at"),
         "last_error": raw.get("last_error"),
+        "cycle_end": raw.get("cycle_end"),
     }
+
+
+def _quota_disabled(row: dict) -> bool:
+    error = str(row.get("last_error") or "").lower()
+    return row.get("active") is False and (
+        error in {"monthly_quota_reached", "monthly_limit_reached",
+                  "monthly usage hard limit exceeded", "monthly usage limit exceeded"}
+        or error.startswith("your remaining usage of $")
+    )
+
+
+def _timestamp(value) -> datetime:
+    result = value if isinstance(value, datetime) else datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if result.tzinfo is None:
+        raise ValueError("Expected timezone-aware Apify timestamp")
+    return result
+
+
+def _free_cycle(token: str, now: datetime):
+    from apify_client import ApifyClient
+
+    me = ApifyClient(token, max_retries=0, timeout_secs=5).user("me")
+    account = me.get()
+    plan = account["plan"]
+    if (plan["id"] != "FREE" or account.get("isPaying") is not False
+            or Decimal(str(plan["monthlyBasePriceUsd"])) != 0):
+        return None
+    limits = me.limits()
+    data = limits.get("data", limits)
+    cycle = data["monthlyUsageCycle"]
+    start, end = _timestamp(cycle["startAt"]), _timestamp(cycle["endAt"])
+    amounts = [Decimal(str(v)) for v in (
+        plan["monthlyUsageCreditsUsd"],
+        data["limits"]["maxMonthlyUsageUsd"],
+        data["current"]["monthlyUsageUsd"],
+    )]
+    if not start <= now < end or not all(v.is_finite() and v >= 0 for v in amounts):
+        return None
+    included, cap, used = amounts
+    return start, end, min(included, cap) - used
+
+
+def refresh_free_cycles() -> int:
+    """Recheck provider cycles before a scheduled crawl, outside the pool lock."""
+    now = datetime.now(timezone.utc)
+    with _LOCK:
+        snapshot = _read_raw()["tokens"]
+    changes = {}
+    for row in snapshot:
+        if not isinstance(row, dict) or not row.get("token") or not row.get("id"):
+            continue
+        if not row.get("active") and not _quota_disabled(row):
+            continue
+        try:
+            if row.get("cycle_end") and now < _timestamp(row["cycle_end"]):
+                continue
+            cycle = _free_cycle(row["token"], now)
+            if not cycle:
+                continue
+            start, end, remaining = cycle
+            last = row.get("last_used_at")
+            fresh = bool(last and _timestamp(last) < start)
+            update = {"cycle_end": end.isoformat()}
+            if fresh and remaining >= Decimal("0.05") and _quota_disabled(row):
+                update.update(active=True, used_this_month=0, month=_month_key(), last_error=None)
+            elif remaining <= 0 and row.get("active"):
+                update.update(active=False, last_error="monthly_limit_reached",
+                              used_this_month=row["monthly_quota"], last_used_at=_now_iso())
+            elif row.get("active") and fresh:
+                update.update(used_this_month=0, month=_month_key())
+            changes[row["id"]] = (row, update)
+        except Exception as exc:
+            # SDK exceptions can include credentials. Preserve the prior state on errors.
+            logging.getLogger(__name__).warning("Apify cycle check failed (%s)", type(exc).__name__)
+    renewed = 0
+    if changes:
+        with _LOCK:
+            data = _read_raw()
+            for row in data["tokens"]:
+                if not isinstance(row, dict):
+                    continue
+                prior, update = changes.get(row.get("id"), (None, None))
+                if prior == row:
+                    renewed += int(not row.get("active") and update.get("active", False))
+                    row.update(update)
+            _write_raw(data)
+    return renewed
+
+
+def _env_fallback(tokens: list[dict]) -> str:
+    env = (os.getenv("APIFY_TOKEN") or "").strip()
+    return "" if any(t["token"] == env for t in tokens) else env
 
 
 def has_configured_tokens() -> bool:
@@ -83,7 +178,9 @@ def has_configured_tokens() -> bool:
         changed = tokens != _read_raw().get("tokens", [])
         if changed:
             _write_raw({"tokens": tokens})
-    return any(t["active"] and t["token"] for t in tokens)
+    # A disabled pool entry must not be retried via the same environment token.
+    env = (os.getenv("APIFY_TOKEN") or "").strip()
+    return any(t["token"] and (t["active"] or t["token"] == env) for t in tokens)
 
 
 def list_tokens_public() -> list[dict]:
@@ -134,6 +231,8 @@ def upsert_token(payload: dict) -> list[dict]:
         else:
             current = tokens[idx]
             if token_value:
+                if token_value != current["token"]:
+                    current["cycle_end"] = None
                 current["token"] = token_value
             current["label"] = label or current["label"]
             current["monthly_quota"] = quota
@@ -186,7 +285,7 @@ def acquire_token(required_posts: int = 1, exclude_ids: Optional[set[str]] = Non
             raise RuntimeError("Tat ca APIFY_TOKEN khong du quota cho request hien tai.")
         return dict(chosen)
 
-    env_token = (os.getenv("APIFY_TOKEN") or "").strip()
+    env_token = _env_fallback(tokens)
     if env_token and "env" not in exclude_ids:
         return {
             "id": "env",
