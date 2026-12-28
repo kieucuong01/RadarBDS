@@ -462,6 +462,22 @@ def extract_explicit_land_total(text: str) -> Optional[float]:
     # unambiguous lot dimension pair. Other paths keep their existing policy.
     if len(dimensions) != 1 or is_multi_lot_listing(folded):
         return None
+    # A closed total after labeled dimensions is a land-area declaration,
+    # even without m²: "Dt. 6 x70.(410)." is not the rectangle's 420m².
+    dimension = dimensions[0]
+    if re.search(
+        r'\b(?:dt|dien\s+tich)\s*[.:=\-]?\s*$',
+        folded[:dimension.start()],
+    ):
+        total = re.match(
+            r'\s*\.?\s*\(\s*(\d+(?:[,.]\d+)?)\s*'
+            r'(?:m[²2]|mv|met\s+vuong)?\s*\)(?=\s*(?:[.;,]|$))',
+            folded[dimension.end():],
+        )
+        if total:
+            area = parse_area_number(total.group(1))
+            if area is not None and 5 < area < 100000:
+                return area
     # Do not replace an existing labeled/suffix measurement (including the
     # broker's single-m spelling) with an unrelated square-meter mention.
     if re.search(
@@ -515,7 +531,8 @@ def extract_area(text: str) -> Optional[float]:
     t = _normalize_compact_dimension_text(
         unicodedata.normalize("NFKC", text or "").replace('\n', ' ')
     )
-    explicit_total = extract_explicit_land_total(t)
+    # Keep line boundaries for the repeated title/description guard.
+    explicit_total = extract_explicit_land_total(text)
     if explicit_total is not None:
         return explicit_total
 

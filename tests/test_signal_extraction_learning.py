@@ -2849,3 +2849,110 @@ def test_coded_tier_masked_landmark_keeps_real_access_constraints(title, descrip
     # Do not mistake that pre-existing fallback for a newly specified change.
     normalized_expected = 2 if "61m" in title else expected
     assert record is not None and record["road_tier"] == normalized_expected
+
+
+# 28/12: 95489 and 95705 share identical repost text, one source pattern.
+PARENTHESIZED_AREA_REVIEW_CASES = [
+    (95489, "Dt. 6 x70.(410). Thổ cư 70m."),
+    (95705, "Dt. 6 x70.(410). Thổ cư 70m."),
+]
+
+
+@pytest.mark.parametrize("listing_id,text", PARENTHESIZED_AREA_REVIEW_CASES)
+def test_parenthesized_total_reviewed_extractors(listing_id, text):
+    from cleansing.feature_extractor import extract_area, extract_explicit_land_total
+    assert extract_explicit_land_total(text) == 410.0
+    assert extract_area(text) == 410.0
+    parsed = parse_facebook_post(text)
+    assert parsed["area_m2"] == 410.0
+    assert parsed["frontage_m"] == 6.0
+    assert parsed["depth_m"] == 70.0
+    assert parsed["tho_cu_m2"] == 70.0
+
+
+@pytest.mark.parametrize("listing_id,text", PARENTHESIZED_AREA_REVIEW_CASES)
+@pytest.mark.parametrize("structured_area", [None, 420.0])
+def test_parenthesized_total_reviewed_full_normalization(listing_id, text, structured_area):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/parenthesized-total",
+        "title": text, "description": "", "area_m2": structured_area,
+        "price_ty": 2.0,
+    })
+    assert record is not None
+    assert record["area_m2"] == 410.0
+    assert record["price_per_m2"] == 4.878
+    assert record["frontage_m"] == 6.0
+    assert record["depth_m"] == 70.0
+    assert record["tho_cu_m2"] == 70.0
+    assert record["tho_cu_ratio"] == 0.171
+    assert "area_from_dimensions" not in record["_integrity_repairs"]
+    assert record["measurement_provenance"]["area_m2"] == "declared_text"
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("DT 6x70 (410)", 410.0),
+    ("Diện tích: 6m × 70m. (410). Thổ cư 70m2", 410.0),
+    ("dt. 6 x 70.(410m2).", 410.0),
+    ("DIEN TICH 6*70 (410 m²); thổ cư 70m2", 410.0),
+    ("DT: 6x70 (410,5).", 410.5),
+    ("DT 6x70 (410.5m2).", 410.5),
+    ("DT 6x70 (1.410).", 1410.0),
+    ("DT 6x70 (410).\nDT 6x70 (410).", 410.0),
+])
+def test_parenthesized_total_labeled_variants(text, expected):
+    from cleansing.feature_extractor import extract_area, extract_explicit_land_total
+    assert extract_explicit_land_total(text) == expected
+    assert extract_area(text) == expected
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/parenthesized-variant",
+        # A duplicate title/description is one repeated prefix, not two
+        # dimension offers inside a description with an unrelated title.
+        "title": text.partition("\n")[0], "description": text.partition("\n")[2],
+    })
+    assert record is not None and record["area_m2"] == expected
+
+
+@pytest.mark.parametrize("text", [
+    "6x70 (410).",                       # No area label: do not invent total.
+    "DT 6x70 (410",                      # Unclosed parentheses.
+    "DT 6x70 (410m).",                   # Linear meter is not square meters.
+    "DT 6x70 (410 triệu).",              # Price, not land area.
+    "DT 6x70 (410m2 sàn).",              # Floor area, not land area.
+    "DT 6x70 (thổ cư 70).",              # Residential area, not total.
+    "DT 6x70 (410) thổ cư.",             # Unitless postfix qualifier.
+    "DT 6x70 (410)abc",                  # Token boundary.
+    "DT 6x70 (410/420).",                # Ambiguous values.
+    "DT 6x70 nhà số (410).",             # Not directly after dimensions.
+    "DT 1x70 (410).",                    # Invalid frontage.
+    "DT 6x501 (410).",                   # Invalid depth.
+    "DT 6x70 (5).",                      # Invalid total.
+    "DT 6x70 (100000).",                 # Invalid total.
+    "DT 6x70 (410). Lô khác 5x20.",      # Multiple dimension pairs.
+    "Bán 2 lô DT 6x70 (410).",           # Multi-lot offer.
+    "Diện tích sàn 6x70 (410).",         # Non-land labeled dimensions.
+    "Diện tích xây dựng 6x70 (410).",    # Building footprint.
+])
+def test_parenthesized_total_does_not_promote_near_misses(text):
+    from cleansing.feature_extractor import extract_explicit_land_total
+    assert extract_explicit_land_total(text) is None
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("DT 6x70", 420.0),
+    ("DT 6x70 (410 triệu).", 420.0),
+    ("DT 6x70 (thổ cư 70).", 420.0),
+    ("DT 6x70 (410m).", 420.0),
+    ("DT 6x70. Tổng 400m2", 400.0),
+    ("DT 6x70 = 405m2", 405.0),
+])
+def test_parenthesized_total_preserves_existing_area_controls(text, expected):
+    from cleansing.feature_extractor import extract_area
+    assert extract_area(text) == expected
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/parenthesized-control",
+        "title": text, "description": "",
+    })
+    # The legacy normalizer already treats bare parenthesized m as area;
+    # preserve it without broadening the new explicit-total recognizer.
+    normalized_expected = 410.0 if text == "DT 6x70 (410m)." else expected
+    assert record is not None and record["area_m2"] == normalized_expected
