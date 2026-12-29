@@ -460,6 +460,9 @@
           <nav class="tools-menu-panel" aria-label="Kiến thức và dữ liệu">
             <a class="tools-menu-item" href="/quy-hoach-binh-duong"><strong>Hướng dẫn xem quy hoạch</strong><span>Chọn lớp, đọc bản đồ và kiểm tra nguồn</span></a>
             <a class="tools-menu-item" href="/binh-duong"><strong>Thị trường Bình Dương</strong><span>Tìm hiểu dữ liệu theo khu vực</span></a>
+            {% for slug, name, parent in price_directory() if not parent %}
+            <a class="tools-menu-item" href="/gia-dat/{{ slug }}"><strong>So giá đất {{ name }}</strong><span>Kiểm tra giá rao theo m² và theo phường</span></a>
+            {% endfor %}
             <a class="tools-menu-item" href="/tin-tuc" data-dashboard-tool="news" data-tool-surface="desktop_navigation"><strong>Tin tức &amp; kiến thức</strong><span>Phân tích và thông tin có nguồn dẫn</span></a>
             <a class="tools-menu-item" href="/bao-cao" data-dashboard-tool="reports" data-tool-surface="desktop_navigation"><strong>Báo cáo thị trường</strong><span>Giá rao và nguồn cung theo tháng</span></a>
             <button type="button" class="tools-menu-item radar-install-menu" data-radar-install aria-haspopup="dialog"><strong>Cài Radar BDS</strong><span>Mở nhanh từ màn hình chính</span></button>
@@ -604,6 +607,12 @@
           </div>
           <p class="product-reading-guide"><strong>Cách đọc deal:</strong> Giá rao là mức người bán chào; giá ước tính là mức tham khảo từ dữ liệu tin rao. “Rẻ hơn” là chênh lệch so với giá ước tính, không phải cam kết lợi nhuận. Bảng giá đất Nhà nước là bộ dữ liệu riêng.</p>
           <nav class="product-guide-links" aria-label="Hướng dẫn sử dụng Radar BDS"><a href="/quy-hoach-binh-duong">Cách xem quy hoạch</a><a href="/san-deal-bds">Cách đọc và kiểm tra deal</a><a href="/bao-cao">Đọc báo cáo thị trường</a></nav>
+          <nav class="product-guide-links" aria-label="Tra cứu theo khu vực">
+            <a href="/ban-do-thu-dau-mot">Tra phường cũ và mới ở Thủ Dầu Một</a>
+            {% for slug, name, parent in price_directory() if not parent %}
+            <a href="/gia-dat/{{ slug }}">So giá đất {{ name }}</a>
+            {% endfor %}
+          </nav>
         </div>
       <section class="dashboard-promise" aria-labelledby="dashboardPromiseTitle">
         <div>
@@ -1618,6 +1627,9 @@
           <strong>Tin tức dữ liệu</strong>
           <span>Đọc phân tích giá, khu vực và tín hiệu thị trường</span>
         </a>
+        {% for slug, name, parent in price_directory() if not parent %}
+        <a class="tools-menu-item" href="/gia-dat/{{ slug }}"><strong>So giá đất {{ name }}</strong><span>Kiểm tra giá rao theo m² và theo phường</span></a>
+        {% endfor %}
         <a class="tools-menu-item" href="/bao-cao" data-dashboard-tool="reports" data-tool-surface="mobile_tools_sheet">
           <strong>Báo cáo thị trường</strong>
           <span>Xem giá trung vị, nguồn cung và báo cáo tháng</span>

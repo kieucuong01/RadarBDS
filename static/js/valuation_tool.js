@@ -253,6 +253,24 @@
   function init() {
     initWardPickers();
     const form = $('valuationForm');
+    if (form && window.location.hash === '#so-gia') {
+      try {
+        const stored = sessionStorage.getItem('radar:asking-check');
+        sessionStorage.removeItem('radar:asking-check');
+        const saved = JSON.parse(stored);
+        if (saved && Date.now() - saved.at < 300000 && state.wardsByCity[saved.city]?.length) {
+          $('cityInput').value = saved.city;
+          $('cityInput').dispatchEvent(new Event('change'));
+          const ward = $('wardInput');
+          const exact = state.wardsByCity[saved.city].includes(saved.ward);
+          ward.value = exact ? saved.ward : '';
+          if (!exact) setMessage('Chọn phường của lô đất để định giá chi tiết.');
+          form.elements.area_m2.value = saved.size;
+          form.elements.price_ty.value = saved.price;
+          form.scrollIntoView({block: 'start'});
+        }
+      } catch { /* Storage can be disabled. Keep the manual form available. */ }
+    }
     if (form) form.addEventListener('submit', submitValuation);
     const comparables = $('comparableList');
     if (comparables) {

@@ -538,7 +538,8 @@
       panel.hidden = false;
       updateConditionalFields();
       track('land_price_calculator_open', {
-        source: selectedRow.source === 'mobile' ? 'mobile_card' : 'desktop_table',
+        source: selectedRow.source === 'example' ? 'example' :
+          selectedRow.source === 'mobile' ? 'mobile_card' : 'desktop_table',
       });
       if (title) {
         title.focus({ preventScroll: true });

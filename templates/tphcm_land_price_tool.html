@@ -89,8 +89,26 @@
         <p id="landPriceStatus" role="status" aria-live="polite">Nhập từ khóa hoặc chọn phường/xã để tra cứu.</p>
       </div>
       <div class="result-state" id="landPriceEmpty">
+        {% if examples %}
+        <strong>Giá đất ở Nhà nước tại một số đoạn đường thuộc Bình Dương cũ</strong>
+        <p>Phụ lục III · Đơn vị đồng/m². Chọn đúng đoạn đường trước khi tính theo vị trí thửa đất.</p>
+        <div class="road-examples">
+          {% for row in examples %}
+          <article>
+            <small>{{ row.area|title }} · Trang {{ row.page }}</small>
+            <h3>{{ row.street }}</h3>
+            <p>Từ {{ row.from }} đến {{ row.to }}</p>
+            <strong>{{ "{:,}".format(row.residential * 1000).replace(",", ".") }} đ/m²</strong>
+            <button type="button" class="land-price-calculate-button" data-calculate-row
+              data-row-key="{{ row.row_key }}" data-calculate-source="example" data-area="{{ row.area }}"
+              data-street="{{ row.street }}" data-from="{{ row.from }}" data-to="{{ row.to }}">Tính theo vị trí</button>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
         <strong>Sẵn sàng tra cứu</strong>
         <p>Nhập tuyến đường hoặc phường/xã để xem đúng đoạn đường và ba nhóm giá đất.</p>
+        {% endif %}
       </div>
       <div class="result-state result-error" id="landPriceError" role="alert" hidden></div>
 
@@ -375,7 +393,7 @@
   {% include "partials/seo_footer.html" %}
   {% set view_event = "seo_landing_viewed" %}
   {% include "partials/seo_tracking.html" %}
-  <script src="{{ url_for('static', filename='js/tphcm_land_price_calculator.js') }}?v=tphcm-land-mixed-20260728-2"></script>
+  <script src="{{ url_for('static', filename='js/tphcm_land_price_calculator.js') }}?v=tphcm-examples-20261229"></script>
   <script src="{{ url_for('static', filename='js/tphcm_land_price_tool.js') }}?v=public-p1-p2-20261022-r2"></script>
   {% include "partials/seo_lead_capture_script.html" %}
 </body>

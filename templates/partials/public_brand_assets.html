@@ -1,4 +1,7 @@
 {% include "partials/public_footer_assets.html" %}
+{% if request is defined and (request.path in ['/binh-duong', '/dinh-gia-bds', '/bang-gia-dat-tphcm', '/ban-do-thu-dau-mot'] or request.path.startswith('/gia-dat/')) %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/price_discovery.css') }}?v=1">
+{% endif %}
 {# Load after page-specific CSS so public controls share the dashboard identity. #}
 <link rel="preload" href="{{ url_for('static', filename='fonts/plus-jakarta-sans/plus-jakarta-sans-vietnamese.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ url_for('static', filename='fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>

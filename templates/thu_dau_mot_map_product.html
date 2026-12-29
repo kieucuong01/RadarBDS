@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script type="application/ld+json">{{ schema_graph | tojson }}</script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <script src="{{ url_for('static', filename='js/binh_duong_map.js') }}?v=ward-lookup-2" defer></script>
+  <script src="{{ url_for('static', filename='js/binh_duong_map.js') }}?v=ward-prices-1" defer></script>
   <script src="{{ url_for('static', filename='js/thu_dau_mot_map_product.js') }}?v=tdm-product-20260729-6" defer></script>
   {% include "partials/research_assets.html" %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/public_discovery.css') }}?v=identity-20261019-1">
@@ -190,6 +190,7 @@
           <p class="bd-map-selection-summary" data-map-selection-summary>Chọn một ranh trên bản đồ hoặc trong danh sách để xem nhanh khu vực.</p>
           {% if ward_lookup %}
           <div class="ward-relation" data-ward-relation hidden></div>
+          <div data-ward-prices hidden></div>
           <p class="ward-source" data-ward-source hidden></p>
           {% endif %}
           <dl>
@@ -282,11 +283,16 @@
         <p>{{ "Chọn tên phường để xem ranh trên bản đồ." if ward_lookup else "Bấm “Hiện trên bản đồ” để định vị nhanh ranh phường cũ." }}</p>
       </div>
       {% if ward_lookup %}
+      {% set ward_prices = price_directory() if price_directory is defined else [] %}
       <p>Địa bàn chia sang hai phường cần đối chiếu thêm vị trí. <a href="https://vanban.chinhphu.vn/?pageid=27160&amp;docid=214007">Nghị quyết 1685/NQ-UBTVQH15, Điều 1 khoản 87–90, 92 và 101</a>.</p>
       <table class="ward-crosswalk"><thead><tr><th scope="col">Phường cũ</th><th scope="col">Phường hiện tại</th></tr></thead><tbody>
         {% for area in legacy_areas %}
         <tr data-map-directory-item="legacy" data-area-slug="{{ area.slug }}" data-ward-record='{{ area|tojson }}'>
-          <th scope="row"><a href="#layer-legacy/area-{{ area.slug }}">{{ area.name }}</a>{% if area.is_derived_boundary %}<small>Ranh suy luận</small>{% endif %}</th>
+          <th scope="row"><a href="#layer-legacy/area-{{ area.slug }}">{{ area.name }}</a>{% if area.is_derived_boundary %}<small>Ranh suy luận</small>{% endif %}
+            {% for slug, name, parent in ward_prices if parent == 'thu-dau-mot' and name == area.name %}
+            <small><a href="/gia-dat/{{ slug }}" data-price-ward="{{ area.slug }}" data-track-cta="ward_asking_prices">Giá rao {{ name }}</a></small>
+            {% endfor %}
+          </th>
           <td>{% for successor in area.successors %}{% set target = current_areas|selectattr('name', 'equalto', successor)|first %}<a href="#layer-current/area-{{ target.slug }}">{{ target.name }}</a>{% if not loop.last %} và {% endif %}{% endfor %}{% if area.successors|length > 1 %}<small>Tùy vị trí</small>{% endif %}</td>
         </tr>
         {% endfor %}
