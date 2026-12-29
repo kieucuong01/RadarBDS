@@ -277,6 +277,7 @@
 
     function filterDirectoryItems() {
       var query = normalizeSearchValue(searchInput && searchInput.value);
+      if (matches) query = query.replace(/^(?:phuong|p\.?)\s+/, "");
       var visibleCount = 0;
       if (matches) {
         matches.querySelectorAll("button").forEach(function (button) {
@@ -459,6 +460,24 @@
       var cta = root.querySelector("[data-map-selection-cta]");
       if (matches) {
         var relation = root.querySelector("[data-ward-relation]");
+        var prices = root.querySelector("[data-ward-prices]");
+        if (prices) {
+          prices.replaceChildren();
+          doc.querySelectorAll("[data-price-ward]").forEach(function (link) {
+            var formerWard = records.legacy[link.dataset.priceWard];
+            if (!feature || !formerWard) return;
+            var related = layer === "legacy" ? formerWard.name === properties.name :
+              formerWard.successors.includes(properties.name);
+            if (related) {
+              var destination = doc.createElement("a");
+              destination.href = link.href;
+              destination.textContent = "So giá đất " + formerWard.name + " theo địa giới cũ";
+              destination.dataset.trackCta = "ward_asking_prices";
+              prices.append(destination);
+            }
+          });
+          prices.hidden = !prices.childElementCount;
+        }
         root.querySelector("[data-ward-show-map]").hidden = !feature || !map || !datasets[layer];
         relation.replaceChildren();
         var successors = properties.successors || [];
@@ -737,6 +756,14 @@
     });
 
     if (searchInput) {
+      if (matches) searchInput.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" || event.isComposing || matches.hidden) return;
+        var choices = matches.querySelectorAll("li:not([hidden]) button");
+        if (choices.length === 1) {
+          event.preventDefault();
+          choices[0].click();
+        }
+      });
       searchInput.addEventListener("input", function () {
         if (matches && searchInput.value.trim() && !searchStarted) {
           win.RadarUsageStep?.("ward_start");

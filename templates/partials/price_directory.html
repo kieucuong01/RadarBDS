@@ -1,0 +1,15 @@
+{% set directory = price_directory() if price_directory is defined else [] %}
+{% if directory %}
+<details class="radar-price-directory">
+  <summary>So giá rao đất nền theo phường</summary>
+  <p>Chọn khu vực theo địa giới cũ để so đơn giá của lô đất với các tin rao trong kỳ.</p>
+  {% for city_slug, city_name, parent in directory if not parent %}
+  <section>
+    <a href="/gia-dat/{{ city_slug }}"><strong>{{ city_name }}</strong></a>
+    {% for slug, name, group in directory if group == city_slug %}
+    <a href="/gia-dat/{{ slug }}">{{ name }}</a>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</details>
+{% endif %}

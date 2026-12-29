@@ -1746,7 +1746,23 @@ async function renderHistoryAndComps() {
 
 renderTopStats();
 renderMemo();
-renderHistoryAndComps();
+// The evidence panel, timeline and full carousel share one request.
+function prepareListingHistory() {
+  if (!window.IntersectionObserver) {
+    renderHistoryAndComps();
+    return;
+  }
+  let loaded = false;
+  const observer = new IntersectionObserver(entries => {
+    if (loaded || !entries.some(entry => entry.isIntersecting)) return;
+    loaded = true;
+    observer.disconnect();
+    renderHistoryAndComps();
+  }, { rootMargin: '240px 0px' });
+  document.querySelectorAll('#evidence-comparables, #detail-history-rows, #detail-comps-body')
+    .forEach(section => observer.observe(section));
+}
+prepareListingHistory();
 hydratePhotoSwipeImageSizes();
 RadarDetailLocationMap.mount({
   root: document.getElementById('detail-location'),

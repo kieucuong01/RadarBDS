@@ -218,7 +218,10 @@ from auth.core import (
     require_tier,
 )
 
+from services.data_price_seo import price_directory
+
 app = Flask(__name__)
+app.add_template_global(price_directory)
 from services.map_label_tiles import install as install_map_label_tiles
 install_map_label_tiles(app)
 from services.planning_assets import load_release as load_planning_release
@@ -2049,8 +2052,18 @@ def valuation_tool_page():
 def tphcm_land_price_tool_page():
     data = _load_tphcm_land_price_data()
     areas = sorted({r.get("area", "") for r in data.get("rows", []) if r.get("area")})
+    examples = {}
+    for row in data.get("rows", []):
+        area = row.get("area")
+        if (area in {"PHƯỜNG BÌNH DƯƠNG", "PHƯỜNG CHÁNH HIỆP", "PHƯỜNG BẾN CÁT"}
+                and area not in examples and row.get("appendix") == "Phụ lục III"
+                and row.get("to") and row.get("residential") and len(row["street"]) < 35):
+            examples[area] = dict(row, row_key=land_price_row_key(row))
+            if len(examples) == 3:
+                break
     return render_template(
         "tphcm_land_price_tool.html",
+        examples=examples.values(),
         page={"path": "/bang-gia-dat-tphcm", "lead_scope_label": "khu vực đang tra cứu"},
         active_nav="bang-gia-dat",
         areas=areas,
@@ -4538,16 +4551,19 @@ def sitemap_xml():
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{_public_url('/')}</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>{_public_url('/dinh-gia-bds')}</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>{_public_url('/bang-gia-dat-tphcm')}</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

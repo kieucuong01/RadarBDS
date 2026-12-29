@@ -79,10 +79,23 @@ def test_real_sql_excludes_private_inactive_duplicate_or_invalid_rows(monkeypatc
     assert mod.listing_sitemap_entries() == []
 
 
+def test_sparse_recent_slice_fills_from_older_eligible_ids(monkeypatch, database):
+    mod = module()
+    monkeypatch.setattr(mod, 'MAX_LISTINGS', 3)
+    monkeypatch.setattr(mod, 'RECENT_ID_SPAN', 3)
+    for identity in (1, 4, 7, 8, 10):
+        insert(database, identity, review_hidden=int(identity == 8))
+    attach(monkeypatch, mod, database)
+    assert [r['path'] for r in mod.listing_sitemap_entries()] == [
+        '/listing/10', '/listing/7', '/listing/4'
+    ]
+
+
 def test_real_sql_bounds_newest_ids_without_full_count_or_valuation(monkeypatch, database):
     mod = module()
     # Bound is fixed in production; shrink only this test's workload.
     monkeypatch.setattr(mod, 'MAX_LISTINGS', 3)
+    monkeypatch.setattr(mod, 'RECENT_ID_SPAN', 3)
     for identity in range(1, 6):
         insert(database, identity)
     seen = []
@@ -95,6 +108,8 @@ def test_real_sql_bounds_newest_ids_without_full_count_or_valuation(monkeypatch,
     assert [r['path'] for r in mod.listing_sitemap_entries()] == ['/listing/5', '/listing/4', '/listing/3']
     sql, params = next((s,p) for s,p in seen if 'FROM listings l' in s)
     assert 'LIMIT ?' in sql and params[-1] == 3
+    assert 'l.id > ?' in sql and params[-2] == 2
+    assert len([s for s, _ in seen if 'FROM listings l' in s]) == 1
     assert all(x not in sql.lower() for x in ('count(', 'valuation_results', 'latest_valuation', 'l.*', 'contact_phone', 'seller_name'))
     assert seen[0][0] == 'SET TRANSACTION READ ONLY'
     assert any('statement_timeout' in s for s,p in seen)

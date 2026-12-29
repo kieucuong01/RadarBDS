@@ -6,6 +6,7 @@ registry versions stay readable; price history events are not an observation pan
 from __future__ import annotations
 
 from collections import Counter
+from functools import lru_cache
 from datetime import date, datetime, timedelta
 import hashlib
 import json
@@ -317,6 +318,25 @@ def sitemap_entries(root=None):
         return []
     return [dict(path=f'/gia-dat/{slug}',updated_at=snapshot['data_as_of'])
             for slug,snapshot in selected.items() if snapshot['scopes'][slug]['eligible']]
+
+
+def price_directory():
+    """One small, public link index per published packet, never a DB read."""
+    root = snapshot_root()
+    try:
+        pointer = (root / 'latest.json').stat()
+        return _price_directory(root, pointer.st_mtime_ns, pointer.st_size, root.stat().st_mtime_ns)
+    except OSError:
+        return ()
+
+
+@lru_cache(maxsize=4)
+def _price_directory(root, modified, size, directory_modified):
+    available = {entry['path'] for entry in sitemap_entries(root)}
+    return tuple(
+        (slug, scope['name'], scope['parent'])
+        for slug, scope in SCOPES.items() if f'/gia-dat/{slug}' in available
+    )
 
 
 def published_price_href(scope_name):

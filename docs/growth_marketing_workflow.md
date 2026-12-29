@@ -1,5 +1,23 @@
 # Radar BDS Traffic Marketing Workflow
 
+## Price discovery and lookup checks (2026-12-29)
+
+Use the same eligible price scopes as the sitemap. The homepage and shared
+footer link to city prices. The market and valuation pages list wards, and
+the Thủ Dầu Một crosswalk links current wards to separately labelled former
+ward prices. Keep the published sample window even when a previous month
+is retained. The quick comparison uses the asking median, never the official
+table. Only the next valuation form reads the temporary input in this tab.
+Official table examples use the same row identities as the calculator.
+
+After release, check discovery and Google-selected canonical at day 14.
+Compare complete 28-day Web windows for the two city prices, Định Hòa,
+Phú Mỹ, the Thủ Dầu Một map and the TP.HCM official table. Measure Google
+generative AI separately. Follow asking_price_compared, valuation_success,
+land_price_success, ward_result and attributable contacts independently.
+Check listing history and comparables on scroll and anchor navigation before
+interpreting changes to Googlebot JSON requests. Do not block rendering APIs.
+
 Content pruning on 2026-11-03 consolidated three duplicate answers and added
 planning/Săn Deal guides. Follow [the decisions and URL inventory](seo-content-review-2026-11-03.md)
 before creating another price or ward-comparison article. A subsequent read-only

@@ -27,6 +27,9 @@
       <a href="/?tab=all&amp;map=1&amp;planning=auto&amp;locate=1">Bản đồ quy hoạch</a>
       <a href="/?tab=signals">Săn Deal BĐS</a>
       <a href="/dinh-gia-bds">Định giá đất theo tin rao</a>
+      {% for slug, name, parent in (price_directory() if price_directory is defined else []) if not parent %}
+      <a href="/gia-dat/{{ slug }}">Giá rao đất nền {{ name }}</a>
+      {% endfor %}
       <a href="/bang-gia-dat-tphcm">Bảng giá đất Nhà nước · TP.HCM</a>
       <a href="/bao-cao">Báo cáo thị trường</a>
       <a href="/ban-do-binh-duong">Bản đồ Bình Dương</a>
