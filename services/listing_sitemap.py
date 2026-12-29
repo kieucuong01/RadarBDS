@@ -6,6 +6,7 @@ from db.connection import get_conn
 from services.market_data import build_listing_filters
 
 MAX_LISTINGS = 1000
+RECENT_ID_SPAN = 8192
 TZ = ZoneInfo('Asia/Ho_Chi_Minh')
 
 
@@ -38,17 +39,28 @@ def listing_sitemap_entries():
                                           require_complete=True)
     with get_conn() as conn:
         conn.execute('SET TRANSACTION READ ONLY')
-        conn.execute("SELECT set_config('statement_timeout', ?, true)", ('1500ms',))
-        rows = conn.execute(f'''
-            SELECT l.id, l.first_seen_at, l.price_updated_at
-            FROM listings l
-            WHERE {where}
-              AND l.is_active = 1 AND l.duplicate_of_id IS NULL
-              AND l.id > 0
-              AND l.price_ty < 'Infinity'::float8
-              AND l.area_m2 < 'Infinity'::float8
-            ORDER BY l.id DESC LIMIT ?
-        ''', params + [MAX_LISTINGS]).fetchall()
+        conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+        conn.execute("SELECT set_config('statement_timeout', ?, true), set_config('jit', 'off', true)", ('1500ms',))
+        # Give PostgreSQL an explicit recent PK range, even if its estimates
+        # favor scanning all eligible rows and sorting before applying LIMIT.
+        newest = conn.execute('SELECT COALESCE(MAX(id), 0) AS newest FROM listings').fetchone()['newest']
+        boundary = max(0, newest - RECENT_ID_SPAN)
+
+        def read_range(condition, limit):
+            return conn.execute(f'''
+                SELECT l.id, l.first_seen_at, l.price_updated_at
+                FROM listings l
+                WHERE {where}
+                  AND l.is_active = 1 AND l.duplicate_of_id IS NULL
+                  AND l.id > 0 AND {condition}
+                  AND l.price_ty < 'Infinity'::float8
+                  AND l.area_m2 < 'Infinity'::float8
+                ORDER BY l.id DESC LIMIT ?
+            ''', [*params, boundary, limit]).fetchall()
+
+        rows = read_range('l.id > ?', MAX_LISTINGS)
+        if boundary and len(rows) < MAX_LISTINGS:
+            rows.extend(read_range('l.id <= ?', MAX_LISTINGS - len(rows)))
     return [dict(path=f"/listing/{row['id']}",
                  lastmod=listing_lastmod(row['first_seen_at'], row['price_updated_at']))
             for row in rows]

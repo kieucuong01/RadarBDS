@@ -237,8 +237,8 @@ def listing_sitemap_xml():
 
     try:
         entries = listing_sitemap_entries()
-    except Exception:
-        current_app.logger.warning('Listing sitemap unavailable')
+    except Exception as exc:
+        current_app.logger.warning('Listing sitemap unavailable (%s)', type(exc).__name__)
         response = Response('Listing sitemap temporarily unavailable.', status=503)
         response.headers['Retry-After'] = '300'
     else:
