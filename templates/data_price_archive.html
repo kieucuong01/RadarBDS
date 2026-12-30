@@ -13,7 +13,11 @@
 <main id="main-content" class="seo-shell">
   <h1>Giá rao đất nền {{ scope.name }}{% if scope.parent %}, {{ snapshot.scopes[scope.parent].name }}{% endif %} (Bình Dương cũ)</h1>
   <p>Bản lưu ngày <time datetime="{{ snapshot.period_end }}">{{ snapshot.period_end }}</time>.</p>
-  <p>Từ {{ snapshot.period_start }} đến {{ snapshot.period_end }}, Radar BDS ghi nhận {{ scope.sample_count }} mẫu tin bán đất nền tại {{ scope.name }}. {% if scope.eligible %}Trung vị giá rao là <strong>{{ scope.facts.median.display }} triệu đồng/m²</strong>. Giá rao trung bình là {{ scope.facts.mean.display }} triệu đồng/m².{% else %}Chưa đủ 15 mẫu để công bố giá.{% endif %}</p>
+  {% set place = scope.name ~ (', ' ~ snapshot.scopes[scope.parent].name if scope.parent else '') %}
+  {% if scope.eligible %}
+  <p>Từ {{ snapshot.period_start }} đến {{ snapshot.period_end }}, trung vị giá rao đất nền tại {{ place }} là <strong>{{ scope.facts.median.display }} triệu đồng/m²</strong>, tính từ {{ scope.sample_count }} mẫu đất nền do Radar BDS ghi nhận.</p>
+  <p>Giá rao trung bình của {{ scope.sample_count }} mẫu đất nền tại {{ place }} từ {{ snapshot.period_start }} đến {{ snapshot.period_end }} là {{ scope.facts.mean.display }} triệu đồng/m². Đây là giá rao, chưa xác nhận giao dịch.</p>
+  {% else %}<p>Từ {{ snapshot.period_start }} đến {{ snapshot.period_end }}, Radar BDS ghi nhận {{ scope.sample_count }} mẫu tin bán đất nền tại {{ place }}. Chưa đủ 15 mẫu để công bố giá.</p>{% endif %}
   <p>Nguồn gồm {{ scope.source_counts.facebook }} mẫu Facebook và {{ scope.source_counts.guland }} mẫu Guland. Số liệu dựa trên giá rao của tin có lần ghi nhận gần nhất trong kỳ.</p>
   {% include 'partials/price_ward_comparison.html' %}
   <p><a href="/gia-dat/{{ slug }}">Xem kỳ mới nhất tại {{ scope.name }}</a></p>

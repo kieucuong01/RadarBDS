@@ -5,6 +5,7 @@ import re
 
 from flask import Blueprint, abort, current_app, make_response, render_template
 from services.data_price_seo import SCOPES, page_snapshots, load_public_cards, snapshot_root, validate_snapshot
+from services.price_citations import price_dataset
 
 bp = Blueprint('data_price_seo', __name__)
 
@@ -57,6 +58,7 @@ def price_page(slug):
         current_app.logger.exception('Data SEO guest cards unavailable for %s',slug)
         cards, cards_error = [], True
     response = make_response(render_template('data_price_seo.html', snapshot=snapshot,
+        dataset=price_dataset(snapshot, slug, location),
         current_snapshot=current_snapshot, retained=snapshot['sha256'] != current_snapshot['sha256'],
         city='BẾN CÁT' if ben_cat else 'THỦ DẦU MỘT',
         scope=scope, location=location, report=report, slug=slug, fallback=fallback, cards=cards, cards_error=cards_error,

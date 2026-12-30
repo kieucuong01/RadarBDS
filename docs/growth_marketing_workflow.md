@@ -1,5 +1,25 @@
 # Radar BDS Traffic Marketing Workflow
 
+## P2 · Kiểm tra nguồn trích dẫn giá rao (30/12/2026)
+
+Với câu hỏi giá rao theo địa bàn, lấy đúng kỳ ở `/agent/site.json` trong
+`citation.asking_prices.editions`. Mỗi dòng có URL trang và bản lưu riêng.
+Đối chiếu với `/llms.txt`, đường dẫn bản lưu, ngày đầu và cuối kỳ, loại tài sản,
+số mẫu và giá trong HTML. Trên trang giá, hai biến trung vị và trung bình dùng
+cùng kỳ, đơn vị triệu đồng/m². Mỗi `variableMeasured` trong Dataset có số mẫu
+ở `valueReference.value`. Giá được làm tròn như trên trang. Mục thiếu mẫu
+không công bố mức giá. Khi giữ kỳ tháng trước, dùng đúng ngày của kỳ đã giữ.
+
+Báo cáo tháng dùng bộ lọc riêng. Chỉ đối chiếu các giá trong cùng bộ mẫu.
+Kiểm tra hồi quy tháng 11/2026 với Hiệp Thành (19 mẫu đất nền, 79 mẫu sau lọc)
+và Định Hòa (13 mẫu đất nền, 42 mẫu sau lọc, chưa công bố trung vị đất nền).
+Chỉ đối chiếu bản web, giữ nguyên bản PDF đã phát hành.
+
+Khi đo lại bộ câu hỏi AI, ghi riêng tỷ lệ dẫn Radar, tỷ lệ đúng địa bàn và
+loại tài sản, kỳ, số mẫu, đơn vị và phép thống kê. Giữ lại đường dẫn bản lưu
+để kiểm tra sau khi trang chuyển kỳ. Kiểm tra HTML và JSON-LD chỉ xác nhận
+nguồn đã khớp, chưa đo mức độ trích dẫn trên các trợ lý.
+
 ## Price discovery and lookup checks (2026-12-29)
 
 Use the same eligible price scopes as the sitemap. The homepage and shared
