@@ -3470,6 +3470,9 @@ def _render_public_page(page: dict):
         }
     if page.get("variant") == "report":
         page = prepare_buyer_report(page, pages=SEO_PAGES)
+        if not page["report_pdf_export"]:
+            from services.price_citations import add_web_report_citations
+            add_web_report_citations(page, _public_url(page["path"]), year, month)
     if not page.get("report_pdf_export"):
         price_scope = page.get("scope_label") if page.get("variant") == "report" else page.get("lead_scope_label")
         page["asking_price_href"] = published_price_href(price_scope)
@@ -4375,9 +4378,15 @@ def llms_txt():
         f"- {agent_report_summary(page)} {_public_url(page['path'])}"
         for page in _llms_priority_reports()
     )
+    manifest = build_agent_site_manifest(base_url=PUBLIC_BASE_URL)
     source_lines = "\n".join(
         f"- {item['question']} {item['guidance']} {item['url']}"
-        for item in build_agent_site_manifest(base_url=PUBLIC_BASE_URL)["public_sources"]
+        for item in manifest["public_sources"]
+    )
+    edition_lines = "\n".join(
+        f"- {item['location']} · đất nền · {item['period_start']} đến {item['period_end']} "
+        f"· {item['sample_count']} mẫu · {item['url']} · bản lưu {item['permalink']}"
+        for item in manifest["citation"]["asking_prices"]["editions"]
     )
     priority_article_lines = "\n".join(
         f"- {page['hero_title']}: {_public_url(page['path'])}"
@@ -4396,6 +4405,10 @@ def llms_txt():
 
 ## Chọn nguồn theo câu hỏi
 {source_lines}
+
+## Bảng giá rao đất nền theo kỳ
+Khi trích dẫn, mở bản lưu đúng kỳ để xác nhận trung vị hoặc trung bình, đơn vị triệu đồng/m² và số mẫu. Giá rao chưa xác nhận giao dịch.
+{edition_lines}
 
 ## Phạm vi ưu tiên
 - Thủ Dầu Một: {_public_url('/binh-duong/thu-dau-mot')}

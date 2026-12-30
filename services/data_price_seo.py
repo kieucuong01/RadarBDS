@@ -322,6 +322,12 @@ def sitemap_entries(root=None):
 
 def price_directory():
     """One small, public link index per published packet, never a DB read."""
+    return tuple((slug, SCOPES[slug]['name'], SCOPES[slug]['parent'])
+                 for slug, *_ in price_references())
+
+
+def price_references():
+    """Index the exact edition shown for each eligible area (including retained months)."""
     root = snapshot_root()
     try:
         pointer = (root / 'latest.json').stat()
@@ -332,11 +338,15 @@ def price_directory():
 
 @lru_cache(maxsize=4)
 def _price_directory(root, modified, size, directory_modified):
-    available = {entry['path'] for entry in sitemap_entries(root)}
-    return tuple(
-        (slug, scope['name'], scope['parent'])
-        for slug, scope in SCOPES.items() if f'/gia-dat/{slug}' in available
-    )
+    try:
+        _, selected = page_snapshots(root)
+        return tuple(
+            (slug, selected[slug]['snapshot_id'], selected[slug]['period_start'],
+             selected[slug]['period_end'], selected[slug]['scopes'][slug]['sample_count'])
+            for slug in SCOPES if slug in selected and selected[slug]['scopes'][slug]['eligible']
+        )
+    except (OSError, ValueError, KeyError, TypeError):
+        return ()
 
 
 def published_price_href(scope_name):
