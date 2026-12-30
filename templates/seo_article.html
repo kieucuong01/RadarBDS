@@ -16,6 +16,7 @@
 <html lang="vi">
 <head>
   {% include "partials/seo_head.html" %}
+  {% if page.budget %}<link rel="stylesheet" href="{{ url_for('static', filename='css/budget.css') }}?v=20261230">{% endif %}
   {% if page.article.road_table %}<link rel="stylesheet" href="{{ url_for('static', filename='css/road_price_guide.css') }}?v=20261230">{% endif %}
   {% include "partials/public_brand_assets.html" %}
 </head>
@@ -39,6 +40,7 @@
 
       <div class="article-editorial-grid">
       <div class="article-reading-column">
+        {% if page.budget and not page.buyer_intent %}{% include "partials/budget.html" %}{% endif %}
         {% if page.article.illustration %}
         <figure class="article-visual-figure">
           <img src="{{ page.article.illustration.src }}" alt="{{ page.article.illustration.alt }}"{% if page.article.illustration.width and page.article.illustration.height %} width="{{ page.article.illustration.width }}" height="{{ page.article.illustration.height }}"{% endif %} loading="eager" fetchpriority="high" decoding="async">

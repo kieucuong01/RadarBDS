@@ -14,7 +14,7 @@ def test_budget_owner_keeps_original_publication_and_exact_path():
     page = SEO_ARTICLES[SLUG]
     assert page["path"] == PATH
     assert page["article"]["published_at"] == "2026-07-27"
-    assert page["article"]["modified_at"] == "2026-12-05"
+    assert page["article"]["modified_at"] == "2026-12-30"
 
 
 def test_budget_owner_does_not_republish_unsupported_july_market_ranking():
@@ -24,7 +24,7 @@ def test_budget_owner_does_not_republish_unsupported_july_market_ranking():
     assert "Hiệp An đang nhiều lựa chọn nhất" not in text
     assert "Facebook 14 ngày" not in text
     assert page["article"].get("charts", []) == []
-    assert "chưa có thống kê mới" in page["article"]["intro"][0]
+    assert "loại tin đúng 3 tỷ" in page["article"]["intro"][0]
     assert "27/07/2026" in " ".join(page["article"]["intro"])
 
 
@@ -49,12 +49,12 @@ def test_budget_owner_explains_price_boundary_without_inventing_supply():
 def test_budget_owner_renders_new_guidance_and_matching_faq_schema():
     with radar_app.app.test_request_context(PATH):
         html = radar_app.seo_article_page(SLUG)
-    assert "197" not in html
+    assert "197 tin" not in html
     assert 'id="cach-loc-tren-radar"' in html
     assert GUIDE in html
-    assert "chưa có thống kê mới" in html
+    assert "loại tin đúng 3 tỷ" in html
     assert '"datePublished": "2026-07-27"' in html
-    assert '"dateModified": "2026-12-05"' in html
+    assert '"dateModified": "2026-12-30"' in html
     for item in SEO_ARTICLES[SLUG]["faq"]:
         assert item["q"] in html
         assert item["a"] in html

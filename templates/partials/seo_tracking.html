@@ -1,3 +1,4 @@
+<script defer src="{{ url_for('static', filename='js/acquisition.js') }}?v=20261230"></script>
 <script defer src="{{ url_for('static', filename='js/page_engagement.js') }}?v=20261116-traffic"></script>
 <script>
 (() => {
@@ -51,7 +52,7 @@
   const utmCampaign = (params.get('utm_campaign') || '').trim().slice(0, 80);
   const utmContent = (params.get('utm_content') || '').trim().slice(0, 80);
   const utmTerm = (params.get('utm_term') || '').trim().slice(0, 80);
-  const socialSources = ['facebook', 'fb', 'instagram', 'linkedin', 'tiktok', 'twitter', 'x'];
+  const socialSources = ['facebook', 'fb', 'zalo', 'instagram', 'linkedin', 'tiktok', 'twitter', 'x'];
   const socialMediums = [
     'social', 'organic_social', 'social_organic', 'paid_social',
     'pinned_comment', 'group_post', 'comment'
@@ -87,7 +88,7 @@
   const aiSource = aiUtmSources[utmSource] || referrerAiSource;
   const isSocial = socialSources.indexOf(utmSource) !== -1 ||
     socialMediums.indexOf(utmMedium) !== -1;
-  const searchHosts = ['google.com', 'bing.com', 'duckduckgo.com', 'coccoc.com'];
+  const searchHosts = ['google.com', 'google.com.vn', 'bing.com', 'search.yahoo.com', 'duckduckgo.com', 'coccoc.com'];
   const isSearchReferrer = searchHosts.some((host) => (
     referrerHost === host || referrerHost.endsWith('.' + host)
   ));

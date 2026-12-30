@@ -154,7 +154,7 @@ assert.deepEqual(
     event_category: 'valuation_tool',
     position: 1,
     property_type: 'dat_nen',
-    source: 'valuation_result',
+    ui_location: 'valuation_result',
   }
 );
 

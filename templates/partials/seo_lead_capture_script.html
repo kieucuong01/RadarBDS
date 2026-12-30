@@ -47,10 +47,11 @@
           })
         });
         const data = await res.json().catch(function () { return {}; });
-        if (!res.ok || data.ok === false) {
+        if (!res.ok || data.ok !== true || !data.lead_id) {
           throw new Error(data.error || 'lead_failed');
         }
         form.reset();
+        window.RadarAcquisition?.lead(data, 'seo_form');
         setStatus(form, 'Đã nhận thông tin. Radar BDS sẽ ưu tiên gửi tin phù hợp qua Zalo.', 'success');
         const params = new URLSearchParams(window.location.search);
         const leadContext = {

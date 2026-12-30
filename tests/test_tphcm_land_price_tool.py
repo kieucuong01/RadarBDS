@@ -470,7 +470,7 @@ def test_land_price_page_renders_accessible_mixed_use_fields():
     assert 'id="landPriceResidentialCustomGeometry"' in html
     assert 'data-calculator-error="residential_area_m2"' in html
     assert 'data-calculator-error="agricultural_area_m2"' in html
-    assert "tphcm-examples-20261229" in html
+    assert "tphcm-examples-20261230" in html
 
 
 def test_land_price_browser_calculator_has_row_actions_and_safe_analytics():

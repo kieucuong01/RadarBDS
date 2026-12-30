@@ -97,10 +97,7 @@ TRAFFIC_PRIORITY_PAGES: tuple[TrafficPriorityPage, ...] = (
         path="/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon",
         cluster="budget",
         buyer_stage="decide",
-        dashboard_href=(
-            "/?tab=signals&price_max=3&utm_source=seo&utm_medium=article"
-            "&utm_campaign=under3_tdm"
-        ),
+        dashboard_href="/?" + urlencode({"tab": "all", "city": "THỦ DẦU MỘT", "price_max": 3}),
         proof_mode="published_dataset",
         proof_source="article_dataset",
         distribution_angle="So sánh lựa chọn nhà đất dưới 3 tỷ theo đúng phường và loại tài sản.",
@@ -109,10 +106,7 @@ TRAFFIC_PRIORITY_PAGES: tuple[TrafficPriorityPage, ...] = (
         path="/tin-tuc/cach-dinh-gia-nha-dat-binh-duong-bang-gia-rao-theo-phuong",
         cluster="valuation",
         buyer_stage="decide",
-        dashboard_href=(
-            "/dinh-gia-bds?utm_source=seo&utm_medium=article"
-            "&utm_campaign=pricing_by_ward"
-        ),
+        dashboard_href="/dinh-gia-bds",
         proof_mode="published_dataset",
         proof_source="article_dataset",
         distribution_angle="Dùng giá rao cùng phường và cùng loại tài sản để tránh so sai mặt bằng.",

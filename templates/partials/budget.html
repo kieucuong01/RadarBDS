@@ -1,0 +1,80 @@
+{% set b = page.budget %}
+{% if b.code=='bc_2' %}<span id="tin-dat-duoi-2-ty"></span>{% endif %}
+<section class="budget" id="ngan-sach" data-budget="{{ b.code }}" aria-labelledby="budget-title"{% if b.code=='bc_2' %} data-buyer-intent="dat-duoi-2-ty-ben-cat" data-buyer-eligible="{{ 1 if b.available and b.summary.count >= 3 else 0 }}"{% endif %}>
+  <div class="budget-kicker">Tin rao · {{ b.city }}</div>
+  <h2 id="budget-title">{{ b.label }} {{ b.caption }}</h2>
+  {% if b.available %}
+  <p class="budget-time">Kiểm tra lúc {{ b.as_of }} · Tin có hoạt động trong một tháng qua</p>
+  <div class="budget-save" hidden>
+    <button type="button" data-budget-save="{{ b.href() }}">Lưu bộ lọc trên máy này</button>
+    <span role="status"></span>
+  </div>
+  {% if b.kinds|length > 1 %}
+  <nav class="budget-pills" aria-label="Loại bất động sản">
+    {% for key,label in b.kinds.items() %}
+    <a href="{{ b.href(kind=key, view='all', ward='') }}" rel="nofollow" data-track-cta="budget_type" {% if b.kind==key %}aria-current="true"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  <div class="budget-stats">
+    <div><strong>{{ b.summary.count }}</strong>Tin {{ b.label|lower }}</div>
+    <div><strong>{{ b.wards|length }}</strong>Khu vực có tin</div>
+    {% if b.summary.middle %}<div><strong>{{ b.summary.middle }}</strong>Trung vị · triệu/m²</div>{% endif %}
+  </div>
+  {% if b.wards %}
+  <details class="budget-table" {% if not b.ward and b.page==1 and b.mode=='all' %}open{% endif %}>
+    <summary>So sánh theo phường và khu vực</summary>
+    <table>
+      <thead><tr><th>Địa bàn</th><th>Tin rao</th><th>Trung vị<br>triệu/m²</th>{% if b.projected %}<th>Săn Deal</th>{% endif %}</tr></thead>
+      <tbody>
+      {% for w in b.wards %}
+        <tr><th scope="row"><a rel="nofollow" href="{{ b.href(ward=w.name,view='all') }}" data-track-cta="budget_ward">{{ w.name }}</a></th>
+          <td>{{ w.count }}</td><td>{{ w.middle or '—' }}</td>
+          {% if b.projected %}<td>{% if w.signals %}<a rel="nofollow" href="{{ b.href(ward=w.name,view='signals') }}" aria-label="{{ w.signals }} tin Săn Deal ở {{ w.name }}" data-track-cta="budget_signals">{{ w.signals }}</a>{% else %}0{% endif %}</td>{% endif %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p>Chọn tên khu vực để xem tin. Dấu — nghĩa là có dưới 15 mẫu cùng loại nên chưa hiển thị trung vị.</p>
+  </details>
+  {% endif %}
+  <div class="budget-heading">
+    <h3>{{ b.ward or b.city }} · {{ b.shown }} tin</h3>
+    {% if b.ward %}<a href="{{ b.href(ward='',view='all') }}" data-track-cta="budget_clear">Bỏ lọc khu vực</a>{% endif %}
+  </div>
+  {% if b.projected %}
+  <nav class="budget-pills" aria-label="Nhóm tin rao">
+    {% for key,label,num in [('all','Tin rao',b.current.count),('signals','Săn Deal',b.current.signals),('drops','Đã giảm giá',b.drops)] %}
+    <a rel="nofollow" href="{{ b.href(view=key) }}" data-track-cta="budget_{{ key }}" {% if key==b.mode %}aria-current="true"{% endif %}>{{ label }} ({{ num }})</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  <div class="budget-cards">
+    {% for c in b.cards %}
+    <a class="budget-card" href="/listing/{{ c.id }}" data-track-cta="budget_listing" data-buyer-listing-id="{{ c.id }}">
+      {% if c.image %}<img width="112" height="92" loading="lazy" decoding="async" alt="" src="{{ c.image }}">{% endif %}
+      <span><b>{{ c.ward }} · {{ c.area }} m²</b><strong>{{ c.price }} tỷ</strong>{{ c.ppm }} triệu/m²
+        {% if c.dropped or c.signal %}<small>{{ 'Đã giảm giá' if c.dropped else 'Săn Deal' }}</small>{% endif %}
+      </span>
+    </a>
+    {% else %}
+    <p>Chưa có tin khớp các điều kiện này trong dữ liệu đang hiển thị. <a href="{{ b.href(ward='',view='all') }}">Xem lại toàn khu vực</a></p>
+    {% endfor %}
+  </div>
+  {% if b.pages>1 %}
+  <nav class="budget-pages" aria-label="Phân trang tin">
+    {% if b.page>1 %}<a rel="nofollow" data-track-cta="budget_page" href="{{ b.href(p=b.page-1) }}">← Trước</a>{% endif %}
+    <span>Trang {{ b.page }}/{{ b.pages }}</span>
+    {% if b.page<b.pages %}<a rel="nofollow" data-track-cta="budget_page" href="{{ b.href(p=b.page+1) }}">Tiếp →</a>{% endif %}
+  </nav>
+  {% endif %}
+  <p class="budget-note">Chỉ tính tin bán công khai có giá và diện tích, loại tin bằng ngưỡng. Đơn giá tính trên toàn thửa trước khi làm tròn. Một lô có thể được rao nhiều lần. Giá rao và tình trạng còn bán cần xác nhận với người đăng.{% if b.projected %} Săn Deal và tin đã giảm giá là các nhóm trong tổng số tin, có thể trùng nhau.{% endif %}</p>
+  <a href="/gia-dat/{{ b.scope_key }}" data-track-cta="budget_benchmark">So với giá rao đất nền {{ b.city }} theo tháng →</a>
+  {% else %}
+  <p>Chưa tải được danh sách hiện tại. <a href="{{ page.path }}">Thử lại</a> hoặc <a href="/gia-dat/{{ b.scope_key }}">xem giá rao theo tháng</a>.</p>
+  {% endif %}
+</section>
+{% if b.code=='bc_2' %}
+<aside class="seo-trust-panel"><h2>Bản phân tích theo kỳ đã lưu</h2>
+<p>Phần bên dưới dùng tin Facebook ngày 08–21/09/2026, gồm cả mức 2 tỷ. Danh sách phía trên không gồm tin đúng 2 tỷ và không phải tổng số bất động sản đang bán.</p></aside>
+{% endif %}

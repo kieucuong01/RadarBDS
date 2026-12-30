@@ -63,7 +63,7 @@ def test_index_loads_main_js_feature_files_in_dependency_order():
     assert "market: \"{{ url_for('static', filename='js/main/market.js') }}?v=market-analysis-date-default-20261021a\"" in html
     assert "listings: \"{{ url_for('static', filename='js/main/listings.js') }}?v=listing-search-20261208\"" in html
     assert "auth: \"{{ url_for('static', filename='js/auth.js') }}?v=" in html
-    assert "authCta: \"{{ url_for('static', filename='js/main/auth_cta.js') }}?v=radar-ask-launcher-20260805\"" in html
+    assert "authCta: \"{{ url_for('static', filename='js/main/auth_cta.js') }}?v=lead-20261230\"" in html
     assert "radarAsk: \"{{ url_for('static', filename='js/radar_ask.js') }}?v=radar-ask-workspace-v3\"" in html
     assert "window.RADAR_STYLES" in html
     assert '{{ css_auth }}' in html

@@ -108,7 +108,7 @@
       market: "{{ url_for('static', filename='js/main/market.js') }}?v=market-analysis-date-default-20261021a",
       listings: "{{ url_for('static', filename='js/main/listings.js') }}?v=listing-search-20261208",
       auth: "{{ url_for('static', filename='js/auth.js') }}?v=account-menu-20261020",
-      authCta: "{{ url_for('static', filename='js/main/auth_cta.js') }}?v=radar-ask-launcher-20260805",
+      authCta: "{{ url_for('static', filename='js/main/auth_cta.js') }}?v=lead-20261230",
       radarAsk: "{{ url_for('static', filename='js/radar_ask.js') }}?v=radar-ask-workspace-v3",
       listingMap: "{{ url_for('static', filename='js/main/listing_map.js') }}?v=maps-no-default-20261216"
     };
@@ -595,6 +595,7 @@
 
     <div class="content">
       {% if not saved_page %}
+      <a data-budget-restore class="product-guide-links" hidden style="display:none">Tiếp tục xem bộ lọc đã lưu →</a>
       <details class="product-discovery" id="radarFunctions">
         <summary><strong>Bạn muốn làm gì trên Radar BDS?</strong><span>Quy hoạch · Săn Deal · Công cụ giá đất</span></summary>
         <div class="product-discovery-body">
@@ -609,6 +610,7 @@
           <nav class="product-guide-links" aria-label="Hướng dẫn sử dụng Radar BDS"><a href="/quy-hoach-binh-duong">Cách xem quy hoạch</a><a href="/san-deal-bds">Cách đọc và kiểm tra deal</a><a href="/bao-cao">Đọc báo cáo thị trường</a></nav>
           <nav class="product-guide-links" aria-label="Tra cứu theo khu vực">
             <a href="/ban-do-thu-dau-mot">Tra phường cũ và mới ở Thủ Dầu Một</a>
+            {% include "partials/budget_links.html" %}
             {% for slug, name, parent in price_directory() if not parent %}
             <a href="/gia-dat/{{ slug }}">So giá đất {{ name }}</a>
             {% endfor %}

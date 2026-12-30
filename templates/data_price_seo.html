@@ -20,6 +20,7 @@
 <main id="main-content" class="price-wrap" data-snapshot-id="{{ snapshot.snapshot_id }}" data-snapshot-sha256="{{ snapshot.sha256 }}">
   <nav aria-label="Đường dẫn"><a href="/">Radar BDS</a> / <a href="/binh-duong">Nhà đất Bình Dương</a> / Giá rao đất {{ scope.name }}</nav>
   <h1>Giá rao đất nền {{ location }}</h1>
+  <nav aria-label="Tìm theo ngân sách">{% with budget_city = scope.parent or slug %}{% include "partials/budget_links.html" %}{% endwith %}</nav>
   {% if slug == 'my-phuoc' %}<p>Phạm vi Mỹ Phước ở đây gộp Mỹ Phước và các phân khu Mỹ Phước 1, 2, 3, 4 theo dữ liệu Radar; không phải một phường hành chính. Mỗi bản ghi chỉ được đếm một lần trong phạm vi gộp.</p>{% endif %}
   {% if retained %}
   <aside class="price-metric" aria-label="Kỳ dữ liệu đang hiển thị" data-current-snapshot-sha256="{{ current_snapshot.sha256 }}">
