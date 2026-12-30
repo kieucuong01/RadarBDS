@@ -2,6 +2,7 @@
 <nav class="article-toc" aria-label="Mục lục bài viết">
   <h2>Trong bài này</h2>
   <ol>
+    {% if page.article.road_table %}<li><a href="#bang-gia-theo-doan">Bảng giá theo đoạn đường</a></li>{% endif %}
     {% for section in page.article.sections %}
     <li><a href="#{{ section.id }}">{{ section.heading }}</a></li>
     {% endfor %}
@@ -15,6 +16,7 @@
 <html lang="vi">
 <head>
   {% include "partials/seo_head.html" %}
+  {% if page.article.road_table %}<link rel="stylesheet" href="{{ url_for('static', filename='css/road_price_guide.css') }}?v=20261230">{% endif %}
   {% include "partials/public_brand_assets.html" %}
 </head>
 <body class="seo-page seo-article-page">
@@ -50,6 +52,7 @@
           <p><a href="{{ page.asking_price_href }}" data-track-cta="article_open_asking_prices">Xem bảng giá rao đất nền theo tháng</a> để đối chiếu kỳ dữ liệu và số mẫu của khu vực.</p>
           {% endif %}
         </section>
+        {% if page.article.road_table %}{% include "partials/road_price_table.html" %}{% endif %}
         {% if page.map_demos %}
         <section class="article-related" aria-label="Thử trực tiếp trên Maps">
           <h2>Thử trực tiếp trên Maps</h2>
@@ -227,7 +230,7 @@
             <h2>{{ page.primary_cta if page.news or page.next_step_text else 'Mở Radar để lọc tin đáng kiểm tra' }}</h2>
             <p>{{ page.next_step_text or ('Đối chiếu đúng nguồn, địa bàn và loại tài sản trước khi quyết định liên hệ hoặc đi xem.' if page.news else 'Mở Radar để lọc tin theo phường, xem giá theo loại nhà đất và chọn tin đáng kiểm tra trước khi liên hệ.') }}</p>
           </div>
-          <a class="seo-primary-cta" href="{{ page.primary_href or '/?tab=signals' }}" data-track-cta="article_signals">{{ page.primary_cta or 'Mở Radar' }}</a>
+          <a class="seo-primary-cta" href="{{ page.primary_href or '/?tab=signals' }}" data-track-cta="{{ 'road_guide_lookup' if page.article.road_table else 'article_signals' }}">{{ page.primary_cta or 'Mở Radar' }}</a>
         </section>
       </div>
       <aside class="article-sidebar" aria-label="Điều hướng bài viết">
@@ -248,6 +251,7 @@
       {
         "@type": {{ ('NewsArticle' if page.news else 'BlogPosting')|tojson }},
         {% if page.news %}"citation": {{ page.news.sources|map(attribute='url')|list|tojson }},{% endif %}
+        {% if page.article.road_table %}"citation": {{ page.article.road_table.pdf|tojson }},{% endif %}
         "headline": {{ page.hero_title|tojson }},
         "description": {{ page.description|tojson }},
         "url": {{ site_meta.canonical_url|tojson }},

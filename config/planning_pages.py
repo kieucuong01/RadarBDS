@@ -368,6 +368,7 @@ PLANNING_PAGES = {
             },
         ],
         "related_links": [
+            {"label": "Bảng giá đất Mỹ Phước – Tân Vạn theo đoạn", "href": "/tin-tuc/bang-gia-dat-duong-my-phuoc-tan-van"},
             {"label": "Vành đai 3 Bình Dương", "href": "/quy-hoach-binh-duong/vanh-dai-3"},
             {"label": "Quy hoạch Bến Cát", "href": "/binh-duong/ben-cat"},
             {"label": "Khu Mỹ Phước", "href": "/binh-duong/my-phuoc"},
