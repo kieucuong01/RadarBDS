@@ -6742,8 +6742,8 @@ SEO_ARTICLES = {
     'nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon': {
         "variant": "knowledge",
         "path": "/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon",
-        "title": "Nhà đất Thủ Dầu Một dưới 3 tỷ: lọc tin và đọc giá đúng | Radar BDS",
-        "description": "Cách lọc tin rao Thủ Dầu Một theo ngân sách đến 3 tỷ, tách đất nền với nhà đất và đọc giá/m². Không dùng bảng tháng 7 để xếp hạng nguồn tin hiện tại.",
+        "title": "Nhà đất Thủ Dầu Một dưới 3 tỷ theo phường | Radar BDS",
+        "description": "Xem tin rao dưới 3 tỷ ở Thủ Dầu Một theo từng phường. Chọn đất nền hoặc nhà đất, so diện tích, giá mỗi m² và các tin đã giảm giá.",
         "keywords": "nhà đất Thủ Dầu Một dưới 3 tỷ, đất Thủ Dầu Một 3 tỷ, lọc tin rao theo ngân sách, cách đọc giá m2",
         "breadcrumb_label": "Nhà đất Thủ Dầu Một dưới 3 tỷ",
         "hero_badge": "Hướng dẫn người mua · Thủ Dầu Một",
@@ -6777,7 +6777,7 @@ SEO_ARTICLES = {
                 "url": "https://radarbds.vn/tin-tuc/nha-dat-thu-dau-mot-duoi-3-ty-phuong-nao-nhieu-lua-chon"
             }
         ],
-        "hero_title": "Nhà đất Thủ Dầu Một dưới 3 tỷ: lọc tin và đọc giá đúng",
+        "hero_title": "Nhà đất Thủ Dầu Một dưới 3 tỷ theo phường",
         "hero_text": "Bắt đầu từ khu vực, loại hình và giới hạn tổng giá. Chưa có thống kê mới trong bài để xếp hạng phường; các bước dưới đây giúp bạn đọc tin rao mà không nhầm ngân sách với giá thị trường.",
         "hero_checks": [
             "Chọn đúng khu vực Thủ Dầu Một trên giao diện",
@@ -6821,7 +6821,7 @@ SEO_ARTICLES = {
         "faq": [
             {
                 "q": "Dưới 3 tỷ ở Thủ Dầu Một nên xem phường nào trước?",
-                "a": "Bài này chưa có bảng dữ liệu mới riêng cho nhóm ngân sách đến 3 tỷ để xếp hạng phường. Không dùng bảng ngày 27/07/2026 làm kết luận hiện tại. Hãy chọn khu vực phù hợp nhu cầu, lọc riêng loại hình và kiểm tra từng tin cùng điều kiện."
+                "a": "Chọn loại bất động sản rồi xem cột Tin rao trong bảng theo phường. Không dùng bảng ngày 27/07/2026 làm kết luận hiện tại. Hãy chọn khu vực phù hợp nhu cầu, lọc riêng loại hình và kiểm tra từng tin cùng điều kiện."
             },
             {
                 "q": "Giá tối đa 3 tỷ có đúng là dưới 3 tỷ không?",
@@ -6838,9 +6838,9 @@ SEO_ARTICLES = {
         ],
         "article": {
             "published_at": "2026-07-27",
-            "modified_at": "2026-12-05",
+            "modified_at": "2026-12-30",
             "intro": [
-                "Với ngân sách đến 3 tỷ tại Thủ Dầu Một, hãy lọc đúng khu vực, tách đất nền với nhà đất, rồi so tổng giá và diện tích cùng loại. Bài này hướng dẫn cách đọc tin rao; chưa có thống kê mới để kết luận phường nào nhiều lựa chọn nhất.",
+                "Với ngân sách đến 3 tỷ tại Thủ Dầu Một, hãy lọc đúng khu vực, tách đất nền với nhà đất, rồi so tổng giá và diện tích cùng loại. Danh sách phía trên loại tin đúng 3 tỷ. Khi tự dùng ô giá tối đa trên trang chủ, hãy kiểm tra cả các tin bằng ngưỡng.",
                 "Cập nhật nội dung ngày 05/12/2026: đã gỡ bảng và biểu đồ ngày 27/07/2026 để tránh hiểu số cũ là nguồn tin hiện tại. Đây là hướng dẫn sử dụng bộ lọc và đọc giá rao, không phải bảng giá thị trường, khuyến nghị mua hoặc kết quả giao dịch."
             ],
             "summary_cards": [
@@ -6907,9 +6907,9 @@ SEO_ARTICLES = {
             "sections": [
                 {
                     "id": "nen-mo-phuong-nao",
-                    "heading": "Chưa đủ dữ liệu mới để xếp hạng phường theo ngân sách",
+                    "heading": "Cách đọc số tin theo phường",
                     "paragraphs": [
-                        "Bảng số tin dưới 3 tỷ trước đây thuộc dữ liệu công bố ngày 27/07/2026. Bài này không có bảng dữ liệu mới riêng cho nhóm ngân sách này, nên không tiếp tục gọi Hiệp An, Tân An hay phường nào là nơi nhiều lựa chọn nhất ở thời điểm hiện tại.",
+                        "Bảng số tin dưới 3 tỷ trước đây thuộc dữ liệu công bố ngày 27/07/2026. Bảng đầu trang đếm riêng từng loại tài sản trong một tháng gần nhất. Một phường nhiều tin rao vẫn có thể có ít lựa chọn vừa nhu cầu của bạn.",
                         "Bạn có thể chọn khu vực phù hợp nhu cầu đi lại và sử dụng, rồi kiểm tra từng tin cùng loại hình, cùng giới hạn giá. Một số ít tin nhìn thấy trên giao diện không đủ để suy ra phường nào rẻ hơn hay có nguồn cung lớn hơn."
                     ],
                     "bullets": [
@@ -6974,7 +6974,7 @@ SEO_ARTICLES = {
         "variant": "knowledge",
         "path": "/tin-tuc/dat-nen-thu-dau-mot-duoi-20-trieu-m2-con-o-phuong-nao",
         "title": "Đất Thủ Dầu Một dưới 20 triệu/m²: tính tổng tiền | Radar BDS",
-        "description": "Đất nền Thủ Dầu Một dưới 20 triệu/m² chưa chắc vừa ngân sách. Xem ví dụ tính tổng giá, phân biệt diện tích toàn thửa với đất ở và giới hạn dữ liệu cũ.",
+        "description": "Xem tin rao đất nền dưới 20 triệu đồng/m² tại Thủ Dầu Một. So sánh tổng giá, diện tích và đơn giá theo phường.",
         "keywords": "đất nền Thủ Dầu Một dưới 20 triệu/m², tổng giá đất nền, ngân sách mua đất Thủ Dầu Một, giá m2 đất",
         "breadcrumb_label": "Đất nền Thủ Dầu Một dưới 20 triệu/m²",
         "hero_badge": "Hướng dẫn đọc giá rao",
@@ -7024,14 +7024,14 @@ SEO_ARTICLES = {
             {"label": "Báo cáo theo kỳ công bố", "href": "/bao-cao", "description": "Đọc đúng kỳ, phạm vi và số mẫu; số liệu toàn khu vực không thay cho nhóm dưới 20 triệu/m²."}
         ],
         "faq": [
-            {"q": "Đất nền Thủ Dầu Một dưới 20 triệu/m² hiện còn ở phường nào?", "a": "Bài chưa có dữ liệu mới đã đối soát riêng cho nhóm này để xác nhận phường nào còn tin phù hợp. Không dùng bảng ngày 27/07/2026 làm kết luận hiện tại. Chưa có dữ liệu không có nghĩa là không còn tin rao."},
+            {"q": "Đất nền Thủ Dầu Một dưới 20 triệu/m² hiện còn ở phường nào?", "a": "Xem bảng đầu trang để chọn phường có tin phù hợp. Đơn giá được tính bằng tổng giá rao chia cho diện tích toàn thửa. Không dùng bảng ngày 27/07/2026 làm kết luận hiện tại. Chưa có dữ liệu không có nghĩa là không còn tin rao."},
             {"q": "Đơn giá dưới 20 triệu/m² có bảo đảm tổng giá dưới 3 tỷ không?", "a": "Không. Trong ví dụ giả định, 200 m² nhân 18 triệu đồng/m² bằng 3,6 tỷ đồng, dù đơn giá vẫn dưới 20 triệu/m². Phải kiểm tra cả tổng giá và diện tích; ví dụ không phải tin đang bán."},
             {"q": "Có lấy diện tích đất ở thay cho diện tích toàn thửa khi tính giá/m² không?", "a": "Không tự thay. Tổng giá chia diện tích toàn thửa và tổng giá chia diện tích đất ở là hai phép chia khác mẫu số. Nếu tin không nói rõ, hỏi lại và ghi thiếu thông tin; không dùng kết quả này để so với đơn giá toàn thửa của tin khác."},
             {"q": "Giá rao trung vị của một phường dưới 20 triệu/m² có nghĩa mọi lô đều dưới ngưỡng không?", "a": "Không. Giá trung vị mô tả phần giữa của mẫu, không phải mức giá áp dụng cho mọi tin. Muốn biết một lô có dưới ngưỡng hay vừa ngân sách, phải đọc tổng giá, diện tích và điều kiện riêng của lô đó."}
         ],
         "article": {
             "published_at": "2026-07-27",
-            "modified_at": "2026-12-06",
+            "modified_at": "2026-12-30",
             "illustration": {
                 "src": "/static/images/seo/tdm-unit-price-budget-20261206.webp",
                 "alt": "Ví dụ giả định: cùng 18 triệu đồng/m², lô 100 m² có tổng giá 1,8 tỷ và lô 200 m² có tổng giá 3,6 tỷ",
@@ -7039,7 +7039,7 @@ SEO_ARTICLES = {
                 "width": 1200, "height": 630
             },
             "intro": [
-                "Đất nền Thủ Dầu Một dưới 20 triệu/m² chưa chắc vừa ngân sách: phải nhân đơn giá với đúng diện tích rồi kiểm tra tổng tiền. Bài chưa có dữ liệu mới để xác nhận phường nào còn tin dưới ngưỡng; các ví dụ dưới đây chỉ minh họa phép tính.",
+                "Đất nền Thủ Dầu Một dưới 20 triệu/m² chưa chắc vừa ngân sách: phải nhân đơn giá với đúng diện tích rồi kiểm tra tổng tiền. Danh sách ở đầu trang dùng giá rao và diện tích từng tin. Các ví dụ dưới đây chỉ minh họa phép tính.",
                 "Biên tập ngày 06/12/2026: đã gỡ bảng, biểu đồ và thứ tự phường từ bản ngày 27/07/2026. Không dùng các số cũ để mô tả nguồn tin hiện nay. Phần thay thế là hướng dẫn đọc đơn giá và tổng giá, không phải bảng giá cập nhật hay khuyến nghị mua."
             ],
             "summary_cards": [
@@ -7068,9 +7068,9 @@ SEO_ARTICLES = {
             "sections": [
                 {
                     "id": "nhom-duoi-20",
-                    "heading": "Chưa đủ dữ liệu mới để chọn phường theo ngưỡng 20 triệu/m²",
+                    "heading": "Chọn phường theo đơn giá và tổng tiền",
                     "paragraphs": [
-                        "Không thể dùng bảng ngày 27/07/2026 để trả lời hiện nay phường nào còn nhiều đất nền dưới 20 triệu/m². Bản sửa này không bổ sung thống kê địa bàn mới, không xếp Hiệp An, Định Hòa hay Tân An vào thứ tự nên xem trước.",
+                        "Không thể dùng bảng ngày 27/07/2026 để trả lời hiện nay phường nào còn nhiều đất nền dưới 20 triệu/m². Hãy chọn một phường ở bảng đầu trang, rồi kiểm tra tổng tiền của từng lô trước khi so đơn giá.",
                         "Cũng không nên lấy giá rao trung vị của một phường rồi hiểu thành mọi lô ở đó đều có giá dưới ngưỡng. Một thống kê của cả mẫu và điều kiện lọc từng tin trả lời hai câu hỏi khác nhau. Muốn kết luận còn tin phù hợp, cần tin hiện hành cùng loại hình, đúng khu vực, có tổng giá và diện tích rõ."
                     ]
                 },

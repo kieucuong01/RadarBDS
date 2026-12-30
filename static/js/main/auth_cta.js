@@ -58,8 +58,10 @@ async function submitLeadAndOpenZalo() {
         urgency: LEAD_CAPTURE.urgency
       })
     });
-    if (!res.ok) {
-      const data = await res.json().catch(() => ({}));
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      window.RadarAcquisition?.lead(data, 'zalo_form');
+    } else {
       if (data && data.error === 'invalid_phone') {
         if (errorEl) errorEl.textContent = 'Số Zalo chưa hợp lệ, vui lòng nhập lại.';
         return;
@@ -265,10 +267,11 @@ async function submitGuestLead() {
       }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || data.ok === false) {
+    if (!res.ok || data.ok !== true || !data.lead_id) {
       if (err) { err.textContent = data.error || 'Không gửi được, thử lại sau.'; err.classList.add('show'); }
       return;
     }
+    window.RadarAcquisition?.lead(data, 'guest_form');
     closeGuestLeadModal();
     alert('Đã gửi yêu cầu. RadarBDS sẽ liên hệ và gửi thêm thông tin cho bạn.');
   } catch (e) {

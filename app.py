@@ -4268,9 +4268,24 @@ def seo_article_page(slug):
         return redirect(target, code=301)
     page = dict(page)
     from services.buyer_intent_seo import OWNER_SLUG, load_results, prepare_page
+    from services.budget_inventory import PAGES, inventory
+    if slug in PAGES:
+        from flask import after_this_request
+        page["budget"] = inventory(slug, request.args)
+
+        @after_this_request
+        def budget_headers(response):
+            response.headers["Cache-Control"] = "private, no-store"
+            if {"kind", "ward", "p", "view"}.intersection(request.args):
+                response.headers["X-Robots-Tag"] = "noindex, follow"
+            return response
+
     if slug == OWNER_SLUG:
         page = prepare_page(page)
-        page["buyer_intent"] = load_results()
+        if page["budget"]["available"]:
+            page.update(primary_href="#ngan-sach", description="Tra tin đất nền Bến Cát có giá rao dưới 2 tỷ đồng theo phường. Xem diện tích, đơn giá và các tin đã giảm giá trong danh sách.")
+        else:
+            page["buyer_intent"] = load_results()
     if slug.startswith("gia-dat-"):
         scope = page.get("scope_label") or ""
         page["asking_price_href"] = published_price_href(scope.removeprefix("Thủ Dầu Một · "))
@@ -4292,7 +4307,9 @@ def seo_article_page(slug):
         response = make_response(body)
         response.headers["Cache-Control"] = "private, no-store"
         response.headers["X-Radar-Buyer-Intent"] = "dat-duoi-2-ty-ben-cat"
-        response.headers["X-Radar-Buyer-Intent-Eligible"] = str(int(page["buyer_intent"]["eligible"]))
+        eligible = (page["budget"]["summary"]["count"] >= 3 if page["budget"]["available"]
+                    else page["buyer_intent"]["eligible"])
+        response.headers["X-Radar-Buyer-Intent-Eligible"] = str(int(eligible))
         return response
     return body
 

@@ -126,7 +126,8 @@ def _related_links(
             ("/binh-duong", _path_label("/binh-duong")),
             ("/bao-cao", _path_label("/bao-cao")),
             ("/dinh-gia-bds", _path_label("/dinh-gia-bds")),
-            (entry.dashboard_href, "Mở signal feed đã lọc"),
+            (entry.dashboard_href, "Tin rao Thủ Dầu Một đến 3 tỷ (gồm mức 3 tỷ)"
+             if entry.cluster == "budget" else "Mở signal feed đã lọc"),
         )
     )
 
