@@ -1,12 +1,14 @@
 """Practical guides for the Radar BDS tools."""
 
 from config.planning_pages import planning_demo_href
+from config.road_price_guide import GUIDE as ROAD_PRICE_GUIDE, SLUG as ROAD_PRICE_SLUG
 
 _TDM_LAND_USE = planning_demo_href("THỦ DẦU MỘT")
 _BEN_CAT_LAND_USE = planning_demo_href("BẾN CÁT")
 _BEN_CAT_PARTITION = planning_demo_href("BẾN CÁT", "partition")
 
 PRODUCT_GUIDES = {
+    ROAD_PRICE_SLUG: ROAD_PRICE_GUIDE,
     "my-phuoc-thuoc-phuong-nao-sau-sap-nhap": {
         "variant": "knowledge",
         "path": "/tin-tuc/my-phuoc-thuoc-phuong-nao-sau-sap-nhap",

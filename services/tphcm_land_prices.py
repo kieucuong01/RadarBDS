@@ -77,12 +77,18 @@ def search_land_prices(
 ) -> dict:
     query_key = search_key(query)
     area_words = search_key(area).split()
+    # Datalist selections and guide links carry an official area name. Partial
+    # matching "phu" against "phuong" would otherwise mix Phú Lợi and Hòa Lợi.
+    official_name = area.strip().upper()
+    exact_area = bool(area_words) and any(row.get("area") == official_name for row in rows)
     ranked: list[tuple[int, str, str, int, dict]] = []
     seen: set[tuple] = set()
 
     for index, row in enumerate(rows):
+        if exact_area and row.get("area") != official_name:
+            continue
         row_area_key = search_key(row.get("area", ""))
-        if area_words and not all(word in row_area_key for word in area_words):
+        if not exact_area and area_words and not all(word in row_area_key for word in area_words):
             continue
 
         metadata = _match_metadata(row, query_key)
