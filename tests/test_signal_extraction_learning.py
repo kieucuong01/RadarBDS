@@ -3077,3 +3077,95 @@ def test_dec30_financial_guard_preserves_actual_road_identity(text, expected):
         "title": text, "description": "",
     })
     assert record is not None and record["road_name"] == expected
+
+
+# 31/12 reviewed branch shorthand: two distinct roads/source patterns, no contacts.
+DEC31_SLASH_ROADS = [
+    (96189, "Cần bán nhà cấp 4 đang hoàn thiện 1/phan đăng lưu đường oto bê tông 4m.",
+     "Phan Dang Luu", "be_tong"),
+    (96266, "Bán nhà cấp 4 Phú thọ 1/ Lê hồng Phong đường nhựa thông",
+     "Le Hong Phong", "duong_nhua"),
+]
+
+
+@pytest.mark.parametrize("listing_id,text,expected,surface", DEC31_SLASH_ROADS)
+def test_dec31_reviewed_slash_branch_road_names(listing_id, text, expected, surface):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("placement", ["title", "description", "both"])
+@pytest.mark.parametrize("listing_id,text,expected,surface", DEC31_SLASH_ROADS)
+def test_dec31_slash_branches_normalize_without_main_frontage_promotion(
+    listing_id, text, expected, surface, placement,
+):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/dec31-slash",
+        "title": text if placement != "description" else "Bán nhà cấp 4",
+        "description": text if placement != "title" else "",
+    })
+    assert record is not None
+    assert record["road_name"] == expected
+    assert record["road_type"] == surface
+    assert record["road_tier"] == 3
+    if listing_id == 96266:
+        assert record["ward"] == "Phú Thọ"
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("1/Phan Đăng Lưu", "Phan Dang Luu"),
+    ("1/ LÊ HỒNG PHONG", "Le Hong Phong"),
+    ("Nhà 1/phan dang luu đường bê tông", "Phan Dang Luu"),
+    ("Nhà 1/\tLe Hong Phong; Phú Thọ", "Le Hong Phong"),
+    ("Nhà 1/ Phan Đăng Lưu, giá 2 tỷ", "Phan Dang Luu"),
+    ("Nhà 1/ Lê Hồng Phong. Đường nhựa", "Le Hong Phong"),
+])
+def test_dec31_slash_known_road_variants(text, expected):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "Gần 1/ Phan Đăng Lưu",
+    "Cách 1/ Lê Hồng Phong 100m",
+    "Diện tích 1/2 phần đất, Phan Đăng Lưu",
+    "Ngày 1/12 bán nhà, Lê Hồng Phong",
+    "Nhà 11/Phan Đăng Lưu",
+    "Nhà 01/ Lê Hồng Phong",
+    "Nhà 1/2/ Phan Đăng Lưu",
+    "Nhà 1/ Phan Đăng Lưu Minh",
+    "Nhà 1/ Lê Hồng Phongabc",
+    "Nhà 1/ Bách Hoá Xanh",
+    "Nhà 1/ cực thoáng mát",
+    "Nhà 1/ Một Tên Chưa Xác Minh",
+])
+def test_dec31_slash_near_misses_do_not_invent_streets(text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Mặt tiền Lê Hồng Phong", "Le Hong Phong"),
+    ("Nhánh Phan Đăng Lưu", "Phan Dang Luu"),
+    ("Nhà 1/ đường Phan Đăng Lưu", "Phan Dang Luu"),
+    ("Nhà 1/ Lê Hồng Phong. Mặt tiền DX072", "DX72"),
+    ("Gần 1/ Phan Đăng Lưu. Mặt tiền Lê Hồng Phong", "Le Hong Phong"),
+    ("Nhà 1/ Một Tên Chưa Xác Minh. Đường Lê Hồng Phong", "Le Hong Phong"),
+])
+def test_dec31_existing_explicit_road_priority_is_preserved(text, expected):
+    assert extract_road_name(text) == expected
+
+
+# Differential replay found four additional records with the same 1/ pattern.
+# These are source-checked cohort changes, not extra independent Signal cases;
+# 95493/95619/95800 repeat the same Phan Dang Luu wording as 96189.
+@pytest.mark.parametrize("listing_id,text,expected", [
+    (95493, "1/phan dang luu duong oto be tong 4m", "Phan Dang Luu"),
+    (95619, "1/phan dang luu duong oto be tong 4m", "Phan Dang Luu"),
+    (95800, "1/phan dang luu duong oto be tong 4m", "Phan Dang Luu"),
+    (95968, "1/ Le Hong Phong", "Le Hong Phong"),
+])
+def test_dec31_replay_additional_source_checked_slash_references(listing_id, text, expected):
+    assert extract_road_name(text) == expected
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/dec31-replay",
+        "title": "Bán nhà", "description": text,
+    })
+    assert record is not None and record["road_name"] == expected

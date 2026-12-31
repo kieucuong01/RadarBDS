@@ -235,6 +235,19 @@ def extract_road_name(text: str) -> str | None:
                     and any(_ascii_fold(ward) == _ascii_fold(name) for ward in _WARD_KEYWORDS)):
                 continue  # "2 mặt tiền <ward>" does not name either street.
             return name
+    # Broker shorthand 1/<known street> identifies a branch, not frontage.
+    # Keep fractions/dates, nearby references and unknown name extensions out;
+    # explicit road candidates above retain their established priority.
+    for m in re.finditer(r"(?<![\w/])1/[ \t]*", folded):
+        if _has_road_proximity_prefix(folded, m.start()):
+            continue
+        for road in _NAMED_ROADS:
+            name = _ascii_fold(road)
+            if re.match(
+                re.escape(name) + r"(?=$|[,;().\n\r–—-]|[ \t]+(?:duong|hem|gia|dt|dien\s+tich|phuong)\b)",
+                folded[m.end():].rstrip(),
+            ):
+                return name.title()
     return None
 
 
