@@ -175,6 +175,13 @@ def extract_road_name(text: str) -> str | None:
         prefix_match = re.match(r"[a-z]+", raw)
         if not prefix_match:
             continue
+        # NH also abbreviates a bank: a loan cue plus currency is not a road.
+        # Keep bare/explicit NH street codes and later genuine candidates.
+        if (prefix_match.group(0) == "nh"
+                and re.search(r"\b(?:ho\s+tro|vay)\s*$",
+                              folded[max(0, m.start() - 24):m.start()])
+                and re.match(r"\s*(?:ty|trieu)\b", folded[m.end():])):
+            continue
         # DC may also identify a lot/block: accept it only with a road label.
         if prefix_match.group(0) == "dc" and not re.search(
             r"\b(?:mat\s*tien|mt|duong|nhanh)\s*$",
@@ -228,6 +235,31 @@ def extract_road_name(text: str) -> str | None:
                     and any(_ascii_fold(ward) == _ascii_fold(name) for ward in _WARD_KEYWORDS)):
                 continue  # "2 mặt tiền <ward>" does not name either street.
             return name
+    # "Đường Nguyễn Du vào 50m" names the access reference, not frontage.
+    # Only recover a known complete name with a unit-bearing distance; later
+    # explicit street candidates above retain priority over this fallback.
+    for m in re.finditer(
+        r"\bduong\s+([a-z][a-z \t]{3,60}?)\s+vao\s+"
+        r"\d+(?:[.,]\d+)?\s*m(?![\w²])", folded,
+    ):
+        if _has_road_proximity_prefix(folded, m.start()):
+            continue
+        name = " ".join(m.group(1).split())
+        if any(name == _ascii_fold(road) for road in _NAMED_ROADS):
+            return name.title()
+    # Broker shorthand 1/<known street> identifies a branch, not frontage.
+    # Keep fractions/dates, nearby references and unknown name extensions out;
+    # explicit road candidates above retain their established priority.
+    for m in re.finditer(r"(?<![\w/])1/[ \t]*", folded):
+        if _has_road_proximity_prefix(folded, m.start()):
+            continue
+        for road in _NAMED_ROADS:
+            name = _ascii_fold(road)
+            if re.match(
+                re.escape(name) + r"(?=$|[,;().\n\r–—-]|[ \t]+(?:duong|hem|gia|dt|dien\s+tich|phuong)\b)",
+                folded[m.end():].rstrip(),
+            ):
+                return name.title()
     return None
 
 
@@ -265,6 +297,12 @@ r"\b(?:cach|gan|sat|ke|canh|doi\s*dien|thong\s*ra|noi\s*ra|thong\s*tu|xuong|ra)\
     ):
         return True
     clause = re.split(r"[\.,;\n\r]", folded[max(0, start - 80):start])[-1]
+    # "Cần ra gấp dãy trọ" is a sale CTA, not access "ra DX27".
+    # Remove only this complete property-sale collocation; genuine nearby/
+    # connecting-route cues elsewhere in the clause must still reject it.
+    clause = re.sub(
+        r"\b(?:can\s+)?ra\s+gap(?=\s+(?:day\s+tro|nha|dat|lo)\b)", "", clause,
+    )
     return bool(re.search(
         r"\b(?:cach|gan|sat|ke|canh|doi\s*dien|thong\s*ra|noi\s*ra|thong\s*tu|xuong|ra)\b",
         clause,
@@ -304,6 +342,13 @@ def _clean_named_road(value: str) -> str | None:
     if re.match(r"^kia\s+morning(?:$|\s+(?:vao|di|ra)\b)", name):
         return None
     folded = _ascii_fold(name)
+    # Complete shop/market and advertising collocations are not streets.
+    # Match their candidate prefix, not the individual name-like words.
+    if re.match(
+        r"^(?:bach\s+hoa\s+xanh(?:$|\s+cho\b)|cuc\s+thoang\s+mat\b)",
+        folded,
+    ):
+        return None
     # Descriptions/CTAs are not street names. ASCII folding also turns nhanh
     # into the branch-road prefix nhánh; reject the complete collocations, not
     # their individual words, so real branch names and later candidates survive.

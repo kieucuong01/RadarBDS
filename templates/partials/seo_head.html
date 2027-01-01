@@ -13,6 +13,9 @@
 {% elif is_report_page %}
 <meta property="article:published_time" content="{{ page.report.published_at }}">
 <meta property="article:modified_time" content="{{ page.report.published_at }}">
+{% if page.price_dataset %}
+<script type="application/ld+json">{{ page.price_dataset|tojson }}</script>
+{% endif %}
 {% endif %}
 <meta property="og:title" content="{{ site_meta.title }}">
 <meta property="og:description" content="{{ site_meta.description }}">

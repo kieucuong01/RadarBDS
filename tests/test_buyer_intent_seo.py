@@ -107,6 +107,9 @@ def test_page_metadata_preserves_exact_owner_without_mutating_static_article():
 
 @pytest.mark.parametrize('available,count',[(True,3),(True,2),(True,0),(False,None)])
 def test_real_owner_ssr_cards_or_honest_fallback_and_private_response(monkeypatch,available,count):
+    # The original, bounded Facebook list remains the fallback on inventory failure.
+    from services import budget_inventory
+    monkeypatch.setattr(budget_inventory, "_read", lambda slug: (_ for _ in ()).throw(TimeoutError()))
     m=buyer()
     import app as radar_app
     from services import buyer_intent_seo as actual

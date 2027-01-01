@@ -1,0 +1,20 @@
+{% set table = page.article.road_table %}
+<section id="bang-gia-theo-doan" class="road-guide" aria-labelledby="road-table-title">
+  <h2 id="road-table-title">Giá đất ở theo phường và hai mốc đường</h2>
+  <p>Chọn tên phường để tra trong công cụ. Chọn số trang để mở bản ký, sau đó tìm số thứ tự (STT) tương ứng. Mức giá đã quy đổi sang đồng/m².</p>
+  <table>
+    <caption>Mỹ Phước – Tân Vạn · Trích Phụ lục III, Nghị quyết 87/2025/NQ-HĐND · 2026</caption>
+    <thead><tr><th scope="col">Phường</th><th scope="col">Đoạn đường</th><th scope="col">Đất ở (đồng/m²)</th><th scope="col">Bản ký</th></tr></thead>
+    <tbody>
+    {% for row in table.rows %}
+    <tr>
+      <th scope="row"><a href="{{ row.lookup }}" data-track-cta="road_guide_lookup">{{ row.ward }}</a></th>
+      <td><span>Từ {{ row.start }}</span><br>đến {{ row.end }}{% if row.industrial_excluded %}<small>Trừ đất thuộc cụm công nghiệp, khu công nghiệp.</small>{% endif %}</td>
+      <td><strong>{{ "{:,}".format(row.residential * 1000).replace(",", ".") }}</strong><span> đ/m²</span></td>
+      <td><a href="{{ row.source }}" data-track-cta="road_guide_source">Trang {{ row.page }}</a><small>STT {{ row.number }}</small></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p>Nguồn <a href="{{ table.pdf }}" data-track-cta="road_guide_source">bản ký ngày 26/12/2025 trên Cổng Thông tin điện tử Chính phủ</a>. Bảng trích một số đoạn, chưa bao quát toàn tuyến.</p>
+</section>

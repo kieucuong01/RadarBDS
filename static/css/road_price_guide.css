@@ -1,0 +1,22 @@
+.road-guide { margin: 28px 0; color: #19364a; line-height: 1.55; }
+.road-guide h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.3; }
+.road-guide a { color: #065e64; text-decoration: underline; text-underline-offset: 3px; font-weight: 650; }
+.road-guide table { width: 100%; border-spacing: 0; font-size: .94rem; }
+.road-guide caption { background: #12394b; color: white; border-radius: 14px 14px 0 0; padding: 13px; text-align: left; }
+.road-guide th, .road-guide td { padding: 13px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid #d6e3e6; }
+.road-guide thead th { background: #e5f1f2; }
+.road-guide tbody tr:nth-child(even) { background: #f4f8fa; }
+.road-guide td strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.road-guide td small { display: block; color: #455c6d; font-size: .83rem; }
+.road-guide td:last-child { white-space: nowrap; }
+.road-guide td strong + span { display: none; }
+@media (max-width: 760px) {
+  .road-guide table, .road-guide tbody, .road-guide caption { display: block; }
+  .road-guide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .road-guide tr { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 9px; border: 1px solid #d6e3e6; border-top: none; padding: 14px; }
+  .road-guide th, .road-guide td { border: none; padding: 0; }
+  .road-guide td:nth-child(2) { grid-column: 1 / -1; }
+  .road-guide td:nth-child(3) { grid-row: 1; grid-column: 2; text-align: right; }
+  .road-guide td strong + span { display: inline; font-size: .8rem; }
+  .road-guide td:last-child small { display: inline; margin-left: 8px; }
+}

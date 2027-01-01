@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from services.market_data import date_range_options_for_tier, normalize_sources_for_tier
+from services.data_price_seo import SCOPES, price_references
 
 AGENT_SCHEMA_VERSION = "1.0"
 AGENT_CACHE_CONTROL = (
@@ -24,6 +25,16 @@ def _guest_rules() -> dict[str, object]:
 
 def build_agent_site_manifest(*, base_url: str) -> dict[str, Any]:
     base = _base_url(base_url)
+    editions = []
+    for slug, packet, start, end, n in price_references():
+        area = SCOPES[slug]
+        location = area['name']
+        if area['parent']:
+            location += ', ' + SCOPES[area['parent']]['name']
+        url = f'{base}/gia-dat/{slug}'
+        editions.append(dict(location=location, url=url, permalink=f'{url}/ban-luu/{packet}',
+                             period_start=start, period_end=end, sample_count=n,
+                             property_type='Đất nền', unit='triệu đồng/m²'))
     return {
         "schema_version": AGENT_SCHEMA_VERSION,
         "site": {
@@ -82,7 +93,9 @@ def build_agent_site_manifest(*, base_url: str) -> dict[str, Any]:
              ),
              "url": f"{base}/gia-dat/thu-dau-mot"},
             {"question": "Giá rao tại một phường trong tháng cụ thể là bao nhiêu?",
-             "guidance": "Mở báo cáo đúng địa bàn và tháng, dẫn trang báo cáo cùng cỡ mẫu của loại tài sản.",
+             "guidance": ("Mở báo cáo đúng địa bàn và tháng, dẫn trang báo cáo cùng cỡ mẫu của loại tài sản. "
+                          "Tổng mẫu sau lọc bao gồm nhiều loại tài sản. Giá và cỡ mẫu phải thuộc cùng "
+                          "phân khúc trong cùng báo cáo. Bảng giá rao có bộ lọc và nguồn tin riêng."),
              "url": f"{base}/bao-cao"},
             {"question": "Giá đất Nhà nước trên tuyến đường này là bao nhiêu?",
              "guidance": "Tra đúng đoạn đường, vị trí và văn bản có hiệu lực.",
@@ -141,6 +154,7 @@ def build_agent_site_manifest(*, base_url: str) -> dict[str, Any]:
         "citation": {
             "asking_prices": {
                 "source": f"{base}/gia-dat/thu-dau-mot",
+                "editions": editions,
                 "permalink": "Follow the dated snapshot link on the price page or the ward link in the comparison table.",
                 "include": ["location", "property_type", "statistic", "unit", "sample_count", "period_start", "period_end"],
             },

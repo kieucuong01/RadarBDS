@@ -281,13 +281,13 @@
         track('valuation_comparable_click', {
           position: Number.isInteger(position) ? position : 0,
           property_type: card.dataset.propertyType || 'unknown',
-          source: 'valuation_result',
+          ui_location: 'valuation_result',
         });
       });
     }
     const dashboard = $('dashboardCta');
     if (dashboard) {
-      dashboard.addEventListener('click', () => track('valuation_dashboard_click', { source: 'result' }));
+      dashboard.addEventListener('click', () => track('valuation_dashboard_click', { ui_location: 'result' }));
     }
   }
 

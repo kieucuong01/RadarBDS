@@ -16,7 +16,7 @@ def test_unit_price_owner_keeps_url_and_original_publication():
     page = SEO_ARTICLES[SLUG]
     assert page["path"] == PATH
     assert page["article"]["published_at"] == "2026-07-27"
-    assert page["article"]["modified_at"] == "2026-12-06"
+    assert page["article"]["modified_at"] == "2026-12-30"
     assert page["scope_label"] == "Thủ Dầu Một"
 
 
@@ -26,7 +26,7 @@ def test_unit_price_owner_removes_stale_market_claims_from_every_surface():
     for stale in ("15,7", "18,8", "19,3", "20,6", "21,5", "94 tin", "96 tin", "80 tin", "14 ngày", "Hiệp An là mốc thấp nhất"):
         assert stale not in text
     assert page["article"].get("charts", []) == []
-    assert "chưa có dữ liệu mới" in " ".join(page["article"]["intro"])
+    assert "Danh sách ở đầu trang" in " ".join(page["article"]["intro"])
     assert "27/07/2026" in " ".join(page["article"]["intro"])
     assert "còn ở phường nào" not in page["hero_title"]
     assert 40 <= len(page["article"]["intro"][0].split()) <= 60
@@ -63,7 +63,7 @@ def test_unit_price_owner_rendered_faq_and_schema_agree():
     assert 'id="vi-du-tong-gia"' in html
     assert "15,7 tr/m²" not in html
     assert '"datePublished": "2026-07-27"' in html
-    assert '"dateModified": "2026-12-06"' in html
+    assert '"dateModified": "2026-12-30"' in html
     assert len(SEO_ARTICLES[SLUG]["faq"]) == 4
     for item in SEO_ARTICLES[SLUG]["faq"]:
         assert item["q"] in html and item["a"] in html

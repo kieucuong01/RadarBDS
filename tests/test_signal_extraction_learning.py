@@ -2956,3 +2956,305 @@ def test_parenthesized_total_preserves_existing_area_controls(text, expected):
     # preserve it without broadening the new explicit-total recognizer.
     normalized_expected = 410.0 if text == "DT 6x70 (410m)." else expected
     assert record is not None and record["area_m2"] == normalized_expected
+
+
+# Two independent source patterns: 20261229:95727 and aged 20261226:95585.
+# Only short contact-redacted cause-bearing fragments, never raw queue text.
+DEC29_ROAD_NON_NAME_CASES = [
+    (95727, "Đường bê tông 4m ngay hẻm Bách Hoá Xanh chợ An Tây."),
+    (95585, "Nhà sổ chung 2 mặt tiền cực thoáng mát .nhà lầu trệt .bình chuẩn 71"),
+]
+
+
+@pytest.mark.parametrize("listing_id,text", DEC29_ROAD_NON_NAME_CASES)
+def test_dec29_reviewed_landmark_or_adjective_is_not_road_name(listing_id, text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("listing_id,text", DEC29_ROAD_NON_NAME_CASES)
+@pytest.mark.parametrize("placement", ["title", "description", "repeated"])
+def test_dec29_reviewed_non_names_through_normalization(listing_id, text, placement):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/dec29-non-name",
+        "title": text if placement != "description" else "Bán bất động sản",
+        "description": text if placement != "title" else "",
+    })
+    assert record is not None and record["road_name"] is None
+    if listing_id == 95727:
+        assert record["road_type"] == "be_tong"
+        assert record["road_width_m"] == 4.0
+        assert record["ward"] == "An Tây"
+
+
+@pytest.mark.parametrize("text", [
+    "Hẻm Bách Hóa Xanh chợ An Tây",
+    "HẺM BÁCH HOÁ XANH CHỢ AN TÂY.",
+    "hem bach hoa xanh cho An Tay",
+    "Hẻm Bách Hoá Xanh",
+    "Mặt tiền cực thoáng mát",
+    "2 MAT TIEN CUC THOANG MAT.",
+    "Mặt tiền cực thoáng mát thông thoáng",
+])
+def test_dec29_non_name_collocation_spelling_controls(text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Hẻm Bách Hoá Xanh chợ An Tây. Đường Lê Hồng Phong", "Le Hong Phong"),
+    ("2 mặt tiền cực thoáng mát. Đường Hồng Hà", "Hong Ha"),
+    ("Đường Lê Hồng Phong. Hẻm Bách Hoá Xanh chợ An Tây", "Le Hong Phong"),
+    ("Đường DT744. 2 mặt tiền cực thoáng mát", "DT744"),
+    ("Hẻm 12 Lê Hồng Phong", "Hem 12 Le Hong Phong"),
+    ("Mặt tiền đường An Tây", "An Tay"),
+    ("Hẻm Bách Hoa", "Bach Hoa"),
+    ("Hẻm Bách Hoá Xanh Sơn", "Bach Hoa Xanh Son"),
+    ("Đường Thoáng Mát", "Thoang Mat"),
+    ("Đường Cúc Phương", "Cuc Phuong"),
+    ("Đường Hồng Hà gần Bách Hoá Xanh chợ An Tây", "Hong Ha"),
+    ("Gần đường Lê Hồng Phong. Hẻm Bách Hoá Xanh chợ An Tây", None),
+])
+def test_dec29_non_name_guards_preserve_near_misses_and_later_roads(text, expected):
+    # Hypothetical near-miss names test token boundaries, not new source cases.
+    assert extract_road_name(text) == expected
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/dec29-control",
+        "title": text, "description": "",
+    })
+    assert record is not None and record["road_name"] == expected
+
+
+# 95971/96045 repeat the same loan wording; not independent street evidence.
+DEC30_FINANCIAL_NH_CASES = [
+    (95971, "Bán chung cư BiCosin Chợ Đình; Giá chốt : 1 tỷ 350 chốt; Hỗ trợ NH 1 tỷ 1"),
+    (96045, "Bán chung cư BiCosin chợ đình . Phú Lợi; Giá chốt : 1 tỷ 350 chốt; Hỗ trợ NH 1 tỷ 1"),
+]
+
+
+@pytest.mark.parametrize("listing_id,text", DEC30_FINANCIAL_NH_CASES)
+def test_dec30_reviewed_bank_amount_is_not_nh_road(listing_id, text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("listing_id,text", DEC30_FINANCIAL_NH_CASES)
+@pytest.mark.parametrize("placement", ["title", "description", "repeated"])
+def test_dec30_reviewed_bank_amount_through_normalization(listing_id, text, placement):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/dec30-nh",
+        "title": text if placement != "description" else "Bán căn hộ",
+        "description": text if placement != "title" else "",
+    })
+    assert record is not None and record["road_name"] is None
+    assert record["price_ty"] == 1.35
+    if listing_id == 96045:
+        assert record["ward"] == "Phú Lợi"
+
+
+@pytest.mark.parametrize("text", [
+    "Hỗ trợ NH 1 tỷ 1", "HO TRO NH 1 TY 1", "Hỗ trợ NH 900 triệu",
+    "Vay NH 1 tỷ", "vay nh 800 trieu", "Hỗ trợ NH 01 tỷ 1",
+])
+def test_dec30_financial_nh_context_controls(text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Đường NH1", "NH1"),
+    ("Mặt tiền NH1", "NH1"),
+    ("NH 1", "NH1"),
+    ("Đường NH1 giá 1 tỷ 1", "NH1"),
+    ("Đường NH1. Hỗ trợ NH 1 tỷ 1", "NH1"),
+    ("Hỗ trợ NH 1 tỷ 1. Đường NH2", "NH2"),
+    ("Hỗ trợ NH 1 tỷ 1. Đường Lê Hồng Phong", "Le Hong Phong"),
+    ("Đường NH1. Vay NH 800 triệu", "NH1"),
+    ("Gần đường NH1. Hỗ trợ NH 1 tỷ 1", None),
+    ("Hỗ trợ NH 1. Đường NH2", "NH1"),
+    ("Đường NL1. Hỗ trợ NH 1 tỷ 1", "NL1"),
+])
+def test_dec30_financial_guard_preserves_actual_road_identity(text, expected):
+    assert extract_road_name(text) == expected
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/dec30-nh-control",
+        "title": text, "description": "",
+    })
+    assert record is not None and record["road_name"] == expected
+
+
+# 31/12 reviewed branch shorthand: two distinct roads/source patterns, no contacts.
+DEC31_SLASH_ROADS = [
+    (96189, "Cần bán nhà cấp 4 đang hoàn thiện 1/phan đăng lưu đường oto bê tông 4m.",
+     "Phan Dang Luu", "be_tong"),
+    (96266, "Bán nhà cấp 4 Phú thọ 1/ Lê hồng Phong đường nhựa thông",
+     "Le Hong Phong", "duong_nhua"),
+]
+
+
+@pytest.mark.parametrize("listing_id,text,expected,surface", DEC31_SLASH_ROADS)
+def test_dec31_reviewed_slash_branch_road_names(listing_id, text, expected, surface):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("placement", ["title", "description", "both"])
+@pytest.mark.parametrize("listing_id,text,expected,surface", DEC31_SLASH_ROADS)
+def test_dec31_slash_branches_normalize_without_main_frontage_promotion(
+    listing_id, text, expected, surface, placement,
+):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/dec31-slash",
+        "title": text if placement != "description" else "Bán nhà cấp 4",
+        "description": text if placement != "title" else "",
+    })
+    assert record is not None
+    assert record["road_name"] == expected
+    assert record["road_type"] == surface
+    assert record["road_tier"] == 3
+    if listing_id == 96266:
+        assert record["ward"] == "Phú Thọ"
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("1/Phan Đăng Lưu", "Phan Dang Luu"),
+    ("1/ LÊ HỒNG PHONG", "Le Hong Phong"),
+    ("Nhà 1/phan dang luu đường bê tông", "Phan Dang Luu"),
+    ("Nhà 1/\tLe Hong Phong; Phú Thọ", "Le Hong Phong"),
+    ("Nhà 1/ Phan Đăng Lưu, giá 2 tỷ", "Phan Dang Luu"),
+    ("Nhà 1/ Lê Hồng Phong. Đường nhựa", "Le Hong Phong"),
+])
+def test_dec31_slash_known_road_variants(text, expected):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "Gần 1/ Phan Đăng Lưu",
+    "Cách 1/ Lê Hồng Phong 100m",
+    "Diện tích 1/2 phần đất, Phan Đăng Lưu",
+    "Ngày 1/12 bán nhà, Lê Hồng Phong",
+    "Nhà 11/Phan Đăng Lưu",
+    "Nhà 01/ Lê Hồng Phong",
+    "Nhà 1/2/ Phan Đăng Lưu",
+    "Nhà 1/ Phan Đăng Lưu Minh",
+    "Nhà 1/ Lê Hồng Phongabc",
+    "Nhà 1/ Bách Hoá Xanh",
+    "Nhà 1/ cực thoáng mát",
+    "Nhà 1/ Một Tên Chưa Xác Minh",
+])
+def test_dec31_slash_near_misses_do_not_invent_streets(text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Mặt tiền Lê Hồng Phong", "Le Hong Phong"),
+    ("Nhánh Phan Đăng Lưu", "Phan Dang Luu"),
+    ("Nhà 1/ đường Phan Đăng Lưu", "Phan Dang Luu"),
+    ("Nhà 1/ Lê Hồng Phong. Mặt tiền DX072", "DX72"),
+    ("Gần 1/ Phan Đăng Lưu. Mặt tiền Lê Hồng Phong", "Le Hong Phong"),
+    ("Nhà 1/ Một Tên Chưa Xác Minh. Đường Lê Hồng Phong", "Le Hong Phong"),
+])
+def test_dec31_existing_explicit_road_priority_is_preserved(text, expected):
+    assert extract_road_name(text) == expected
+
+
+# Differential replay found four additional records with the same 1/ pattern.
+# These are source-checked cohort changes, not extra independent Signal cases;
+# 95493/95619/95800 repeat the same Phan Dang Luu wording as 96189.
+@pytest.mark.parametrize("listing_id,text,expected", [
+    (95493, "1/phan dang luu duong oto be tong 4m", "Phan Dang Luu"),
+    (95619, "1/phan dang luu duong oto be tong 4m", "Phan Dang Luu"),
+    (95800, "1/phan dang luu duong oto be tong 4m", "Phan Dang Luu"),
+    (95968, "1/ Le Hong Phong", "Le Hong Phong"),
+])
+def test_dec31_replay_additional_source_checked_slash_references(listing_id, text, expected):
+    assert extract_road_name(text) == expected
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/dec31-replay",
+        "title": "Bán nhà", "description": text,
+    })
+    assert record is not None and record["road_name"] == expected
+
+
+# Two distinct reviewed branch/access references; no frontage/tier upgrade.
+JAN01_BRANCH_REFERENCES = [
+    (96423, "Nhà ngay đường nguyễn du vào 50m", "Nguyen Du", 0),
+    (96458, "Cần ra gấp dãy trọ nhánh DX27, Phú Mỹ", "DX27", 3),
+]
+
+
+@pytest.mark.parametrize("listing_id,text,expected,tier", JAN01_BRANCH_REFERENCES)
+def test_jan01_reviewed_branch_reference_names(listing_id, text, expected, tier):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("listing_id,text,expected,tier", JAN01_BRANCH_REFERENCES)
+def test_jan01_normalized_branch_reference_preserves_tier(listing_id, text, expected, tier):
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/jan01-branch",
+        "title": "Bán nhà", "description": text,
+    })
+    assert record is not None
+    assert record["road_name"] == expected
+    assert record["road_tier"] == tier
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Nhà ngay đường Nguyễn Du vào 50m", "Nguyen Du"),
+    ("Nhà đường Nguyễn Du vào 50 m.", "Nguyen Du"),
+    ("Nhà đường Lê Hồng Phong vào 25,5m", "Le Hong Phong"),
+    ("Nhà đường Phan Đăng Lưu vào 30.5m", "Phan Dang Luu"),
+    ("Cần ra gấp dãy trọ nhánh DX027, Phú Mỹ", "DX27"),
+    ("Ra gấp nhà nhánh DX27, Phú Mỹ", "DX27"),
+    ("Cần ra gấp đất đường DX072, Định Hòa", "DX72"),
+])
+def test_jan01_source_pattern_variants(text, expected):
+    assert extract_road_name(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "Gần đường Nguyễn Du vào 50m",
+    "Cách đường Nguyễn Du vào 50m",
+    "Nhà thông ra đường Nguyễn Du vào 50m",
+    "Nhà đường Nguyễn Du Minh vào 50m",
+    "Nhà đường Nguyễn Duabc vào 50m",
+    "Nhà đường Một Tên Chưa Xác Minh vào 50m",
+    "Nhà đường Nguyễn Du vào 50m2",
+    "Nhà đường Nguyễn Du vào 50m²",
+    "Nhà đường Nguyễn Du vào 50mabc",
+    "Nhà đường Nguyễn Du vào 50",
+    "Nhà đường Nguyễn Du vào khoảng 50m",
+    "Cần ra gấp dãy trọ gần nhánh DX27, Phú Mỹ",
+    "Cần ra gấp nhà cách DX27 50m",
+    "Cần ra gấp đất thông ra DX27, Phú Mỹ",
+    "Nhà đường nhựa thông ra DX27",
+    "Nhà đường nhựa nhánh DX27",
+    "Nhà thông ra nhánh DX27",
+    "Nhà ra DX27",
+])
+def test_jan01_nearby_routes_unknown_names_and_non_distances_stay_rejected(text):
+    assert extract_road_name(text) is None
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Nhà đường Nguyễn Du vào 50m. Mặt tiền DX072", "DX72"),
+    ("Nhà đường Nguyễn Du vào 50m. Đường Lê Hồng Phong", "Le Hong Phong"),
+    ("Gần đường Nguyễn Du vào 50m. Đường Phan Đăng Lưu", "Phan Dang Luu"),
+    ("Nhánh DX27, Phú Mỹ", "DX27"),
+    ("Mặt tiền DX027", "DX27"),
+    ("Cần ra gấp nhà. Đường Nguyễn Du", "Nguyen Du"),
+])
+def test_jan01_existing_explicit_candidate_priority_is_unchanged(text, expected):
+    assert extract_road_name(text) == expected
+
+
+# Source-reviewed differential records, not extra independent Signal cases.
+# 96305 repeats the exact full text of 96458; 94372 uses the same branch phrase.
+@pytest.mark.parametrize("listing_id,text", [
+    (94372, "Cần ra gấp dãy trọ nhánh DX27"),
+    (96305, "Cần ra gấp dãy trọ nhánh DX27"),
+])
+def test_jan01_replay_additional_source_checked_dx_branch_references(listing_id, text):
+    assert extract_road_name(text) == "DX27"
+    record = normalize_record({
+        "source": "facebook", "url": "https://example.invalid/jan01-replay",
+        "title": "Bán nhà", "description": text,
+    })
+    assert record is not None
+    assert record["road_name"] == "DX27"
+    assert record["road_tier"] == 3
