@@ -83,7 +83,8 @@ def install_live(app,site):
                          metadata_directory=root/'metadata'):
         return False
     catalog, expanded = install_catalog(app,root/'parcels.sqlite',prefix='/api/planning/parcels',expanded=True,
-        supplemental=Path(site)/'data/planning/binh-phuoc-parcels')
+        supplemental=Path(site)/'data/planning/binh-phuoc-parcels',
+        hcm_supplemental=Path(site)/'data/planning/hcm-parcels')
     from services.planning_parcel_tiles import install as install_cells
     if os.getenv('RADAR_PARCEL_CELLS_ENABLED','1')=='1':
         try:
