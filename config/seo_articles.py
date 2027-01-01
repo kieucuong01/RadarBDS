@@ -384,163 +384,289 @@ SEO_ARTICLES = {
                            'chiếu từng tin trước khi gọi môi giới.',
                    'button': 'Mở dashboard Radar'}},
     'dat-nen-hay-nha-dat-thu-dau-mot-dang-de-so-gia-hon': {'variant': 'knowledge',
-     'path': '/tin-tuc/dat-nen-hay-nha-dat-thu-dau-mot-dang-de-so-gia-hon',
-     'category': {'key': 'so-sanh-khu-vuc', 'label': 'So sánh khu vực'},
-     'title': 'Đất nền hay nhà đất Thủ Dầu Một đang dễ so giá hơn? | Radar BDS',
-     'description': 'So đất nền và nhà đất Thủ Dầu Một bằng dữ liệu 14 ngày: số tin, giá rao trung vị, tổng giá và dấu '
-                    'hiệu đáng kiểm tra.',
-     'keywords': 'đất nền hay nhà đất Thủ Dầu Một, so giá đất nền nhà đất, giá đất Thủ Dầu Một, Radar BDS',
-     'breadcrumb_label': 'Đất nền hay nhà đất Thủ Dầu Một đang dễ so giá hơn',
-     'hero_badge': 'So theo loại hình',
-     'hero_title': 'Đất nền hay nhà đất Thủ Dầu Một đang dễ so giá hơn?',
-     'hero_text': 'Trong 14 ngày từ 2026-07-11 đến 2026-07-25, Radar BDS ghi nhận 1323 tin rao Thủ Dầu Một. Đất nền có 514 '
-                  'tin, giá rao trung vị 20,3 tr/m²; nhà đất có 521 tin, giá rao trung vị 32,4 tr/m². Nếu mục tiêu là so '
-                  'giá/m² nhanh, đất nền dễ đọc hơn.',
-     'scope_label': 'Thủ Dầu Một · Đất nền vs nhà đất',
-     'hero_checks': ['Tổng cộng 1323 tin rao Thủ Dầu Một trong 14 ngày',
-                     'Đất nền: 514 tin, 20,3 tr/m²',
-                     'Nhà đất: 521 tin, 32,4 tr/m²',
-                     'Đất nền dễ so giá/m² hơn; nhà đất cần kiểm tra hiện trạng công trình'],
-     'primary_cta': 'Mở dashboard để tách loại hình',
-     'primary_href': '/?tab=signals',
-     'secondary_cta': 'Xem tất cả tin tức',
-     'secondary_href': '/tin-tuc',
-     'map_label': 'Tin tức / So sánh khu vực',
-     'hero_metric': {'label': 'Mẫu 14 ngày',
-                     'value': '1323 tin',
-                     'delta': '169 dấu hiệu',
-                     'note': 'Thủ Dầu Một, cập nhật 2026-07-25'},
-     'property_card': {'status': 'Kết luận nhanh',
-                       'title': 'Đất nền dễ so giá/m² hơn, nhà đất cần đọc kỹ hơn',
-                       'price': 'Đất nền 20,3 tr/m² · Nhà đất 32,4 tr/m²',
-                       'metric_a': 'Đất nền',
-                       'metric_a_value': '514 tin',
-                       'metric_b': 'Nhà đất',
-                       'metric_b_value': '521 tin'},
-     'local_links_title': 'Đọc từng phường và hướng dẫn liên quan',
-     'local_links': [{'label': 'Vì sao không nên so nhà đất chung với đất nền?',
-                      'href': '/tin-tuc/vi-sao-khong-nen-so-nha-dat-chung-voi-dat-nen',
-                      'description': 'Nền tảng để đọc đúng bài này.'},
-                     {'label': 'Phường nào Thủ Dầu Một giá đất còn dễ mua?',
-                      'href': '/tin-tuc/phuong-nao-thu-dau-mot-gia-dat-con-de-mua',
-                      'description': 'So 13 phường theo dữ liệu 14 ngày.'},
-                     {'label': 'Cách đọc giá/m² đất nền Bình Dương',
-                      'href': '/tin-tuc/cach-doc-gia-m2-dat-nen-binh-duong',
-                      'description': 'Checklist đọc giá/m² trước khi gọi môi giới.'},
-                     {'label': 'Hub nhà đất Bình Dương',
-                      'href': '/binh-duong',
-                      'description': 'Xem các phường và báo cáo liên quan.'}],
-     'faq': [{'q': 'Đất nền hay nhà đất Thủ Dầu Một dễ so giá hơn?',
-              'a': 'Đất nền thường dễ so giá/m² hơn vì chủ yếu phản ánh giá đất. Nhà đất khó so hơn vì còn giá trị căn '
-                   'nhà, tuổi nhà, hiện trạng, công năng và chi phí sửa chữa.'},
-             {'q': 'Có nên so chung đất nền và nhà đất không?',
-              'a': 'Không nên. Nếu gộp chung, giá/m² dễ bị méo vì nhà đất đã gồm công trình, còn đất nền chủ yếu là quyền '
-                   'sử dụng đất.'},
-             {'q': 'Trong dữ liệu 14 ngày, loại hình nào có nhiều dấu hiệu hơn?',
-              'a': 'Đất nền có 112 tin có dấu hiệu, nhà đất có 52 tin. Dấu hiệu chỉ là bộ lọc để kiểm tra kỹ hơn, không '
-                   'phải khuyến nghị mua.'},
-             {'q': 'Người mua nên bắt đầu với loại hình nào?',
-              'a': 'Nếu muốn so mặt bằng giá/m² nhanh, bắt đầu với đất nền. Nếu mua để ở ngay, vẫn cần xem nhà đất nhưng '
-                   'phải kiểm tra thêm tuổi nhà, kết cấu, sửa chữa và giấy tờ.'}],
-     'article': {'published_at': '2026-07-25',
-                 'modified_at': '2026-07-25',
-                 'intro': ['Đất nền đang dễ so giá/m² hơn nhà đất ở Thủ Dầu Một vì dữ liệu ít bị nhiễu bởi công trình xây '
-                           'sẵn. Trong 14 ngày, Radar ghi nhận 514 tin đất nền và 521 tin nhà đất; hai nhóm cần đọc riêng '
-                           'trước khi kết luận rẻ hay đắt.',
-                           'Bài này dùng dữ liệu giá rao công khai để giúp bạn chọn cách lọc ban đầu. Đây không phải giá '
-                           'giao dịch đã chốt, càng không thay cho thẩm định pháp lý hoặc kiểm tra thực địa.'],
-                 'summary_cards': [{'label': 'Tổng mẫu', 'value': '1323 tin', 'note': 'Từ 2026-07-11 đến 2026-07-25'},
-                                   {'label': 'Đất nền', 'value': '20,3 tr/m²', 'note': '514 tin'},
-                                   {'label': 'Nhà đất', 'value': '32,4 tr/m²', 'note': '521 tin'},
-                                   {'label': 'Dễ so hơn',
-                                    'value': 'Đất nền',
-                                    'note': 'Ít bị ảnh hưởng bởi công trình xây sẵn'}],
-                 'data_tables': [{'eyebrow': 'So loại hình',
-                                  'title': 'Đất nền và nhà đất Thủ Dầu Một khác nhau thế nào?',
-                                  'note': 'Bảng dùng giá rao trung vị 14 ngày, không phải giá giao dịch đã chốt.',
-                                  'columns': [{'key': 'loai_hinh', 'label': 'Loại hình'},
-                                              {'key': 'so_tin', 'label': 'Số tin'},
-                                              {'key': 'gia_m2', 'label': 'Giá/m²'},
-                                              {'key': 'tong_gia', 'label': 'Tổng giá'},
-                                              {'key': 'dau_hieu', 'label': 'Dấu hiệu'},
-                                              {'key': 'cach_doc', 'label': 'Cách đọc'}],
-                                  'rows': [{'loai_hinh': 'Đất nền',
-                                            'so_tin': '514 tin',
-                                            'gia_m2': '20,3 tr/m²',
-                                            'tong_gia': '2,40 tỷ',
-                                            'dau_hieu': '112 tin',
-                                            'cach_doc': 'Dễ so giá/m² hơn vì chủ yếu phản ánh giá đất.'},
-                                           {'loai_hinh': 'Nhà đất',
-                                            'so_tin': '521 tin',
-                                            'gia_m2': '32,4 tr/m²',
-                                            'tong_gia': '2,95 tỷ',
-                                            'dau_hieu': '52 tin',
-                                            'cach_doc': 'Khó so hơn vì có thêm tuổi nhà, hiện trạng và chi phí sửa.'}]},
-                                 {'eyebrow': 'Khi nào chọn nhóm nào',
-                                  'title': 'Người mua nên bắt đầu với đất nền hay nhà đất?',
-                                  'note': 'Chọn theo mục tiêu mua, không chọn theo cảm giác giá thấp.',
-                                  'columns': [{'key': 'muc_tieu', 'label': 'Mục tiêu'},
-                                              {'key': 'nen_xem', 'label': 'Nên xem'},
-                                              {'key': 'luu_y', 'label': 'Lưu ý'}],
-                                  'rows': [{'muc_tieu': 'So mặt bằng giá/m² nhanh',
-                                            'nen_xem': 'Đất nền',
-                                            'luu_y': 'Vẫn phải kiểm tra thổ cư, đường/hẻm, quy hoạch.'},
-                                           {'muc_tieu': 'Mua ở ngay',
-                                            'nen_xem': 'Nhà đất',
-                                            'luu_y': 'Cần tính thêm tuổi nhà, kết cấu, sửa chữa, pháp lý.'},
-                                           {'muc_tieu': 'Tìm tin có dấu hiệu đáng kiểm tra',
-                                            'nen_xem': 'Cả hai, nhưng tách filter',
-                                            'luu_y': 'Không gộp chung vì mỗi loại hình có rủi ro khác nhau.'}]}],
-                 'charts': [{'eyebrow': 'Giá/m² theo loại hình',
-                             'title': 'Nhà đất có giá/m² cao hơn nhưng không nên hiểu là đất đắt hơn',
-                             'note': 'Nhà đất đã gồm công trình và hiện trạng sử dụng.',
-                             'alt': 'So giá đất nền và nhà đất Thủ Dầu Một',
-                             'rows': [{'label': 'Đất nền', 'value_label': '20,3 tr/m²', 'width': 63, 'color': '#16a34a'},
-                                      {'label': 'Nhà đất',
-                                       'value_label': '32,4 tr/m²',
-                                       'width': 100,
-                                       'color': '#2563eb'}]}],
-                 'sections': [{'id': 'dat-nen-de-so-hon',
-                               'heading': 'Vì sao đất nền dễ so giá/m² hơn?',
-                               'paragraphs': ['Đất nền chủ yếu phản ánh giá đất, diện tích, thổ cư, đường/hẻm và vị trí. '
-                                              'Khi các điều kiện tương đối giống nhau, giá/m² đất nền dễ dùng để lọc mặt '
-                                              'bằng ban đầu hơn.',
-                                              'Tuy vậy, đất nền vẫn không đồng nhất. Một lô có giá/m² thấp có thể nằm hẻm '
-                                              'nhỏ, pháp lý chưa rõ hoặc quy hoạch cần kiểm tra.'],
-                               'bullets': ['Ít bị ảnh hưởng bởi giá trị căn nhà',
-                                           'Dễ quy về giá/m²',
-                                           'Vẫn cần kiểm tra thổ cư và quy hoạch']},
-                              {'id': 'nha-dat-kho-so-hon',
-                               'heading': 'Vì sao nhà đất khó so hơn?',
-                               'paragraphs': ['Nhà đất có thêm căn nhà, tuổi nhà, kết cấu, công năng và chi phí sửa chữa. '
-                                              'Hai căn cùng diện tích đất nhưng chất lượng nhà khác nhau có thể tạo ra mức '
-                                              'giá rất khác.',
-                                              'Vì vậy khi xem nhà đất, đừng chỉ nhìn giá/m². Hãy hỏi hiện trạng nhà, pháp '
-                                              'lý, diện tích đất, diện tích xây dựng và chi phí cần sửa sau khi mua.'],
-                               'bullets': ['Có công trình xây sẵn',
-                                           'Có chi phí sửa chữa/khấu hao',
-                                           'Phải kiểm tra hiện trạng thực tế']},
-                              {'id': 'hanh-dong',
-                               'heading': 'Cách lọc trên Radar cho đúng',
-                               'paragraphs': ['Trên dashboard, hãy chọn phường trước, sau đó chọn loại hình đất nền hoặc '
-                                              'nhà đất. Nếu đang so mặt bằng, bắt đầu với đất nền. Nếu mua để ở, chuyển '
-                                              'sang nhà đất nhưng đọc kỹ từng tin hơn.',
-                                              'Sau khi có danh sách, mở những tin có giá/m² lệch hoặc có dấu hiệu đáng '
-                                              'kiểm tra để hỏi thêm giấy tờ, quy hoạch và vị trí thực tế.'],
-                               'bullets': ['Chọn phường',
-                                           'Chọn loại hình',
-                                           'So giá/m²',
-                                           'Mở tin đáng kiểm tra',
-                                           'Xác minh trước khi liên hệ sâu']}],
-                 'checklist': ['Đã tách đất nền và nhà đất.',
-                               'Đã không lấy một giá/m² chung cho toàn Thủ Dầu Một.',
-                               'Đã hiểu đất nền dễ so hơn nhưng không chắc ít rủi ro hơn.',
-                               'Đã kiểm tra tổng giá song song với giá/m².',
-                               'Đã xác minh pháp lý/thực địa trước khi quyết định.']},
-     'final_cta': {'title': 'Mở Radar để kiểm tra tin thực tế',
-                   'body': 'Mở Radar, chọn Thủ Dầu Một rồi tách đất nền và nhà đất để đọc mặt bằng giá rao đúng hơn trước '
-                           'khi liên hệ từng tin.',
-                   'button': 'Mở dashboard Radar'}},
+ 'path': '/tin-tuc/dat-nen-hay-nha-dat-thu-dau-mot-dang-de-so-gia-hon',
+ 'category': {'key': 'so-sanh-khu-vuc', 'label': 'So sánh khu vực'},
+ 'title': 'Đất nền hay nhà đất Thủ Dầu Một: so giá khi nào? | Radar BDS',
+ 'description': 'Đất nền hay nhà đất Thủ Dầu Một dễ so giá hơn? Xem điều kiện chọn hồ sơ, ví dụ giả định về số '
+                'tin và phiếu ghi thông tin thiếu trước khi gọi hỏi.',
+ 'keywords': 'đất nền hay nhà đất Thủ Dầu Một, so giá đất nền nhà đất, hồ sơ so sánh nhà đất, số tin rao',
+ 'breadcrumb_label': 'So giá đất nền và nhà đất Thủ Dầu Một',
+ 'hero_badge': 'Hướng dẫn chọn nhóm so sánh',
+ 'hero_title': 'Đất nền hay nhà đất Thủ Dầu Một: khi nào dễ so giá?',
+ 'hero_text': 'Đất nền không tự động dễ so giá hơn nhà có sẵn ở Thủ Dầu Một. Nhóm nào có vị trí, diện tích, '
+              'đường vào và thông tin tài sản rõ hơn thì thuận lợi hơn để đối chiếu. Số tin nhiều chỉ mở rộng '
+              'nơi tìm; không chứng minh các tin giống nhau hoặc giá đáng tin hơn.',
+ 'scope_label': 'Thủ Dầu Một · Đất nền và nhà có sẵn',
+ 'hero_checks': ['Tách loại tài sản', 'Kiểm thông tin trước khi so', 'Không chọn chỉ vì nhiều tin'],
+ 'map_label': 'Tin tức / So giá theo loại tài sản',
+ 'hero_metric': {'label': 'Điểm cần kiểm',
+                 'value': 'Đủ thông tin?',
+                 'delta': 'Không chỉ đếm tin',
+                 'note': 'Hướng dẫn, không xếp hạng thị trường hiện hành.'},
+ 'property_card': {'status': 'Hướng dẫn rà ngày 01/01/2027',
+                   'title': 'So theo điều kiện của tài sản',
+                   'price': 'Giữ đất trống và nhà có sẵn thành nhóm riêng. Chỗ chưa rõ cần hỏi, không tự điền.',
+                   'metric_a': 'Đất nền',
+                   'metric_a_value': 'Vị trí, đường, diện tích',
+                   'metric_b': 'Nhà có sẵn',
+                   'metric_b_value': 'Thêm hiện trạng, công năng'},
+ 'primary_cta': 'Mở phiếu chọn hồ sơ so sánh',
+ 'primary_href': '#hanh-dong',
+ 'secondary_cta': 'Phân biệt giá/m² đất và sàn',
+ 'secondary_href': '/tin-tuc/vi-sao-khong-nen-so-nha-dat-chung-voi-dat-nen',
+ 'next_step_text': 'Nút dưới mở phiếu ghi thông tin ngay trong bài, không mở danh sách tin hoặc kết quả định '
+                   'giá. Ghi điều chưa rõ để hỏi lại trước khi dùng một đơn giá làm mốc so sánh.',
+ 'source_note': 'Radar BDS rà nội dung ngày 01/01/2027. Bài hướng dẫn chọn hồ sơ so sánh, không công bố giá '
+                'mới hoặc số tin hiện hành ở Thủ Dầu Một. Các số trong bảng và sơ đồ là giả định. Nguồn phương '
+                'pháp, ngày và giới hạn ở cuối bài.',
+ 'hide_lead_capture': True,
+ 'value_cards': [],
+ 'local_links_title': 'Đọc tiếp theo thông tin còn thiếu',
+ 'local_links': [{'label': 'Phân biệt giá/m² đất với giá/m² sàn',
+                  'href': '/tin-tuc/vi-sao-khong-nen-so-nha-dat-chung-voi-dat-nen',
+                  'description': 'Cùng tổng giá, đổi mẫu số sẽ cho con số mang nghĩa khác.'},
+                 {'label': 'Chọn tin so sánh trong cùng phường',
+                  'href': '/tin-tuc/cach-dinh-gia-nha-dat-binh-duong-bang-gia-rao-theo-phuong',
+                  'description': 'Cùng phường chưa đủ để lấy một giá làm mốc cho lô cần mua.'},
+                 {'label': 'Kiểm giá rao trước khi đi xem đất',
+                  'href': '/tin-tuc/5-buoc-kiem-tra-gia-rao-truoc-khi-di-xem-dat-binh-duong',
+                  'description': 'Chuẩn bị câu hỏi về đường vào, vị trí và phần chưa xác minh.'},
+                 {'label': 'Giá rao khác giá giao dịch',
+                  'href': '/tin-tuc/gia-rao-khac-gia-giao-dich-the-nao',
+                  'description': 'Không coi mức người bán chào là số tiền đã giao dịch.'}],
+ 'faq': [{'q': 'Đất nền hay nhà đất Thủ Dầu Một đang dễ so giá hơn?',
+          'a': 'Bài chưa có nhóm tin hiện hành đã đối soát để xếp loại nào dễ hơn. Đất trống bớt thông tin về '
+               'công trình, nhưng vẫn cần biết đúng vị trí, diện tích, đường vào và giấy tờ. Chọn theo mục '
+               'tiêu mua và độ rõ của từng hồ sơ, không theo một kết luận chung.'},
+         {'q': 'Nhóm có nhiều tin hơn có phải có nhiều tài sản so được hơn không?',
+          'a': 'Không nhất thiết. Tin đăng lại đã biết và hồ sơ thiếu thông tin cần được tách ra. Ví dụ giả '
+               'định trong bài cho thấy 12 hồ sơ đất nền chỉ còn 4 hồ sơ đủ thông tin theo điều kiện bài tập, '
+               'còn 8 hồ sơ nhà còn 6. Đây không phải thống kê Thủ Dầu Một hay chứng nhận đủ mẫu định giá.'},
+         {'q': 'Có nhà cũ nhưng tin ghi bán đất thì xếp vào nhóm đất nền được không?',
+          'a': 'Chưa nên tự xếp. Hỏi người đăng đang chào tài sản nào, công trình còn dùng được không và giá '
+               'bao gồm những gì. Khi chưa rõ, để riêng hồ sơ đó thay vì mặc định nhà cũ không có giá trị hoặc '
+               'coi như đất trống.'},
+         {'q': 'Hai nhóm có giá/m² khác nhau thì lấy chênh lệch làm tiền xây nhà được không?',
+          'a': 'Không. Hai nhóm có thể khác vị trí, diện tích, thời điểm và hiện trạng. Chênh lệch đơn giá hay '
+               'trung vị không tách được giá trị công trình. Cần khảo sát và báo giá sửa hoặc xây riêng nếu đó '
+               'là phương án đang cân nhắc.'},
+         {'q': 'Chưa biết đường vào hoặc diện tích sàn thì phải chờ đủ mới được gọi hỏi không?',
+          'a': 'Không. Có thể gọi để hỏi thông tin đang thiếu. Chỉ nên hoãn phép so hoặc kết luận rẻ, đắt cho '
+               'tới khi có đủ dữ kiện; đừng lấy thông tin từ tài sản khác điền vào chỗ trống. Nút cuối bài mở '
+               'phiếu chuẩn bị câu hỏi, không mở danh sách tin đã xác minh.'}],
+ 'article': {'published_at': '2026-07-25',
+             'modified_at': '2027-01-01',
+             'table_context': 'illustrative',
+             'intro': ['Đất nền không tự động dễ so giá hơn nhà có sẵn ở Thủ Dầu Một. Nhóm nào có vị trí, diện '
+                       'tích, đường vào và thông tin tài sản rõ hơn thì thuận lợi hơn để đối chiếu. Số tin '
+                       'nhiều chỉ mở rộng nơi tìm; không chứng minh các tin giống nhau hoặc giá đáng tin hơn.',
+                       'Bản rà này bỏ số tin, giá và kết luận so loại hình từ bảng tháng 7 vì chưa có bằng '
+                       'chứng đủ để giữ làm mốc. Thủ Dầu Một là phạm vi người đọc của bài, không phải địa bàn '
+                       'của ví dụ giả định bên dưới. Bài không xác nhận có bao nhiêu tài sản còn bán hoặc loại '
+                       'nào đang rẻ hơn.'],
+             'summary_cards': [{'label': 'Loại tài sản',
+                                'value': 'Tách riêng',
+                                'note': 'Đất trống, nhà có sẵn và mô tả chưa rõ không tự gộp.'},
+                               {'label': 'Khả năng so',
+                                'value': 'Theo hồ sơ',
+                                'note': 'Cùng loại hình vẫn có thể khác vị trí và điều kiện.'},
+                               {'label': 'Số tin',
+                                'value': 'Chưa đủ',
+                                'note': 'Nhiều tin không tự thành nhiều tài sản tương đồng.'}],
+             'illustration': {'src': '/static/images/seo/type-readiness-20270101.webp',
+                              'width': 1200,
+                              'height': 680,
+                              'alt': 'Bài tập giả định: 12 hồ sơ đất nền còn 7 sau khi loại đăng lại đã biết '
+                                     'rồi còn 4 đủ thông tin; 8 hồ sơ nhà còn 7 rồi còn 6. Không phải dữ liệu '
+                                     'Thủ Dầu Một.',
+                              'caption': 'Sơ đồ gốc Radar BDS, biên tập ngày 01/01/2027. Tất cả số hồ sơ là '
+                                         'giả định, không phải ảnh chụp dữ liệu thị trường, tin đang bán hoặc '
+                                         'giá đất Thủ Dầu Một. Các thẻ có kích thước bằng nhau để trình bày, '
+                                         'không phải biểu đồ theo tỷ lệ.'},
+             'data_tables': [{'eyebrow': 'Bảng hướng dẫn · không phải bảng giá',
+                              'title': 'Thông tin nào giúp hai hồ sơ có thể đặt cạnh nhau?',
+                              'note': 'Bảng nêu thông tin cần hỏi và đối chiếu, không xác nhận hiện trạng hay '
+                                      'pháp lý của tài sản cụ thể.',
+                              'columns': [{'key': 'field', 'label': 'Cần ghi'},
+                                          {'key': 'land', 'label': 'Đất trống'},
+                                          {'key': 'house', 'label': 'Nhà có sẵn'}],
+                              'rows': [{'field': 'Tài sản và phạm vi giá chào',
+                                        'land': 'Có đúng là đất trống; giá cho toàn lô hay phần nào?',
+                                        'house': 'Giá bao gồm nhà, đất và phần nào khác; nhà còn sử dụng được '
+                                                 'không?'},
+                                       {'field': 'Vị trí, đường vào',
+                                        'land': 'Vị trí cụ thể và điều kiện đường hiện tại, không chỉ tên '
+                                                'phường',
+                                        'house': 'Cùng yêu cầu; thêm mức phù hợp với nhu cầu sử dụng căn nhà'},
+                                       {'field': 'Diện tích dùng làm mẫu số',
+                                        'land': 'Diện tích đất; phần đất ở ghi riêng nếu có thông tin',
+                                        'house': 'Ghi riêng diện tích đất, xây dựng và tổng diện tích sàn; '
+                                                 'không tự thay thế nhau'},
+                                       {'field': 'Hiện trạng, giấy tờ và thời điểm',
+                                        'land': 'Nêu điều đã kiểm, điều còn là lời đăng tin, ngày quan sát',
+                                        'house': 'Thêm công năng, tình trạng công trình và hạng mục cần khảo '
+                                                 'sát sửa chữa'}]},
+                             {'eyebrow': 'Bài tập giả định · không phải tin thật',
+                              'title': 'Ví dụ giả định: nhiều tin hơn, chưa chắc có nhiều hồ sơ so được hơn',
+                              'note': 'Toàn bộ số là giả định, không phải thống kê Thủ Dầu Một. Hai nhóm được '
+                                      'chọn cùng thời điểm theo điều kiện bài tập. Số ở từng dòng là phần còn '
+                                      'lại, không phải các nhóm để cộng với nhau.',
+                              'columns': [{'key': 'stage', 'label': 'Bước trong bài tập'},
+                                          {'key': 'land', 'label': 'Nhóm đất nền giả định'},
+                                          {'key': 'house', 'label': 'Nhóm nhà giả định'},
+                                          {'key': 'meaning', 'label': 'Hiểu đúng'}],
+                              'rows': [{'stage': 'Hồ sơ ban đầu',
+                                        'land': '12 hồ sơ',
+                                        'house': '8 hồ sơ',
+                                        'meaning': 'Mới là số hồ sơ được thu thập, chưa nói khả năng so giá.'},
+                                       {'stage': 'Sau khi bỏ đăng lại đã biết',
+                                        'land': '7 hồ sơ',
+                                        'house': '7 hồ sơ',
+                                        'meaning': 'Nhóm đất bỏ 5, nhóm nhà bỏ 1; chưa bảo đảm không còn '
+                                                   'trùng.'},
+                                       {'stage': 'Sau khi để riêng hồ sơ thiếu thông tin cần so',
+                                        'land': '4 hồ sơ',
+                                        'house': '6 hồ sơ',
+                                        'meaning': 'Nhóm đất để riêng 3, nhóm nhà để riêng 1. Chỉ là kết quả '
+                                                   'bài tập, chưa đủ kết luận giá.'}]}],
+             'charts': [],
+             'sections': [{'id': 'dat-nen-de-so-hon',
+                           'heading': 'Đất nền bớt thông tin về công trình, không bớt việc kiểm đất',
+                           'paragraphs': ['Với đất trống, bạn không phải so tuổi nhà hay công năng phòng. '
+                                          'Nhưng điều đó không mặc định đất nền dễ so hơn: một hồ sơ thiếu '
+                                          'đường vào, vị trí cụ thể hoặc diện tích rõ ràng vẫn chưa dùng được '
+                                          'để so đơn giá.',
+                                          'Khi xem đất ở Thủ Dầu Một, hãy xác định nơi đang được chào trước '
+                                          'khi gom theo phường. Cùng tên địa bàn chưa nói hai lô có cùng '
+                                          'đường, cùng điều kiện sử dụng hoặc cùng phạm vi bán. Mô tả của '
+                                          'người đăng là thông tin cần đối chiếu, chưa phải xác minh.',
+                                          'Đừng tự lấy diện tích hay phần đất ở của tin bên cạnh để lấp chỗ '
+                                          'trống. Có thể gọi hỏi ngay điều còn thiếu; chưa rõ không phải bằng '
+                                          '0. Hoãn phép so không có nghĩa phải hoãn mọi cuộc hỏi thông tin.'],
+                           'bullets': ['Tin mô tả đất trống hay vẫn có công trình cần hỏi lại?',
+                                       'Giá đang nói về toàn lô nào, diện tích nào?',
+                                       'Đường vào là hiện trạng đã biết hay lời hẹn sẽ làm?']},
+                          {'id': 'nha-dat-kho-so-hon',
+                           'heading': 'Nhà có sẵn cần thêm hiện trạng và nhu cầu sử dụng',
+                           'paragraphs': ['Với nhà có sẵn, cần biết công trình có phù hợp cách dùng của bạn '
+                                          'không. Hai nhà cùng diện tích đất vẫn có thể khác diện tích sàn, '
+                                          'công năng, tình trạng và khoản phải sửa. Một bộ hồ sơ rõ các điểm '
+                                          'đó có thể dễ đối chiếu hơn một nhóm tin đất thiếu thông tin.',
+                                          'Với hai nhóm khác tài sản, không suy chi phí xây dựng từ chênh lệch '
+                                          'giá/m² giữa nhà và đất trống. Kể cả hai con số là trung vị, chúng '
+                                          'vẫn có thể đến từ những tài sản khác nhau. Cần khảo sát và báo giá '
+                                          'riêng cho việc sửa hoặc xây đang dự tính.',
+                                          'Nếu mục tiêu là ở ngay, chọn nhà để kiểm theo nhu cầu đó chứ không '
+                                          'vì nhãn “dễ so”. Nếu tính mua đất rồi xây, giữ khoản mua đất tách '
+                                          'khỏi dự toán xây và các chi phí khác. Bài không đưa ra mức chi phí '
+                                          'hoặc phương án vay cho người mua.'],
+                           'links': [{'label': 'Đọc kỹ mẫu số diện tích đất và sàn',
+                                      'href': '/tin-tuc/vi-sao-khong-nen-so-nha-dat-chung-voi-dat-nen'}]},
+                          {'id': 'so-tin-khong-do-do-de',
+                           'heading': 'Số tin không cho biết độ dễ so giá',
+                           'paragraphs': ['Trong bài tập ở bảng trên, nhóm đất bắt đầu với 12 hồ sơ còn nhóm '
+                                          'nhà có 8. Sau khi bỏ đăng lại đã biết, mỗi nhóm còn 7. Khi tách '
+                                          'tiếp hồ sơ thiếu thông tin theo điều kiện bài tập, còn 4 hồ sơ đất '
+                                          'và 6 hồ sơ nhà.',
+                                          'Điều rút ra là số tin không đo độ dễ so giá. Kết quả này không '
+                                          'chứng minh nhóm nhà dễ so hơn trên thị trường. Các số chỉ minh họa '
+                                          'việc một danh sách dài có thể ngắn lại sau khi đọc kỹ; không phải '
+                                          'số tin Radar đang có và không phải mẫu giá ở Thủ Dầu Một.',
+                                          'Loại đăng lại đã biết không bảo đảm mỗi hồ sơ là một lô riêng. Hồ '
+                                          'sơ còn lại cũng chưa tự trở thành bằng chứng định giá: có thể vẫn '
+                                          'khác vị trí, điều kiện hoặc chưa kiểm được nội dung người bán nói. '
+                                          'Không cộng các dòng của bảng vì cùng hồ sơ có thể xuất hiện qua '
+                                          'nhiều bước.']},
+                          {'id': 'pham-vi-va-ky',
+                           'heading': 'Chưa đủ hồ sơ thì giữ phần chưa biết, không mượn số toàn địa bàn',
+                           'paragraphs': ['Muốn trả lời loại nào hiện có nhóm so sánh tốt hơn, cần dữ liệu '
+                                          'đúng phạm vi, loại tài sản, kỳ và điều kiện người mua cần. Tổng tin '
+                                          'toàn Thủ Dầu Một không thay được nhóm đất cùng ngân sách, diện tích '
+                                          'và đường vào. Bảng cũ cũng không tự thành số hiện tại khi đổi ngày '
+                                          'biên tập.',
+                                          'Trong quy trình bảng giá tháng của Radar, nhóm dưới 15 tin cần gộp '
+                                          'lên khu vực phù hợp thay vì công bố như mốc giá của nhóm nhỏ. Đây '
+                                          'là quy tắc biên tập nội bộ, không phải ngưỡng pháp lý hoặc bảo đảm '
+                                          'đủ tin là định giá đúng. Ví dụ giả định trong bài không phải bảng '
+                                          'giá tháng và không dùng để công bố mức giá.',
+                                          'Nếu mở rộng nơi tìm, ghi rõ đã đổi phạm vi và kiểm lại điều kiện. '
+                                          'Không mặc định tin ở khu gần bên tương đương, cũng không gán giá từ '
+                                          'loại nhà sang đất. Chưa đủ dữ kiện để kết luận giá là một trạng '
+                                          'thái cần giữ, không phải số 0.'],
+                           'links': [{'label': 'Chọn tin so sánh trước khi dùng giá theo phường',
+                                      'href': '/tin-tuc/cach-dinh-gia-nha-dat-binh-duong-bang-gia-rao-theo-phuong'}]},
+                          {'id': 'hanh-dong',
+                           'heading': 'Phiếu chọn hồ sơ và câu hỏi cần làm rõ',
+                           'paragraphs': ['Dành một dòng ghi chú cho mỗi hồ sơ, rồi chọn bước tiếp theo theo '
+                                          'thông tin còn thiếu. Đủ thông tin để tính đơn giá chưa đồng nghĩa '
+                                          'đủ điều kiện mua. Giá rao vẫn là mức đang chào, không phải giao '
+                                          'dịch hoặc xác nhận tài sản còn bán.',
+                                          'Nếu mục tiêu và loại tài sản đã rõ nhưng thiếu dữ kiện, ghi câu hỏi '
+                                          'để gọi lại. Nếu mô tả mâu thuẫn, giữ riêng hồ sơ trước khi ghép '
+                                          'nhóm. Nếu đã có đủ thông tin tương đồng, mới so đơn giá cùng mẫu số '
+                                          'và ghi các điểm còn cần kiểm thực địa.'],
+                           'bullets': ['Mục tiêu mua: ở ngay, mua đất rồi xây hay mới khảo sát; ghi điều bắt '
+                                       'buộc với mình.',
+                                       'Loại tài sản: đất trống, nhà có sẵn hay mô tả còn mâu thuẫn.',
+                                       'Diện tích đất, phần đất ở được nêu, diện tích sàn nếu có; ghi riêng '
+                                       'phần chưa xác minh.',
+                                       'Ngày quan sát, giá rao, nguồn và phạm vi tài sản người đăng đang chào.',
+                                       'Thông tin thiếu: vị trí, đường vào, giấy tờ, hiện trạng hoặc khoản cần '
+                                       'khảo sát sửa.',
+                                       'Bước tiếp theo: hỏi lại dữ kiện, giữ riêng hồ sơ hay tiếp tục so với '
+                                       'nhóm tương đồng.']},
+                          {'id': 'nguon-va-gioi-han',
+                           'heading': 'Nguồn và giới hạn của hướng dẫn',
+                           'paragraphs': ['Nguồn phương pháp: RICS, Comparable evidence in real estate '
+                                          'valuation, bản 2019, hiệu lực từ 09/10/2019; đọc ngày 01/01/2027. '
+                                          'Tham khảo mục 2 về đặc điểm bằng chứng so sánh, mục 4.1.4 về giá '
+                                          'đang chào và mục 5 về ghi hồ sơ. Đây là tài liệu nghề nghiệp tham '
+                                          'khảo, không phải quy định pháp luật Việt Nam.',
+                                          'Bảng câu hỏi, bài tập số hồ sơ và sơ đồ do Radar BDS biên tập để '
+                                          'giải thích cách sàng lọc, không phải trích xuất kho tin hoặc biểu '
+                                          'mẫu định giá chính thức. Không có số liệu thị trường mới trong bài; '
+                                          'tài liệu phương pháp không xác nhận giá hay nguồn cung địa phương.',
+                                          'Hướng dẫn không xác minh giấy tờ, quy hoạch, hiện trạng, khả năng '
+                                          'xây dựng hoặc giá trị của tài sản cụ thể. Muốn dùng một hồ sơ làm '
+                                          'căn cứ mua, còn phải đối chiếu nguồn, khảo sát và hỏi người có '
+                                          'chuyên môn phù hợp với phần cần kiểm.'],
+                           'links': [{'label': 'RICS 2019: Comparable evidence in real estate valuation (PDF, '
+                                               'mục 2, 4.1.4, 5)',
+                                      'href': 'https://www.rics.org/content/dam/ricsglobal/documents/standards/comparable_evidence_in_real_estate_valuation.pdf'}]}],
+             'checklist': ['Đã chọn nhóm theo mục tiêu mua, không theo kết luận loại nào luôn dễ so hơn.',
+                           'Đã tách đất trống, nhà có sẵn và hồ sơ chưa rõ.',
+                           'Đã đọc số hồ sơ đúng nghĩa, không coi là số lô duy nhất hay thanh khoản.',
+                           'Đã ghi phần thiếu thông tin để hỏi, không tự điền hoặc thay bằng 0.',
+                           'Đã giữ giá rao, thời điểm và mẫu số diện tích rõ ràng trước khi so.'],
+             'faq': [{'q': 'Đất nền hay nhà đất Thủ Dầu Một đang dễ so giá hơn?',
+                      'a': 'Bài chưa có nhóm tin hiện hành đã đối soát để xếp loại nào dễ hơn. Đất trống bớt '
+                           'thông tin về công trình, nhưng vẫn cần biết đúng vị trí, diện tích, đường vào và '
+                           'giấy tờ. Chọn theo mục tiêu mua và độ rõ của từng hồ sơ, không theo một kết luận '
+                           'chung.'},
+                     {'q': 'Nhóm có nhiều tin hơn có phải có nhiều tài sản so được hơn không?',
+                      'a': 'Không nhất thiết. Tin đăng lại đã biết và hồ sơ thiếu thông tin cần được tách ra. '
+                           'Ví dụ giả định trong bài cho thấy 12 hồ sơ đất nền chỉ còn 4 hồ sơ đủ thông tin '
+                           'theo điều kiện bài tập, còn 8 hồ sơ nhà còn 6. Đây không phải thống kê Thủ Dầu Một '
+                           'hay chứng nhận đủ mẫu định giá.'},
+                     {'q': 'Có nhà cũ nhưng tin ghi bán đất thì xếp vào nhóm đất nền được không?',
+                      'a': 'Chưa nên tự xếp. Hỏi người đăng đang chào tài sản nào, công trình còn dùng được '
+                           'không và giá bao gồm những gì. Khi chưa rõ, để riêng hồ sơ đó thay vì mặc định nhà '
+                           'cũ không có giá trị hoặc coi như đất trống.'},
+                     {'q': 'Hai nhóm có giá/m² khác nhau thì lấy chênh lệch làm tiền xây nhà được không?',
+                      'a': 'Không. Hai nhóm có thể khác vị trí, diện tích, thời điểm và hiện trạng. Chênh lệch '
+                           'đơn giá hay trung vị không tách được giá trị công trình. Cần khảo sát và báo giá '
+                           'sửa hoặc xây riêng nếu đó là phương án đang cân nhắc.'},
+                     {'q': 'Chưa biết đường vào hoặc diện tích sàn thì phải chờ đủ mới được gọi hỏi không?',
+                      'a': 'Không. Có thể gọi để hỏi thông tin đang thiếu. Chỉ nên hoãn phép so hoặc kết luận '
+                           'rẻ, đắt cho tới khi có đủ dữ kiện; đừng lấy thông tin từ tài sản khác điền vào chỗ '
+                           'trống. Nút cuối bài mở phiếu chuẩn bị câu hỏi, không mở danh sách tin đã xác '
+                           'minh.'}]},
+ 'final_cta': {'eyebrow': 'Bước kiểm tra tiếp theo',
+               'title': 'Chọn hồ sơ nào để hỏi thêm?',
+               'body': 'Mở phiếu trong bài để ghi mục tiêu, thông tin đã có và câu hỏi còn thiếu. Đây là bước '
+                       'chuẩn bị so sánh, không phải kết quả định giá hoặc danh sách tin đã xác minh.',
+               'button': 'Mở phiếu chọn hồ sơ so sánh',
+               'button_href': '#hanh-dong'}},
     'gia-rao-khac-gia-giao-dich-the-nao': {'variant': 'knowledge',
      'path': '/tin-tuc/gia-rao-khac-gia-giao-dich-the-nao',
      'category': {'key': 'kiem-tra-tin-rao', 'label': 'Kiểm tra tin rao'},
