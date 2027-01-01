@@ -235,6 +235,18 @@ def extract_road_name(text: str) -> str | None:
                     and any(_ascii_fold(ward) == _ascii_fold(name) for ward in _WARD_KEYWORDS)):
                 continue  # "2 mặt tiền <ward>" does not name either street.
             return name
+    # "Đường Nguyễn Du vào 50m" names the access reference, not frontage.
+    # Only recover a known complete name with a unit-bearing distance; later
+    # explicit street candidates above retain priority over this fallback.
+    for m in re.finditer(
+        r"\bduong\s+([a-z][a-z \t]{3,60}?)\s+vao\s+"
+        r"\d+(?:[.,]\d+)?\s*m(?![\w²])", folded,
+    ):
+        if _has_road_proximity_prefix(folded, m.start()):
+            continue
+        name = " ".join(m.group(1).split())
+        if any(name == _ascii_fold(road) for road in _NAMED_ROADS):
+            return name.title()
     # Broker shorthand 1/<known street> identifies a branch, not frontage.
     # Keep fractions/dates, nearby references and unknown name extensions out;
     # explicit road candidates above retain their established priority.
@@ -285,6 +297,12 @@ r"\b(?:cach|gan|sat|ke|canh|doi\s*dien|thong\s*ra|noi\s*ra|thong\s*tu|xuong|ra)\
     ):
         return True
     clause = re.split(r"[\.,;\n\r]", folded[max(0, start - 80):start])[-1]
+    # "Cần ra gấp dãy trọ" is a sale CTA, not access "ra DX27".
+    # Remove only this complete property-sale collocation; genuine nearby/
+    # connecting-route cues elsewhere in the clause must still reject it.
+    clause = re.sub(
+        r"\b(?:can\s+)?ra\s+gap(?=\s+(?:day\s+tro|nha|dat|lo)\b)", "", clause,
+    )
     return bool(re.search(
         r"\b(?:cach|gan|sat|ke|canh|doi\s*dien|thong\s*ra|noi\s*ra|thong\s*tu|xuong|ra)\b",
         clause,
